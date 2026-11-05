@@ -1,0 +1,10 @@
+{
+  "http_status": 200,
+  "response": {
+    "log_id": 8556906234844905347,
+    "task_id": "6aa793ac36d05f09fb37bb7b",
+    "task_status": "Canceled",
+    "error_code": 0,
+    "error_msg": ""
+  }
+}

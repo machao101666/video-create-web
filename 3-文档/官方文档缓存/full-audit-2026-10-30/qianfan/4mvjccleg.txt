@@ -1,0 +1,115 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/4mvjccleg
+
+POST
+https://qianfan.baidubce.com/v2/mm/fire/assets?Action=DeleteAssetGroup
+删除指定素材组。删除可能涉及组内素材及关联资源，操作不可撤销，请谨慎调用。
+权限说明
+调用本 API，需使用 API Key 鉴权。具体流程请参见
+认证鉴权
+。
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Body 参数
+Id
+string
+素材组 ID
+必选
+请求结构
+复制
+POST
+/
+v2
+/
+mm
+/
+fire
+/
+assets
+?
+Action
+=
+DeleteAssetGroup
+HTTP
+/
+1.1
+Host
+:
+qianfan.baidubce.com
+Authorization
+: Bearer
+<
+API_KEY
+>
+Content
+-
+Type
+: application
+/
+json
+{
+"Id"
+:
+"group-xxxxxxxxxxxxx"
+}
+示例代码
+请求示例
+复制
+curl
+-X
+POST
+"https://qianfan.baidubce.com/v2/mm/fire/assets?Action=DeleteAssetGroup"
+-H
+"Authorization: Bearer <API_KEY>"
+-H
+"Content-Type: application/json"
+-d
+'{
+"Id": "group-xxxxxxxxxxxxx"
+}'
+返回响应
+Headers 参数
+除公共头域外，无其它特殊头域
+返回参数
+Result
+object {1}
+结果信息
+可选
+显示子属性
+隐藏子属性
+（空对象）
+string
+删除成功时
+Result
+为空对象
+{}
+。
+可选
+响应示例
+复制
+{
+"ResponseMetadata"
+: {
+"RequestId"
+:
+"xxxxxxxxxxxxx"
+,
+"Action"
+:
+"DeleteAssetGroup"
+,
+"Version"
+:
+"2024-01-01"
+,
+"Service"
+:
+"qianfan"
+,
+"Region"
+:
+"cn-beijing"
+},
+"Result"
+: {}
+}

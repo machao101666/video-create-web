@@ -1,0 +1,24 @@
+{
+  "downloads": {
+    "video": {
+      "http_status": 200,
+      "content_type": "video/mp4",
+      "content_length": 3874572,
+      "source_url": "https://bj.bcebos.com/qianfan-modelbuilder/video/24b71bbfcbdd4f82b2be3393766cecce/006768e0d61f4af5b9c732046c907097/6aa7975f36d05f09fb37bbb3/video-ibp0cang28o1bhas2i0z1l5r.mp4"
+    }
+  },
+  "checks": {
+    "video_stream_present": true,
+    "audio_stream_count": 1,
+    "audio_expectation_met": true,
+    "last_frame_present": false,
+    "last_frame_expectation_met": true,
+    "actual_dimensions": "560x752",
+    "actual_ratio": 0.744681,
+    "requested_ratio": "3:4",
+    "ratio_relative_error": 0.007092,
+    "ratio_within_2_percent": true,
+    "actual_duration_s": 4.128005,
+    "duration_within_1s": true
+  }
+}

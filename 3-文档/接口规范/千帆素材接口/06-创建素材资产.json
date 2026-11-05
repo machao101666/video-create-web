@@ -1,0 +1,106 @@
+{
+  "debugUrl": {
+    "url": "https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets",
+    "href": "",
+    "method": "POST"
+  },
+  "debugDesc": "在指定的素材资产表内创建/传入素材资产。通过公共可访问的 URL 上传图片、视频或音频素材，并归属到指定的素材资产组合，返回素材资产的 `id` 用于后续使用。",
+  "authInfo": "## 权限说明\n\n调用本文API，需使用API Key鉴权方式。使用API Key鉴权调用API流程，具体调用流程，请查看[认证鉴权](https://cloud.baidu.com/doc/qianfan-api/s/ym9chdsy5)。",
+  "requestCode": "POST /beta/aigc/generations/qianfan-assets HTTP/1.1\nHOST: qianfan.baidubce.com\nAuthorization: Bearer <API Key>\nContent-Type: application/json\n{\n    \"GroupId\": \"6a5de0*****3b11735\",\n    \"URL\": \"https://example.com/image.jpg\",\n    \"Name\": \"qf-test-asset-0720-01\",\n    \"AssetType\": \"Image\"\n}",
+  "requestHeader": false,
+  "requestParam": {
+    "url": false,
+    "body": {
+      "type": "object",
+      "properties": {
+        "URL": {
+          "type": "string",
+          "description": "上传素材资产的公共可访问地址URL"
+        },
+        "Name": {
+          "type": "string",
+          "description": "素材资产名称，上限 64 个字符"
+        },
+        "GroupId": {
+          "type": "string",
+          "description": "素材资产所属的素材资产组合的 Id"
+        },
+        "AssetType": {
+          "type": "string",
+          "description": "素材资产的类型<br>**图片**：<br>格式：`jpeg`、`png`、`webp`、`bmp`、`tiff`、`gif`、`heic`、`heif`<br>宽高比（宽/高）：`(0.4, 2.5)`<br>宽高长度（px）：`(300, 6000)`<br>大小：单张图片 `< 30MB`<br>**视频**：<br>格式：`mp4`、`mov`<br>分辨率：`480p`、`720p`、`1080p`<br>时长：单个视频时长 `[2, 15]s`<br>宽高比（宽/高）：`[0.4, 2.5]`<br>宽高长度（px）：`[300, 6000]`<br>总像素数：宽×高 ∈ `[409600, 2086876]`<br>大小：单个视频不超过 `50MB`<br>帧率（FPS）：`[24, 60]`<br>**音频**：<br>格式：`wav`、`mp3`<br>时长：单个音频时长 `[2, 15]s`<br>大小：单个音频不超过 `15MB`"
+        }
+      },
+      "propertyOrder": [
+        "GroupId",
+        "URL",
+        "Name",
+        "AssetType"
+      ]
+    },
+    "query": false,
+    "urlDesc": "",
+    "bodyDesc": "",
+    "queryDesc": ""
+  },
+  "requestExampleCode": [
+    {
+      "scene": "请求示例",
+      "sceneDesc": "",
+      "languageTabs": [
+        {
+          "code": "curl -X POST \"https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets\" \\\n  -H \"Authorization: Bearer bce-v3/ALTAK-*************eb1c5e9ddc8cf3edf18ef6d03f1517ec9408\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"GroupId\": \"6a5de0060b6a0aca73b11735\",\n    \"URL\": \"https://example.com/image.jpg\",\n    \"Name\": \"qf-test-asset-0720-01\",\n    \"AssetType\": \"Image\"\n}'",
+          "lang": "curl",
+          "codeHtml": "<pre class=\"shiki github-dark-default\" style=\"background-color:#0d1117;color:#e6edf3\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color:#FFA657\">curl</span><span style=\"color:#79C0FF\"> -X</span><span style=\"color:#A5D6FF\"> POST</span><span style=\"color:#A5D6FF\"> \"https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets\"</span><span style=\"color:#FF7B72\"> \\</span></span>\n<span class=\"line\"><span style=\"color:#79C0FF\">  -H</span><span style=\"color:#A5D6FF\"> \"Authorization: Bearer bce-v3/ALTAK-*************eb1c5e9ddc8cf3edf18ef6d03f1517ec9408\"</span><span style=\"color:#FF7B72\"> \\</span></span>\n<span class=\"line\"><span style=\"color:#79C0FF\">  -H</span><span style=\"color:#A5D6FF\"> \"Content-Type: application/json\"</span><span style=\"color:#FF7B72\"> \\</span></span>\n<span class=\"line\"><span style=\"color:#79C0FF\">  -d</span><span style=\"color:#A5D6FF\"> '{</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"GroupId\": \"6a5de0060b6a0aca73b11735\",</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"URL\": \"https://example.com/image.jpg\",</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"Name\": \"qf-test-asset-0720-01\",</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"AssetType\": \"Image\"</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">}'</span></span></code></pre>"
+        }
+      ]
+    }
+  ],
+  "responseHeader": false,
+  "responseBody": {
+    "type": "object",
+    "properties": {
+      "code": {
+        "type": "integer",
+        "description": "错误码，`0` 表示操作成功"
+      },
+      "message": {
+        "type": "string",
+        "description": "错误信息，操作成功时为空字符串"
+      },
+      "request_id": {
+        "type": "string",
+        "description": "本次请求的 ID"
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "素材资产的 Id"
+          }
+        },
+        "description": "创建结果对象"
+      }
+    },
+    "propertyOrder": [
+      "code",
+      "message",
+      "request_id",
+      "result"
+    ]
+  },
+  "responseExampleCode": [
+    {
+      "scene": "响应示例",
+      "sceneDesc": "",
+      "languageTabs": [
+        {
+          "code": "{\n    \"code\": 0,\n    \"message\": \"\",\n    \"request_id\": \"as-z2qn19gf1v\",\n    \"result\": {\n        \"id\": \"6a5de0100b6a0aca73b11737\"\n    }\n}",
+          "lang": "JSON",
+          "codeHtml": "<pre class=\"shiki github-dark-default\" style=\"background-color:#0d1117;color:#e6edf3\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color:#E6EDF3\">{</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"code\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#79C0FF\">0</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"message\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"request_id\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"as-z2qn19gf1v\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"result\"</span><span style=\"color:#E6EDF3\">: {</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">        \"id\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"6a5de0100b6a0aca73b11737\"</span></span>\n<span class=\"line\"><span style=\"color:#E6EDF3\">    }</span></span>\n<span class=\"line\"><span style=\"color:#E6EDF3\">}</span></span></code></pre>"
+        }
+      ]
+    }
+  ],
+  "otherContent": ""
+}

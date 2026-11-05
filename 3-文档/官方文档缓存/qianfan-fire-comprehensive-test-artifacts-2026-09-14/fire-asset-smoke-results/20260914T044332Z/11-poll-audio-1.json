@@ -1,0 +1,27 @@
+{
+  "request": null,
+  "http_status": 200,
+  "latency_s": 0.432,
+  "response": {
+    "code": 0,
+    "message": "success",
+    "request_id": "as-p1fudcjk3z",
+    "result": {
+      "Id": "6aa77b81f33764a7c58537cf",
+      "Name": "codex-fire-audio-20260914-044332",
+      "URL": "https://samplelib.com/lib/preview/mp3/sample-3s.mp3",
+      "AssetType": "Audio",
+      "GroupId": "6aa77b76f33764a7c58537cc",
+      "Status": "Processing",
+      "Moderation": {
+        "Strategy": "Default"
+      },
+      "Error": {
+        "Code": "",
+        "Message": ""
+      },
+      "CreateTime": "2026-09-14T12:43:44",
+      "UpdateTime": "2026-09-14T12:43:44"
+    }
+  }
+}

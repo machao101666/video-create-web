@@ -1,0 +1,28 @@
+{
+  "qianfan": {
+    "api_key": "",
+    "base_url": "https://qianfan.baidubce.com"
+  },
+  "seedance": {
+    "api_key": "",
+    "base_url": "https://ark.cn-beijing.volces.com/api/v3"
+  },
+  "transfer": {
+    "token": "",
+    "ak": "",
+    "sk": "",
+    "video_base": "https://mintel.591ll.com/render/api",
+    "sign_host": "mintel.591ll.com"
+  },
+  "daxin": {
+    "api_key": "",
+    "base_url": "https://api.xingchiyun.com"
+  },
+  "kling": {
+    "api_key": "",
+    "base_url": "https://api-beijing.klingai.com"
+  },
+  "minimax": {
+    "api_key": ""
+  }
+}

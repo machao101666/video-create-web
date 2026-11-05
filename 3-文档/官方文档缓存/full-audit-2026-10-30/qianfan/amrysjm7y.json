@@ -1,0 +1,159 @@
+{
+  "id": "amrysjm7y",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/amrysjm7y",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "d856173a31a00a8383dfb1b3b264c01ee439f8060002e242eb2435356f13fa94",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries\n创建视频生成任务，根据输入的文本提示词、图片、音频或视频生成视频，返回\ntask_id\n用于后续查询结果。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "model",
+        "type": "string",
+        "required": true,
+        "description": "模型名称\n枚举值：\nS2.0\n、\nS2.0-Fast\n、\nS2.0-Mini",
+        "children": []
+      },
+      {
+        "name": "content",
+        "type": "array",
+        "required": true,
+        "description": "输入给模型，生成视频的信息，支持文本、图片、音频、视频。支持以下几种组合：\n文本\n文本（可选）+ 图片\n文本（可选）+ 视频\n文本（可选）+ 图片 + 音频\n文本（可选）+ 图片 + 视频\n文本（可选）+ 视频 + 音频\n文本（可选）+ 图片 + 视频 + 音频",
+        "children": [
+          {
+            "name": "items",
+            "type": "object {6}",
+            "required": false,
+            "description": "",
+            "children": [
+              {
+                "name": "role",
+                "type": "string",
+                "required": false,
+                "description": "首帧：需要传入 1 个\nimage_url\n对象，字段\nrole\n为\nfirst_frame\n或不填\n首尾帧：需要传入 2 个\nimage_url\n对象，且字段\nrole\n必填\nfirst_frame\n、\nlast_frame\n多图生视频：必填，每张参考图对应的字段\nrole\n均为：\nreference_image\n视频：\nreference_video\n音频：\nreference_audio",
+                "children": []
+              },
+              {
+                "name": "text",
+                "type": "string",
+                "required": false,
+                "description": "输入给模型的文本提示词，描述期望生成的视频正向提示词，用于描述希望生成的视频内容，字符长度不能超过 2500 个字符。",
+                "children": []
+              },
+              {
+                "name": "type",
+                "type": "string",
+                "required": false,
+                "description": "内容类型。可选值:\ntext\n、\nimage_url\n、\nvideo_url\n、\naudio_url",
+                "children": []
+              },
+              {
+                "name": "audio_url",
+                "type": "object {1}",
+                "required": false,
+                "description": "输入给模型的音频对象",
+                "children": [
+                  {
+                    "name": "url",
+                    "type": "string",
+                    "required": false,
+                    "description": "数据格式：支持 HTTP URL 或 Base64 编码字符串。\n格式约束：\ndata:audio/<音频格式>;base64,<Base64编码>\n，注意\n<音频格式>\n需小写，如\ndata:audio/wav;base64,{base64_audio}\n格式：\nwav\n、\nmp3\n时长：单个音频时长\n[2, 15]s\n，最多传入\n3\n段参考音频，所有音频总时长\n< 15s\n。\n大小：单个音频不\n< 15MB\n，总文件\n< 64MB",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "name": "image_url",
+                "type": "object {1}",
+                "required": false,
+                "description": "输入给模型的图片对象",
+                "children": [
+                  {
+                    "name": "url",
+                    "type": "string",
+                    "required": false,
+                    "description": "数据格式：支持 HTTP URL 或 Base64 编码字符串。\n格式约束：\ndata:image/<图片格式>;base64,<Base64编码>\n，注意\n<图片格式>\n需小写，如\ndata:image/png;base64,{base64_image}\n。\n图片格式：\njpeg\n、\npng\n、\nwebp\n、\nbmp\n、\ntiff\n、\ngif\n、\nheic\n、\nheif\n。\n宽高比（宽/高）：\n[0.4, 2.5]\n宽高长度（px）：\n[300, 6000]\n大小：单张\n< 30MB\n，总共不超\n64MB\n。\n图片数量：\n图生视频-首帧：\n1\n张\n图生视频-首尾帧：\n2\n张\n多图生视频：\n1~9\n张",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "name": "video_url",
+                "type": "object {1}",
+                "required": false,
+                "description": "输入给模型的视频对象",
+                "children": [
+                  {
+                    "name": "url",
+                    "type": "string",
+                    "required": false,
+                    "description": "数据格式：支持 HTTP URL，视频编码\nH.264/AVC\n、\nH.265/HEVC\n和音频编码\nAAC\n、\nMP3\n的\nmov\n与\nMP4\n。\n分辨率：\n480p\n、\n720p\n、\n1080p\n、\n4k\n时长：单个视频时长\n[2, 15]s\n，最多传入\n3\n个参考视频，所有视频总时长\n< 15s\n。\n尺寸：\n宽高比（宽/高）：\n[0.4, 2.5]\n宽高长度（px）：\n[300, 6000]\n总像素数：\n[640×640=409600, 3326×2494=8295044]\n，即宽和高的乘积符合\n[409600, 8295044]\n的区间要求。\n大小：单个视频不超过\n200MB\n。\n帧率（FPS）：\n[24, 60]",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "return_last_frame",
+        "type": "boolean",
+        "required": false,
+        "description": "false\n：不返回生成视频的尾帧图像\ntrue\n：返回生成视频的尾帧图像，可用于连贯视频生产工作流",
+        "children": []
+      },
+      {
+        "name": "generate_audio",
+        "type": "boolean",
+        "required": false,
+        "description": "true\n：模型输出的视频包含同步音频。\nfalse\n：模型输出的视频为无声视频。",
+        "children": []
+      },
+      {
+        "name": "tools",
+        "type": "object {1}",
+        "required": false,
+        "description": "",
+        "children": [
+          {
+            "name": "type",
+            "type": "string",
+            "required": false,
+            "description": "type 参数：\nweb_search\n，联网搜索工具可选",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "resolution",
+        "type": "string",
+        "required": false,
+        "description": "都支持\n480p\n720p\n仅部分支持\n1080p\n4k",
+        "children": []
+      },
+      {
+        "name": "ratio",
+        "type": "string",
+        "required": false,
+        "description": "枚举值：\n16:9\n、\n4:3\n、\n1:1\n、\n3:4\n、\n9:16\n、\n21:9",
+        "children": []
+      },
+      {
+        "name": "duration",
+        "type": "integer",
+        "required": false,
+        "description": "枚举值：\n4-15秒",
+        "children": []
+      },
+      {
+        "name": "watermark",
+        "type": "boolean",
+        "required": false,
+        "description": "false\n：生成视频不含水印。\ntrue\n：生成视频右下角会展示 AI 生成水印",
+        "children": []
+      }
+    ]
+  },
+  "chars": 4322
+}

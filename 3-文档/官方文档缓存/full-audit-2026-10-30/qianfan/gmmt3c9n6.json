@@ -1,0 +1,100 @@
+{
+  "id": "gmmt3c9n6",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/gmmt3c9n6",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "ad9205708284dc4c8b788559186d02b855d5174f55703132c9f1072ad971c238",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/image/qianfan-image-v1\n创建图像生成任务，提交异步图像生成请求，返回任务ID及初始任务状态。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "model",
+        "type": "string",
+        "required": true,
+        "description": "指定的图像生成模型。\n固定值：\nv3-base\n。",
+        "children": []
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": true,
+        "description": "任务类型。\ngenerations\n：支持文生图+图生图，模型范围：v3-base",
+        "children": []
+      },
+      {
+        "name": "model_parameters",
+        "type": "object {7}",
+        "required": true,
+        "description": "",
+        "children": [
+          {
+            "name": "prompt",
+            "type": "string",
+            "required": true,
+            "description": "文本提示词，用于描述预期生成的图像内容。可同时包含正向与负向描述。\n长度限制：不超过 2500 个字符。\n支持通过\n<<<>>>\n格式引用某个图片（例：\n<<<image_1>>>\n）。",
+            "children": []
+          },
+          {
+            "name": "negative_prompt",
+            "type": "string",
+            "required": false,
+            "description": "负向文本提示词\n不能超过2500个字符。\n建议将负向提示词用否定描述的方式写入正向提示词中。",
+            "children": []
+          },
+          {
+            "name": "image",
+            "type": "string",
+            "required": false,
+            "description": "参考图片，支持传入图片Base64编码或图片URL（确保可访问）。\n请注意，若您使用Base64的方式，在提交数据时，请不要在Base64编码字符串前添加任何前缀（例如\ndata:image/png;base64,\n），正确的参数格式应直接是Base64编码后的字符串。\n格式支持：\n.jpg\n/\n.jpeg\n/\n.png\n尺寸要求：图片文件大小不能超过\n10MB\n，图片宽高尺寸不小于\n300px\n，图片宽高比介于\n1:2.5\n~\n2.5:1\n之间。",
+            "children": []
+          },
+          {
+            "name": "element_list",
+            "type": "array",
+            "required": false,
+            "description": "主体参考列表。基于主体库中的主体ID配置。\n参考主体数量和参考图片数量之和不得超过10。",
+            "children": [
+              {
+                "name": "items",
+                "type": "object {1}",
+                "required": false,
+                "description": "",
+                "children": [
+                  {
+                    "name": "element_id",
+                    "type": "integer",
+                    "required": false,
+                    "description": "主体ID。",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "resolution",
+            "type": "string",
+            "required": false,
+            "description": "生成图片的清晰度。\n枚举值：\n1k\n：标清质量（默认）。\n2k\n：高清质量。",
+            "children": []
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "required": false,
+            "description": "单次请求生成的图片数量。\n取值范围：\n1\n~\n9\n。",
+            "children": []
+          },
+          {
+            "name": "aspect_ratio",
+            "type": "string",
+            "required": false,
+            "description": "目标图像的宽高比例。\n支持：\n16:9\n,\n9:16\n,\n1:1\n,\n4:3\n,\n3:4\n,\n3:2\n,\n2:3\n,\n21:9\n。\n注：参考原图宽高比生成新图时，当前参数无效。",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "chars": 3013
+}

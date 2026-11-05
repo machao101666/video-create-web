@@ -1,0 +1,20 @@
+{
+  "id": "tmnsozdzy",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/tmnsozdzy",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "2cb56fe182d31509b3dff9a8273020a5434b4363a28759032672d4a684a1e3d0",
+  "endpoint": "DELETE\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n本接口用于删除指定自定义音色，返回任务状态信息。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "voice_id",
+        "type": "string",
+        "required": true,
+        "description": "要删除的自定义音色ID，仅支持删除自定义音色。",
+        "children": []
+      }
+    ]
+  },
+  "chars": 1163
+}

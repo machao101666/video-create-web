@@ -1,0 +1,17 @@
+{
+  "request": {
+    "Name": "codex-fire-smoke-20260914-044332",
+    "Description": "temporary Fire asset CRUD smoke test",
+    "GroupType": "AIGC"
+  },
+  "http_status": 200,
+  "latency_s": 1.737,
+  "response": {
+    "code": 0,
+    "message": "",
+    "request_id": "as-3pth8f1zj7",
+    "result": {
+      "id": "6aa77b76f33764a7c58537cc"
+    }
+  }
+}

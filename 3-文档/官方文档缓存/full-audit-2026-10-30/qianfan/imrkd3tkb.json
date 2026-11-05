@@ -1,0 +1,94 @@
+{
+  "id": "imrkd3tkb",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/imrkd3tkb",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "896650c479bccaaf9001ab7fa22dce740959113de7898a66e202e33a8403d5c6",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n根据输入的文本提示词生成视频，支持多镜头分镜，返回\ntask_id\n用于后续查询结果。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "model",
+        "type": "string",
+        "required": true,
+        "description": "模型ID。\n固定值：\nk3.0-turbo\n。\n注：模型 ID 区分大小写，请严格按上述写法填写。",
+        "children": []
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": true,
+        "description": "任务类型。\n固定值:\ntext2video\n。",
+        "children": []
+      },
+      {
+        "name": "model_parameters",
+        "type": "object {3}",
+        "required": true,
+        "description": "",
+        "children": [
+          {
+            "name": "prompt",
+            "type": "string",
+            "required": true,
+            "description": "文本提示词，可包含正向描述和负向描述。\n内容长度不能超过 3072 个字符，建议内容长度不超过 2500 个字符。\n可将提示词模板化来满足不同的视频生成需求。\n多镜头视频通过在本字段内嵌固定格式实现，格式为“镜头n,m,words; 镜头n,m,words;”，用半角符号分隔，其中：\nn\n：分镜序号；最多支持 6 个分镜，最少支持 1 个分镜。\nm\n：分镜时长；每个分镜时长不小于 1，所有分镜时长之和等于当前所生成视频总时长。\nwords\n：分镜提示词；最大长度 512。",
+            "children": []
+          },
+          {
+            "name": "settings",
+            "type": "object {3}",
+            "required": false,
+            "description": "输出配置相关参数，如清晰度、时长等。",
+            "children": [
+              {
+                "name": "resolution",
+                "type": "string",
+                "required": false,
+                "description": "生成视频的清晰度。\n720p\n：输出清晰度为 720P 的视频。\n1080p\n：输出清晰度为 1080P 的视频。",
+                "children": []
+              },
+              {
+                "name": "aspect_ratio",
+                "type": "string",
+                "required": false,
+                "description": "生成视频的画面纵横比（宽:高）。\n支持：16:9、9:16、1:1。默认值：16:9。",
+                "children": []
+              },
+              {
+                "name": "duration",
+                "type": "integer",
+                "required": false,
+                "description": "生成视频时长，单位为秒（s），默认值：5。\n枚举值：3，4，5，6，7，8，9，10，11，12，13，14，15。",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "options",
+            "type": "object {1}",
+            "required": false,
+            "description": "通用配置，如回调地址、是否含水印等。",
+            "children": [
+              {
+                "name": "watermark_info",
+                "type": "object {1}",
+                "required": false,
+                "description": "是否同时生成含水印的结果。\n通过\nenabled\n参数定义，格式：\n\"watermark_info\": { \"enabled\": boolean }\n。\ntrue\n为生成，\nfalse\n为不生成。\n暂不支持自定义水印。",
+                "children": [
+                  {
+                    "name": "enabled",
+                    "type": "boolean",
+                    "required": false,
+                    "description": "是否生成含水印的结果。",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "chars": 2935
+}

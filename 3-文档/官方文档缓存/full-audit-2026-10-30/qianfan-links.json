@@ -1,0 +1,442 @@
+[
+  {
+    "text": "能力地图",
+    "href": "/doc/qianfan-multimodal/s/mmmt2nl4z",
+    "parent": "能力地图图像生成模型价格创建图像生成任务创建图像omni生成任务创建智能补全主体图任务查询图像生成任务状态"
+  },
+  {
+    "text": "图像生成模型价格",
+    "href": "/doc/qianfan-multimodal/s/mmmt5xhbv",
+    "parent": "能力地图图像生成模型价格创建图像生成任务创建图像omni生成任务创建智能补全主体图任务查询图像生成任务状态"
+  },
+  {
+    "text": "创建图像生成任务",
+    "href": "/doc/qianfan-multimodal/s/gmmt3c9n6",
+    "parent": "能力地图图像生成模型价格创建图像生成任务创建图像omni生成任务创建智能补全主体图任务查询图像生成任务状态"
+  },
+  {
+    "text": "创建图像omni生成任务",
+    "href": "/doc/qianfan-multimodal/s/8mmt3c9jr",
+    "parent": "能力地图图像生成模型价格创建图像生成任务创建图像omni生成任务创建智能补全主体图任务查询图像生成任务状态"
+  },
+  {
+    "text": "创建智能补全主体图任务",
+    "href": "/doc/qianfan-multimodal/s/Tmmt3c9m0",
+    "parent": "能力地图图像生成模型价格创建图像生成任务创建图像omni生成任务创建智能补全主体图任务查询图像生成任务状态"
+  },
+  {
+    "text": "查询图像生成任务状态",
+    "href": "/doc/qianfan-multimodal/s/gmmt3c9im",
+    "parent": "能力地图图像生成模型价格创建图像生成任务创建图像omni生成任务创建智能补全主体图任务查询图像生成任务状态"
+  },
+  {
+    "text": "能力地图",
+    "href": "/doc/qianfan-multimodal/s/ymn5s3qil",
+    "parent": "能力地图视频生成模型价格创建视频生成任务-文生视频创建视频生成任务-图生视频创建视频生成任务-OMNI创建视频生成任务-动作控制创建视频生成任务-人脸识别创建视频生成任务-对口型查"
+  },
+  {
+    "text": "视频生成模型价格",
+    "href": "/doc/qianfan-multimodal/s/kmn5hwnwl",
+    "parent": "能力地图视频生成模型价格创建视频生成任务-文生视频创建视频生成任务-图生视频创建视频生成任务-OMNI创建视频生成任务-动作控制创建视频生成任务-人脸识别创建视频生成任务-对口型查"
+  },
+  {
+    "text": "创建视频生成任务-文生视频",
+    "href": "/doc/qianfan-multimodal/s/Amn5nik2z",
+    "parent": "能力地图视频生成模型价格创建视频生成任务-文生视频创建视频生成任务-图生视频创建视频生成任务-OMNI创建视频生成任务-动作控制创建视频生成任务-人脸识别创建视频生成任务-对口型查"
+  },
+  {
+    "text": "创建视频生成任务-图生视频",
+    "href": "/doc/qianfan-multimodal/s/Dmn5nik46",
+    "parent": "能力地图视频生成模型价格创建视频生成任务-文生视频创建视频生成任务-图生视频创建视频生成任务-OMNI创建视频生成任务-动作控制创建视频生成任务-人脸识别创建视频生成任务-对口型查"
+  },
+  {
+    "text": "创建视频生成任务-OMNI",
+    "href": "/doc/qianfan-multimodal/s/Nmn5nik6g",
+    "parent": "能力地图视频生成模型价格创建视频生成任务-文生视频创建视频生成任务-图生视频创建视频生成任务-OMNI创建视频生成任务-动作控制创建视频生成任务-人脸识别创建视频生成任务-对口型查"
+  },
+  {
+    "text": "创建视频生成任务-动作控制",
+    "href": "/doc/qianfan-multimodal/s/Jmn5ntzzi",
+    "parent": "能力地图视频生成模型价格创建视频生成任务-文生视频创建视频生成任务-图生视频创建视频生成任务-OMNI创建视频生成任务-动作控制创建视频生成任务-人脸识别创建视频生成任务-对口型查"
+  },
+  {
+    "text": "创建视频生成任务-人脸识别",
+    "href": "/doc/qianfan-multimodal/s/7mrj7mlpf",
+    "parent": "能力地图视频生成模型价格创建视频生成任务-文生视频创建视频生成任务-图生视频创建视频生成任务-OMNI创建视频生成任务-动作控制创建视频生成任务-人脸识别创建视频生成任务-对口型查"
+  },
+  {
+    "text": "创建视频生成任务-对口型",
+    "href": "/doc/qianfan-multimodal/s/dmrj7mlo2",
+    "parent": "能力地图视频生成模型价格创建视频生成任务-文生视频创建视频生成任务-图生视频创建视频生成任务-OMNI创建视频生成任务-动作控制创建视频生成任务-人脸识别创建视频生成任务-对口型查"
+  },
+  {
+    "text": "查询视频生成任务状态",
+    "href": "/doc/qianfan-multimodal/s/Cmn5nik5c",
+    "parent": "能力地图视频生成模型价格创建视频生成任务-文生视频创建视频生成任务-图生视频创建视频生成任务-OMNI创建视频生成任务-动作控制创建视频生成任务-人脸识别创建视频生成任务-对口型查"
+  },
+  {
+    "text": "创建主体",
+    "href": "/doc/qianfan-multimodal/s/Fmn5nik7k",
+    "parent": "能力地图视频生成模型价格创建视频生成任务-文生视频创建视频生成任务-图生视频创建视频生成任务-OMNI创建视频生成任务-动作控制创建视频生成任务-人脸识别创建视频生成任务-对口型查"
+  },
+  {
+    "text": "查询主体列表",
+    "href": "/doc/qianfan-multimodal/s/Tmn5nik8n",
+    "parent": "能力地图视频生成模型价格创建视频生成任务-文生视频创建视频生成任务-图生视频创建视频生成任务-OMNI创建视频生成任务-动作控制创建视频生成任务-人脸识别创建视频生成任务-对口型查"
+  },
+  {
+    "text": "创建自定义音色任务",
+    "href": "/doc/qianfan-multimodal/s/cmnd2don9",
+    "parent": "能力地图视频生成模型价格创建视频生成任务-文生视频创建视频生成任务-图生视频创建视频生成任务-OMNI创建视频生成任务-动作控制创建视频生成任务-人脸识别创建视频生成任务-对口型查"
+  },
+  {
+    "text": "查询自定义音色生成任务状态",
+    "href": "/doc/qianfan-multimodal/s/Gmnd2doof",
+    "parent": "能力地图视频生成模型价格创建视频生成任务-文生视频创建视频生成任务-图生视频创建视频生成任务-OMNI创建视频生成任务-动作控制创建视频生成任务-人脸识别创建视频生成任务-对口型查"
+  },
+  {
+    "text": "查询自定义音色生成任务列表状态",
+    "href": "/doc/qianfan-multimodal/s/Rmnsozdyp",
+    "parent": "能力地图视频生成模型价格创建视频生成任务-文生视频创建视频生成任务-图生视频创建视频生成任务-OMNI创建视频生成任务-动作控制创建视频生成任务-人脸识别创建视频生成任务-对口型查"
+  },
+  {
+    "text": "查询预置音色生成任务状态",
+    "href": "/doc/qianfan-multimodal/s/Imnd2dopl",
+    "parent": "能力地图视频生成模型价格创建视频生成任务-文生视频创建视频生成任务-图生视频创建视频生成任务-OMNI创建视频生成任务-动作控制创建视频生成任务-人脸识别创建视频生成任务-对口型查"
+  },
+  {
+    "text": "删除自定义音色任务",
+    "href": "/doc/qianfan-multimodal/s/tmnsozdzy",
+    "parent": "能力地图视频生成模型价格创建视频生成任务-文生视频创建视频生成任务-图生视频创建视频生成任务-OMNI创建视频生成任务-动作控制创建视频生成任务-人脸识别创建视频生成任务-对口型查"
+  },
+  {
+    "text": "创建视频生成任务-文生视频",
+    "href": "/doc/qianfan-multimodal/s/imrkd3tkb",
+    "parent": "创建视频生成任务-文生视频创建视频生成任务-图生视频"
+  },
+  {
+    "text": "创建视频生成任务-图生视频",
+    "href": "/doc/qianfan-multimodal/s/4mrkd3tlp",
+    "parent": "创建视频生成任务-文生视频创建视频生成任务-图生视频"
+  },
+  {
+    "text": "创建视频生成任务-主体调用参考生视频",
+    "href": "/doc/qianfan-multimodal/s/Vmv4z33e7",
+    "parent": "创建视频生成任务-主体调用参考生视频创建视频生成任务-非主体调用参考生视频视频生成模型价格创建视频生成任务-文生视频创建视频生成任务-图生视频创建视频生成任务-首尾帧生视频查询视频"
+  },
+  {
+    "text": "创建视频生成任务-非主体调用参考生视频",
+    "href": "/doc/qianfan-multimodal/s/fmv4z33fl",
+    "parent": "创建视频生成任务-主体调用参考生视频创建视频生成任务-非主体调用参考生视频视频生成模型价格创建视频生成任务-文生视频创建视频生成任务-图生视频创建视频生成任务-首尾帧生视频查询视频"
+  },
+  {
+    "text": "视频生成模型价格",
+    "href": "/doc/qianfan-multimodal/s/nmo74mg17",
+    "parent": "创建视频生成任务-主体调用参考生视频创建视频生成任务-非主体调用参考生视频视频生成模型价格创建视频生成任务-文生视频创建视频生成任务-图生视频创建视频生成任务-首尾帧生视频查询视频"
+  },
+  {
+    "text": "创建视频生成任务-文生视频",
+    "href": "/doc/qianfan-multimodal/s/Bmn5nsodj",
+    "parent": "创建视频生成任务-主体调用参考生视频创建视频生成任务-非主体调用参考生视频视频生成模型价格创建视频生成任务-文生视频创建视频生成任务-图生视频创建视频生成任务-首尾帧生视频查询视频"
+  },
+  {
+    "text": "创建视频生成任务-图生视频",
+    "href": "/doc/qianfan-multimodal/s/fmn5nsoey",
+    "parent": "创建视频生成任务-主体调用参考生视频创建视频生成任务-非主体调用参考生视频视频生成模型价格创建视频生成任务-文生视频创建视频生成任务-图生视频创建视频生成任务-首尾帧生视频查询视频"
+  },
+  {
+    "text": "创建视频生成任务-首尾帧生视频",
+    "href": "/doc/qianfan-multimodal/s/gmn5nsoga",
+    "parent": "创建视频生成任务-主体调用参考生视频创建视频生成任务-非主体调用参考生视频视频生成模型价格创建视频生成任务-文生视频创建视频生成任务-图生视频创建视频生成任务-首尾帧生视频查询视频"
+  },
+  {
+    "text": "上一篇V系列",
+    "href": "/doc/qianfan-multimodal/s/1mn5nsohk",
+    "parent": "文档中心千帆多模态文档qianfan-multimodalQianfan-VideoV1协议Fire系列Fire系列创建视频生成任务文档中心千帆多模态文档qianfan-multi"
+  },
+  {
+    "text": "创建视频生成任务",
+    "href": "/doc/qianfan-multimodal/s/amrysjm7y",
+    "parent": "创建视频生成任务查询视频生成任务GET查询视频任务列表DEL取消或删除视频生成任务视频生成模型价格"
+  },
+  {
+    "text": "下一篇查询视频生成任务",
+    "href": "/doc/qianfan-multimodal/s/Xmrysjm9f",
+    "parent": "文档中心千帆多模态文档qianfan-multimodalQianfan-VideoV1协议Fire系列Fire系列创建视频生成任务文档中心千帆多模态文档qianfan-multi"
+  },
+  {
+    "text": "GET查询视频任务列表",
+    "href": "/doc/qianfan-multimodal/s/4mrxfogv2",
+    "parent": "创建视频生成任务查询视频生成任务GET查询视频任务列表DEL取消或删除视频生成任务视频生成模型价格"
+  },
+  {
+    "text": "DEL取消或删除视频生成任务",
+    "href": "/doc/qianfan-multimodal/s/Rmrxgdu60",
+    "parent": "创建视频生成任务查询视频生成任务GET查询视频任务列表DEL取消或删除视频生成任务视频生成模型价格"
+  },
+  {
+    "text": "视频生成模型价格",
+    "href": "/doc/qianfan-multimodal/s/lmruo1sif",
+    "parent": "创建视频生成任务查询视频生成任务GET查询视频任务列表DEL取消或删除视频生成任务视频生成模型价格"
+  },
+  {
+    "text": "视频生成模型价格",
+    "href": "/doc/qianfan-multimodal/s/Tmt1h8gii",
+    "parent": "视频生成模型价格POST创建视频生成任务GET查询视频生成任务GET查询视频生成任务列表DEL删除或取消视频生成任务"
+  },
+  {
+    "text": "POST创建视频生成任务",
+    "href": "/doc/qianfan-multimodal/s/Umszsytbn",
+    "parent": "视频生成模型价格POST创建视频生成任务GET查询视频生成任务GET查询视频生成任务列表DEL删除或取消视频生成任务"
+  },
+  {
+    "text": "GET查询视频生成任务",
+    "href": "/doc/qianfan-multimodal/s/Imsztp5i9",
+    "parent": "视频生成模型价格POST创建视频生成任务GET查询视频生成任务GET查询视频生成任务列表DEL删除或取消视频生成任务"
+  },
+  {
+    "text": "GET查询视频生成任务列表",
+    "href": "/doc/qianfan-multimodal/s/rmszuyolo",
+    "parent": "视频生成模型价格POST创建视频生成任务GET查询视频生成任务GET查询视频生成任务列表DEL删除或取消视频生成任务"
+  },
+  {
+    "text": "DEL删除或取消视频生成任务",
+    "href": "/doc/qianfan-multimodal/s/Tmszv9pdk",
+    "parent": "视频生成模型价格POST创建视频生成任务GET查询视频生成任务GET查询视频生成任务列表DEL删除或取消视频生成任务"
+  },
+  {
+    "text": "POST创建素材资产",
+    "href": "/doc/qianfan-multimodal/s/ymryo7mgg",
+    "parent": "POST创建素材资产POST创建素材资产组合POST查询素材资产组合列表POST查询素材资产列表GET查询素材资产信息GET查询素材资产组合信息PUT更新素材资产信息PUT更新素材"
+  },
+  {
+    "text": "POST创建素材资产组合",
+    "href": "/doc/qianfan-multimodal/s/1mryofjn5",
+    "parent": "POST创建素材资产POST创建素材资产组合POST查询素材资产组合列表POST查询素材资产列表GET查询素材资产信息GET查询素材资产组合信息PUT更新素材资产信息PUT更新素材"
+  },
+  {
+    "text": "POST查询素材资产组合列表",
+    "href": "/doc/qianfan-multimodal/s/Bmryomw71",
+    "parent": "POST创建素材资产POST创建素材资产组合POST查询素材资产组合列表POST查询素材资产列表GET查询素材资产信息GET查询素材资产组合信息PUT更新素材资产信息PUT更新素材"
+  },
+  {
+    "text": "POST查询素材资产列表",
+    "href": "/doc/qianfan-multimodal/s/wmryow5h2",
+    "parent": "POST创建素材资产POST创建素材资产组合POST查询素材资产组合列表POST查询素材资产列表GET查询素材资产信息GET查询素材资产组合信息PUT更新素材资产信息PUT更新素材"
+  },
+  {
+    "text": "GET查询素材资产信息",
+    "href": "/doc/qianfan-multimodal/s/Emryp2g1z",
+    "parent": "POST创建素材资产POST创建素材资产组合POST查询素材资产组合列表POST查询素材资产列表GET查询素材资产信息GET查询素材资产组合信息PUT更新素材资产信息PUT更新素材"
+  },
+  {
+    "text": "GET查询素材资产组合信息",
+    "href": "/doc/qianfan-multimodal/s/Fmrypfiml",
+    "parent": "POST创建素材资产POST创建素材资产组合POST查询素材资产组合列表POST查询素材资产列表GET查询素材资产信息GET查询素材资产组合信息PUT更新素材资产信息PUT更新素材"
+  },
+  {
+    "text": "PUT更新素材资产信息",
+    "href": "/doc/qianfan-multimodal/s/wmryqbm92",
+    "parent": "POST创建素材资产POST创建素材资产组合POST查询素材资产组合列表POST查询素材资产列表GET查询素材资产信息GET查询素材资产组合信息PUT更新素材资产信息PUT更新素材"
+  },
+  {
+    "text": "PUT更新素材资产组合信息",
+    "href": "/doc/qianfan-multimodal/s/Hmryqhw7m",
+    "parent": "POST创建素材资产POST创建素材资产组合POST查询素材资产组合列表POST查询素材资产列表GET查询素材资产信息GET查询素材资产组合信息PUT更新素材资产信息PUT更新素材"
+  },
+  {
+    "text": "DEL删除素材资产",
+    "href": "/doc/qianfan-multimodal/s/4mryrkz24",
+    "parent": "POST创建素材资产POST创建素材资产组合POST查询素材资产组合列表POST查询素材资产列表GET查询素材资产信息GET查询素材资产组合信息PUT更新素材资产信息PUT更新素材"
+  },
+  {
+    "text": "DEL删除素材资产组合",
+    "href": "/doc/qianfan-multimodal/s/mmryrtwae",
+    "parent": "POST创建素材资产POST创建素材资产组合POST查询素材资产组合列表POST查询素材资产列表GET查询素材资产信息GET查询素材资产组合信息PUT更新素材资产信息PUT更新素材"
+  },
+  {
+    "text": "POST查询真人认证结果",
+    "href": "/doc/qianfan-multimodal/s/xmv7u5oh2",
+    "parent": "POST创建素材资产POST创建素材资产组合POST查询素材资产组合列表POST查询素材资产列表GET查询素材资产信息GET查询素材资产组合信息PUT更新素材资产信息PUT更新素材"
+  },
+  {
+    "text": "POST创建真人认证会话",
+    "href": "/doc/qianfan-multimodal/s/qmv7tkg0h",
+    "parent": "POST创建素材资产POST创建素材资产组合POST查询素材资产组合列表POST查询素材资产列表GET查询素材资产信息GET查询素材资产组合信息PUT更新素材资产信息PUT更新素材"
+  },
+  {
+    "text": "POST创建视频生成任务",
+    "href": "/doc/qianfan-multimodal/s/Ymsoa1uer",
+    "parent": "POST创建视频生成任务POST创建提示词优化任务POST创建视频再生成任务GET查询视频生成任务GET查询视频生成任务列表DEL删除或取消视频生成任务"
+  },
+  {
+    "text": "POST创建提示词优化任务",
+    "href": "/doc/qianfan-multimodal/s/imsok8w1h",
+    "parent": "POST创建视频生成任务POST创建提示词优化任务POST创建视频再生成任务GET查询视频生成任务GET查询视频生成任务列表DEL删除或取消视频生成任务"
+  },
+  {
+    "text": "POST创建视频再生成任务",
+    "href": "/doc/qianfan-multimodal/s/ymsokydul",
+    "parent": "POST创建视频生成任务POST创建提示词优化任务POST创建视频再生成任务GET查询视频生成任务GET查询视频生成任务列表DEL删除或取消视频生成任务"
+  },
+  {
+    "text": "GET查询视频生成任务",
+    "href": "/doc/qianfan-multimodal/s/xmsofr421",
+    "parent": "POST创建视频生成任务POST创建提示词优化任务POST创建视频再生成任务GET查询视频生成任务GET查询视频生成任务列表DEL删除或取消视频生成任务"
+  },
+  {
+    "text": "GET查询视频生成任务列表",
+    "href": "/doc/qianfan-multimodal/s/Xmsoh761k",
+    "parent": "POST创建视频生成任务POST创建提示词优化任务POST创建视频再生成任务GET查询视频生成任务GET查询视频生成任务列表DEL删除或取消视频生成任务"
+  },
+  {
+    "text": "DEL删除或取消视频生成任务",
+    "href": "/doc/qianfan-multimodal/s/gmsoh90e0",
+    "parent": "POST创建视频生成任务POST创建提示词优化任务POST创建视频再生成任务GET查询视频生成任务GET查询视频生成任务列表DEL删除或取消视频生成任务"
+  },
+  {
+    "text": "POST创建视频生成任务",
+    "href": "/doc/qianfan-multimodal/s/jmv84prp9",
+    "parent": "POST创建视频生成任务GET查询视频生成任务GET查询视频生成任务列表DEL取消视频生成任务视频生成模型价格"
+  },
+  {
+    "text": "GET查询视频生成任务",
+    "href": "/doc/qianfan-multimodal/s/Tmv85jcck",
+    "parent": "POST创建视频生成任务GET查询视频生成任务GET查询视频生成任务列表DEL取消视频生成任务视频生成模型价格"
+  },
+  {
+    "text": "GET查询视频生成任务列表",
+    "href": "/doc/qianfan-multimodal/s/Dmv8y6nol",
+    "parent": "POST创建视频生成任务GET查询视频生成任务GET查询视频生成任务列表DEL取消视频生成任务视频生成模型价格"
+  },
+  {
+    "text": "DEL取消视频生成任务",
+    "href": "/doc/qianfan-multimodal/s/Lmv8y80yw",
+    "parent": "POST创建视频生成任务GET查询视频生成任务GET查询视频生成任务列表DEL取消视频生成任务视频生成模型价格"
+  },
+  {
+    "text": "视频生成模型价格",
+    "href": "/doc/qianfan-multimodal/s/Rmvad8134",
+    "parent": "POST创建视频生成任务GET查询视频生成任务GET查询视频生成任务列表DEL取消视频生成任务视频生成模型价格"
+  },
+  {
+    "text": "POST创建视频生成任务",
+    "href": "/doc/qianfan-multimodal/s/xmvhvbxmw",
+    "parent": "POST创建视频生成任务GET查询视频生成任务GET查询视频生成任务列表DEL取消或删除视频生成任务"
+  },
+  {
+    "text": "GET查询视频生成任务",
+    "href": "/doc/qianfan-multimodal/s/mmvhwfh9d",
+    "parent": "POST创建视频生成任务GET查询视频生成任务GET查询视频生成任务列表DEL取消或删除视频生成任务"
+  },
+  {
+    "text": "GET查询视频生成任务列表",
+    "href": "/doc/qianfan-multimodal/s/Vmvhyw5xc",
+    "parent": "POST创建视频生成任务GET查询视频生成任务GET查询视频生成任务列表DEL取消或删除视频生成任务"
+  },
+  {
+    "text": "DEL取消或删除视频生成任务",
+    "href": "/doc/qianfan-multimodal/s/9mvi4g8hu",
+    "parent": "POST创建视频生成任务GET查询视频生成任务GET查询视频生成任务列表DEL取消或删除视频生成任务"
+  },
+  {
+    "text": "视频生成模型价格",
+    "href": "/doc/qianfan-multimodal/s/9mvi4rexg",
+    "parent": "视频生成POST创建视频生成任务GET查询视频生成任务GET查询视频生成任务列表DEL取消或删除视频生成任务视频生成模型价格素材POST创建素材资产组合POST查询素材资产组合列表"
+  },
+  {
+    "text": "POST创建素材资产组合",
+    "href": "/doc/qianfan-multimodal/s/bmvizv1i3",
+    "parent": "POST创建素材资产组合POST查询素材资产组合列表POST查询素材资产组合信息POST创建素材资产POST更新素材资产组合信息POST删除素材资产组合POST查询素材资产信息PO"
+  },
+  {
+    "text": "POST查询素材资产组合列表",
+    "href": "/doc/qianfan-multimodal/s/zmvj0dheb",
+    "parent": "POST创建素材资产组合POST查询素材资产组合列表POST查询素材资产组合信息POST创建素材资产POST更新素材资产组合信息POST删除素材资产组合POST查询素材资产信息PO"
+  },
+  {
+    "text": "POST查询素材资产组合信息",
+    "href": "/doc/qianfan-multimodal/s/Wmvj04893",
+    "parent": "POST创建素材资产组合POST查询素材资产组合列表POST查询素材资产组合信息POST创建素材资产POST更新素材资产组合信息POST删除素材资产组合POST查询素材资产信息PO"
+  },
+  {
+    "text": "POST创建素材资产",
+    "href": "/doc/qianfan-multimodal/s/Umvjchfvn",
+    "parent": "POST创建素材资产组合POST查询素材资产组合列表POST查询素材资产组合信息POST创建素材资产POST更新素材资产组合信息POST删除素材资产组合POST查询素材资产信息PO"
+  },
+  {
+    "text": "POST更新素材资产组合信息",
+    "href": "/doc/qianfan-multimodal/s/4mvjc4485",
+    "parent": "POST创建素材资产组合POST查询素材资产组合列表POST查询素材资产组合信息POST创建素材资产POST更新素材资产组合信息POST删除素材资产组合POST查询素材资产信息PO"
+  },
+  {
+    "text": "POST删除素材资产组合",
+    "href": "/doc/qianfan-multimodal/s/4mvjccleg",
+    "parent": "POST创建素材资产组合POST查询素材资产组合列表POST查询素材资产组合信息POST创建素材资产POST更新素材资产组合信息POST删除素材资产组合POST查询素材资产信息PO"
+  },
+  {
+    "text": "POST查询素材资产信息",
+    "href": "/doc/qianfan-multimodal/s/Qmvje2086",
+    "parent": "POST创建素材资产组合POST查询素材资产组合列表POST查询素材资产组合信息POST创建素材资产POST更新素材资产组合信息POST删除素材资产组合POST查询素材资产信息PO"
+  },
+  {
+    "text": "POST更新素材资产信息",
+    "href": "/doc/qianfan-multimodal/s/pmvjemxo3",
+    "parent": "POST创建素材资产组合POST查询素材资产组合列表POST查询素材资产组合信息POST创建素材资产POST更新素材资产组合信息POST删除素材资产组合POST查询素材资产信息PO"
+  },
+  {
+    "text": "POST查询素材资产列表",
+    "href": "/doc/qianfan-multimodal/s/kmvjecobw",
+    "parent": "POST创建素材资产组合POST查询素材资产组合列表POST查询素材资产组合信息POST创建素材资产POST更新素材资产组合信息POST删除素材资产组合POST查询素材资产信息PO"
+  },
+  {
+    "text": "POST建立真人认证会话",
+    "href": "/doc/qianfan-multimodal/s/bmvjev5xl",
+    "parent": "POST创建素材资产组合POST查询素材资产组合列表POST查询素材资产组合信息POST创建素材资产POST更新素材资产组合信息POST删除素材资产组合POST查询素材资产信息PO"
+  },
+  {
+    "text": "POST删除素材资产",
+    "href": "/doc/qianfan-multimodal/s/gmvjepq8k",
+    "parent": "POST创建素材资产组合POST查询素材资产组合列表POST查询素材资产组合信息POST创建素材资产POST更新素材资产组合信息POST删除素材资产组合POST查询素材资产信息PO"
+  },
+  {
+    "text": "POST查询真人认证结果",
+    "href": "/doc/qianfan-multimodal/s/Xmvjf2f0b",
+    "parent": "POST创建素材资产组合POST查询素材资产组合列表POST查询素材资产组合信息POST创建素材资产POST更新素材资产组合信息POST删除素材资产组合POST查询素材资产信息PO"
+  },
+  {
+    "text": "视频生成系列接口报错",
+    "href": "/doc/qianfan-multimodal/s/emvjfck7p",
+    "parent": "视频生成系列接口报错素材系列接口报错"
+  },
+  {
+    "text": "素材系列接口报错",
+    "href": "/doc/qianfan-multimodal/s/omvjfexum",
+    "parent": "视频生成系列接口报错素材系列接口报错"
+  },
+  {
+    "text": "创建主体（新）",
+    "href": "/doc/qianfan-multimodal/s/0mmt4i89h",
+    "parent": "创建主体（新）查询单个自定义主体（新）查询自定义主体列表（新）查询预置主体列表（新）删除自定义主体"
+  },
+  {
+    "text": "查询单个自定义主体（新）",
+    "href": "/doc/qianfan-multimodal/s/Immt4i8ar",
+    "parent": "创建主体（新）查询单个自定义主体（新）查询自定义主体列表（新）查询预置主体列表（新）删除自定义主体"
+  },
+  {
+    "text": "查询自定义主体列表（新）",
+    "href": "/doc/qianfan-multimodal/s/Rmmt4i8bz",
+    "parent": "创建主体（新）查询单个自定义主体（新）查询自定义主体列表（新）查询预置主体列表（新）删除自定义主体"
+  },
+  {
+    "text": "查询预置主体列表（新）",
+    "href": "/doc/qianfan-multimodal/s/vmmt4i8d5",
+    "parent": "创建主体（新）查询单个自定义主体（新）查询自定义主体列表（新）查询预置主体列表（新）删除自定义主体"
+  },
+  {
+    "text": "删除自定义主体",
+    "href": "/doc/qianfan-multimodal/s/vmnsp5clo",
+    "parent": "创建主体（新）查询单个自定义主体（新）查询自定义主体列表（新）查询预置主体列表（新）删除自定义主体"
+  }
+]

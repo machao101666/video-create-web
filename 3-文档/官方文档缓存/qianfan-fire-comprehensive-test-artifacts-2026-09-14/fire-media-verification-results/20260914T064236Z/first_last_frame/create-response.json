@@ -1,0 +1,52 @@
+{
+  "features": [
+    "first-frame",
+    "last-frame"
+  ],
+  "request": {
+    "model": "S2.0-Mini",
+    "content": [
+      {
+        "type": "text",
+        "text": "从〖图片 1〗自然过渡到〖图片 2〗，采用稳定的电影感镜头，保持景物写实，不添加文字或人物。"
+      },
+      {
+        "type": "image_url",
+        "image_url": {
+          "url": "https://picsum.photos/id/29/1280/720"
+        },
+        "role": "first_frame"
+      },
+      {
+        "type": "image_url",
+        "image_url": {
+          "url": "https://picsum.photos/id/28/1280/720"
+        },
+        "role": "last_frame"
+      }
+    ],
+    "return_last_frame": false,
+    "generate_audio": false,
+    "ratio": "16:9",
+    "duration": 4,
+    "resolution": "480p",
+    "watermark": false
+  },
+  "create_http_status": 200,
+  "create_latency_s": 0.271,
+  "create_response": {
+    "code": 0,
+    "message": "",
+    "request_id": "as-n6a1zcxug6",
+    "data": {
+      "task_id": "6aa7975df33764a7c5853954",
+      "task_status": "submitted",
+      "created_at": 1789368157000,
+      "updated_at": 1789368157000,
+      "task_info": {}
+    }
+  },
+  "task_id": "6aa7975df33764a7c5853954",
+  "status": "queued",
+  "timeline": []
+}

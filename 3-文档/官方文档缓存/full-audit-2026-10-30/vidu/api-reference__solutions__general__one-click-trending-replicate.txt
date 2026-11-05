@@ -1,0 +1,391 @@
+https://platform.vidu.cn/docs/api-reference/solutions/general/one-click-trending-replicate
+
+模型
+解决方案
+产品价格
+技术文档
+体验台
+支持
+生态伙伴计划
+白皮书下载
+帮助中心
+关于
+公司介绍
+新闻动态
+开始接入
+当前页面
+搜索文档
+搜索文档标题、目录、正文标题、表格和全文内容。
+搜索文档
+⌘K / Ctrl K
+概览
+平台介绍
+模型地图
+产品定价
+功能清单
+常见问题
+场景示例中心
+Vidu主体示例中心
+接口文档
+更新公告
+Vidu Q-视频模型
+Vidu Q4 Preview
+Vidu Q3
+Vidu Q2
+Vidu Q1
+Vidu S2 数字人
+HOT
+图片生成
+音频生成
+可控文生音效
+声音复刻
+文生音频
+语音合成
+一键解决方案
+特效
+泛互
+漫剧
+广告
+通用
+任务管理接口
+查询任务详情
+查询任务列表
+取消任务
+查询账户余额
+创建与管理主体库
+其他说明
+回调签名算法
+错误码清单
+MCP服务
+条款和协议
+用户协议
+隐私协议
+充值协议
+个人信息收集清单
+第三方共享信息清单和第三方SDK目录
+开放平台隐私政策
+隐私政策摘要
+一键生成视频复刻 | Vidu API
+一键解决方案
+通用
+一键生成视频复刻
+复制页面
+复制页面
+当前页面
+当前页面
+目录
+POST
+创建任务
+GET
+查询生成物
+创建任务
+POST
+/ent/v2/trending-replicate
+查询生成物
+GET
+/ent/v2/tasks/{id}/creations
+请求头
+Authorization
+string
+*
+将 {your api key} 替换为您的 token
+示例值:
+Token {your api key}
+Body 参数
+video_url
+string
+*
+需要复刻的原视频
+注1：支持传入 Base64 编码或视频URL（确保可访问）；
+注2：支持输入 1 个视频；
+注3：支持 mp4、mov格式；
+注4：视频最少5秒，最多180秒；
+注5：请注意，http请求的post body不超过 20MB，且编码必须包含适当的内容类型字符串，例如：
+data:image/png;base64,{base64_encode}
+示例值:
+data:image/png
+images
+array
+*
+用户需要复刻的商品图、模特图（可选）
+注1：支持传入图片 Base64 编码或图片URL（确保可访问）；
+注2：支持输入 1\~7 张图；
+注3：图片支持 png、jpeg、jpg、webp格式；
+注4：图片比例需要小于 1:4 或者 4:1 ；
+注5：图片大小不超过 50 MB；
+注6：请注意，http请求的post body不超过 20MB，且编码必须包含适当的内容类型字符串，例如：
+data:image/png;base64,{base64_encode}
+示例值:
+data:image/png
+prompt
+string
+用户提示词
+生成视频的文本描述。
+注1：字符长度不能超过 2000 个字符
+quality
+string
+生成质量档位，可选值：fast、standard、plus、medium、high，从左到右质量依次变高。
+默认值:
+standard
+枚举值:
+fast
+standard
+plus
+medium
+high
+aspect_ratio
+string
+输出视频比例
+默认值:
+16:9
+枚举值:
+1:1
+16:9
+9:16
+4:3
+3:4
+resolution
+string
+输出视频分辨率，不同quality可用分辨率不同，具体如下：
+540p：支持 fast、standard 质量
+720p：支持 fast、standard、plus、medium、high 质量
+1080p 支持 fast、standard、plus、high 质量
+默认值:
+1080p
+枚举值:
+540p
+720p
+1080p
+remove_audio
+boolean
+是否去除原视频声音
+true：去除原视频声音
+false：保留原视频声音
+默认值:
+false
+枚举值:
+true
+false
+callback_url
+string
+Callback 协议
+需要您在创建任务时主动设置 callback_url，请求方法为 POST，当视频生成任务有状态变化时，Vidu 将向此地址发送包含任务最新状态的回调请求。回调请求内容结构与查询任务API的返回体一致
+回调返回的"status"包括以下状态：
+processing
+任务处理中
+success
+任务完成（如发送失败，回调三次）
+failed
+任务失败（如发送失败，回调三次）
+Vidu采用回调签名算法进行认证，详情见：
+回调签名算法
+返回结果
+请求头
+Authorization
+string
+*
+将 {your api key} 替换为您的 token
+示例值:
+Token {your api key}
+路径参数
+id
+string
+*
+任务ID
+返回结果
+cURL
+请求示例
+curl
+--request
+POST
+\
+--url
+'https://api.vidu.cn/ent/v2/trending-replicate'
+\
+--header
+'Authorization: Token {your api key}'
+\
+--header
+'Content-Type: application/json'
+\
+--data
+'{
+"video_url": "data:image/png",
+"images": "data:image/png",
+"prompt": "",
+"quality": "standard",
+"aspect_ratio": "16:9",
+"resolution": "1080p",
+"remove_audio": false,
+"callback_url": "string"
+}'
+200
+返回示例
+{
+"task_id"
+:
+"your_task_id_here"
+,
+"state"
+:
+"created"
+,
+"images"
+: [
+"https://prod-ss-images.s3.cn-northwest-1.amazonaws.com.cn/vidu-maas/template/image2video.png"
+],
+"prompt"
+:
+""
+,
+"aspect_ratio"
+:
+"16:9"
+,
+"resolution"
+:
+"1080p"
+,
+"remove_audio"
+:
+false
+,
+"credits"
+:
+credits_number
+}
+cURL
+请求示例
+curl
+--request
+GET
+\
+--url
+'https://api.vidu.cn/ent/v2/tasks/{your_id}/creations'
+\
+--header
+'Authorization: Token {your api key}'
+200
+返回示例
+{
+"id"
+:
+"your_task_id"
+,
+"state"
+:
+"success"
+,
+"err_code"
+:
+""
+,
+"credits"
+:
+400
+,
+"payload"
+:
+""
+"creations"
+:
+[
+{
+"id"
+:
+"your_creations_id"
+,
+"url"
+:
+"your_generated_results_url"
+,
+"cover_url"
+:
+"your_generated_results_cover_url"
+,
+"watermarked_url"
+:
+"your_generated_results_watermarked_url"
+}
+],
+"progress"
+:
+90
+}
+200
+OK
+application/json
+返回参数
+task_id
+string
+本次任务vidu生成的任务id
+state
+string
+任务状态
+可选值：
+created创建成功
+queueing任务排队中
+processing任务处理中
+success任务成功
+failed任务失败
+images
+string
+本次成片中使用的图片
+prompt
+string
+本次成片中用户输入的提示词
+resolution
+string
+200
+OK
+application/json
+返回参数
+展开全部
+id
+string
+任务ID
+state
+string
+处理状态，可选值：
+created 创建成功
+queueing 任务排队中
+processing 任务处理中
+success 任务成功
+failed 任务失败
+err_code
+string
+错误码，具体见错误码表
+credits
+integer
+该任务消耗的积分数量，单位：积分
+payload
+string
+本次任务调用时传入的透传参数
+progress
+integer
+任务生成进度
+creations
+array
+生成物结果
+id
+string
+生成物id，用来标识不同的生成物
+url
+string
+生成物URL， 一个小时有效期
+cover_url
+string
+生成物封面，一个小时有效期
+watermarked_url
+string
+带水印的生成物url，一小时有效期
+本次成片的清晰度
+aspect_ratio
+string
+本次成片的视频比例
+remove_audio
+string
+本次成片中是否去除原声
+credits
+integer
+本次成片消耗的积分点数

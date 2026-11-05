@@ -1,0 +1,99 @@
+{
+  "id": "gmn5nsoga",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/gmn5nsoga",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "d51b41f3265ba828c7538374afc913f3f454ef8c8401f0a525c614ee82eaceeb",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n本接口根据首帧图和尾帧图生成过渡自然的视频，返回\ntask id\n用于后续查询结果。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "model",
+        "type": "string",
+        "required": true,
+        "description": "模型名称。\nVQ3-Pro\n：支持音画同步及分镜生成，画质效果最佳。\nVQ3-Turbo\n：支持音画同步及分镜生成，生成速度更快。\nVQ2-Turbo\n：最新模型，生成速度快，综合效果优秀。\nVQ2-Pro\n：最新模型，画面细节丰富，生成质量高。",
+        "children": []
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": true,
+        "description": "任务类型，固定值：\nstart-end2video\n。",
+        "children": []
+      },
+      {
+        "name": "model_parameters",
+        "type": "object {8}",
+        "required": true,
+        "description": "模型参数配置。",
+        "children": [
+          {
+            "name": "images",
+            "type": "array",
+            "required": true,
+            "description": "首尾帧图像列表必须包含 2 张图片：第一张为首帧，第二张为尾帧。\n该参数支持图片 URL（需公网可访问）或 Base64 编码字符串。\n格式支持：兼容主流的图像格式，包括\npng\n、\njpeg\n、\njpg\n及\nwebp\n。\n尺寸比例：首帧图的分辨率/尾帧图的分辨率要在0.8～1.25之间，宽高比需控制在 1:4 至 4:1 的区间内，超出此范围可能导致画面裁剪或处理异常。\n文件大小：原始图片文件不得超过 50 MB。\nBase64 编码要求：解码后的字节流长度必须限制在 10 MB 以内。格式示例：\ndata:image/png;base64,{base64_encode}",
+            "children": [
+              {
+                "name": "items",
+                "type": "string",
+                "required": false,
+                "description": "",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "prompt",
+            "type": "string",
+            "required": true,
+            "description": "提示词，用于描述生成的视频内容。\n字符长度不能超过 1500 个字符。",
+            "children": []
+          },
+          {
+            "name": "duration",
+            "type": "integer",
+            "required": false,
+            "description": "视频时长（秒）。\nVQ3-Pro\n、\nVQ3-Turbo\n：默认设置为 5 秒，支持自定义设置 1 至 16 秒 的任意整数时长。\nVQ2-Pro\n：默认设置为 5 秒，支持自定义设置 1 至 8 秒 的任意整数时长。\nVQ2-Turbo\n：默认设置为 5 秒，支持自定义设置 1 至 8 秒 的任意整数时长。",
+            "children": []
+          },
+          {
+            "name": "is_rec",
+            "type": "boolean",
+            "required": false,
+            "description": "是否使用推荐提示词。\ntrue\n：启用优化。系统将自动生成 1 组推荐提示词，直接用于视频生成。\nfalse\n：禁用优化。系统将严格按照用户输入的 Prompt 内容进行视频生成。\n计费提示：启用该功能后，每个生成任务将额外消耗 10 积分。",
+            "children": []
+          },
+          {
+            "name": "resolution",
+            "type": "string",
+            "required": false,
+            "description": "分辨率，用于指定生成视频的清晰度。\nVQ3-Pro\n、\nVQ3-Turbo\n：默认分辨率为 720p。支持选择 540p、720p 或 1080p。\nVQ2-Pro\n：默认分辨率为 720p。支持选择 540p、720p 或 1080p。\nVQ2-Turbo\n：默认分辨率为 720p。支持选择 540p、720p 或 1080p。",
+            "children": []
+          },
+          {
+            "name": "seed",
+            "type": "integer",
+            "required": false,
+            "description": "随机种子。\n当未传入种子或传入值为0时，系统将自动生成随机数作为种子，确保每次生成结果具有随机性。\n用户可传入非零整数值作为固定种子，以实现结果的可复现性。",
+            "children": []
+          },
+          {
+            "name": "bgm",
+            "type": "boolean",
+            "required": false,
+            "description": "是否为生成的视频添加背景音乐。默认值：\nfalse\n。\n功能说明：传\ntrue\n时系统将从预设库中自动匹配并适配视频时长；不传或传\nfalse\n则不添加。系统将根据视频时长自动适配。\n注：\nVQ3-Pro\n、\nVQ3-Turbo\n模型不生效。",
+            "children": []
+          },
+          {
+            "name": "audio",
+            "type": "boolean",
+            "required": false,
+            "description": "是否使用音视频直出能力，默认为\ntrue\nfalse\n：静音视频\ntrue\n：音画同步视频\n注：仅\nVQ3-Pro\n、\nVQ3-Turbo\n模型支持。",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "chars": 3772
+}

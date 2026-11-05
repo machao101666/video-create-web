@@ -1,0 +1,36 @@
+{
+  "model": "S2.0-Mini",
+  "content": [
+    {
+      "type": "text",
+      "text": "综合三张参考图的自然风景元素，生成连贯写实的旅行电影镜头，无人物、文字或标志。"
+    },
+    {
+      "type": "image_url",
+      "image_url": {
+        "url": "https://picsum.photos/id/27/1280/720"
+      },
+      "role": "reference_image"
+    },
+    {
+      "type": "image_url",
+      "image_url": {
+        "url": "https://picsum.photos/id/28/1280/720"
+      },
+      "role": "reference_image"
+    },
+    {
+      "type": "image_url",
+      "image_url": {
+        "url": "https://picsum.photos/id/29/1280/720"
+      },
+      "role": "reference_image"
+    }
+  ],
+  "return_last_frame": false,
+  "generate_audio": false,
+  "ratio": "3:4",
+  "duration": 4,
+  "resolution": "480p",
+  "watermark": false
+}

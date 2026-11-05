@@ -1,0 +1,20 @@
+{
+  "id": "gmvjepq8k",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/gmvjepq8k",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "1b2c9a5a7594223dd58cd5bf0b495d601e30191139205e92b7fc885921d5b80b",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/assets?Action=DeleteAsset\n删除指定素材。删除涉及关联资源，操作不可撤销，请谨慎调用。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "Id",
+        "type": "string",
+        "required": true,
+        "description": "素材 ID",
+        "children": []
+      }
+    ]
+  },
+  "chars": 891
+}

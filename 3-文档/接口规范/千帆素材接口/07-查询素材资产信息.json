@@ -1,0 +1,136 @@
+{
+  "debugUrl": {
+    "url": "https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets",
+    "href": "",
+    "method": "GET"
+  },
+  "debugDesc": "\n查询创建/传入的素材资产状态，确认素材是否已完成预处理并可用于生成任务。根据素材资产的 `id` 获取素材资产的详细信息、处理状态和错误信息。",
+  "authInfo": "## 权限说明\n\n调用本文API，需使用API Key鉴权方式。使用API Key鉴权调用API流程，具体调用流程，请查看[认证鉴权](https://cloud.baidu.com/doc/qianfan-api/s/ym9chdsy5)。",
+  "requestCode": "GET /beta/aigc/generations/qianfan-assets?id=<素材资产 Id> HTTP/1.1\nHOST: qianfan.baidubce.com\nAuthorization: Bearer <API Key>",
+  "requestHeader": false,
+  "requestParam": {
+    "url": false,
+    "body": false,
+    "query": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Asset（素材资产）的 Id，即创建素材资产接口返回的 `id`。"
+        }
+      },
+      "propertyOrder": [
+        "id"
+      ]
+    },
+    "urlDesc": "",
+    "bodyDesc": "",
+    "queryDesc": ""
+  },
+  "requestExampleCode": [
+    {
+      "scene": "",
+      "sceneDesc": "",
+      "languageTabs": [
+        {
+          "code": "curl -X GET \"https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets?id=6a5de0100b6a0aca73b11737\" \\\n  -H \"Authorization: Bearer bce-v3/ALTAK-*************eb1c5e9ddc8cf3edf18ef6d03f1517ec9408\"",
+          "lang": "curl",
+          "codeHtml": "<pre class=\"shiki github-dark-default\" style=\"background-color:#0d1117;color:#e6edf3\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color:#FFA657\">curl</span><span style=\"color:#79C0FF\"> -X</span><span style=\"color:#A5D6FF\"> GET</span><span style=\"color:#A5D6FF\"> \"https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets?id=6a5de0100b6a0aca73b11737\"</span><span style=\"color:#FF7B72\"> \\</span></span>\n<span class=\"line\"><span style=\"color:#79C0FF\">  -H</span><span style=\"color:#A5D6FF\"> \"Authorization: Bearer bce-v3/ALTAK-*************eb1c5e9ddc8cf3edf18ef6d03f1517ec9408\"</span></span></code></pre>"
+        }
+      ]
+    }
+  ],
+  "responseHeader": false,
+  "responseBody": {
+    "type": "object",
+    "properties": {
+      "code": {
+        "type": "integer",
+        "description": "错误码，`0` 表示操作成功"
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "Id": {
+            "type": "string",
+            "description": "Asset（素材资产）的 Id。"
+          },
+          "URL": {
+            "type": "string",
+            "description": "Asset（素材资产）的公共可访问地址。有效期为 12 小时，请及时保存。"
+          },
+          "Name": {
+            "type": "string",
+            "description": "Asset（素材资产）的名称，上限为 64 个字符。"
+          },
+          "Error": {
+            "type": "object",
+            "properties": {
+              "Code": {
+                "type": "string",
+                "description": "错误码，详见注意事项中的错误码表。"
+              },
+              "Message": {
+                "type": "string",
+                "description": "错误信息。"
+              }
+            },
+            "description": "错误信息，素材资产处理失败时返回，详见注意事项中的错误码表。"
+          },
+          "Status": {
+            "type": "string",
+            "description": "素材资产状态。可选值：<br>`Active`：素材资产已处理完毕，可以使用<br>`Processing`：素材资产正在预处理，无法使用<br>`Failed`：素材资产处理失败"
+          },
+          "GroupId": {
+            "type": "string",
+            "description": "Asset（素材资产）所属的 Asset Group（素材资产组合）的 Id。"
+          },
+          "AssetType": {
+            "type": "string",
+            "description": "Asset（素材资产）的类型。可选值：<br>`Image`：图像<br>`Video`：视频<br>`Audio`：音频"
+          },
+          "CreateTime": {
+            "type": "string",
+            "description": "创建时间（UTC 时间，格式如 `2026-07-20T08:45:04Z`）。"
+          },
+          "UpdateTime": {
+            "type": "string",
+            "description": "更新时间（UTC 时间，格式如 `2026-07-20T08:45:07Z`）。"
+          }
+        },
+        "description": "查询结果对象"
+      },
+      "message": {
+        "type": "string",
+        "description": "请求结果信息，成功时为 `success`"
+      },
+      "request_id": {
+        "type": "string",
+        "description": "本次请求的 ID"
+      }
+    },
+    "propertyOrder": [
+      "code",
+      "message",
+      "request_id",
+      "result"
+    ]
+  },
+  "responseExampleCode": [
+    {
+      "scene": "响应示例",
+      "sceneDesc": "",
+      "languageTabs": [
+        {
+          "code": "{\n    \"code\": 0,\n    \"message\": \"success\",\n    \"request_id\": \"as-z2qn19gf1v\",\n    \"result\": {\n        \"Id\": \"6a5de0100b6a0aca73b11737\",\n        \"Name\": \"qf-test-asset-0720-01\",\n        \"URL\": \"https://bj.bcebos.com/qianfan-assets/2100088896/072016450313065372.jpg?xxx\",\n        \"AssetType\": \"Image\",\n        \"GroupId\": \"6a5de0060b6a0aca73b11735\",\n        \"Status\": \"Active\",\n        \"Error\": {\n            \"Code\": \"\",\n            \"Message\": \"\"\n        },\n        \"CreateTime\": \"2026-07-20T08:45:04Z\",\n        \"UpdateTime\": \"2026-07-20T08:45:07Z\"\n    }\n}",
+          "lang": "JSON",
+          "codeHtml": "<pre class=\"shiki github-dark-default\" style=\"background-color:#0d1117;color:#e6edf3\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color:#E6EDF3\">{</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"code\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#79C0FF\">0</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"message\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"success\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"request_id\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"as-z2qn19gf1v\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"result\"</span><span style=\"color:#E6EDF3\">: {</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">        \"Id\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"6a5de0100b6a0aca73b11737\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">        \"Name\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"qf-test-asset-0720-01\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">        \"URL\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"https://bj.bcebos.com/qianfan-assets/2100088896/072016450313065372.jpg?xxx\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">        \"AssetType\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"Image\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">        \"GroupId\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"6a5de0060b6a0aca73b11735\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">        \"Status\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"Active\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">        \"Error\"</span><span style=\"color:#E6EDF3\">: {</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">            \"Code\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">            \"Message\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"\"</span></span>\n<span class=\"line\"><span style=\"color:#E6EDF3\">        },</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">        \"CreateTime\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"2026-07-20T08:45:04Z\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">        \"UpdateTime\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"2026-07-20T08:45:07Z\"</span></span>\n<span class=\"line\"><span style=\"color:#E6EDF3\">    }</span></span>\n<span class=\"line\"><span style=\"color:#E6EDF3\">}</span></span></code></pre>"
+        }
+      ]
+    }
+  ],
+  "otherContent": "## 错误码\n\n素材资产处理失败时（`Status` 为 `Failed`），`Error.Code` 返回以下错误码：\n\n| Code | 错误原因 |\n| - | - |\n| FaceMismatch | 真人脸一致性校验失败，素材中的人脸与参考/授权人脸不一致。 |\n| TranscodingFailed | 媒体转码或处理失败。 |\n| ContentRestricted | 内容安全审核未通过。 |\n| DownloadFailed | 无法下载客户提供的素材 URL。 |\n| TypeMismatch | 上传素材类型与声明类型不一致，例如声明视频但实际是图片。 |\n| FormatUnsupported | 素材格式不支持。 |\n| FormatUndetectable | 无法识别素材格式，可能文件损坏或格式异常。 |\n| AudioTrackRequired | 要求必须包含音轨，但素材中未检测到音轨。 |\n| AudioTrackForbidden | 要求不能包含音轨，但素材中检测到音轨。 |\n| DurationTooShort | 素材时长低于业务要求。 |\n| DurationTooLong | 素材时长超过业务限制。 |\n| WidthTooSmall / HeightTooSmall | 素材宽度或高度低于要求。 |\n| WidthTooLarge / HeightTooLarge | 素材宽度或高度超过限制。 |\n| AspectRatioTooSmall / AspectRatioTooLarge | 素材宽高比不符合要求。 |\n| FileSizeTooLarge | 素材文件大小超过限制。 |\n| PixelCountTooSmall / PixelCountTooLarge | 素材总像素数不符合要求。 |\n| FpsTooLow / FpsTooHigh | 视频帧率不符合要求。 |\n| InputTextSensitiveContentDetected | 文本内容安全审核未通过。 |\n| InputImageSensitiveContentDetected | 图片内容安全审核未通过。 |\n| InputVideoSensitiveContentDetected | 视频内容安全审核未通过。 |\n| InputAudioSensitiveContentDetected | 音频内容安全审核未通过。 |\n| InputTextSensitiveContentDetected.PolicyViolation | 文本涉及版权/政策限制。 |\n| InputImageSensitiveContentDetected.PolicyViolation | 图片涉及版权/政策限制。 |\n| InputVideoSensitiveContentDetected.PolicyViolation | 视频涉及版权/政策限制。 |\n| InputAudioSensitiveContentDetected.PolicyViolation | 音频涉及版权/政策限制。 |\n| ModerationServiceErrorUploadFailed | 审核服务暂不可用或审核上传失败，建议重新上传。 |\n| InternalError | 素材处理过程中出现内部异常。 |\n"
+}

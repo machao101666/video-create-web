@@ -1,0 +1,56 @@
+{
+  "id": "cmnd2don9",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/cmnd2don9",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "1699029e8ca1dcd337ef979649dc2ae6d92419328af4c8d6cfe948b35113d7e4",
+  "endpoint": "根据输入的音视频文件链接或历史作品ID提取并定制专属音色，返回 task_id 用于后续查询结果\nPOST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "model",
+        "type": "string",
+        "required": true,
+        "description": "模型名称。\n固定值：\nCustom-Voices\n。",
+        "children": []
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": true,
+        "description": "任务类型。\n固定值：\ncustom-voices\n。",
+        "children": []
+      },
+      {
+        "name": "model_parameters",
+        "type": "object {3}",
+        "required": true,
+        "description": "模型参数配置。",
+        "children": [
+          {
+            "name": "voice_name",
+            "type": "string",
+            "required": true,
+            "description": "音色名称。\n文本内容最大长度 20 个字符。\n创建后不再使用的音色可通过 API 删除。",
+            "children": []
+          },
+          {
+            "name": "voice_url",
+            "type": "string",
+            "required": false,
+            "description": "音色数据文件获取链接。\n支持\n.mp3\n/\n.wav\n/\n.mp4\n/\n.mov\n格式的音视频文件。\n音频中人声需干净无杂音，有且只能有一种人声。\n时长不短于 5 秒且不长于 30 秒。",
+            "children": []
+          },
+          {
+            "name": "video_id",
+            "type": "string",
+            "required": false,
+            "description": "历史作品 ID，可通过引用历史作品提供音频素材。\n仅满足以下条件的视频可以用于定制音色：\n使用 K2.6 版本模型生成且开启\nsound\n参数值为\non\n的视频。\n通过数字人 API 生成的视频。\n通过对口型 API 生成的视频。\n注：人声需干净无杂音，单一声音，时长 5s~30s。",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "chars": 2420
+}

@@ -1,0 +1,55 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/4mrxfogv2
+
+GET
+https://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries/list
+
+查询视频生成任务列表。根据 model 等条件分页获取视频生成任务信息，支持按任务状态、任务 ID 筛选。
+
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Query 参数
+model
+string
+
+任务使用的模型名称，根据 model 获取视频生成结果信息
+枚举值：S2.0、S2.0-Fast、S2.0-Mini
+
+可选
+page_num
+integer
+
+返回结果页码
+默认值：1
+
+可选
+page_size
+integer
+
+每页结果数量
+默认值：20
+
+可选
+filter.status
+string
+
+查询任务状态。可选值：
+queued：排队中的任务
+running：运行中任务
+cancelled：取消的任务
+succeeded：成功的任务
+failed：失败的任务
+
+可选
+filter.task_ids
+string
+
+查询特定任务，传入需要查询的视频生成任务的 ID。需通过重复参数名的方式传递，示例：filter.task_ids=id1&filter.task_ids=id2。
+
+可选
+请求结构
+复制
+GET /beta/video/generations/qianfan-video/fireseries/list?model=<model>&page_num=1&page_size=20 HTTP/1.1
+HOST: qianfan.baidubce.com
+Authorization: Bearer <API Key>
+Content-Type: application/json

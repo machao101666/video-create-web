@@ -1,0 +1,136 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/bmvjev5xl
+
+POST
+https://qianfan.baidubce.com/v2/mm/fire/assets?Action=CreateVisualValidateSession
+拉起端上 H5 活体认证页，用于真人人像素材入库前的肖像授权与活体认证。认证通过后自动创建一个真人素材组（
+GroupType=LivenessFace
+）。
+真人认证具体使用流程如下：
+如需使用虚拟人像，则无需调用本接口，具体流程如下：
+权限说明
+调用本 API，需使用 API Key 鉴权。具体流程请参见
+认证鉴权
+。
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Body 参数
+Name
+string
+真人素材组名称
+必选
+Description
+string
+组描述
+可选
+ProjectName
+string
+项目名称，默认
+default
+可选
+请求结构
+复制
+POST
+/
+v2
+/
+mm
+/
+fire
+/
+assets
+?
+Action
+=
+CreateVisualValidateSession
+HTTP
+/
+1.1
+Host
+:
+qianfan.baidubce.com
+Authorization
+: Bearer
+<
+API_KEY
+>
+Content
+-
+Type
+: application
+/
+json
+{
+"Name"
+:
+"真人认证组"
+}
+示例代码
+请求示例
+复制
+curl
+-X
+POST
+"https://qianfan.baidubce.com/v2/mm/fire/assets?Action=CreateVisualValidateSession"
+-H
+"Authorization: Bearer <API_KEY>"
+-H
+"Content-Type: application/json"
+-d
+'{
+"Name": "真人认证组"
+}'
+返回响应
+Headers 参数
+除公共头域外，无其它特殊头域
+返回参数
+Result
+object {2}
+结果信息
+可选
+显示子属性
+隐藏子属性
+GroupId
+string
+新建的真人素材组 ID，用于「查询真人认证结果」及后续上传真人素材；此时返回不代表认证已通过
+可选
+H5Link
+string
+活体认证 H5 页面链接，交由终端用户在手机端完成认证，可制成二维码
+可选
+响应示例
+复制
+{
+"ResponseMetadata"
+: {
+"RequestId"
+:
+"bd7347f7-034c-4805-81ae-f9d2d1760148"
+,
+"Action"
+:
+"CreateVisualValidateSession"
+,
+"Version"
+:
+"2024-01-01"
+,
+"Service"
+:
+"qianfan"
+,
+"Region"
+:
+"cn-beijing"
+},
+"Result"
+: {
+"GroupId"
+:
+"qf-group-xxxxxxxxxxxxx"
+,
+"H5Link"
+:
+"https://qianfan.baidubce.com/verify/xxxxxxxxxxxxx"
+}
+}

@@ -1,0 +1,20 @@
+{
+  "id": "Tmv85jcck",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Tmv85jcck",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "78c7b42b0df0f2acc2c1c417dfaface481841ea0cbf4c8e1a259b873c09eacd5",
+  "endpoint": "GET\nhttps://qianfan.baidubce.com/v2/mm/m-series/tasks/{taskID}\n根据\ntask_id\n查询视频生成任务的状态与结果，任务成功后返回生成视频的 URL。",
+  "parameters": {
+    "URL 参数": [
+      {
+        "name": "taskID",
+        "type": "string",
+        "required": true,
+        "description": "创建任务返回的 task_id",
+        "children": []
+      }
+    ]
+  },
+  "chars": 1762
+}

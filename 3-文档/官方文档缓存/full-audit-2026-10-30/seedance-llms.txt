@@ -1,0 +1,611 @@
+# 火山方舟
+
+> 火山方舟是火山引擎的大模型服务平台，提供模型推理、模型精调、模型评测等全链路能力。本文件是火山方舟官方文档与公开页面的索引。
+
+- 在任一文档地址后追加 `.md` 即可获取该页的 Markdown 版本，下面的文档链接已直接指向 Markdown。
+- 每个章节标题下的“章节全文”是该章节全部文档的 Markdown 合集。
+- Sitemap: https://ark.volcengine.com/sitemap.xml
+
+## 站点
+
+- [概览](https://ark.volcengine.com/region:cn-beijing/overview)
+- [模型目录（JSON）](https://ark.volcengine.com/models.json): 模型广场全部公开模型的 ID、厂商、任务类型、标签与详情链接
+- [文档全文](https://ark.volcengine.com/llms-full.txt): 当前发布版本全部公开文档的完整 Markdown
+
+## 模型
+
+- [Kimi-K3.1-Pro](https://ark.volcengine.com/models/kimi-k3-1-pro.md): 面向编程与知识工作的多模态旗舰
+- [DeepSeek-V4-Flash正式版](https://ark.volcengine.com/models/deepseek-v4-flash-ga.md): 低延迟推理编码，适合快速代码修改
+- [DeepSeek-V4.1-Flash经济版](https://ark.volcengine.com/models/deepseek-v4-1-flash-economy.md): 效果完全对齐标准版，推理仅需八折
+- [DeepSeek-V4.1-Flash](https://ark.volcengine.com/models/deepseek-v4-1-flash.md): 全新旗舰混合推理模型，推理精度与响应速度显著提升
+- [Doubao-Seed-Evolving](https://ark.volcengine.com/models/doubao-seed-evolving.md): 更强的 Agent 执行与多模态理解能力
+- [Doubao-Seed-2.1-lite](https://ark.volcengine.com/models/doubao-seed-2-1-lite.md): 全新三模态理解大模型，支持 1M 超长上下文
+- [GLM-5.3-Flash](https://ark.volcengine.com/models/glm-5-3-flash.md): GLM-5 系列首个原生多模态模型
+- [Doubao-Seed-Translation](https://ark.volcengine.com/models/doubao-seed-translation.md): 通用多语言翻译模型，4K 上下文
+- [Doubao-Seedance-1.0-pro](https://ark.volcengine.com/models/doubao-seedance-1-0-pro.md): 全面强大，独具多镜头叙事能力，支持首尾帧
+- [Qwen3-14B](https://ark.volcengine.com/models/qwen3-14b.md): Qwen3 是 Qwen 系列大语言模型的最新一代
+- [Qwen3-0.6B](https://ark.volcengine.com/models/qwen3-0-6b.md): Qwen3 是 Qwen 系列大语言模型的最新一代
+- [Qwen3-8B](https://ark.volcengine.com/models/qwen3-8b.md): Qwen3 是 Qwen 系列中的最新一代大型语言模型
+- [Qwen3-32B](https://ark.volcengine.com/models/qwen3-32b.md): Qwen3 是 Qwen 系列大语言模型的最新一代
+- [Doubao-同声传译-2.0](https://ark.volcengine.com/models/doubao-simul-s2s.md)
+- [Doubao-embedding-vision](https://ark.volcengine.com/models/doubao-embedding-vision.md): 豆包多模态向量化大模型，支持图片、中英双语文本输入
+- [Doubao-Seed3D-2.0](https://ark.volcengine.com/models/doubao-seed3d-2-0.md): 完整结构细节、倒角锐利白模、写实材质纹理
+- [Doubao-Seedance-2.0-fast](https://ark.volcengine.com/models/doubao-seedance-2-0-fast.md): 音视图文参考 ，更快，继承2.0核心优势
+- [Doubao-Seedance-2.0](https://ark.volcengine.com/models/doubao-seedance-2-0.md): 超强的参考一致性，极致拟真的视听稳定性
+- [Doubao-Seedance-1.0-pro-fast](https://ark.volcengine.com/models/doubao-seedance-1-0-pro-fast.md): 价格触底，效能封顶，继承1.0pro优势
+- [Doubao-Seedream-4.0](https://ark.volcengine.com/models/doubao-seedream-4-0.md): 4k超高清直出，超强主体一致性
+- [Doubao-Seedance-1.0-lite-t2v](https://ark.volcengine.com/models/doubao-seedance-1-0-lite-t2v.md): 生成质量稳定，性价比高，根据文本指令生成
+- [Doubao-Seedance-1.0-lite-i2v](https://ark.volcengine.com/models/doubao-seedance-1-0-lite-i2v.md): 性价比高，根据首帧、首尾帧、参考图生视频
+- [Doubao-录音文件识别2.0](https://ark.volcengine.com/models/doubao-seed-asr-2-0.md): 支持多模态信息理解能力
+- [Doubao-音色设计](https://ark.volcengine.com/models/doubao-seed-voice-design.md): 支持通过文本或图片快速生成定制化音色
+- [Doubao-Seed-2.0-Code](https://ark.volcengine.com/models/doubao-seed-2-0-code.md): 基于Seed-2.0 代码能力增强，Coding场景首选
+- [Doubao-Seedance-2.0-mini](https://ark.volcengine.com/models/doubao-seedance-2-0-mini.md): 音视图文参考 ，高性价比
+- [Doubao-实时语音交互](https://ark.volcengine.com/models/doubao-realtime.md): 豆包实时语音模型，更拟人和更低时延的语音对话效果
+- [GLM-5.2](https://ark.volcengine.com/models/glm-5-2.md): GLM-5.2 编码能力大幅升级，适合复杂开发
+- [Doubao-Seedream-5.0-pro](https://ark.volcengine.com/models/doubao-seedream-5-0-pro.md): 精准图像编辑，解锁图层自由
+- [Doubao-Seedance-2.5](https://ark.volcengine.com/models/doubao-seedance-2-5.md): 30 秒超长叙事，全模态参考扩容
+- [DeepSeek-V4-pro](https://ark.volcengine.com/models/deepseek-v4-pro.md): 全新旗舰混合推理模型，推理精度与响应速度显著提升
+- [DeepSeek-V4-Pro正式版](https://ark.volcengine.com/models/deepseek-v4-pro-ga.md): 面向复杂 Agent，推理与编码能力全面升级
+- [Doubao-Seedream-4.5](https://ark.volcengine.com/models/doubao-seedream-4-5.md): 多图稳定融合，超强编辑一致性，4k超高清
+- [Doubao-Seedream-5.0-lite](https://ark.volcengine.com/models/doubao-seedream-5-0.md): 更智能可控创作，实时检索，更强一致性保持
+- [Doubao-Seedream-5.0-flash](https://ark.volcengine.com/models/doubao-seedream-5-0-flash.md): 快速图像创作，精准编辑，图层拆分与透明背景
+- [Doubao-Seed-2.1-pro](https://ark.volcengine.com/models/doubao-seed-2-1-pro.md): Agent 长程执行、可信调研与多模态理解全面增强
+- [Doubao-音频生成-1.0](https://ark.volcengine.com/models/doubao-seed-audio-1-0.md): 全要素影视级音频生成
+- [Doubao-Seed-2.0-mini](https://ark.volcengine.com/models/doubao-seed-2-0-mini.md): 低时延、低成本、四档位思考与多模态理解能力
+- [Doubao-Seed-Character](https://ark.volcengine.com/models/doubao-seed-character.md): 面向新一代虚拟陪伴场景打造
+- [Doubao-Seed-2.1-turbo](https://ark.volcengine.com/models/doubao-seed-2-1-turbo.md): 效果与成本均衡，全面升级编程、智能体与多模态能力
+- [Doubao-Seed-2.0-pro](https://ark.volcengine.com/models/doubao-seed-2-0-pro.md): Agent能力全面升级，多模态能力跃升
+- [Doubao-语音合成-2.0](https://ark.volcengine.com/models/doubao-seed-tts-2-0.md): 自然度、情感表达和场景适配能力升级
+- [Doubao-语音播客](https://ark.volcengine.com/models/doubao-seed-podcast.md): 对话自然，秒级创作
+- [Hyper3D-Gen2](https://ark.volcengine.com/models/hyper3d-gen2.md): 分钟内输出百万面级精度 3D 资产
+- [Hitem3D-2.0](https://ark.volcengine.com/models/hitem3d-2-0.md): 超高分辨率 ，雕刻级精度，PBR材质直出
+- [Doubao-Seed-2.0-lite](https://ark.volcengine.com/models/doubao-seed-2-0-lite.md): 豆包首款全模态理解模型，音视图文统一理解
+- [Doubao-录音文件识别](https://ark.volcengine.com/models/seedasr-auc.md): 豆包语音识别模型，支持录音文件识别
+- [Doubao-语音合成](https://ark.volcengine.com/models/ve-tts.md): 豆包语音合成模型，支持生成超自然、高保真、个性化的语音
+- [Doubao-声音复刻](https://ark.volcengine.com/models/ve-voiceclone.md): 豆包声音复刻模型，支持快速定制专属AI音色
+- [Doubao-流式语音识别](https://ark.volcengine.com/models/seedasr-streaming.md): 豆包语音识别模型，支持流式语音识别
+- [Doubao-同声传译](https://ark.volcengine.com/models/doubao-clasi.md)
+- [Doubao-音乐大模型](https://ark.volcengine.com/models/doubao-music.md)
+
+## 文档指南
+
+- [章节全文](https://ark.volcengine.com/llms-full/default.txt)
+- [产品简介](https://ark.volcengine.com/region:cn-beijing/docs/product-overview.md): 方舟大模型服务平台提供模型服务及数据管理、模型精调、模型推理、模型评测等端到端功能，支持多语言API调用、多类模型浏览与基础及进阶使用，助力AI应用开发落地。
+- [快速入门](https://ark.volcengine.com/region:cn-beijing/docs/quick-start.md): 该快速入门文档指导用户完成项目创建、配额管理、API Key配置、推理接入点创建、SDK安装等步骤，最终发起首次API调用，适用于新用户及原ModelHub迁移用户。
+- [模型价格](https://ark.volcengine.com/region:cn-beijing/docs/model-pricing.md): 本文介绍火山引擎各类模型的计费公式与单价，涵盖大语言模型、视频生成模型等多类模型的不同推理模式计费规则，方便用户查阅比较模型价格。
+- [Agent 场景模型调用的正确姿势](https://ark.volcengine.com/region:cn-beijing/docs/agent-model-invocation-practice.md): 本文梳理Agent场景下模型效果不及预期、任务通过率下降等常见问题的原因，给出思考内容回传、关键参数配置、缓存命中遵循原则等推荐使用方式，同时提供不同API对应的配置说明与回传思考内容加密块的使用示例。
+- [迁移到方舟官方 SDK](https://ark.volcengine.com/region:cn-beijing/docs/migrate-ark-runtime-sdk.md): 本指南介绍从旧版渠道SDK迁移到支持Python、Go、Java的方舟官方SDK的完整流程，涵盖新版SDK安装方法、迁移要点、新旧SDK兼容使用规则与迁移检查清单。
+- [模型列表](https://ark.volcengine.com/region:cn-beijing/docs/model-list.md): 方舟平台提供多类模型，可浏览对比不同模型的能力、长度限制与限流规则，部分带深度思考标签的模型可通过Chat API传入thinking.type=disabled、Responses API传入reasoning.effort=minimal关闭深度思考。
+- [Seed-Evolving](https://ark.volcengine.com/region:cn-beijing/docs/latest-model.md): Seed-Evolving是面向Agent与Coding场景打造的Seed系列模型，统一调用Model ID为doubao-seed-evolving，具备复杂任务编排、长程规划、代码生成与工具调用等能力，最新版本在Agent长程执行、可信调研与多模态理解方面的能力全面增强。
+- [DeepSeek-V4.1-Flash（升级 1017）](https://ark.volcengine.com/region:cn-beijing/docs/deepseek-v4-1-flash.md): DeepSeek-V4.1-Flash 是总参数552B的MoE轻量旗舰模型，原生支持多模态视觉理解，文档介绍其版本能力、API参数差异及图片、视频、前缀续写等场景的使用规则。
+- [文本生成](https://ark.volcengine.com/region:cn-beijing/docs/text-generation.md): 该文本生成功能可基于输入提示词生成连贯清晰的文本内容，提供Responses API与Chat API两种调用方式，覆盖多轮对话、流式输出、异步输出、结构化输出等多种使用场景。
+- [图片理解](https://ark.volcengine.com/region:cn-beijing/docs/image-understanding.md): 部分具备图片视觉理解能力的大模型支持通过本地文件或图片URL传入图片，可借助Responses API、Chat API等接口实现图片描述、分类、视觉定位等多模态图片理解场景。
+- [视频理解](https://ark.volcengine.com/region:cn-beijing/docs/video-understanding.md): 该教程介绍通过视觉大模型的Responses API、Chat API完成视频理解任务的方法，涵盖Files API上传、Base64编码传入、视频URL传入等多种视频输入方式，支持控制理解精细度、感知视频时序、流式输出等场景。
+- [文档理解](https://ark.volcengine.com/region:cn-beijing/docs/document-understanding.md): 部分模型支持通过视觉功能处理PDF格式文档，将PDF分页转为多图后分析解读文本、图片等信息，可通过Responses API、Chat API以Files API上传、Base64编码传入、文件URL传入三种方式完成文档理解相关任务，同时支持流式输出。
+- [音频理解](https://ark.volcengine.com/region:cn-beijing/docs/audio-understanding.md): 部分大模型支持音频理解能力，可通过本地文件上传、音频URL传入等多种方式提交音频，依托Responses API与Chat API实现语音转写、语义提取、音频审核等多场景的音频内容语义解析。
+- [Doubao Seedance 2.5 教程](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5.md): 本文介绍Doubao Seedance 2.5视频创作模型的特色能力、任务类型限制、参数配置方法、报错机制及新手入门流程，帮助用户完成创建视频生成任务API调用。
+- [Doubao Seedance 2.5 提示词指南](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5-prompt-guide.md): 本文介绍Doubao Seedance 2.5模型的提示词使用方法与相关技巧，涵盖全模态能力、素材输入建议、提示词写作要点及常见问题，帮助用户高效生成符合需求的优质视频作品。
+- [Doubao Seedance 2.0 系列教程](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-0.md): Doubao Seedance 2.0系列模型支持图像、视频、音频、文本等多模态输入，具备视频生成、编辑、延长等能力，相关教程涵盖新手入门、模型能力说明、基础使用、提示词技巧、使用限制等内容，帮助用户快速完成模型调用。
+- [Doubao Seedance 2.0 系列提示词指南](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-0-prompt-guide.md): 本文介绍Doubao Seedance 2.0系列模型的提示词使用方法与相关技巧，涵盖基础公式、进阶公式、实用技巧、注意事项及常见问题，帮助用户高效生成符合需求的优质音视频联合生成作品。
+- [视频生成教程](https://ark.volcengine.com/region:cn-beijing/docs/video-generation-tutorial.md): 本文介绍Seedance视频生成模型的通用基础能力，指导用户调用视频生成API完成从创建任务、查询任务到获取生成视频的全流程操作，涵盖基础与进阶使用场景及相关使用限制说明。
+- [Doubao Seedance 便利创作含肖像视频](https://ark.volcengine.com/region:cn-beijing/docs/seedance-portrait-asset-guide.md): 针对Seedance 2.5、Seedance 2.0系列模型不支持直接上传含真人人脸参考图/视频的限制，提供信任模型产物作为输入素材、使用预置虚拟人像、使用已授权真人素材、人脸重建模式四种肖像素材视频生成解决方案。
+- [获取真人 IP 版权视频授权书 API 教程](https://ark.volcengine.com/region:cn-beijing/docs/right-auth-letter-application-guide.md): 本教程面向方舟客户，讲解通过相关API完成真人IP版权视频授权书的申请会话创建、结果查询、文件下载等全流程操作的方法。
+- [Doubao Seedream 5.0 pro / flash 教程](https://ark.volcengine.com/region:cn-beijing/docs/seedream-5-0-pro.md): Doubao Seedream 5.0 pro与Doubao Seedream 5.0 flash支持文生图、图生图、交互编辑、图层拆分等生图能力，可通过对应Model ID完成相关图片生成API调用。
+- [Doubao Seedream 5.0 pro / flash 实现交互编辑指南](https://ark.volcengine.com/region:cn-beijing/docs/seedream-5-0-pro-editing-guide.md): 本文介绍Doubao Seedream 5.0 pro与Doubao Seedream 5.0 flash的交互编辑实现方案，可将用户点选、框选的目标区域转换为取值范围0~999的归一化坐标，组装带<point>或<bbox>标记的提示词，完成物品替换、局部重绘等精细化图片编辑操作。
+- [图片生成教程](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial.md): 本文以Seedream 5.0 lite为例，介绍调用Image Generation API进行图像创作的方法，同时说明Seedream系列各版本模型的能力、使用方式与相关配置。
+- [决策评估（beta）](https://ark.volcengine.com/region:cn-beijing/docs/decision-model.md): 决策评估（beta）依托System One API将文本、图片、视频、音频等输入转换为业务可直接使用的结构化判断结果，覆盖分类选择、是非判断、评分判断场景，提供完整的评估流程、进阶使用方案、计费规则与使用限制指引。
+- [3D 生成](https://ark.volcengine.com/region:cn-beijing/docs/3d-generation.md): 本文档介绍豆包3D生成相关模型与API的调用方法，涵盖doubao-seed3d-2-0-260328、hyper3d-gen2-260112、hitem3d-2-0-251223等模型的能力、产物规格、限流规则，以及3D生成任务的异步使用流程、多语言示例代码和产物参数控制、链接有效期等说明。
+- [向量化](https://ark.volcengine.com/region:cn-beijing/docs/vectorization.md): 字节跳动研发的Doubao-embedding-vision多模态向量化模型可将文本、图片、视频等混合输入转换为统一向量表示，支持稠密向量、稀疏向量、多向量输出，提供自定义视频抽帧、instructions字段配置等功能以实现跨模态检索等相关任务。
+- [工具概述](https://ark.volcengine.com/region:cn-beijing/docs/tools-overview.md): 生成模型响应时，可使用方舟大模型内置工具、函数调用（Function Calling）以及MCP扩展模型功能。不同工具支持的调用接口不同，可通过 Responses API、Chat API 或 Messages API 调用搜索网络资料、图片处理等工具或自定义函数。
+- [豆包助手 API](https://ark.volcengine.com/region:cn-beijing/docs/doubao-assistant.md): 豆包助手API是火山方舟平台提供的与豆包同源的企业级API服务，可通过Responses API将豆包App同款的日常沟通、深度沟通、联网搜索等AI能力集成至自有应用，文档涵盖其适用场景、配置方法、调用示例与常见问题等内容。
+- [联网搜索工具](https://ark.volcengine.com/region:cn-beijing/docs/web-search.md): 联网搜索工具可为大模型获取实时公开网络信息，覆盖新闻、商品、天气等场景，支持豆包搜索 Custom 版与联网内容插件两种工具，提供开通指引、多语言示例代码及 Responses API、Messages API 相关配置说明。
+- [Image Process（图像处理工具）](https://ark.volcengine.com/region:cn-beijing/docs/image-process.md): Image Process图像处理工具可通过Responses API调用，支持对输入图片执行画点、画线、旋转、缩放、框选或裁剪关键区域等操作，适用于图文内容分析、物体定位标注等视觉处理场景，支持与自定义函数混合使用及多轮视觉输入。
+- [Knowledge Search（私域知识库搜索工具）](https://ark.volcengine.com/region:cn-beijing/docs/knowledge-search.md): Knowledge Search（私域知识库搜索工具）支持通过Responses API调用获取企业旗舰版私域知识库中的内部文档、产品手册等专属数据，可与自定义Function、MCP等工具混合使用，涵盖功能说明、准备流程、调用示例、参数规则等相关指引。
+- [Apply Patch（代码补丁工具）](https://ark.volcengine.com/region:cn-beijing/docs/apply-patch.md): apply_patch工具可让模型以结构化补丁格式生成文件修改方案，开发者可通过Responses API调用或在Codex中使用该工具，对指定文件执行创建、更新或删除操作。
+- [云部署 MCP / Remote MCP](https://ark.volcengine.com/region:cn-beijing/docs/mcp-remote-mcp.md): 本文介绍云部署MCP与Remote MCP的核心功能、使用方法、参数配置、多轮调用场景及注意事项，支持通过Responses API调用远程云端MCP工具，可与自定义函数等混合使用。
+- [Function Calling（函数调用）](https://ark.volcengine.com/region:cn-beijing/docs/function-calling.md): Function Calling（函数调用）可将用户自然语言请求智能转化为外部工具或API调用，文档涵盖其功能、适用场景、使用流程、推荐配置优化及常见问题等内容。
+- [深度思考](https://ark.volcengine.com/region:cn-beijing/docs/deep-thinking.md): 该文档介绍大模型深度思考能力的使用方法，涵盖多轮对话、流式输出、思考开关控制、思考长度调节等操作，支持Chat API与Responses API，可返回思维链内容用于编程、科学推理等复杂场景。
+- [上下文管理](https://ark.volcengine.com/region:cn-beijing/docs/context-management.md): 本文档介绍方舟大模型调用过程中的上下文管理方案，涵盖手动输入、通过ID输入两种上下文输入方式，上下文长度控制方法，多轮对话与工具调用场景的上下文传递逻辑，以及max_tokens、max_completion_tokens等参数的长度限制生效规则。
+- [流式输出](https://ark.volcengine.com/region:cn-beijing/docs/streaming-output.md): 本文介绍如何通过 `stream=true` 使用 Chat API、Responses API 和 Messages API 的 SSE 流式输出，并正确聚合增量、判断终态和记录用量。
+- [续写模式](https://ark.volcengine.com/region:cn-beijing/docs/continuation-mode.md): 续写模式通过预填assistant角色的部分内容，引导模型延续输出，可用于强制特定格式、生成超长内容、增强角色扮演一致性，支持指定模型与Chat API、Responses API，提供两种核心配置方式。
+- [上下文缓存](https://ark.volcengine.com/region:cn-beijing/docs/context-cache.md): 该文档介绍模型调用进阶使用中的上下文缓存机制，涵盖隐式缓存与显式缓存两种模式的支持模型、使用方式、计费规则、工作原理及相关使用限制，可帮助在多轮对话等重复上下文场景中降低Token成本。
+- [文件输入(Files API)](https://ark.volcengine.com/region:cn-beijing/docs/file-api.md): Files API 是提供文件上传、检索、列表查询及删除能力的文件管理接口，支持结合 Responses API、Chat API 通过 File ID 实现多模态理解，适配大文件上传需求并减少重复上传时延。
+- [GUI Agent 能力](https://ark.volcengine.com/region:cn-beijing/docs/gui-task-processing.md): 本文介绍使用方舟接口调用Doubao Seed系列模型，通过原生OpenAI SDK（不传tools）搭配ui-tars官方解析器，提供GUI Agent输出离散动作、纯Grounding单步定位两种实现方式，可基于界面截图和提示词解析出可执行的动作意图，完成GUI Agent应用构建。
+- [视觉定位 Grounding](https://ark.volcengine.com/region:cn-beijing/docs/grounding.md): 本文介绍视觉定位Grounding的定义、与目标检测的差异，详细说明其API调用全流程、边界框坐标解析规则，同时提供多场景下的使用示例。
+- [提示词工程](https://ark.volcengine.com/region:cn-beijing/docs/prompt-engineering.md): 本文介绍大语言模型的提示词优化与管理方法，涵盖提示词策略、结构化内容、少样本学习、CoT引导、多场景实践及上下文管理与成本优化等内容，支持Responses API与Chat API调用。
+- [结构化输出(beta)](https://ark.volcengine.com/region:cn-beijing/docs/structured-output-beta.md): 本文介绍beta阶段的模型结构化输出能力，可通过配置response_format指定json_schema或json_object模式，限定模型输出符合预期的JSON格式，同时提供使用限制、API配置示例、JSON Schema语法支持说明及相关设计、Prompt编写建议。
+- [接入三方工具](https://ark.volcengine.com/region:cn-beijing/docs/integrate-third-party-tools.md): 方舟API兼容OpenAI和Anthropic接口协议，提供Chatbox、Cherry Studio、Codex CLI、Claude Code、OpenCode等三方工具的接入配置指引，同时支持内置Web Search工具使用及二方、三方MCP Server的接入扩展。
+- [迁移至 Responses API](https://ark.volcengine.com/region:cn-beijing/docs/responses-api-migration.md): 火山方舟Responses API具备高效上下文管理、简洁输入输出格式、便捷工具调用等能力，文档介绍其核心优势、与Chat API的差异、适配方法及渐进式迁移相关内容。
+- [文本生成](https://ark.volcengine.com/region:cn-beijing/docs/responses-api-text-generation.md): Responses API 可基于提示词生成文本，支持简洁输入输出格式、高效上下文管理，提供多轮对话、流式输出、续写模式等功能及多语言调用示例。
+- [深度思考](https://ark.volcengine.com/region:cn-beijing/docs/responses-api-deep-thinking.md): 本文介绍Responses API深度思考能力，涵盖支持模型、流式输出配置、通过thinking字段控制深度思考、输出思考内容摘要、调节思考长度、设置最大输出长度及QPS限流等相关使用规则与操作方法。
+- [多模态理解](https://ark.volcengine.com/region:cn-beijing/docs/multimodal-understanding.md): 通过Responses API，视觉模型支持传入图片、视频和PDF文档，完成图像描述、视觉问答、内容审核等多模态相关任务，提供Files API上传、Base64编码、文件URL等输入方式及对应多语言调用示例。
+- [工具调用](https://ark.volcengine.com/region:cn-beijing/docs/responses-api-tool-calling.md): Responses API支持使用方舟大模型内置工具、Function Calling函数调用扩展模型功能，可实现网络资料搜索、图片处理、私域知识库搜索、自定义函数调用等能力，提供多语言示例演示完整工具调用流程。
+- [结构化输出(beta)](https://ark.volcengine.com/region:cn-beijing/docs/responses-api-structured-output.md): Responses API的结构化输出（beta）能力可通过配置text.format对象指定模型输出JSON格式，支持json_object与json_schema两种模式，生成符合预设结构的程序可处理标准格式内容。
+- [上下文编辑](https://ark.volcengine.com/region:cn-beijing/docs/responses-api-context-editing.md): Responses API 的上下文编辑功能可管理上下文中的思维链内容与工具调用内容，支持clear_thinking、clear_tool_uses等策略，适配多款指定豆包模型，当前处于beta阶段。
+- [推理方式概述](https://ark.volcengine.com/region:cn-beijing/docs/deployment-overview.md): 火山方舟按照业务场景、资源优先级提供多种模型推理方式，介绍各类推理方式的特点、选型建议及推理接入点相关内容，辅助用户完成推理方式选型。
+- [在线推理（常规）](https://ark.volcengine.com/region:cn-beijing/docs/online-inference-standard.md): 本文介绍部署在公共资源池、按Token后付费的在线推理（常规）的主要特点、适用场景、支持模型范围，以及创建推理接入点、获取Model、通过Endpoint ID或Model ID调用模型的操作流程。
+- [在线推理（低延迟）](https://ark.volcengine.com/region:cn-beijing/docs/online-inference-low-latency.md): 在线推理（低延迟）通过按需付费方式为延迟敏感场景提供更优的输出token生成速率（TPOT）体验，可通过指定service_tier=fast降低延迟，触发限流或突增流量保护时请求将自动降级为在线推理（常规）。
+- [在线推理（低优）](https://ark.volcengine.com/region:cn-beijing/docs/online-inference-flex.md): 在线推理（低优）通过独立低优TPM配额与优惠价格，为时延不敏感场景提供尽力而为的推理服务，可通过指定service_tier=flex使用低优资源完成推理。
+- [在线推理（TPM 保障包）](https://ark.volcengine.com/region:cn-beijing/docs/tpm-guarantee-package.md): 在线推理（TPM保障包）依托平台预留资源保障指定TPM吞吐量，溢出部分由在线推理（常规）处理并按对应模式计费，涵盖其优势、支持范围、使用流程、额度抵扣、弹性伸缩等相关内容说明。
+- [模型单元概述](https://ark.volcengine.com/region:cn-beijing/docs/model-unit-overview.md): 本文介绍方舟提供的独占算力的高级推理方式模型单元，涵盖其主要优势、适用场景、支持模型以及后付费、预付费相关计费说明等内容。
+- [创建模型单元](https://ark.volcengine.com/region:cn-beijing/docs/create-model-units.md): 本文介绍创建模型单元的操作步骤，涵盖推理接入点创建、Endpoint ID获取、模型调用、弹性伸缩规则配置、使用限制等内容，指导用户完成模型单元的部署与调用。
+- [管理模型单元](https://ark.volcengine.com/region:cn-beijing/docs/manage-model-units.md): 本文介绍火山方舟平台中管理模型单元的相关操作，涵盖调整数量、续费、退订、修改弹性规则、切换模型版本等内容，帮助用户完成模型单元的运维管理操作。
+- [批量推理](https://ark.volcengine.com/region:cn-beijing/docs/batch-inference.md): 火山引擎批量推理是面向无需实时响应需求的离线大批量数据处理方案，适用于模型评测、批量回归等场景，支持通过SDK或控制台创建异步任务处理请求，提供批量推理任务与批量推理接入点两种模式，具备更低成本、更高配额等优势。
+- [智能模型路由](https://ark.volcengine.com/region:cn-beijing/docs/intelligent-model-routing.md): 智能模型路由可动态分析用户请求特征，在指定模型范围内自动匹配最优模型处理请求，本文介绍其定义、优势、使用说明与操作流程。
+- [使用 MLP 推理服务](https://ark.volcengine.com/region:cn-beijing/docs/use-mlp-inference-service.md): 本文介绍如何将机器学习平台MLP部署的自定义或三方开源模型注册至火山方舟，通过创建MLP Endpoint并借助方舟API/SDK调用MLP推理服务，同时说明相关使用场景、支持能力、前提条件及可选操作。
+- [使用自定义模型进行推理](https://ark.volcengine.com/region:cn-beijing/docs/run-inference-with-custom-models.md): 本文介绍用户上传的自定义模型与平台精调后模型的推理流程，涵盖模型上传、量化压缩、部署推理等操作步骤及相关模型格式、精度要求说明。
+- [模型精调概述](https://ark.volcengine.com/region:cn-beijing/docs/fine-tuning-overview.md): 本文档介绍模型精调的定义、适用场景、选型指南、操作流程、计费规则及常见问题，涵盖不同类型模型的精调支持情况与各类精调方法、训练方式的选择要点。
+- [有监督微调最佳实践](https://ark.volcengine.com/region:cn-beijing/docs/supervised-fine-tuning-best-practices.md): 本文介绍有监督微调（SFT）的适用场景，涵盖数据集构建、精调任务创建、效果评估等环节的实操方法，包含模型与训练方式选择、训练参数配置以及相关用户案例与常见问题解答。
+- [直接偏好优化最佳实践](https://ark.volcengine.com/region:cn-beijing/docs/direct-preference-optimization-best-practices.md): 本文介绍火山方舟平台直接偏好优化（DPO）的最佳实践，涵盖 DPO 概述、应用场景、数据集构建、精调任务创建等内容，帮助您调整模型参数，对齐目标偏好，提升模型输出质量。
+- [强化学习最佳实践](https://ark.volcengine.com/region:cn-beijing/docs/reinforcement-learning-best-practices.md): 本文介绍基于火山方舟精调SDK的强化学习精调全流程，涵盖强化学习基础概念、适用场景、模型与精调类型选择、数据集准备、Plugin函数开发、任务提交与效果评估等内容，提供Deep Search RL精调等实操示例。
+- [Plugin 异常处理](https://ark.volcengine.com/region:cn-beijing/docs/plugin-troubleshooting.md): 本文介绍强化学习精调场景下Plugin异常的排查方法，涵盖精调任务失败状态排查、Plugin错误码处理、Plugin管理定位、轨迹分析定位及预防建议，帮助用户区分平台、自定义代码或数据问题，快速完成异常定位与恢复。
+- [精调 SDK 使用指南](https://ark.volcengine.com/region:cn-beijing/docs/fine-tuning-sdk.md): 火山方舟精调SDK是用于通过编程方式创建和管理大模型精调任务的工具包，支持授权登录、项目初始化、Rollout与Grader Plugin编写调试、精调任务创建及任务和模型产物管理等操作。
+- [格式总览](https://ark.volcengine.com/region:cn-beijing/docs/fine-tuning-dataset-format.md): 本文档说明模型精调的JSONL数据集通用规则，指导用户按语言及多模态理解、图片生成、视频生成三类模型类别选择对应精调方法的数据集格式，同时标注文件路径限制与相关公共要求、工具说明。
+- [语言及多模态理解模型精调数据格式](https://ark.volcengine.com/region:cn-beijing/docs/multimodal-fine-tuning-data-format.md): 本文介绍语言及多模态理解模型精调所需的JSONL格式数据集规范，涵盖SFT、DPO、GRPO/PPO、继续预训练等精调方式的格式示例与字段说明，明确多模态输入支持范围与相关限制。
+- [图片生成模型精调数据格式](https://ark.volcengine.com/region:cn-beijing/docs/image-fine-tuning-data-format.md): 本文档说明图片生成模型SFT精调所需训练集、验证集的JSONL格式规范，涵盖样本约束、字段定义以及精调JSONL文件路径的特殊字符限制要求。
+- [视频生成模型精调数据格式](https://ark.volcengine.com/region:cn-beijing/docs/video-fine-tuning-data-format.md): 本文介绍视频生成模型SFT精调的数据集格式，涵盖Seedance 1.0、Doubao Seedance 2.0的格式说明、样例、参数范围及相关使用规则。
+- [管理自定义模型](https://ark.volcengine.com/region:cn-beijing/docs/manage-custom-models.md): 该文档介绍自定义模型仓库的使用方法，涵盖模型信息查看、量化压缩、手动上传、体验、在线推理、批量推理及评测等全流程操作。
+- [创建模型评测任务](https://ark.volcengine.com/region:cn-beijing/docs/create-model-evaluation-tasks.md): 火山方舟平台提供模型评测能力，用户可从多个模块发起评测任务，选择不同评测对象、数据集与评测配置，通过批量推理或在线推理方式完成模型质量评估。
+- [查看并管理模型评测任务](https://ark.volcengine.com/region:cn-beijing/docs/view-and-manage-model-evaluation-tasks.md): 本文介绍在火山方舟中查看并管理模型评测任务的相关操作，涵盖任务列表查看、任务详情浏览、评测报告与日志查看，以及多任务结果对比等核心功能。
+- [评测数据集格式说明](https://ark.volcengine.com/region:cn-beijing/docs/evaluation-dataset-format.md): 本文介绍火山方舟平台评测数据集的格式相关内容，涵盖预置评测数据集类型、评测方式，以及用户自定义数据集的格式支持要求，助力高效开展模型评测工作。
+- [人工评测作业](https://ark.volcengine.com/region:cn-beijing/docs/manual-evaluation-tasks.md): 本文介绍火山方舟人工评测作业的操作流程，涵盖标注员、审核员、质检员、验收员等不同身份的任务作业步骤，指导用户完成人工评测相关任务操作。
+- [查看评测报告](https://ark.volcengine.com/region:cn-beijing/docs/view-evaluation-reports.md): 本文介绍在火山方舟中，以管理者视角查看评测报告的操作步骤，涵盖评测任务的关键指标说明、 Prompt 分类结论等内容，帮助快速获取评测核心数据。
+- [数据集介绍](https://ark.volcengine.com/region:cn-beijing/docs/dataset-introduction.md): 本文介绍火山方舟的数据集功能，涵盖数据集创建、版本管理、查看与管理等操作，支持多版本管理和共享，可用于模型精调，使用前需确保已启用火山引擎对象存储 TOS 服务。
+- [共享数据集](https://ark.volcengine.com/region:cn-beijing/docs/shared-datasets.md): 本文介绍火山方舟共享数据集功能，涵盖资源共享权限配置、发起共享、接受共享等操作流程，帮助用户实现数据集的跨账号共享与使用。
+- [概述](https://ark.volcengine.com/region:cn-beijing/docs/overview.md): 方舟Managed Agents是火山方舟提供的预构建、可配置智能体框架，运行在方舟托管基础设施上，适用于承载长时间运行、多轮工具调用、有状态的异步任务，可帮助用户免去自行实现AgentLoop、工具调用等通用组件的工作。
+- [快速入门（代码）](https://ark.volcengine.com/region:cn-beijing/docs/quick-start-code.md): 该文档介绍方舟托管Managed Agents的快速代码入门流程，涵盖准备工作、创建Agent、创建环境、开启会话、发送消息并接收流式响应的完整步骤，同时提供多语言SDK完整示例与运行、设计相关说明。
+- [快速入门（控制台）](https://ark.volcengine.com/region:cn-beijing/docs/quick-start-console.md): 方舟 Managed Agents 控制台提供可视化界面，支持无需编写 API 代码即可创建、配置并测试 Agent，完成配置验证后可获取对应 ID 接入业务代码。
+- [Agent](https://ark.volcengine.com/region:cn-beijing/docs/define-agent.md): 本文介绍火山方舟Managed Agents中定义Agent的相关内容，涵盖Agent版本选择、定义字段、创建与版本更新操作及对应规则、设计建议等信息，支持通过配置基本信息、System Prompt、Skills、Tools、MCP等形成可复用的版本化配置模板。
+- [Skills](https://ark.volcengine.com/region:cn-beijing/docs/skills.md): 本文介绍方舟Managed Agents中Skills的定义、获取方式、上传规则、在Agent上的引用方法及相关使用建议，支持通过SkillHub选择预置Skills或调用CreateSkill接口上传自定义Skills。
+- [MCP](https://ark.volcengine.com/region:cn-beijing/docs/mcp.md): MCP（Model Context Protocol）可将第三方系统的工具与数据源接入方舟 Managed Agents，支持通过 Agent 定义层声明 MCP Server、Session 运行层注入凭据的两层配置，实现外部标准化工具的访问与权限管控。
+- [Tools](https://ark.volcengine.com/region:cn-beijing/docs/tools.md): 本文介绍 Managed Agents 中 Agent 的 Tools 配置与使用方法，涵盖工具选择、多类工具接入、权限策略设置、工具调用验证处理及常见问题排查等内容，帮助 Agent 完成从理解需求到执行操作的闭环。
+- [工具权限策略](https://ark.volcengine.com/region:cn-beijing/docs/tool-permission-policy.md): 工具权限策略用于控制Agent发起工具调用时自动执行或暂停等待业务应用确认，支持为内置工具集、多模态工具集、MCP工具集配置全局或单工具的always_allow、always_ask策略。
+- [模型支持的参数列表](https://ark.volcengine.com/region:cn-beijing/docs/model-parameter-support.md): 本文介绍方舟Managed Agents在定义Agent或创建Session时可配置的thinking、reasoning_effort和service_tier参数，同时列出各模型对相关参数的支持情况、默认值校验规则与配置示例。
+- [配置云环境](https://ark.volcengine.com/region:cn-beijing/docs/configure-cloud-environment.md): 本文介绍如何为方舟 Managed Agents 创建和管理云端沙箱环境，涵盖预装依赖包、环境变量、启动脚本、产物存储配置及环境生命周期管理等操作内容。
+- [云沙箱参考](https://ark.volcengine.com/region:cn-beijing/docs/cloud-sandbox-reference.md): 本文介绍火山方舟云沙箱预安装的编程语言、数据库、常用工具及基础资源规格，帮助用户在配置环境或评估任务依赖时快速获取所需参考信息。
+- [自托管环境概述](https://ark.volcengine.com/region:cn-beijing/docs/self-hosted-environment-overview.md): 本文介绍方舟 Managed Agents 自托管环境的适用场景、工作原理、能力边界与责任划分，帮助用户判断是否选择该环境。
+- [配置并运行自托管环境](https://ark.volcengine.com/region:cn-beijing/docs/configure-self-hosted-environment.md): 本文介绍从零配置自托管环境，选择Go、Python或Java SDK启动Worker，并完成一次完整的Session工具执行的全流程操作。
+- [自托管环境安全说明](https://ark.volcengine.com/region:cn-beijing/docs/self-hosted-environment-security.md): 本文介绍自托管环境的安全责任模型、数据边界和最佳实践，覆盖凭证安全、Sandbox隔离、日志审计等内容，帮助相关人员完成部署前安全评审。
+- [启动 Session](https://ark.volcengine.com/region:cn-beijing/docs/start-session.md): 本文档介绍托管Agent的Session定义、创建步骤、Agent配置覆写、Environment配置覆写、Vaults凭据注入及启动Session的操作流程与相关规则。
+- [管理 Session](https://ark.volcengine.com/region:cn-beijing/docs/manage-session.md): 本文介绍 Managed Agents 中 Session 的全生命周期管理操作，涵盖状态机规则、累计用量查询、检索、列表查询、标题标签更新、运行配置升级、永久删除的接口用法与数据保留策略。
+- [Session 事件流](https://ark.volcengine.com/region:cn-beijing/docs/session-event-stream.md): 本文档介绍 Managed Agents 的 Session 事件流通信机制，涵盖 SSE 建立、事件收发、累计用量读取、断线重连、环境差异、动态系统提示词等完整交互流程与相关接口使用规则。
+- [使用 Webhook 接收事件通知](https://ark.volcengine.com/region:cn-beijing/docs/receive-webhook-events.md): 介绍如何创建 Managed Agents Webhook 接入点，使用 Python 接收并验证事件，以及处理重试、去重、自动停用、密钥重置和资源清理。
+- [使用 Vaults 认证](https://ark.volcengine.com/region:cn-beijing/docs/use-vaults-authentication.md): 本文介绍使用 Managed Agents 时通过 Vaults 保存隔离用户凭据的操作流程，涵盖创建 Vault、添加多类型凭据、在 Session 中引用凭据及凭据轮换、生命周期管理等内容。
+- [运行和管理后台工具任务](https://ark.volcengine.com/region:cn-beijing/docs/background-tool-tasks.md): 本文介绍如何在 Managed Agents 中运行后台工具任务，以及如何按 Session 列出、查询和取消任务，并根据任务状态与结果处理长耗时工具调用。
+- [上传与挂载文件](https://ark.volcengine.com/region:cn-beijing/docs/upload-and-mount-files.md): 本文介绍在方舟 Managed Agents 中上传和挂载输入文件、在 Session 运行时管理文件资源，以及查询 Agent 生成产物的相关操作方法。
+- [持久化记忆](https://ark.volcengine.com/region:cn-beijing/docs/persistent-memory.md): 本文介绍在方舟 Managed Agents 中使用 Memory Store 为 Agent 提供跨 Session 保留的长期记忆的相关操作，涵盖创建、挂载、管理记忆及审计变更等内容。
+- [使用 Dream 整理长期记忆](https://ark.volcengine.com/region:cn-beijing/docs/dream-overview.md): Dream 可按照指定规则整理 Agent 的已有记忆和相关 Session，在后台生成独立的新 Memory Store，支持定期整理、冷启动记忆库、提炼特定主题、跨用户沉淀等场景。
+- [配置上下文压缩](https://ark.volcengine.com/region:cn-beijing/docs/context-compaction.md): 介绍如何为方舟 Managed Agents 配置上下文压缩策略，并在创建 Session 时继承、清空或临时覆写压缩阈值和摘要指令。
+- [编排 Multi Agent](https://ark.volcengine.com/region:cn-beijing/docs/multi-agent.md): 本文档介绍Multi Agent多智能体协作的使用流程，涵盖协调器配置、任务运行、结果验证、异常处理、配置更新及资源清理等操作步骤与相关限制。
+- [将零代码应用迁移至 Managed Agents](https://ark.volcengine.com/region:cn-beijing/docs/migrate-from-bot-api.md): 本文介绍将应用实验室中通过 Bot API 调用的已发布零代码应用迁移至方舟 Managed Agents 的完整流程，覆盖迁移判断、配置映射、资源创建与结果验证，提供控制台和 API 两种迁移路径。
+- [知识库](https://ark.volcengine.com/region:cn-beijing/docs/knowledge-base-index.md): 火山引擎知识库是一款检索增强生成（RAG）服务，可智能解析结构化和非结构化文档并进行分段处理，通过向量检索实现精准语义匹配，结合大模型推理能力为企业客户提供准确专业的问答效果，同时提供控制台入口及相关产品文档索引。
+
+## 订阅 [Agent/Coding Plan]
+
+- [章节全文](https://ark.volcengine.com/llms-full/agent-coding-plan-subscriptions.txt)
+- [套餐概览](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-plan-overview.md): 方舟Agent Plan个人版是面向个人用户的订阅式大模型服务套餐包，采用Agent燃料值（AFP）精细化积分计费模式，支持全模态模型与专属Harness，兼容多款主流编程及Agent工具，提供Small、Medium、Large、Max四档套餐选择。
+- [套餐内 AFP 抵扣规则](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-afp-credits-billing-rules.md): 本文介绍方舟Agent Plan个人版套餐内以AFP为统一用量单位的抵扣规则，涵盖AFP定义、不同类型模型与Harness的抵扣公式、抵扣系数及相关抵扣示例。
+- [超额后付费规则](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-over-quota-postpaid-rules.md): Agent Plan个人版开启超额后付费后，套餐额度用尽时无需修改配置即可自动切换至后付费模式继续使用指定模型与Harness，额度更新后自动恢复优先抵扣套餐额度，同时明确了各类模型与Harness的超额后付费规则。
+- [超额后付费管理](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-over-quota-postpaid-management.md): 本文介绍Agent Plan个人版中，当套餐额度不足时模型和Harness超额后付费的开启、关闭操作方式及相关说明，开启超额后付费前需完成账号实名认证。
+- [快速开始](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-get-started.md): 本文介绍 Agent Plan 个人版的快速使用流程，涵盖购买套餐、选择支持的AI工具，以Claude Code为例说明自动化助手与手动配置两种接入方式，以及添加生成能力、切换模型等后续操作。
+- [Codex](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-codex.md): 本文介绍将方舟Agent Plan配置到Codex中的操作方法，涵盖Codex CLI、Codex桌面客户端的安装配置流程以及Web Search功能的使用步骤。
+- [Claude Code](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-claude-code.md): 本文介绍将方舟 Agent Plan 配置到 Claude Code 中的具体方法，涵盖自动化助手配置、手动配置、启动使用及扩展功能操作等内容。
+- [OpenCode](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-opencode.md): 本文介绍将方舟Agent Plan配置到OpenCode中的操作方法，包含自动化助手配置、手动配置、启动使用、添加多模态能力及切换模型等相关步骤。
+- [OpenClaw](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-openclaw.md): 本文介绍将方舟 Agent Plan 配置到 OpenClaw 中的操作流程，涵盖安装、自动化与手动配置、使用及向量模型、视觉模型等后续相关配置步骤。
+- [Hermes Agent](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-hermes-agent.md): 本文介绍在macOS、Linux、Windows系统中安装Hermes Agent，通过自动化助手或手动配置方舟Agent Plan，以及后续启动使用、添加多模态能力、切换模型、接入飞书机器人等相关操作步骤。
+- [TRAE](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-trae.md): 本文介绍如何将方舟Agent Plan配置到TraeCode中使用，涵盖TraeCode IDE升级至3.3.57及以上版本、添加火山引擎Agent Plan类型模型、开发使用、添加图片/视频生成能力、切换文本生成模型等操作步骤。
+- [WorkBuddy](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-workbuddy.md): 本文介绍腾讯云适配QQ/企微生态的桌面AI智能体客户端WorkBuddy接入方舟Agent Plan的操作方法，包含ArkCLI Helper自动化配置、手动配置两种配置路径及后续使用指引。
+- [ZCode](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-zcode.md): 本文介绍智谱推出的桌面AI编程客户端ZCode接入方舟Agent Plan的两种配置方式，以及后续的使用操作步骤。
+- [DeepSeek Harness](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-deepseek-harness.md): 本文介绍将方舟Agent Plan接入DeepSeek Harness的三种配置方式及后续使用步骤，DeepSeek Harness是DeepSeek AI开发的智能体应用框架，当前处于开发者预览阶段。
+- [OpenAI4S](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-openai4s.md): OpenAI4S是一款开源科学研究Agent，支持通过安装包或PyPI安装，可配置方舟Agent Plan、豆包搜索、专业数据集DataPro及R内核，依托持久化Python/R科学计算内核调用AlphaFold2、scGPT等科研能力完成多步骤科研任务。
+- [Pi](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-pi.md): 本文介绍将方舟Agent Plan配置到开源终端编程Agent Pi中的方法，涵盖自动化助手配置、手动配置、启动使用、切换模型以及添加图片生成/视频生成能力的相关操作步骤。
+- [OpenViking](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-openviking.md): OpenViking 0.4.15是专为AI智能体打造的上下文数据库，支持多Agent协同、长期记忆管理等场景，本文档介绍其安装、配置及使用的相关操作步骤。
+- [其他工具](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-other-tools.md): 方舟Agent Plan个人版适配Anthropic、OpenAI接口协议，开发者可通过配置专用Base URL与指定支持模型，完成Cline、Cursor、Roo Code、Kilo Code等工具的接入配置。
+- [接入向量化模型](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-vectorized-models.md): 方舟Agent Plan个人版提供向量化模型，可将对话、文档与任务信息转换为高维向量实现语义相似度检索，同时支持通过OpenClaw、OpenViking接入doubao-embedding-vision-251215模型，包含专属Base URL、专属API Key等核心配置说明。
+- [接入视觉模型](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-visual-models.md): 方舟Agent Plan个人版支持通过Skill、ArkCLI、API三种方式接入图片生成与视频生成视觉模型，可在指定AI工具中使用生图、生视频相关能力。
+- [接入语音模型](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-voice-model.md): 方舟Agent Plan个人版提供的语音模型支持语音合成（TTS）和语音识别（ASR）能力，支持通过WebSocket和HTTP协议接入，包含核心配置、多场景接口信息、代码示例、接入建议及计费说明相关内容。
+- [豆包搜索](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-search.md): 豆包搜索是面向大模型构建的搜索服务，通过API提供多垂类多信源搜索能力，可补充大模型训练截止后的最新事实、核验信息出处、获取时效性内容，同时支持Skill与MCP两种接入方式在多款AI工具中使用。
+- [专业数据集](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-datapro.md): 专业数据集是面向AI Agent场景的专业搜索基础设施，聚合多垂直领域数据源提供结构化高可信数据检索能力，支持金融、企业工商、科研学术、汽车、法律等多类数据类型，介绍了其接入使用步骤与相关调用限制。
+- [Agent 记忆](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-openviking-memory.md): 火山引擎OpenViking Context是基于开源OpenViking内核构建的全托管云服务，为Agent Plan个人版Harness层提供Agent记忆服务，作为面向AI Agents的上下文数据库，可解决AI Agent执行对话和长周期任务时的复杂上下文管理难题，支持多种接入方式与主流Agent框架集成。
+- [AI Native 应用开发底座](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-supabase.md): AI Native 应用开发底座基于火山引擎 Supabase 实现，作为 Agent Plan 的 Harness 为 Claude Code、OpenClaw、TraeCode 等AI工具提供云端数据库与后端基础设施，支持通过 MCP Server、Skill 或 CLI 方式调用数据库、认证、存储、边缘函数等能力。
+- [Agent 进化](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-evolve.md): Agent进化（Agent Evolve）是面向Claude Code、OpenClaw、TraeCode等AI工具的持续进化能力，可学习Agent近期会话生成CLAUDE.md、AGENTS.md等运行时指令文件的优化建议，经用户确认后写入对应文件实现Agent能力迭代，同时提供Skill接入、CLI调用的操作指引与使用限制说明。
+- [ArkClaw](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-arkclaw.md): ArkClaw是火山引擎提供的云端AI智能体服务，支持一键云端部署OpenClaw，可享有一对一专属ECS资源，相关内容涵盖其用户权益、购买创建流程、使用技巧及对应服务规则。
+- [Computer Use Agent](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-cua.md): 本文介绍面向AI Agent场景的Computer Use Agent（CUA）的能力、使用限制、接入步骤、使用方法、计费规则及最佳实践，指导用户在订购Agent Plan Medium及以上套餐后通过Skill完成配置与使用。
+- [Ark CLI：Agent Plan 个人版使用指南](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-ark-cli.md): 本文介绍火山方舟平台官方命令行工具Ark CLI的安装登录方法、Agent Plan个人版配置流程，以及其覆盖交易、配置、用量、安全、场景化能力的相关使用操作。
+- [使用 Agent Plan 开发短视频网站](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-practice-short-video.md): 本文档提供使用Agent Plan接入AI工具快速打造抖音同款短视频网站的完整实践指南，涵盖套餐购买、环境配置、全模态素材生产到完整项目开发全流程，可分钟级完成项目核心开发，全程无需手动编写代码。
+- [使用 Agent Plan 开发学习教育网站](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-practice-education.md): 本文以绘声绘色学古诗教育网站为例，介绍通过Agent Plan一站式调用全模态模型及Harness完成产品落地的完整流程，涵盖前置准备、素材生成、网站开发及AFP用量查询等环节。
+- [常见问题](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-faq.md): 该内容为Agent Plan个人版常见问题，详细对比了Agent Plan与Coding Plan在核心定位、覆盖模型范围、Harness能力、API凭证获取路径、套餐档位、计费方式等维度的差异。
+- [Agent Plan 个人版&专业数据集联合促销活动](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-dataset-promotion.md): 本文说明2026年10月8日至11月8日方舟Agent Plan个人版与专业数据集联合促销活动的完整规则，符合条件的账号可获赠合计1000次的三类数据库活动调用额度，同时明确额度发放、使用、扣减及过期作废等相关约定。
+- [Agent Plan 套餐赠送 ArkClaw 权益调整公告](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-arkclaw-benefit-deprecation.md): 本公告发布于2026年8月27日，明确2026年9月1日起Agent Plan Medium及以上套餐不再赠送ArkClaw权益，同时公示了存量用户过渡安排、订阅月定义、不受调整影响的内容、后续ArkClaw开通方式及咨询渠道。
+- [模型抵扣系数调整公告](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-afp-credit-deduction.md): 本公告说明2026年9月1日起Agent Plan个人版套餐内AFP抵扣规则的调整内容，取消文本生成与向量化模型的输入长度分段抵扣系数，统一适用对应模型的抵扣系数，同时明确影响范围、不变的抵扣公式及相关示例说明。
+- [Agent Plan Small & Medium 套餐限时邀请活动](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-small-medium-invitation.md): 本页面介绍方舟Agent Plan个人版Small & Medium套餐限时新用户邀请活动的完整规则，明确了2026年7月24日至2026年12月31日的活动时间、邀请者可获的代金券奖励、被邀请者可享的首单9.5折叠加优惠及邀请关系绑定等相关要求。
+- [Agent/Coding Plan 指定模型抵扣系数限时折扣活动](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-discount.md): Agent/Coding Plan 个人版指定模型限时开展抵扣系数折扣活动，活动到点自动生效，无需用户申请，不同适用模型对应不同活动时段与折扣力度。
+- [Agent Plan Small & Medium 套餐 2.5 折普惠活动](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-universal-promotion.md): 2026年6月8日至11月8日期间，所有用户购买Agent Plan Small、Medium套餐可享首两个月最高2.5折优惠，优惠资格在新购、续费、升级场景间共享，名额有限先到先得。
+- [连续包季/包年活动](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-annual-quarterly.md): 方舟Agent Plan上线期间面向开发者推出限时连续包季、包年折扣活动，活动期为2026.5.19至2028.5.19，开通对应自动续费订阅可享指定套餐折扣优惠，同时明确了自动续费、活动调整等相关用户须知。
+- [Agent Plan Medium 套餐 seedance 2.0 系列模型调整公告](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-medium-seedance.md): 本公告说明自2026年6月8日起Agent Plan Medium套餐将不再支持seedance 2.0、seedance 2.0 fast模型调用，明确了调整的影响用户范围，同时告知受影响用户可在指定时段前往火山方舟控制台将符合条件的Medium套餐免费升级为Large套餐的相关规则。
+- [功能发布公告](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-feature-release.md): 该页面为Agent Plan个人版2026年5月至10月的功能发布公告，涵盖新增模型、模型下线、限时折扣活动及套餐相关功能更新等内容。
+- [模型上线公告](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-release.md): 本文汇总Agent Plan个人版新增模型的上线记录，提供各模型的发布信息、使用入口以及使用latest配置、修改配置文件两种切换模型的操作步骤。
+- [模型下线公告](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-model-deprecation-announcement.md): 该公告说明Agent Plan个人版旧版本模型的逐步下线安排，包含各批次待下线模型的时间节点、建议迁移模型，同时提供使用latest配置、修改配置文件两种模型切换操作指引。
+- [套餐概览](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-plan-overview.md): 方舟Coding Plan个人版是面向开发者的订阅服务，涵盖Lite与Pro套餐详情、额度规则、支持的模型与编程工具等相关说明。
+- [快速开始](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-get-started.md): 本文介绍订阅方舟 Coding Plan 后，通过自动化助手或手动配置等方式在编程工具中接入并使用套餐支持的模型开展代码开发的完整流程。
+- [Codex](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-ai-codex.md): 本文介绍如何将方舟 Coding Plan 个人版配置到 Codex CLI、Codex 桌面客户端中使用，同时涵盖 Web Search 功能启用方法与相关错误码说明。
+- [Claude Code](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-ai-claude-code.md): 本文介绍如何在 Claude Code 中使用方舟 Coding Plan，涵盖安装、自动化与手动配置、启动使用、模型切换、扩展上下文、CC Switch 应用管理、Web Search 功能及 IDE 插件安装配置等操作流程。
+- [OpenCode](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-ai-opencode.md): 本文介绍开源AI编程代理工具OpenCode的安装、自动化助手配置与手动配置方法，以及在方舟Coding Plan中使用的相关操作说明。
+- [OpenClaw](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-ai-openclaw.md): 本文介绍开源自托管个人AI助手OpenClaw（原Clawdbot）的安装、配置及使用方法，支持方舟Coding Plan接入，提供自动化助手与手动配置两种对接方案，涵盖飞书机器人接入、Embedding模型配置等高级操作及常见问题排查指引。
+- [Hermes Agent](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-ai-hermes-agent.md): 本文介绍由Nous Research开发的Hermes Agent接入方舟Coding Plan的完整流程，涵盖跨平台安装、自动化助手与手动两种配置方式，以及启动使用、切换模型、接入飞书机器人等相关操作。
+- [TRAE](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-ai-trae.md): 本文介绍智能IDE TraeCode的安装、配置及使用方法，说明方舟Coding Plan个人版在TraeCode中的接入步骤，包含对应模型ID、API密钥等配置指引。
+- [WorkBuddy](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-ai-workbuddy.md): 本文介绍腾讯云桌面AI智能体客户端WorkBuddy接入方舟Coding Plan的方法，包含前置操作、自动化助手配置与手动配置两种接入方式及后续使用步骤。
+- [ZCode](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-ai-zcode.md): 本文介绍智谱推出的桌面AI编程客户端ZCode接入方舟Coding Plan的方法，包含前置操作、自动化助手配置、手动配置及使用步骤，兼容OpenAI与Anthropic协议。
+- [DeepSeek Harness](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-ai-deepseek-harness.md): 本文介绍DeepSeek Harness接入方舟Coding Plan个人版的核心配置参数，以及自动化助手配置、Web UI手动配置、火山方舟插件配置三种接入方式与后续使用步骤。
+- [Pi](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-ai-pi.md): 本文介绍开源终端编程Agent Pi接入方舟Coding Plan个人版的安装、自动化助手配置、手动配置及使用方法，同时提供常见问题与错误码相关指引。
+- [OpenViking](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-ai-openviking.md): OpenViking是专为AI智能体打造的上下文数据库，本文介绍其核心配置、安装、使用及对接OpenClaw记忆功能的相关操作步骤。
+- [其他工具](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-ai-other-tools.md): 方舟Coding Plan个人版适配Anthropic、OpenAI接口协议，提供Cline、Cursor、Roo Code、Kilo Code等工具的安装与配置指引，帮助开发者通过指定Base URL和模型快速接入使用相关工具。
+- [ArkClaw](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-benefits-arkclaw.md): ArkClaw是火山引擎推出的云端AI智能体服务，支持一键云端部署OpenClaw，可使用一对一专属ECS资源，搭配火山方舟Coding Plan使用，同时提供对应的创建流程、使用技巧与服务规则说明。
+- [记忆增强-Embedding模型](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-embedding-memory.md): 方舟Coding Plan个人版提供的Embedding模型可将对话、文档与任务信息转换为高维向量，实现语义相似度高效检索，同时支持OpenClaw、OpenViking的相关配置，当前支持doubao-embedding-vision-251215模型。
+- [Ark CLI：Coding Plan 个人版使用指南](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-ark-cli.md): 本文为Ark CLI的Coding Plan个人版使用指南，介绍了符合Node.js >=16环境要求的安装登录方式、Coding Plan配置流程，以及交易、配置、用量三类相关操作的使用方法。
+- [常见问题](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-faq.md): 本文档为Coding Plan个人版常见问题解答，涵盖AI编程工具接入、飞书插件使用、Ark Helper操作、套餐使用与订阅、新用户特惠及限时邀请活动等相关问题的处理方法与说明。
+- [限时邀请活动](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-limited-time-invitation-event.md): 方舟Coding Plan个人版限时邀请活动面向开发者，介绍活动时间、入口、邀请者与被邀请者福利、邀请关系绑定规则及相关特别说明，邀请好友订阅可分别获得对应代金券与首单9.5折优惠。
+- [Coding Plan Lite & Pro 套餐 2.5 折普惠活动](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-universal-promotion.md): 2026年6月8日至11月8日期间，所有用户购买Coding Plan Lite、Pro套餐最多可享首两个月2.5折优惠，优惠资格在新购、续费、升级场景间共享，名额有限先到先得。
+- [Agent/Coding Plan 指定模型抵扣系数限时折扣活动](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-model-discount.md): Agent/Coding Plan个人版用户在活动期间使用指定模型可享最低2.5折的抵扣系数优惠，活动到点自动生效无需申请，不同指定模型对应不同的活动时段与优惠规则。
+- [Coding Plan Pro 套餐赠送 ArkClaw 活动下线公告](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-arkclaw-annual-subscription.md): 本公告说明火山引擎Coding Plan Pro套餐赠送ArkClaw活动将于2026年5月18日12:00正式下线，同时公示对应的下线规则与相关温馨提示。
+- [功能发布公告](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-feature-release.md): 该文档为Coding Plan个人版的功能发布公告，记录2025年11月至2026年10月期间的模型新增、下线及限时折扣等相关更新信息。
+- [模型上线公告](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-model-release.md): 本文汇总Coding Plan个人版的新增模型上线记录，提供对应模型的说明、使用指引以及切换模型的操作步骤。
+- [模型下线公告](https://ark.volcengine.com/region:cn-beijing/docs/coding-plan-personal-model-deprecation.md): 本文为Coding Plan个人版的模型下线公告，公示各批次旧模型的下线时间节点、建议迁移目标模型，同时提供使用latest配置、修改配置文件两种模型切换操作步骤。
+
+## API参考
+
+- [章节全文](https://ark.volcengine.com/llms-full/api-reference.txt)
+- [获取 API Key 并配置](https://ark.volcengine.com/region:cn-beijing/docs/api-key.md): 您调用方舟平台的模型之前，您需要 API Key 来进行鉴权。同时因为 API Key 信息较为敏感，泄露 API Key 会导致您的模型用量被其他人花费，造成一定的损失，因此我们会给出配置 API Key 进环境变量的方法，方便您合理安全地使用API Key。 2026 年 9 月 17 日 12:00（UTC+8）
+- [安装及升级 SDK](https://ark.volcengine.com/region:cn-beijing/docs/install-and-upgrade-sdk.md): 方舟提供了 Python 、 Go 和 Java 的 SDK ，方便使用对应编程语言快速调用方舟的模型服务。 推荐新项目使用最新稳定版方舟官方 SDK。对于新版 SDK 暂未支持的 API，可继续安装并使用旧版渠道 SDK；两套 SDK 的包名和导入路径不同，可以在迁移期间并存。请仅在对应代码路径中初始化所需客户端，避
+- [Base URL及鉴权](https://ark.volcengine.com/region:cn-beijing/docs/base-url-and-authentication.md): 火山方舟API分为模型调用的API（数据面 API），及管理推理接入点等管控相关的管控面 API。它们支持的鉴权方式有所不同，下面介绍方舟API的鉴权方式。 概念解释 数据面 API ：是直接面向 业务数据传输、实时交互、用户请求处理 的接口，聚焦于 “实际业务数据的流转与处理”，是系统对外提供核心服务能力的载体。请求
+- [对话(Chat) API](https://ark.volcengine.com/region:cn-beijing/docs/chat-api.md): 发送包含文本、图片、视频、音频等模态的消息列表，模型将生成对话中的下一条消息。
+- [创建 Response](https://ark.volcengine.com/region:cn-beijing/docs/create-model-responses-api.md): 通过 Responses API 创建一个 Response，本文介绍接口的输入输出参数。
+- [查询 Response 详情](https://ark.volcengine.com/region:cn-beijing/docs/list-model-responses-api.md): 通过 ID 查询 Response 详情。如果 Response 已完成，接口会返回完整的 Response 对象；如果 Response 仍在生成中，接口会返回错误码。
+- [查询 Response 输入项列表](https://ark.volcengine.com/region:cn-beijing/docs/get-response-context-api.md): 分页查询某次 Response 的所有输入项列表，返回创建 Response 时传入的 input 内容，以及通过 previous_response_id 关联的历史输入项。
+- [删除 Response](https://ark.volcengine.com/region:cn-beijing/docs/delete-model-responses-api.md): 本文介绍如何删除指定 ID 的 Response。
+- [Response 生命周期](https://ark.volcengine.com/region:cn-beijing/docs/response-lifecycle.md): 通过 Responses API 创建一个 Response，本文介绍接口的输入输出参数。
+- [Output Item 与文本回答](https://ark.volcengine.com/region:cn-beijing/docs/output-and-text.md): 通过 Responses API 创建一个 Response，本文介绍接口的输入输出参数。
+- [工具调用事件](https://ark.volcengine.com/region:cn-beijing/docs/streaming-responses-tools.md): 通过 Responses API 创建一个 Response，本文介绍接口的输入输出参数。
+- [语音转写与错误事件](https://ark.volcengine.com/region:cn-beijing/docs/audio-and-errors.md): 通过 Responses API 创建一个 Response，本文介绍接口的输入输出参数。
+- [创建 Message](https://ark.volcengine.com/region:cn-beijing/docs/messages-api.md): 根据输入的消息列表创建一条新的 Message，返回模型生成的下一条消息。本接口为无状态接口，多轮对话时每次请求都需传入完整的消息历史。
+- [统计 Messages 请求 token 数](https://ark.volcengine.com/region:cn-beijing/docs/messages-count-tokens-api.md): 统计 Messages 请求的输入 token 数，可用于请求预估、配额控制和成本测算。实际用量以真实请求结果为准。
+- [System One API（beta）](https://ark.volcengine.com/region:cn-beijing/docs/system-one-api.md): 使用 System One API 对文本、图片、视频或音频等输入进行决策评估，返回 `noul`、`choice` 和 `score` 类型的结构化判断结果。
+- [上传文件](https://ark.volcengine.com/region:cn-beijing/docs/upload-files-api.md): 上传文件到方舟平台，供后续模型调用作为输入（如图像、视频、文档等）。文件在一定时间后过期删除。
+- [查询文件详情](https://ark.volcengine.com/region:cn-beijing/docs/search-files-api.md): 通过文件 ID 查询指定文件的详细信息。
+- [查询文件列表](https://ark.volcengine.com/region:cn-beijing/docs/list-files-api.md): 获取当前账号下已上传的文件列表，支持按用途筛选与基于游标的分页查询。
+- [删除文件](https://ark.volcengine.com/region:cn-beijing/docs/delete-files-api.md): 根据文件 ID 删除已上传的文件，并将文件从存储空间中移除。删除后该文件无法再用于模型推理输入，且无法恢复。
+- [创建视频生成任务](https://ark.volcengine.com/region:cn-beijing/docs/create-video-generation-task-api.md): POST https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks 本文介绍创建视频生成任务 API 的输入输出参数，供您使用接口时查阅字段含义。模型会依据传入的图片及文本信息生成视频，待生成完成后，您可以按条件查询任务并获取生成的视频。 S
+- [查询视频生成任务](https://ark.volcengine.com/region:cn-beijing/docs/get-video-generation-task-api.md): GET https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks/{id} 查询视频生成任务的状态。 视频任务 ID 存在有效期（从 created at 时间戳开始计算），超时后将自动失效。 Draft 视频任务 ID ：2026 年 10
+- [查询视频生成任务列表](https://ark.volcengine.com/region:cn-beijing/docs/list-video-generation-tasks-api.md): GET https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks 通过传入筛选参数，查询符合条件的视频生成任务。 视频任务 ID 存在有效期（从 created at 时间戳开始计算），超时后将自动失效。 Draft 视频任务 ID ：202
+- [取消或删除视频生成任务](https://ark.volcengine.com/region:cn-beijing/docs/cancel-or-delete-video-generation-tasks-api.md): DELETE https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks/{id} 取消排队中的视频生成任务，或者删除视频生成任务记录。 鉴权 本接口支持鉴权方式如下，详情请参见 Base URL 及鉴权 /docs/base-url-and-
+- [图片生成 API](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-api.md): POST https://ark.cn-beijing.volces.com/api/v3/images/generations 本文介绍 Doubao Seedream 5.0 pro、Doubao Seedream 5.0 flash、Doubao Seedream 5.0 lite、Doubao Seedream
+- [图片生成流式响应事件](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-streaming-responses.md): 当请求时设置 stream: true ，图片生成 API 会以 Server-Sent Events（SSE）的形式实时推送每张图片的生成结果。本节内容介绍服务器会推送的各类事件。 流式输出的示例代码及返回示例，详见 流式输出 /docs/streaming-output {target=" self"} 教程。 e
+- [创建 3D 生成任务 API](https://ark.volcengine.com/region:cn-beijing/docs/create-3d-generation-task-api.md): POST https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks 本文介绍创建 3D 生成任务 API 的输入输出参数，供您使用接口时查阅字段含义。模型会依据传入的图片信息生成 3D，待生成完成后，您可以按条件查询任务并获取生成的 3D 文
+- [查询 3D 生成任务 API](https://ark.volcengine.com/region:cn-beijing/docs/get-3d-generation-task-api.md): GET https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks/{id} 查询 3D 生成任务的状态。 仅支持查询最近 7 天的历史数据。时间计算统一采用 UTC 时间戳，返回的 7 天历史数据范围以用户实际发起查询请求的时刻为基准（精确到
+- [查询 3D 生成任务列表](https://ark.volcengine.com/region:cn-beijing/docs/get-3d-generation-task-list-api.md): GET https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks 当您要查询符合条件的任务，您可以传入条件筛选参数，返回符合要求的任务。 仅支持查询最近 7 天的历史数据。时间计算统一采用 UTC 时间戳，返回的 7 天历史数据范围以用户实际
+- [取消或删除 3D 生成任务](https://ark.volcengine.com/region:cn-beijing/docs/delete-3d-api.md): DELETE https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks/{id} 取消排队中的 3D 生成任务，或者删除 3D 生成任务记录。 鉴权 本接口支持鉴权方式如下，详情请参见 Base URL 及鉴权 /docs/base-url-
+- [创建3D生成任务](https://ark.volcengine.com/region:cn-beijing/docs/shadoweye-create-3d-generation-task-api.md): POST https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks 本文介绍创建影眸 3D 生成任务 API 的输入输出参数，供您使用接口时查阅字段含义。模型会依据传入的图片信息生成 3D，待生成完成后，您可以按条件查询任务并获取生成的 3D
+- [查询3D生成任务](https://ark.volcengine.com/region:cn-beijing/docs/shadoweye-get-3d-generation-task-api.md): GET https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks/{id} 查询影眸 3D 生成任务的状态。 仅支持查询最近 7 天的历史数据。时间计算统一采用 UTC 时间戳，返回的 7 天历史数据范围以用户实际发起查询请求的时刻为基准（精
+- [查询3D生成任务列表](https://ark.volcengine.com/region:cn-beijing/docs/shadoweye-get-3d-generation-task-list-api.md): GET https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks 通过筛选参数查询符合条件的影眸 3D 生成任务。 仅支持查询最近 7 天的历史数据。时间计算统一采用 UTC 时间戳，返回的 7 天历史数据范围以用户实际发起批量查询请求的时刻
+- [取消或删除3D生成任务](https://ark.volcengine.com/region:cn-beijing/docs/shadoweye-delete-3d-api.md): DELETE https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks/{id} 取消排队中的影眸 3D 生成任务，或者删除影眸 3D 生成任务记录。 鉴权 本接口支持鉴权方式如下，详情请参见 Base URL 及鉴权 /docs/base-
+- [创建3D生成任务](https://ark.volcengine.com/region:cn-beijing/docs/shumei-create-3d-generation-task-api.md): POST https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks 本文介绍创建数美 3D 生成任务 API 的输入输出参数，供您使用接口时查阅字段含义。模型会依据传入的图片信息生成 3D，待生成完成后，您可以按条件查询任务并获取生成的 3D
+- [查询3D生成任务](https://ark.volcengine.com/region:cn-beijing/docs/shumei-get-3d-generation-task-api.md): GET https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks/{id} 查询数美 3D 生成任务的状态。 仅支持查询最近 7 天的历史数据。时间计算统一采用 UTC 时间戳，返回的 7 天历史数据范围以用户实际发起查询请求的时刻为基准（精
+- [查询3D生成任务列表](https://ark.volcengine.com/region:cn-beijing/docs/shumei-get-3d-generation-task-list-api.md): GET https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks 通过筛选参数查询符合条件的数美 3D 生成任务。 仅支持查询最近 7 天的历史数据。时间计算统一采用 UTC 时间戳，返回的 7 天历史数据范围以用户实际发起批量查询请求的时刻
+- [取消或删除3D生成任务](https://ark.volcengine.com/region:cn-beijing/docs/shumei-delete-3d-api.md): DELETE https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks/{id} 取消排队中的数美 3D 生成任务，或者删除数美 3D 生成任务记录。 鉴权 本接口支持鉴权方式如下，详情请参见 Base URL 及鉴权 /docs/base-
+- [多模态向量化 API](https://ark.volcengine.com/region:cn-beijing/docs/multimodal-vectorization-api.md): 将视频、图像和文本转化为向量，用于以图搜图、语义检索、跨模态匹配等场景。
+- [创建智能体](https://ark.volcengine.com/region:cn-beijing/docs/create-agent-api.md): 创建可复用、可版本化的托管智能体，并获取用于创建会话的智能体 ID。单个账号最多可创建 1000 个 Agent。
+- [查询智能体列表](https://ark.volcengine.com/region:cn-beijing/docs/list-agents-api.md): 分页查询当前账号下的智能体，支持按创建时间、名称和展示名称筛选。
+- [查询智能体详情](https://ark.volcengine.com/region:cn-beijing/docs/get-agent-api.md): 根据智能体 ID 获取最新配置或指定的历史版本。
+- [更新智能体](https://ark.volcengine.com/region:cn-beijing/docs/update-agent-api.md): 更新指定智能体的配置信息，请求需携带当前版本号。
+- [删除智能体](https://ark.volcengine.com/region:cn-beijing/docs/delete-agent-api.md): 删除指定智能体；存在运行中会话时拒绝删除，删除后无法再通过 API 访问智能体及其历史版本。
+- [查询智能体版本列表](https://ark.volcengine.com/region:cn-beijing/docs/list-agent-versions-api.md): 分页查询指定智能体的历史版本，结果按版本号从大到小排列。
+- [创建环境](https://ark.volcengine.com/region:cn-beijing/docs/create-environment-api.md): 创建 Environment，用于配置托管智能体的运行环境。
+- [查询环境列表](https://ark.volcengine.com/region:cn-beijing/docs/list-environments-api.md): 查询当前项目下可用的 Environment 列表。
+- [查询环境详情](https://ark.volcengine.com/region:cn-beijing/docs/get-environment-api.md): 查询当前项目中指定 Environment 的详细信息。
+- [更新环境](https://ark.volcengine.com/region:cn-beijing/docs/update-environment-api.md): 更新指定 Environment 的描述、运行配置或自定义元数据。
+- [删除环境](https://ark.volcengine.com/region:cn-beijing/docs/delete-environment-api.md): 永久删除当前项目中指定的 Environment。
+- [长轮询拉取待执行 Work](https://ark.volcengine.com/region:cn-beijing/docs/poll-work-api.md): 长轮询拉取待执行 Work。命中时返回 Work 对象，未命中时返回 HTTP 200 和空对象。
+- [认领 Work](https://ark.volcengine.com/region:cn-beijing/docs/acknowledge-work-api.md): 认领 Work，并通过 HTTP 409 冲突响应处理并发认领。
+- [续租 Work](https://ark.volcengine.com/region:cn-beijing/docs/record-work-heartbeat-api.md): 为 Work 续租，并通过 `expected_last_heartbeat` 执行乐观并发控制。
+- [查询 Work 队列状态](https://ark.volcengine.com/region:cn-beijing/docs/get-work-queue-stats-api.md): 查询自托管环境中待拉取和待认领的 Work 数量、活跃 Worker 数及最早入队时间。
+- [停止 Work](https://ark.volcengine.com/region:cn-beijing/docs/stop-work-api.md): 停止 Work，可选择立即停止或经过 60 秒宽限期后停止。
+- [查询 Work 列表](https://ark.volcengine.com/region:cn-beijing/docs/list-work-items-api.md): 按 Environment 分页查询 Work，结果按创建顺序倒序排列。
+- [查询 Work 详情](https://ark.volcengine.com/region:cn-beijing/docs/get-work-item-api.md): 查询指定 Work 的当前状态、关联 Session、资源标签和生命周期时间。
+- [创建会话](https://ark.volcengine.com/region:cn-beijing/docs/create-session-api.md): 创建会话并绑定智能体与环境，可按需覆写本次会话的 Agent 配置和 Environment 运行配置。单个智能体默认最多可同时拥有 1000 个活跃会话，实际配额可能因账号配置而不同。
+- [查询会话列表](https://ark.volcengine.com/region:cn-beijing/docs/list-sessions-api.md): 分页查询当前账号下的会话列表，支持按智能体、状态、标签和创建时间过滤，并使用服务端返回的下一页标识顺序翻页。
+- [查询会话详情](https://ark.volcengine.com/region:cn-beijing/docs/get-session-api.md): 查询指定会话的详细信息，包括智能体、会话运行环境、资源、状态、累计用量、时长统计和标签等。
+- [更新会话标题和标签](https://ark.volcengine.com/region:cn-beijing/docs/update-session-api.md): 更新指定会话的标题和标签。
+- [升级会话](https://ark.volcengine.com/region:cn-beijing/docs/upgrade-session-api.md): 保留同一会话并刷新当前智能体、环境或保管库配置，可调整模型、工具、MCP 服务、Skill、多 Agent 配置和云端环境运行参数。
+- [删除会话](https://ark.volcengine.com/region:cn-beijing/docs/delete-session-api.md): 永久删除 idle 或 terminated 状态的会话。删除成功后，无法再通过会话详情或会话列表接口访问该会话。
+- [查询会话任务列表](https://ark.volcengine.com/region:cn-beijing/docs/list-session-tasks-api.md): 分页查询指定会话中的后台工具任务，可按任务状态或会话线程筛选。
+- [查询会话任务](https://ark.volcengine.com/region:cn-beijing/docs/get-session-task-api.md): 查询指定后台工具任务的最新状态，以及结束后的执行结果和产物定位信息。
+- [取消会话任务](https://ark.volcengine.com/region:cn-beijing/docs/cancel-session-task-api.md): 请求取消指定后台工具任务，并根据返回状态区分取消成功、任务已经结束或仍需继续查询。
+- [发送会话事件](https://ark.volcengine.com/region:cn-beijing/docs/send-event-api.md): 向指定会话发送用户侧事件。成功响应仅表示事件已受理；智能体输出和状态变化通过流式接口或事件列表获取。
+- [查询会话事件列表](https://ark.volcengine.com/region:cn-beijing/docs/list-events-api.md): 分页查询会话主线程中已经产生的事件，支持按事件处理时间和事件类型筛选。
+- [流式获取会话事件](https://ark.volcengine.com/region:cn-beijing/docs/stream-events-api.md): 通过 SSE 协议订阅会话主线程收到的实时事件，支持按需获取消息和思考内容的预览帧。
+- [会话事件结构参考](https://ark.volcengine.com/region:cn-beijing/docs/sessions-events-reference-v2.md): 托管智能体会话通过事件实现客户端与服务端之间的双向通信。客户端可以发送消息、控制指令和工具执行结果；服务端会推送 Agent 回复、Session 状态、累计用量和模型调用信息。流式订阅还可以返回用于增量展示内容的瞬时预览帧。本参考文档说明各类事件和预览帧的结构、字段含义与触发时机。 - 客户端事件提交 ：通过 发送会
+- [添加会话资源](https://ark.volcengine.com/region:cn-beijing/docs/add-resource-api.md): 将 Files API 中不超过 100 MiB 的文件添加到已有会话的托管运行环境，并以只读方式挂载。
+- [查询会话资源列表](https://ark.volcengine.com/region:cn-beijing/docs/list-resources-api.md): 查询指定会话已挂载的资源列表。接口全量返回，最多返回 1000 条，无分页参数。
+- [查询会话资源](https://ark.volcengine.com/region:cn-beijing/docs/get-resource-api.md): 按会话 ID 和资源 ID 查询单个已挂载资源。响应字段随资源类型变化。
+- [查询线程列表](https://ark.volcengine.com/region:cn-beijing/docs/list-threads-api.md): 分页查询指定会话下的主线程和子线程。新建会话在首次执行前可能返回空列表。
+- [查询线程详情](https://ark.volcengine.com/region:cn-beijing/docs/get-thread-api.md): 查询指定线程的当前状态、关联智能体、主子关系、时长统计和累计用量。
+- [查询线程事件列表](https://ark.volcengine.com/region:cn-beijing/docs/list-thread-events-api.md): 分页查询指定线程中已经产生的消息、工具调用和状态事件。
+- [流式获取线程事件](https://ark.volcengine.com/region:cn-beijing/docs/stream-thread-events-api.md): 通过 SSE 协议订阅指定线程视角的实时事件，支持按需获取消息和思考内容的预览帧。
+- [创建 Webhook 接入点](https://ark.volcengine.com/region:cn-beijing/docs/create-webhook-endpoint-api.md): 创建 Webhook 接入点，订阅当前账号和项目中的 Managed Agents 业务事件。创建成功返回 200，接入点默认启用。
+- [查询 Webhook 接入点列表](https://ark.volcengine.com/region:cn-beijing/docs/list-webhook-endpoints-api.md): 查询当前账号和项目中的 Webhook 接入点。接口一次返回全部匹配结果，最多 20 条，不分页。
+- [查询 Webhook 接入点详情](https://ark.volcengine.com/region:cn-beijing/docs/get-webhook-endpoint-api.md): 查询指定 Webhook 接入点的配置、状态和业务投递统计。响应不包含签名密钥。
+- [更新 Webhook 接入点](https://ark.volcengine.com/region:cn-beijing/docs/update-webhook-endpoint-api.md): 更新指定 Webhook 接入点的回调地址、描述或订阅事件。接口只更新请求中提供的字段，省略字段保持原值。
+- [删除 Webhook 接入点](https://ark.volcengine.com/region:cn-beijing/docs/delete-webhook-endpoint-api.md): 删除指定 Webhook 接入点。删除成功返回 204，不返回响应体。
+- [启用 Webhook 接入点](https://ark.volcengine.com/region:cn-beijing/docs/enable-webhook-endpoint-api.md): 启用指定 Webhook 接入点，恢复后续业务事件投递。
+- [停用 Webhook 接入点](https://ark.volcengine.com/region:cn-beijing/docs/disable-webhook-endpoint-api.md): 停用指定 Webhook 接入点，暂停后续业务事件投递。停用会取消尚未开始和等待重试的投递；已经发出的请求仍可能到达。
+- [发送 Webhook 测试事件](https://ark.volcengine.com/region:cn-beijing/docs/test-webhook-endpoint-api.md): 生成并异步投递一个 `webhook.test` 测试事件。启用和停用状态下均可调用，测试事件不受订阅事件列表过滤。
+- [重置 Webhook 签名密钥](https://ark.volcengine.com/region:cn-beijing/docs/reset-webhook-signing-secret-api.md): 为指定 Webhook 接入点生成新的签名密钥，并立即使旧密钥失效。启用和停用状态下均可调用。
+- [查询 Webhook 事件列表](https://ark.volcengine.com/region:cn-beijing/docs/list-webhook-events-api.md): 查询指定 Webhook 接入点在最近 7 天内关联的事件信封，支持倒序分页和按事件 ID、事件类型精确筛选。
+- [查询 Webhook 事件详情](https://ark.volcengine.com/region:cn-beijing/docs/get-webhook-event-api.md): 查询指定 Webhook 接入点在最近 7 天内关联的单个冻结事件信封。
+- [Webhook 事件结构参考](https://ark.volcengine.com/region:cn-beijing/docs/webhook-events-reference.md): 说明 Managed Agents Webhook 的统一事件信封、业务事件和测试事件结构。
+- [创建保管库](https://ark.volcengine.com/region:cn-beijing/docs/create-vault-api.md): 创建保管库，用于集中管理 Session 运行时需要使用的凭证。
+- [查询保管库列表](https://ark.volcengine.com/region:cn-beijing/docs/list-vaults-api.md): 查询当前项目中的保管库列表。存在下一页时，响应返回下一页标识。
+- [查询保管库详情](https://ark.volcengine.com/region:cn-beijing/docs/get-vault-api.md): 查询指定保管库的详细信息。
+- [更新保管库](https://ark.volcengine.com/region:cn-beijing/docs/update-vault-api.md): 更新指定保管库的展示名称或自定义元数据。请求体为空时返回当前信息，不修改数据。
+- [删除保管库](https://ark.volcengine.com/region:cn-beijing/docs/delete-vault-api.md): 删除指定保管库。删除后无法恢复该保管库及其中的任何凭证。
+- [创建凭证](https://ark.volcengine.com/region:cn-beijing/docs/create-credential-api.md): 在指定保管库中创建 MCP OAuth、静态令牌、MCP 静态密钥、环境变量或环境 OAuth 凭证，并可自动刷新 OAuth 访问令牌。响应不返回密文字段。
+- [查询凭证列表](https://ark.volcengine.com/region:cn-beijing/docs/list-credentials-api.md): 查询指定保管库中的凭证列表。已配置自动刷新的 OAuth 凭证会返回用于刷新访问令牌的非敏感字段，响应不返回密文字段。
+- [查询凭证详情](https://ark.volcengine.com/region:cn-beijing/docs/get-credential-api.md): 查询指定凭证的详细信息。已配置自动刷新的 OAuth 凭证会返回用于刷新访问令牌的非敏感字段，响应不返回密文字段。
+- [更新凭证](https://ark.volcengine.com/region:cn-beijing/docs/update-credential-api.md): 更新指定凭证的展示信息、元数据、可轮换的鉴权信息或 OAuth 自动刷新所需信息。响应不返回密文字段。
+- [删除凭证](https://ark.volcengine.com/region:cn-beijing/docs/delete-credential-api.md): 删除指定凭证。删除后无法恢复或读取该凭证，请先替换或解除依赖。
+- [创建记忆库](https://ark.volcengine.com/region:cn-beijing/docs/create-memory-store-api.md): 创建一个记忆库，用于集中存放智能体的长期记忆。每个账号和项目下最多创建 300 个记忆库。
+- [查询记忆库列表](https://ark.volcengine.com/region:cn-beijing/docs/list-memory-stores-api.md): 查询当前账号和项目下的记忆库，并返回每个记忆库的当前统计值。
+- [查询记忆库详情](https://ark.volcengine.com/region:cn-beijing/docs/get-memory-store-api.md): 按 ID 查询单个记忆库的配置、自定义元数据和当前统计值。
+- [更新记忆库](https://ark.volcengine.com/region:cn-beijing/docs/update-memory-store-api.md): 更新记忆库的名称、描述或自定义元数据。请求中未传入的字段保持不变。
+- [删除记忆库](https://ark.volcengine.com/region:cn-beijing/docs/delete-memory-store-api.md): 删除指定记忆库及其中的全部记忆条目。删除后不支持恢复。
+- [创建记忆](https://ark.volcengine.com/region:cn-beijing/docs/create-memory-api.md): 在指定记忆库中创建一条文本记忆。创建响应不返回正文，需要正文时需查询记忆详情。
+- [批量创建记忆](https://ark.volcengine.com/region:cn-beijing/docs/batch-create-memories-api.md): 在指定记忆库中批量创建 1–100 条文本记忆。各条目独立处理，并按请求顺序返回结果。
+- [查询记忆列表](https://ark.volcengine.com/region:cn-beijing/docs/list-memories-api.md): 查询指定记忆库中的记忆条目，支持按路径前缀筛选和折叠子目录。列表项不含正文。
+- [查询记忆详情](https://ark.volcengine.com/region:cn-beijing/docs/get-memory-api.md): 按 ID 查询单条记忆的完整信息，包括 UTF-8 正文、内容摘要、字节数和当前版本标识。
+- [更新记忆](https://ark.volcengine.com/region:cn-beijing/docs/update-memory-api.md): 按字段更新记忆的正文、路径或两者。更新路径会返回新的记忆 ID，旧 ID 立即失效。
+- [删除记忆](https://ark.volcengine.com/region:cn-beijing/docs/delete-memory-api.md): 删除单条记忆条目。删除后，相关会话无法再读取该条目，原路径可用于重新创建记忆。
+- [创建 Dream](https://ark.volcengine.com/region:cn-beijing/docs/create-dream-api.md): 创建异步记忆整理任务，基于已有 Memory Store 和历史 Session 生成新的 Memory Store。
+- [查询 Dream 列表](https://ark.volcengine.com/region:cn-beijing/docs/list-dreams-api.md): 分页查询当前账号和项目下的 Dream 任务，支持按状态和输入 Memory Store 筛选，并按创建时间排序。
+- [查询 Dream](https://ark.volcengine.com/region:cn-beijing/docs/get-dream-api.md): 查询指定 Dream 任务的状态、输入、输出、累计运行时长、用量和失败信息。
+- [取消 Dream](https://ark.volcengine.com/region:cn-beijing/docs/cancel-dream-api.md): 请求取消处于 pending 或 running 状态的 Dream，并返回任务的当前状态。
+- [创建技能](https://ark.volcengine.com/region:cn-beijing/docs/create-skill-api.md): 上传技能文件并创建自定义技能。
+- [查询技能列表](https://ark.volcengine.com/region:cn-beijing/docs/list-skills-api.md): 查询方舟平台预置技能或自定义技能列表。
+- [查询技能详情](https://ark.volcengine.com/region:cn-beijing/docs/get-skill-api.md): 查询指定技能的详细信息。
+- [设置技能内容保护](https://ark.volcengine.com/region:cn-beijing/docs/update-skill-api.md): 设置是否对自定义技能开启内容保护。启用内容保护后，运行技能时，方舟平台会注入保护指令，降低技能内容被直接输出的风险。
+- [删除技能](https://ark.volcengine.com/region:cn-beijing/docs/delete-skill-api.md): 删除指定的自定义技能。删除前需删除全部版本并移除相关 Agent 中的技能引用。
+- [创建新版本的技能](https://ark.volcengine.com/region:cn-beijing/docs/create-skill-version-api.md): 为已有自定义技能创建新版本，并同步更新该技能的版本号、名称和描述。
+- [查询技能的版本列表](https://ark.volcengine.com/region:cn-beijing/docs/list-skill-versions-api.md): 查询指定技能的版本。
+- [查询指定版本的技能](https://ark.volcengine.com/region:cn-beijing/docs/get-skill-version-api.md): 查询指定技能在某一版本下的详细信息，不返回技能文件内容。
+- [删除指定版本的技能](https://ark.volcengine.com/region:cn-beijing/docs/delete-skill-version-api.md): 删除当前账号中自定义技能的指定版本，并说明删除最新版本前必须满足的条件。
+- [下载指定版本的技能](https://ark.volcengine.com/region:cn-beijing/docs/download-skill-version-content-api.md): 获取指定版本的技能 ZIP 包下载地址。服务端返回 HTTP 302 响应，并在 `Location` 响应头中提供有效期为 1 小时的下载地址。
+- [扫描 GitHub 技能](https://ark.volcengine.com/region:cn-beijing/docs/scan-github-skills-api.md): 扫描 GitHub 仓库中的 `SKILL.md`，返回技能候选项及校验结果。响应中 `valid` 为 `true` 的候选技能可通过导入 GitHub 技能接口导入。
+- [导入 GitHub 技能](https://ark.volcengine.com/region:cn-beijing/docs/import-github-skills-api.md): 导入 GitHub 技能。调用本接口前，先调用扫描 GitHub 技能接口获取候选技能和仓库信息。服务端逐项返回导入结果。
+- [创建批量推理任务](https://ark.volcengine.com/region:cn-beijing/docs/create-batch-inference-job-api.md): 创建批量推理任务。为了避免异常情况下重复提交任务带来额外推理和计费，平台在创建批量推理任务时提供幂等控制：当用户、项目名（Project Name）、存储桶（bucket）和输入文件名（object-key）完全相同时，平台仅保留一个任务处于活跃状态（运行或排队），其他重复提交将报错，并在错误信息中包含在运行或排队中任务的 ID，供用户查询。
+- [获取批量推理任务列表](https://ark.volcengine.com/region:cn-beijing/docs/list-batch-inference-jobs-api.md): 获取批量推理任务列表。支持按标签、任务状态、模型等条件筛选，并支持分页和排序。
+- [获取批量推理任务](https://ark.volcengine.com/region:cn-beijing/docs/get-batch-inference-job-api.md): 获取批量推理任务的详细信息，包括任务状态、模型引用、请求计数等。
+- [更新批量推理任务](https://ark.volcengine.com/region:cn-beijing/docs/update-batch-inference-job-api.md): 更新批量推理任务的名称或描述信息。
+- [删除批量推理任务](https://ark.volcengine.com/region:cn-beijing/docs/delete-batch-inference-job-api.md): 删除指定的批量推理任务。删除后任务及其状态信息无法恢复，请谨慎操作。
+- [停止批量推理任务](https://ark.volcengine.com/region:cn-beijing/docs/stop-batch-inference-job-api.md): 停止一个正在运行（Running）或排队中（Queued）的批量推理任务，使其提前结束执行。
+- [重启批量推理任务](https://ark.volcengine.com/region:cn-beijing/docs/resume-batch-inference-job-api.md): 重启一个已被终止（Terminated）或处于失败（Failed）状态的批量推理任务，将其重新拉起继续处理剩余请求。
+- [批量(Chat) API（待下线）](https://ark.volcengine.com/region:cn-beijing/docs/batch-chat-api.md): POST https://ark.cn-beijing.volces.com/api/v3/batch/chat/completions 运行 https://api.volcengine.com/api-explorer/?action=BatchChatCompletions&data=%7B%7D&groupNa
+- [分词 API](https://ark.volcengine.com/region:cn-beijing/docs/tokenization-api.md): 对输入的文本进行分词，返回每个 Token 的 ID 和偏移量。仅支持文本输入。
+- [获取临时 API Key](https://ark.volcengine.com/region:cn-beijing/docs/get-api-key-api.md): 获取临时 API Key，用于在有效期内指定推理接入点、智能体等资源的调用的鉴权
+- [创建个人版套餐](https://ark.volcengine.com/region:cn-beijing/docs/create-personal-plan-api.md): 个人版用户购买 Agent Plan / Coding Plan 套餐（AgentPlan / CodingPlan）。
+- [续费个人版套餐](https://ark.volcengine.com/region:cn-beijing/docs/renew-personal-plan-api.md): 续费个人版套餐
+- [查询个人版套餐](https://ark.volcengine.com/region:cn-beijing/docs/get-personal-plan-api.md): 查询当前账号已购买的个人版套餐信息，包含套餐档位、生效状态、起止时间、自动续费设置等。
+- [查询 Agent Plan 支持的模型列表](https://ark.volcengine.com/region:cn-beijing/docs/list-ark-agent-plan-model-api.md): 查询 AgentPlan 套餐当前支持的模型列表，支持通过 Edition 区分个人版与企业版，结果用于在前端展示用户可在套餐内调用的模型。
+- [轮换个人版 API Key](https://ark.volcengine.com/region:cn-beijing/docs/regenerate-personal-api-key-api.md): 轮换个人版 AgentPlan 套餐的 API Key。轮换后原 API Key 立即失效，使用旧 Key 的请求将鉴权失败。轮换成功后，请通过控制台或调用 获取临时 API Key 接口获取新 API Key，本接口出于安全考虑不在响应体中返回新 Key。适用于密钥泄露后的紧急轮换或定期安全轮换场景。
+- [获取套餐 AFP 额度](https://ark.volcengine.com/region:cn-beijing/docs/get-afp-usage-api.md): 查询个人版 AgentPlan 套餐的 AFP（Agent Frame Point）额度用量，包含 5 小时、近一天、近一周、近一月四个滚动窗口的配额与已用量。企业版席位用量请改用 *GetSeatAFPUsage* 接口。
+- [获取套餐用量详情](https://ark.volcengine.com/region:cn-beijing/docs/get-usage-details-api.md): 查询个人版 AgentPlan 套餐的模型调用用量明细。用量按 *QueryInterval* 指定的时间粒度（天或小时）聚合。企业版席位用量请改用 *GetSeatUsageDetails* 接口。
+- [查询 Coding Plan 支持的模型列表](https://ark.volcengine.com/region:cn-beijing/docs/list-ark-coding-plan-model-api.md): 查询 Coding Plan 支持的模型列表。
+- [获取基础模型版本列表](https://ark.volcengine.com/region:cn-beijing/docs/list-foundation-model-versions-api.md): 列出基础模型版本。
+- [获取基础模型版本信息](https://ark.volcengine.com/region:cn-beijing/docs/get-foundation-model-version-api.md): 获取基础模型版本信息
+- [获取基础模型列表](https://ark.volcengine.com/region:cn-beijing/docs/list-foundation-models-api.md): 列出基础模型。
+- [获取基础模型信息](https://ark.volcengine.com/region:cn-beijing/docs/get-foundation-model-api.md): 获取基础模型详细信息。
+- [批量开通基础模型](https://ark.volcengine.com/region:cn-beijing/docs/activate-models-api.md): 批量开通当前账号的基础模型服务，对应控制台“开通管理”中基础模型的开通操作。
+- [启用自动开通新模型](https://ark.volcengine.com/region:cn-beijing/docs/enable-auto-model-activation-api.md): 启用新模型自动开通功能。启用后，平台新上线的基础模型将自动为当前账号开通。
+- [关闭自动开通新模型](https://ark.volcengine.com/region:cn-beijing/docs/disable-auto-model-activation-api.md): 关闭新模型自动开通功能。关闭后，平台新上线的基础模型不会自动为当前账号开通。
+- [查询模型开通详情](https://ark.volcengine.com/region:cn-beijing/docs/get-model-activation-api.md): 查询指定基础模型在当前账号下的开通详情，包括状态、计费项、资源包及子服务状态。
+- [查询模型开通列表](https://ark.volcengine.com/region:cn-beijing/docs/list-model-activations-api.md): 查询当前账号可见的基础模型及其开通状态，可用于获取待开通模型的名称、确认开通结果，并按需查询价格和免费额度。
+- [批量开通资源](https://ark.volcengine.com/region:cn-beijing/docs/activate-resources-api.md): 批量开通当前账号的产品服务，适用于 Managed Agents，以及应用组件库中的豆包助手 API、产物验证服务。
+- [查询资源开通列表](https://ark.volcengine.com/region:cn-beijing/docs/list-resource-activations-api.md): 查询指定产品服务的资源开通状态，适用于 Managed Agents，以及应用组件库中的豆包助手 API、产物验证服务。
+- [查询模型限流](https://ark.volcengine.com/region:cn-beijing/docs/list-model-rate-limit-api.md): 查询当前账号下各基础模型的限流配额信息，包括默认配额、当前配额、每日 Token 限额（TPD）及实时连接限制。
+- [删除定制模型](https://ark.volcengine.com/region:cn-beijing/docs/delete-custom-model-api.md): 调用本接口删除指定的定制模型。删除后该定制模型不可恢复，请谨慎操作。建议在删除前确认该定制模型未被任何在线推理接入点（Endpoint）使用。
+- [获取定制模型信息](https://ark.volcengine.com/region:cn-beijing/docs/get-custom-model-api.md): 获取指定定制模型的详细信息，包括模型名称、来源类型、训练超参数、标签等。
+- [更新定制模型](https://ark.volcengine.com/region:cn-beijing/docs/update-custom-model-api.md): 调用本接口更新指定定制模型的名称或描述信息。本接口仅修改元数据，不会触发模型版本变更，也不会影响已基于该定制模型创建的在线推理接入点（Endpoint）。
+- [获取定制模型列表](https://ark.volcengine.com/region:cn-beijing/docs/list-custom-models-api.md): 查询当前账号下的定制模型列表，支持按模型 ID、名称、标签和项目等条件筛选，并可分页与排序返回结果。
+- [创建模型调优任务](https://ark.volcengine.com/region:cn-beijing/docs/create-model-customization-job-api.md): 创建一个模型调优任务，支持全量 SFT、SFT-LoRA、继续预训练、DPO-LoRA、DPO、GRPO、GRPOLoRA、PPO、OPD、OPDLoRA 等训练类型。
+- [删除模型调优任务](https://ark.volcengine.com/region:cn-beijing/docs/delete-model-customization-job-api.md): 调用本接口删除指定的模型调优任务（精调任务）。删除后任务记录不可恢复，请谨慎操作。仅支持删除处于已结束状态（如已完成、已失败、已取消）的任务；运行中或排队中的任务请先调用 } 终止后再删除。
+- [获取模型调优任务信息](https://ark.volcengine.com/region:cn-beijing/docs/get-model-customization-job-api.md): 获取模型训练任务信息
+- [查询精调效果指标详细数据](https://ark.volcengine.com/region:cn-beijing/docs/get-model-customization-job-metric-data-api.md): 查询精调效果指标详细数据接口，用于获取模型精调任务在训练过程中的效果指标（如 train/loss、eval/loss 等）的打点数据。
+- [查询精调效果指标](https://ark.volcengine.com/region:cn-beijing/docs/get-model-customization-job-metrics-api.md): 查询精调任务的效果指标名称列表，返回的指标名称可用于 GetModelCustomizationJobMetricData 接口获取详细指标数据。
+- [获取模型调优任务列表](https://ark.volcengine.com/region:cn-beijing/docs/list-model-customization-jobs-api.md): 获取模型调优任务列表，支持按条件筛选、分页查询和排序。
+- [重试模型调优任务](https://ark.volcengine.com/region:cn-beijing/docs/resume-model-customization-job-api.md): 调用本接口重试因可恢复错误失败的模型调优任务（精调任务）。当任务因临时性故障（如资源不足、网络波动等）失败后，可通过本接口在不重新创建任务的情况下从断点继续训练，保留原任务的训练配置、数据集与已产生的中间产物。
+- [停止模型调优任务](https://ark.volcengine.com/region:cn-beijing/docs/terminate-model-customization-job-api.md): 调用本接口停止正在执行的模型调优任务（精调任务）。仅支持停止处于运行中或排队中的任务；任务停止后将进入已取消状态，已产生的训练资源费用不退还。如需删除已终止的任务记录，可继续调用 }。
+- [更新模型调优任务](https://ark.volcengine.com/region:cn-beijing/docs/update-model-customization-job-api.md): 调用本接口更新已创建的模型调优任务（精调任务）的可变属性，包括任务名称、描述以及调度优先级。仅 Name、Description、Priority 三类元数据支持在任务创建后修改；训练数据集、超参数、基础模型等核心训练配置一经创建即不可变更，如需调整请通过 } 重新创建任务。
+- [开启推理接入点](https://ark.volcengine.com/region:cn-beijing/docs/start-endpoint-api.md): 启动指定的推理接入点，使其从已停止状态恢复为可用状态。
+- [停止推理接入点](https://ark.volcengine.com/region:cn-beijing/docs/stop-endpoint-api.md): 停止指定的推理接入点（Endpoint）。停止后接入点不再接收推理请求，可通过 *StartEndpoint* 接口重新启动。
+- [获取推理接入点列表](https://ark.volcengine.com/region:cn-beijing/docs/list-endpoints-api.md): 分页查询推理接入点列表，支持按项目、标签、模型、状态等多维度筛选。
+- [获取推理接入点](https://ark.volcengine.com/region:cn-beijing/docs/get-endpoint-api.md): 获取指定推理接入点的详细信息。
+- [删除推理接入点](https://ark.volcengine.com/region:cn-beijing/docs/delete-endpoint-api.md): 删除指定的推理接入点。删除后该接入点不可恢复。
+- [更新推理接入点](https://ark.volcengine.com/region:cn-beijing/docs/update-endpoint-api.md): 更新一个已创建的推理接入点（Endpoint）的可变配置，包括名称、描述、限流配置、标签、模型推理默认参数、水印与内容安全护栏等。仅传入需要变更的字段，未传字段保持原值。
+- [创建推理接入点](https://ark.volcengine.com/region:cn-beijing/docs/create-endpoint-api.md): 创建一个推理接入点（Endpoint），用于调用模型服务。接入点是调用模型的入口资源，绑定模型后即可通过接入点 ID 发起推理请求。
+- [获取接入点推理应用层加密证书](https://ark.volcengine.com/region:cn-beijing/docs/get-endpoint-certificate-api.md): 获取指定推理接入点（Endpoint）的应用层加密证书链，用于客户端在调用推理接口前对请求/响应内容进行端到端加解密。证书由火山引擎私有 CA（PCA）签发，包含叶子证书、中间证书与根证书三层。
+- [创建推理接入点滚动升级任务](https://ark.volcengine.com/region:cn-beijing/docs/create-endpoint-rolling-api.md): 为指定推理接入点创建模型版本的滚动更新任务，支持灰度切换底层模型而不中断服务。
+- [查询推理接入点滚动升级详情](https://ark.volcengine.com/region:cn-beijing/docs/get-endpoint-rolling-api.md): 查询指定滚动更新任务的详细信息，包括状态、灰度比例、滚动策略及执行日志。
+- [回滚推理接入点滚动升级](https://ark.volcengine.com/region:cn-beijing/docs/rollback-endpoint-rolling-api.md): 回滚指定的滚动更新任务，将推理接入点恢复到滚动更新开始前的状态。
+- [取消推理接入点滚动升级](https://ark.volcengine.com/region:cn-beijing/docs/cancel-endpoint-rolling-api.md): 取消指定的正在进行中的滚动更新任务，接入点保留当前灰度比例对应的模型版本。
+- [创建评测任务](https://ark.volcengine.com/region:cn-beijing/docs/create-evaluation-job-api.md): 创建一个模型评测任务，对指定模型通过评测集进行自动化评测。
+- [删除评测任务](https://ark.volcengine.com/region:cn-beijing/docs/delete-evaluation-job-api.md): 删除指定的模型评测任务。任务删除后不可恢复，请确认任务已停止运行且评测结果已确认后再执行删除。
+- [获取评测任务](https://ark.volcengine.com/region:cn-beijing/docs/get-evaluation-job-api.md): 获取指定模型评测任务的详细信息，包括任务名称、状态、关联模型和评测结果存储地址等。
+- [获取评测任务结果](https://ark.volcengine.com/region:cn-beijing/docs/get-evaluation-result-api.md): 获取指定模型评测结果的详细信息，包括评测集、评测指标、Token 消耗等。
+- [获取评测任务列表](https://ark.volcengine.com/region:cn-beijing/docs/list-evaluation-jobs-api.md): 获取评测任务列表，支持按创建时间/更新时间排序，并可通过标签、状态、模型等条件进行筛选。
+- [获取评测任务结果列表](https://ark.volcengine.com/region:cn-beijing/docs/list-evaluation-results-api.md): 获取指定模型评测任务下的评测结果列表，支持按评测维度、创建时间等维度筛选和排序。
+- [停止评测任务](https://ark.volcengine.com/region:cn-beijing/docs/terminate-evaluation-job-api.md): 停止指定的模型评测任务。调用本接口可以终止一个正在运行中的模型评测任务，任务停止后不可恢复运行；如需重新评测，请通过 } 重新创建任务。
+- [更新评测任务](https://ark.volcengine.com/region:cn-beijing/docs/update-evaluation-job-api.md): 更新指定模型评测任务的名称或描述等可变属性。仅模型评测任务的名称（Name）和描述（Description）可在创建后被更新；其他配置（如模型、评测集等）创建后不可修改。
+- [创建授权书免登申请会话](https://ark.volcengine.com/region:cn-beijing/docs/create-right-auth-letter-application-session-api.md): 为指定商业 IP 和被授权方创建授权书免登申请会话，返回申请链接、会话 ID 及访问截止时间。
+- [查询授权书免登申请会话](https://ark.volcengine.com/region:cn-beijing/docs/get-right-auth-letter-application-session-api.md): 查询授权书免登申请会话的当前状态，并在授权书生成成功且未作废时获取文件名和短期下载地址。
+- [查询推理用量](https://ark.volcengine.com/region:cn-beijing/docs/get-inference-usage-api.md): 查询推理用量，支持按时间范围、接入点、模型等多维度过滤，返回 token 消耗及请求数等用量数据。
+- [查询单请求用量](https://ark.volcengine.com/region:cn-beijing/docs/get-inference-request-usage-api.md): 根据 RequestID 查询指定小时内当前账号下某个同步推理请求的用量明细。
+- [查询异步任务用量](https://ark.volcengine.com/region:cn-beijing/docs/get-inference-task-usage-api.md): 根据 TaskID 查询当前账号下指定异步任务的用量。
+- [创建用量明细导出任务](https://ark.volcengine.com/region:cn-beijing/docs/create-record-export-task-api.md): 创建用户用量明细异步导出任务。提交成功后返回任务 ID，用于调用 GetRecordExportTask 查询状态与导出结果。
+- [查询用量明细导出任务状态](https://ark.volcengine.com/region:cn-beijing/docs/get-record-export-task-api.md): 查询用量明细导出任务状态，并获取文件下载链接。
+- [查询模型推理限额](https://ark.volcengine.com/region:cn-beijing/docs/list-model-inference-limits-api.md): POST https://ark.cn-beijing.volcengineapi.com/?Action=ListModelInferenceLimits&Version=2024-01-01 查询指定基础模型的累计推理用量限额及当前用量。 鉴权 本接口支持鉴权方式如下，详情请参见 Base URL 及鉴权 /doc
+- [开启模型推理限额](https://ark.volcengine.com/region:cn-beijing/docs/enable-model-inference-limit-api.md): POST https://ark.cn-beijing.volcengineapi.com/?Action=EnableModelInferenceLimit&Version=2024-01-01 为指定基础模型开启累计推理用量限额。 同一基础模型完成开启、关闭后，如需再次开启推理限额，需间隔至少 2 小时。 鉴权 本
+- [关闭模型推理限额](https://ark.volcengine.com/region:cn-beijing/docs/disable-model-inference-limit-api.md): POST https://ark.cn-beijing.volcengineapi.com/?Action=DisableModelInferenceLimit&Version=2024-01-01 关闭指定基础模型的累计推理用量限额。 鉴权 本接口支持鉴权方式如下，详情请参见 Base URL 及鉴权 /docs/b
+- [创建方舟官方模型产物查询请求](https://ark.volcengine.com/region:cn-beijing/docs/create-ark-official-result-query-api.md): 提交一份内容用于方舟官方结果鉴定，返回查询 ID 供后续轮询结果。
+- [获取安全审计日志](https://ark.volcengine.com/region:cn-beijing/docs/list-audit-logs-api.md): 支持对安全相关事件进行查询和审计，当前可审计事件包括安全沙箱登录、安全沙箱对外连接、安全沙箱容器逃逸、vArmor 防护、KMS 访问、TKS 访问。
+- [获取方舟官方产物确认结果](https://ark.volcengine.com/region:cn-beijing/docs/get-ark-official-result-api.md): 根据查询 ID 获取方舟官方结果鉴定的最终结论，包括是否为官方产出、模型名称等信息。
+- [上报视频生成模型效果问题](https://ark.volcengine.com/region:cn-beijing/docs/case-platform-v1-badcase-report-api.md): CasePlatformV1BadcaseReport 根据生成任务 ID 上报视频或 3D 效果问题，支持问题描述、可选截图、逐任务受理结果，以及 API Key 或 AK/SK 鉴权。
+- [查询视频生成模型效果问题结果](https://ark.volcengine.com/region:cn-beijing/docs/case-platform-v1-badcase-query-api.md): CasePlatformV1BadcaseQuery 按任务 ID 查询视频或 Seed3D 2.0 效果问题的处理状态、问题标签、解决方案及截图保存结果，支持 API Key 或 AK/SK 鉴权。
+- [上报大语言模型效果问题](https://ark.volcengine.com/region:cn-beijing/docs/case-platform-v1-seed-badcase-report-api.md): 本接口用于上报 Seed 系列大语言模型的效果问题。每条提交的 case 需携带原始的模型请求与响应，受理后返回 Instance ID，可用于查询处理结果。本接口同时支持通过 Access Key 和方舟 API Key 两种方式鉴权。
+- [查询大语言模型效果问题结果](https://ark.volcengine.com/region:cn-beijing/docs/case-platform-v1-seed-badcase-query-api.md): 根据 Instance ID 查询方舟大语言模型效果问题（Seed Badcase）的处理状态与鉴定结果。本接口同时支持通过 Access Key 和方舟 API Key 两种方式鉴权。
+- [上报 3D 生成效果问题](https://ark.volcengine.com/region:cn-beijing/docs/seed3d-badcase-report.md): CasePlatformV1BadcaseReport 根据生成任务 ID 上报视频或 3D 效果问题，支持问题描述、可选截图、逐任务受理结果，以及 API Key 或 AK/SK 鉴权。
+- [查询 3D 生成效果问题结果](https://ark.volcengine.com/region:cn-beijing/docs/seed3d-badcase-query.md): CasePlatformV1BadcaseQuery 按任务 ID 查询视频或 Seed3D 2.0 效果问题的处理状态、问题标签、解决方案及截图保存结果，支持 API Key 或 AK/SK 鉴权。
+- [兼容 OpenAI SDK](https://ark.volcengine.com/region:cn-beijing/docs/compatible-with-openai-sdk.md): 为方便您集成和使用，火山方舟模型 API 会尽可能兼容 OpenAI API。修改 base url 、 model 、 api key 等少量配置，轻松将方舟模型服务集成到您已有的系统中。 社区第三方 SDK 不由火山引擎团队维护，本文仅供参考。 前提条件 方舟平台的新用户？获取 API Key 及 开通模型等准备工
+- [向后兼容性](https://ark.volcengine.com/region:cn-beijing/docs/backward-compatibility.md): 为帮助您更稳妥地集成和使用方舟 API，本文介绍方舟关于向后兼容性的通用说明，以及建议采用的客户端适配方式。 适用范围 本说明适用于以下对象： REST API。 方舟官方 SDK。 模型系列。 兼容性说明 方舟会尽量避免在同一主版本中引入不兼容的接口变更，以降低协议演进对存量接入的影响。 模型输出和提示词行为本身具有
+- [错误码](https://ark.volcengine.com/region:cn-beijing/docs/error-codes.md): 本文列举您调用火山方舟 API 可能会涉及的错误码信息，包含方舟错误码和公共错误码。 推理错误码 | HTTP | 错误类型 | 错误码 | 错误信息 | 含义 | \ | 状态码 | Type | Code | Message | | | --- | --- | --- | --- | --- | | 400 | B
+- [SDK 常见使用示例](https://ark.volcengine.com/region:cn-beijing/docs/sdk-common-examples.md): 当您使用官方 SDK 时，设置自定义header等典型的使用，可以参考本说明。 设置超时&重试次数 当您的网络环境不稳定或者响应时间较长的场景，可以设置超时和重试次数，以提高服务可用性。 超时设置（ timeout ）：适用于对响应时间较长的场景（如深度思考模型回复问题时间较长），避免请求时间超时导致服务中断，这里推荐
+
+## 资源
+
+- [章节全文](https://ark.volcengine.com/llms-full/resources.txt)
+- [产品更新公告](https://ark.volcengine.com/region:cn-beijing/docs/product-update-announcements.md): 本文介绍方舟平台各版本的产品功能特性更新内容，涵盖模型推理、Managed Agents、API、模型精调等多个功能模块的新增与优化能力。
+- [模型发布公告](https://ark.volcengine.com/region:cn-beijing/docs/model-release-announcement.md): 该页面为火山方舟大模型服务平台的模型发布公告，汇总了自部署模型与三方模型的新发布、更新记录，包含对应模型ID、类型、版本说明及特性介绍。
+- [模型下线公告](https://ark.volcengine.com/region:cn-beijing/docs/model-deprecation-notice.md): 该文档为火山方舟平台的模型下线公告，公示多批旧版本模型的下线计划、下线模型清单、EOM与EOS节点规则以及不同场景下的模型切换步骤。
+- [下线模型迁移说明](https://ark.volcengine.com/region:cn-beijing/docs/model-deprecation-migration-guide.md): 本文介绍火山方舟平台下线模型的迁移相关内容，说明下线模型与迁移目标模型在thinking、reasoning_effort、detail、thinking summary等API参数上的差异，给出对应迁移操作建议，避免迁移后出现调用报错或效果波动。
+- [LTS 机制说明](https://ark.volcengine.com/region:cn-beijing/docs/lts-mechanism.md): 本文介绍火山方舟长期支持（LTS）模型版本的适用范围、支持期限、保障内容、模型列表及下线前的迁移建议。
+- [26年春节期间访问方式调整公告](https://ark.volcengine.com/region:cn-beijing/docs/access-changes-during-spring-festival-2026.md): 本文介绍 2026 年春节期间火山方舟访问方式调整的公告，明确影响页面、访问方式变更及生效时间，帮助用户提前知晓规则，保障春节期间正常使用火山方舟服务。
+- [模型发布公告 2025](https://ark.volcengine.com/region:cn-beijing/docs/model-release-announcement-2025.md): 该内容为2025年各月发布的多款不同类型模型的公告，包含对应模型ID、版本说明与调用指引相关信息。
+- [产品更新公告 2025](https://ark.volcengine.com/region:cn-beijing/docs/product-update-announcement-2025.md): 该2025年产品更新公告按月份汇总了不同标签对应的平台功能升级内容，涵盖模型广场、在线推理、模型精调、API等多个模块的新增特性与优化调整。
+- [模型下线公告 2025](https://ark.volcengine.com/region:cn-beijing/docs/model-deprecation-announcement-2025.md): 本文介绍火山方舟 2025 年模型下线公告，涵盖多批次模型的下线时间、具体动作及影响，提供对应替换模型建议，助力用户提前完成业务迁移。
+- [高代码 SDK Arkitect 正式发布](https://ark.volcengine.com/region:cn-beijing/docs/sdk-arkitect.md): 本文介绍火山方舟高代码 SDK Arkitect 正式发布并开源的信息，该 SDK 可帮助开发者快速开发和扩展匹配业务场景的大模型相关应用，具备高度定制化、丰富业务工具等优势。
+- [模型发布公告 2024](https://ark.volcengine.com/region:cn-beijing/docs/model-release-announcement-2024.md): 本文展示火山方舟大模型服务平台2024年的新模型发布记录、各版本特性，同时标注了部分旧模型的下线时间与替代方案。
+- [产品更新公告 2024](https://ark.volcengine.com/region:cn-beijing/docs/product-update-announcement-2024.md): 本文汇总了火山方舟大模型服务平台2023至2024年的多轮产品更新内容，涵盖模型广场、体验中心、模型推理、模型精调等多个功能模块的特性迭代与能力升级。
+- [模型下线公告 2024](https://ark.volcengine.com/region:cn-beijing/docs/model-deprecation-announcement-2024.md): 本文介绍火山方舟 2024 年第一批模型下线公告，涵盖下线时间节点、具体动作及影响，同时明确需迁移的模型及对应替代方案，助力用户提前完成业务适配。
+- [火山方舟 SDK V1/V2下线公告及迁移指引](https://ark.volcengine.com/region:cn-beijing/docs/sdk-v1-v2.md): 本文为火山方舟SDK V1/V2下线公告，说明2024年11月30日正式下线的相关安排，提供SDK版本判断方式、接口参数映射、多语言SDK迁移等完整迁移指引。
+- [模型插件联网基础版、联网plus版、联网pro版下线公告](https://ark.volcengine.com/region:cn-beijing/docs/plus-pro.md): 联网基础版、联网plus版、联网pro版插件将于2024年12月24日18:00起停止服务，相关用户需提前升级至新版联网内容插件以保障业务正常运行。
+- [方舟官方 SDK 升级公告](https://ark.volcengine.com/region:cn-beijing/docs/ark-runtime-sdk-migration.md): 该公告发布于2026年9月7日，说明方舟官方SDK为Python、Go和Java提供统一依赖与一致模型调用接口，建议使用各语言最新稳定版本，旧版本将逐步停止更新，迁移期间可新旧版本共存，未覆盖的API可暂用旧版SDK或对应REST API，相关迁移指引可查看指定文档。
+- [API 兼容性升级公告](https://ark.volcengine.com/region:cn-beijing/docs/api-schema-upgrade-notice.md): 本文介绍 Chat API、Responses API 和 Messages API 的接口兼容性升级说明。
+- [模型接入指南（LLM） - 标准流程](https://ark.volcengine.com/region:cn-beijing/docs/go-live-access-sop.md): 本文面向已调通API、准备将方舟大模型接入生产环境的开发者，介绍从联调到上线放量的完整接入步骤，涵盖小流量测试、突发流量爬坡、生产上量三个阶段的相关操作与监控要点。
+- [模型接入指南（LLM） - 性能评测](https://ark.volcengine.com/region:cn-beijing/docs/go-live-benchmark-guide.md): 本指南面向已完成方舟模型接入、上线放量前需开展性能基线评测的用户，指导在自有环境下对方舟模型推理接入点使用llm-bench等工具完成标准化压测，采集TTFT、TPOT、E2E延迟、缓存命中率等核心指标，产出可信可复现的性能报告。
+- [模型接入指南（LLM） - 常见问题](https://ark.volcengine.com/region:cn-beijing/docs/go-live-faq.md): 本文汇总方舟大模型接入与上线过程中效果、可用性、接入配置、选型四类常见问题，按现象、原因、排查思路、深度阅读的结构提供排障指引。
+- [Seedance 2.0-2.5 模型资源包使用规则](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-0-model-resource-pack-rules.md): 本文档说明Doubao Seedance 2.0、Doubao Seedance 2.5系列模型资源包的购买规则、Tokens抵扣逻辑、开通使用要求及相关注意事项。
+- [Seedance 2.5 与 Seedance 2.0 系列模型开通、使用与退订说明](https://ark.volcengine.com/region:cn-beijing/docs/seedance-model-activation-usage-and-refund.md): 本文介绍Seedance 2.5、Seedance 2.0、Seedance 2.0 mini与Seedance 2.0 fast模型的开通条件、计费方式、抵扣顺序及退订规则。
+- [协作奖励计划](https://ark.volcengine.com/region:cn-beijing/docs/collaboration-reward-program.md): 本文档详细说明火山方舟协作奖励计划的开通前提、活动入口、参与范围、奖励发放规则、数据安全保障措施，同时公示不同时段退出该计划的模型清单、权益调整规则，以及对应的活动规则与数据授权使用协议内容。
+- [免费推理额度](https://ark.volcengine.com/region:cn-beijing/docs/free-inference-quota.md): 火山引擎方舟为新用户提供免费推理试用额度，支持0成本体验模型推理服务，涵盖该额度的获取资格、使用限制、查询方式、消耗规则及抵扣优先级等相关说明。
+- [\[基础\] 构建连续对话的工单分诊助手](https://ark.volcengine.com/region:cn-beijing/docs/build-triage-agent-with-continuous-session.md): 本教程面向方舟 Managed Agents 新手开发者，讲解 Agent、Skill、Environment、Session、Event 五个核心对象的用法，指导搭建支持连续对话的售后工单分诊助手，跑通同一 Session 内多轮消息的完整运行链路。
+- [\[基础\] 工单分诊 Agent 系统提示词版本管理](https://ark.volcengine.com/region:cn-beijing/docs/agent-system-prompt-versioning.md): 本教程演示如何使用方舟Managed Agents的Agent版本机制，安全迭代工单分诊Agent的System Prompt，完成版本创建、评估、回滚与灰度放量的全流程操作。
+- [\[基础\] Custom Tool 使用教程](https://ark.volcengine.com/region:cn-beijing/docs/managed-agent-custom-tool-tutorial.md): 本文介绍Managed Agent中Custom Tool的使用方法，涵盖工具声明、Session创建、最小可执行闭环及生图、多图Base64回传、File ID参考生视频、查询理解视频等场景，同时提供业务侧执行器逻辑、资源清理步骤和常见问题说明。
+- [\[基础\] 使用 Viking 知识库检索构建知识问答 Agent](https://ark.volcengine.com/region:cn-beijing/docs/build-knowledge-base-agent-with-viking-search.md): 本教程演示如何为火山方舟Managed Agent接入viking-knowledge-search Skill，完成创建Agent、配置知识库鉴权凭据、创建Environment与Session的全流程，构建可基于Viking知识库内的各类业务资料回答问题的知识问答Agent。
+- [\[基础\] 在豆包工作中使用 Managed Agents](https://ark.volcengine.com/region:cn-beijing/docs/use-managed-agents-in-doubao-work.md): 本文介绍将火山方舟中基于Managed Agents构建的Agent接入豆包工作的两种实现路径，分别面向企业员工自行添加、企业管理员统一分发场景，同时提供前置条件、分步操作指引、结果验证方法与常见问题排查方案，无需重复开发即可复用豆包工作和飞书的对话、任务过程展示与产物交付能力。
+- [\[基础\] 使用 Seedance Managed Agent 生成图片和视频](https://ark.volcengine.com/region:cn-beijing/docs/visual-creation-agent.md): 本教程演示使用火山方舟 Managed Agents 的 Seedance Managed Agent，完成从创意描述到图片、视频产物的完整生成流程，涵盖创建Agent、Environment、Session，监听任务事件并通过Files API下载最终产物的全步骤。
+- [\[进阶\] 构建可持续迭代的 AI 研究交付工作台](https://ark.volcengine.com/region:cn-beijing/docs/build-research-workbench.md): 本教程指导基于方舟 Managed Agents 构建可持续迭代的 AI 研究交付工作台，通过长期 Session 承载复杂研究任务，实时观察 Agent 工具调用状态，沉淀可审阅、可多轮优化的完整交付物。
+- [\[进阶\] 构建从 CSV 到交互式报告的数据分析 Agent](https://ark.volcengine.com/region:cn-beijing/docs/build-csv-data-analyst-agent.md): 本教程演示使用方舟 Managed Agents 完成端到端数据分析，上传 CSV 文件后由 Agent 在云沙箱中完成数据读取、清洗、统计、图表生成，最终输出自包含的 HTML 分析报告。
+- [\[进阶\] 使用 Vaults 让开发 Agent 以用户身份提交 GitHub PR](https://ark.volcengine.com/region:cn-beijing/docs/build-github-agent-with-vaults.md): 本教程演示使用方舟 Managed Agents 的 Vaults 凭据托管能力，构建接入 GitHub 的团队开发助手，让 Agent 在云沙箱中完成开发后以用户本人身份创建分支、提交 PR，全程凭据由平台托管，Agent 与业务代码无法接触明文 Token。
+- [\[进阶\] 使用 Memory Store 构建有记忆的购物助手](https://ark.volcengine.com/region:cn-beijing/docs/build-shopping-assistant-with-memory.md): 本教程演示如何使用方舟Managed Agents的Memory Store能力，构建可跨会话记住客户购物偏好的个性化购物助手，覆盖从创建Memory Store、挂载会话到多进阶模式配置及资源清理的完整流程。
+- [\[进阶\] 用多智能体团队生成定制销售提案](https://ark.volcengine.com/region:cn-beijing/docs/build-multi-agent-proposal-team.md): 本教程演示使用方舟 Managed Agents 的多智能体协作能力，编排协调器 Agent 与三个专家 Agent 端到端完成定制销售提案的全流程操作。
+- [\[进阶\] 使用 arkcli 构建集成 Vault 与 Memory 的投研 Agent](https://ark.volcengine.com/region:cn-beijing/docs/build-investment-research-agent-with-arkcli.md): 本教程演示使用arkcli构建具备MCP直连取数、Vault密钥托管、Memory长期记忆能力的投研Agent，以Wind行情MCP为例完成从安装登录到清理资源的全流程操作。
+- [快速入门(新手版)](https://ark.volcengine.com/region:cn-beijing/docs/quick-start-beginner.md): 本专为零基础用户设计的方舟大模型新手入门教程，无需预先安装Python等编程环境，可依托Windows、macOS系统内置工具一键体验模型服务，也支持通过自动化工具快速搭建隔离纯净的Python开发环境，同时提供对应操作指引与常见问题排查方案。
+- [Seedance 1.0 系列提示词指南](https://ark.volcengine.com/region:cn-beijing/docs/seedance-1-0-pro-pro-fast.md): 本文介绍Seedance-1.0-pro和Seedance-1.0-pro-fast文生视频、图生视频的提示词使用技巧，涵盖提示词参数、动作指令、镜头语言等内容，帮助用户快速上手视频创作。
+- [Seedream 4.0-5.0 提示词指南](https://ark.volcengine.com/region:cn-beijing/docs/seedream-4-0-5-0-prompt-guide.md): 本文介绍Doubao Seedream 5.0 lite、4.5和4.0的提示词使用通用规则与各类图像创作场景的编写技巧，帮助用户快速上手将创意转化为符合预期的图片内容。
+- [Seedream 4.0 助力 Seedance 生视频最佳实践](https://ark.volcengine.com/region:cn-beijing/docs/seedream-4-0-seedance.md): 本文介绍如何利用 Seedream 4.0 精准控制图片辅助 Seedance 生视频，提供首帧、首尾帧等生视频的最佳实践，助力生成符合需求的理想视频。
+- [RAG（检索增强）解决方案](https://ark.volcengine.com/region:cn-beijing/docs/rag.md): 本文介绍火山方舟的 RAG 检索增强解决方案，该技术整合信息检索功能，提升大语言模型输出质量与可靠性，减少‘幻觉’，适用于多类 NLP 场景，助力企业优化 AI 应用。
+- [数据回流操作流程](https://ark.volcengine.com/region:cn-beijing/docs/data-backflow-workflow.md): 该教程介绍将自定义推理接入点的调用数据加密投递至AI数据湖服务的完整操作流程，涵盖数据投递开启、数据集创建筛选、AI数据湖进阶操作、模型精调任务发起及精调模型使用等环节。
+- [强化学习最佳实践](https://ark.volcengine.com/region:cn-beijing/docs/tutorials-reinforcement-learning-best-practices.md): 该文档介绍强化学习的核心流程、适用时机，涵盖DPO、PPO、GRPO、DAPO等训练方法选择、数据准备、奖励规则配置、训练参数设置及效果评估等全流程实践内容。
+- [如何设置控制台登录保持时间](https://ark.volcengine.com/region:cn-beijing/docs/how-to-set-console-session-duration.md): 本文介绍火山方舟控制台登录保持时间的设置方法，说明主账号与子账号的不同设置路径，帮助您解决频繁登录的问题，同时提及安全校验及企业管控相关注意事项。
+- [角色扮演场景提示词指南](https://ark.volcengine.com/region:cn-beijing/docs/roleplay-prompt-guide.md): 本指南面向AI开发者、编剧、社交娱乐内容创作者等用户，提供角色扮演场景下的提示词撰写方法，涵盖人设信息梳理、SP编写技巧、推理参数建议及多类典型场景落地方案，帮助创建符合人设、交互自然的沉浸式AI智能体角色。
+- [机密部署最佳实践](https://ark.volcengine.com/region:cn-beijing/docs/confidential-deployment-best-practices.md): 火山方舟机密部署方案基于硬件可信部署与远程证明（RA）技术，依托可信执行环境（TEE）提供芯片级安全隔离、端到端数据保护能力，文档介绍其优势、应用场景、启用步骤、可信验证报告的下载与手动校验方法及相关常见问题。
+- [环境变量配置指南](https://ark.volcengine.com/region:cn-beijing/docs/environment-variable-configuration-guide.md): 本指南介绍在macOS、Windows、Linux系统中配置环境变量的各类操作方法，覆盖不同Shell的临时与永久配置流程、配置验证方式，以及密钥安全防护、direnv目录级环境变量等实践技巧，可避免在代码中明文写入API Key、Access Key等敏感信息。
+- [突发流量处理最佳实践](https://ark.volcengine.com/region:cn-beijing/docs/traffic-burst-handling-best-practices.md): 本文介绍存在突发流量的业务可通过改造业务代码，结合限流规则、平台与客户端的多种处理策略，避免因突发流量触发方舟模型服务API的限流，保障请求成功率。
+- [火山方舟分账最佳实践](https://ark.volcengine.com/region:cn-beijing/docs/practice-guidance-for-modelark-bill-split.md): 本文介绍火山方舟分账的最佳实践，帮助企业级客户解决大模型服务的成本精准核算、业务绩效评估及内部责任划分等分账诉求，梳理分账场景与解决方案。
+- [在应用中使用 RTC 实现 AI 实时对话](https://ark.volcengine.com/region:cn-beijing/docs/rtc-ai.md): 本文介绍在应用中使用 RTC 实现 AI 实时对话的方案，依托火山方舟大模型服务，支持自然流畅的实时语音交互，具备智能打断、降噪等功能，适用于多种 AI 交互场景。
+- [通过 TOS 内网预签名 URL 传入文件](https://ark.volcengine.com/region:cn-beijing/docs/upload-files-via-tos-internal-presigned-url.md): 本教程介绍将存储在华北2（cn-beijing）Region的私有TOS存储桶中的文件，通过生成内网GET预签名URL的方式，在不公开源文件的前提下将图片、视频等文件传入火山方舟的操作流程、配置方法及常见问题排查方案。
+- [用量明细 CSV 解析最佳实践](https://ark.volcengine.com/region:cn-beijing/docs/usage-csv-charge-value-list-best-practice.md): 本文介绍如何解析通过GetRecordExportTask接口返回的DownloadUrl下载的用量明细CSV文件，涵盖切换时刻、生效规则、charge_value_list字段结构、新旧格式兼容策略及多语言示例代码。
+- [模型服务计费说明](https://ark.volcengine.com/region:cn-beijing/docs/model-service-pricing.md): 本文介绍火山方舟平台模型服务的在线推理、批量推理、精调等不同功能的计费方式、计费逻辑、计费项及出账周期、欠费说明等相关内容。
+- [TPM 保障包计费说明](https://ark.volcengine.com/region:cn-beijing/docs/tpm-guarantee-package-pricing.md): 本文档介绍TPM保障包的计费方式、额度抵扣规则、计费单价，以及后付费按时长、预付费按购买天数的详细计费、变更与退订相关说明，供用户购买、变更、退订TPM保障包前查阅。
+- [联网内容插件产品计费](https://ark.volcengine.com/region:cn-beijing/docs/online-content-plugin-pricing.md): 本文介绍火山方舟联网内容插件的计费方式、计费组成及各插件具体计费项，帮助您了解该插件的计费规则，包括按量计费后付费模式、内容资源使用次数等关键细节。
+- [豆包助手计费](https://ark.volcengine.com/region:cn-beijing/docs/doubao-assistant-pricing.md): 本文介绍火山方舟平台豆包助手 API 的计费方式和计费项，豆包助手 API 采用后付费模式按次计费，不同功能对应不同收费标准，帮助您了解相关计费规则。
+- [知识库计费](https://ark.volcengine.com/region:cn-beijing/docs/knowledge-base-pricing.md): 本文介绍知识库产品的计费相关规则，涵盖预付费与后付费两种计费方式、按小时统计的后付费计费周期、标准版与旗舰版的计费项明细，同时说明欠费处理规则以及税费和发票相关事项。
+- [Seedance 高级创作权益包购买说明](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-0-purchase-guide.md): 本指南面向使用Doubao Seedance 2.0和Doubao Seedance 2.5的企业用户，介绍Seedance高级创作权益包的购买前准备、各版本权益、购买入口、用量查询、订阅生效、变更、退订、续费及逾期相关规则。
+- [方舟官方产物验证功能说明](https://ark.volcengine.com/region:cn-beijing/docs/verify_modelark_artifact.md): 本文介绍方舟官方产物验证功能，该功能用于查询火山方舟生成的图片或视频对应的模型版本，涵盖开通要求、 API 使用方法、产物范围及计费等内容，帮助用户验证方舟产物来源。
+- [税率与发票](https://ark.volcengine.com/region:cn-beijing/docs/tax-rates-and-invoices.md): 本文介绍火山方舟平台产品服务的增值税税率规则、发票申请及退票相关事项，帮助用户了解开票条件、税率调整规则及退票流程等内容。
+- [使用 IAM 管理权限](https://ark.volcengine.com/region:cn-beijing/docs/use-iam-to-manage-permissions.md): 本文介绍如何使用 IAM 管理火山方舟的资源与控制台权限，涵盖核心概念、权限策略等内容，帮助企业开发者和管理员实现精细化权限管控，降低安全风险。
+- [管理 API Key](https://ark.volcengine.com/region:cn-beijing/docs/manage-api-keys.md): 火山方舟控制台的API Key管理页面可支持用户创建、查询、编辑权限、启停、删除用于大模型或应用代码调用鉴权的API Key，同时提供权限模型配置、安全设置、配额管理等相关操作指引。
+- [IAM API Key 最佳实践](https://ark.volcengine.com/region:cn-beijing/docs/iam-api-key-best-practices.md): 本文说明火山方舟 API Key 与 IAM API Key 的差异，演示使用 IAM API Key 完成鉴权、跨产品调用、用量查询与费用分账的操作方法。
+- [HYOK 最佳实践](https://ark.volcengine.com/region:cn-beijing/docs/hyok-best-practices.md): 本文介绍火山方舟平台HYOK模式的核心原理、与传统云加密的区别、典型应用场景、XKS Proxy功能及完整使用流程，指导用户通过托管外部密钥实现精调数据全生命周期加密存储。
+- [平台能力速览](https://ark.volcengine.com/region:cn-beijing/docs/platform-capabilities-overview.md): 该文档介绍火山方舟平台的使用前提条件，涵盖模型与推理体验、模型精调与评测、IAM权限管理等相关功能的操作指引。
+- [模型广场](https://ark.volcengine.com/region:cn-beijing/docs/foundation-models.md): 模型广场汇集主流大模型，支持多视图浏览、多维度筛选检索，可查看模型卡片详情、体验模型推理能力，还支持多维度模型对比。
+- [应用广场](https://ark.volcengine.com/region:cn-beijing/docs/app-marketplace.md): 本文介绍火山方舟应用广场，沉淀了深度推理、智能导购等垂直领域 AI 原型应用，支持应用体验、代码查看、一键复制等功能，助力中小企业快速搭建基础应用。
+- [快速体验模型能力](https://ark.volcengine.com/region:cn-beijing/docs/experience-center-overview.md): 用户可通过体验中心的交互界面选择不同模型、版本与调用方式，配置Temperature、TopP等参数，试用各类模型能力、评估模型性能，测试完成后可快速接入Responses API或Chat API。
+- [语言模型](https://ark.volcengine.com/region:cn-beijing/docs/language-models.md): 该文档介绍体验中心内语言模型的使用流程，涵盖进入体验中心、选择模型并配置Temperature、TopP等参数、与模型对话、对比模型效果以及快速接入API的相关操作方法。
+- [虚拟人像库](https://ark.volcengine.com/region:cn-beijing/docs/avatar-library.md): 体验中心提供适配Doubao Seedance 2.0和Doubao Seedance 2.5视频生成的可信虚拟人像库，支持人像浏览检索、搭配模板与自有素材快速验证视频效果，还可获取模板同款示例代码，按需开启人脸重建模式处理自定义素材人脸。
+- [录入真人形象素材](https://ark.volcengine.com/region:cn-beijing/docs/upload-real-person-portrait-assets.md): 本文介绍火山方舟体验中心的真人形象素材录入流程，素材使用方生成授权二维码后由授权人完成真人认证、上传符合格式要求的音视频或图片素材，经人脸一致性校验入库后，可在Seedance 2.0、Seedance 2.5中合规使用生成视频，规避肖像权纠纷。
+- [使用商用版权生成视频](https://ark.volcengine.com/region:cn-beijing/docs/generate-copyright-video.md): 方舟体验中心支持使用真人版权和视觉版权素材，结合自有素材，通过Doubao Seedance 2.0和Doubao Seedance 2.5生成商用视频，同时提供两类版权素材的领用、生成操作指引及计费规则说明。
+- [开发者模式](https://ark.volcengine.com/region:cn-beijing/docs/developer-mode.md): 体验中心的开发者模式开启后可实时展示API请求与返回结果，支持选择Responses API或Chat API，切换Curl、Python、Golang语言，查看、导出与模型交互的详细代码逻辑。
+- [MCP 简介](https://ark.volcengine.com/region:cn-beijing/docs/experience-center-mcp.md): 本文介绍 MCP （模型上下文协议）的定义、技术架构、工作原理及核心能力，帮助您了解火山方舟平台上 MCP 协议实现 AI 模型与外部资源工具标准化交互的方式。
+- [Canvas 简介](https://ark.volcengine.com/region:cn-beijing/docs/canvas.md): Canvas 是可与 AI 并肩协作的独立工作空间，支持内容创作、预览与优化，可提升写作、编程等复杂任务的完成质量和效率，启用后涉及创意写作或编程时会自动打开，支持HTML代码实时预览、内容编辑及产物的复制、下载与分享，建议搭配指定深度思考模型使用。
+- [上传商业化版权](https://ark.volcengine.com/region:cn-beijing/docs/upload-copyright.md): 版权方使用已加入白名单的火山账号登录后，可按操作指引提交视觉版权或真人版权，完成信息填报、素材上传后提交审核，审核通过的相关版权可在授权范围内用于内容生成和商业化。
+- [审核版权合作与生成视频](https://ark.volcengine.com/region:cn-beijing/docs/review-generated-content.md): 方舟版权审核平台面向版权方审核人员，可完成广告商提交的版权合作意向、创作视频的全流程审核，支持通过项目ID关联审核任务、添加截图批注反馈修改意见，保障IP形象、品牌露出与版权素材的合规使用。
+- [查看版权用量与收入](https://ark.volcengine.com/region:cn-beijing/docs/view-usage-and-revenue.md): 版权方可通过火山方舟版权商业化平台查看已授权IP的视频生成用量、调用记录和收入数据，部分版权方还可查看关联IP在抖音特效中的曝光与投稿数据，支持多周期筛选、明细查询及通过Task ID追溯生成视频任务。
+- [管理推理接入点](https://ark.volcengine.com/region:cn-beijing/docs/manage-inference-endpoints.md): 本文介绍火山引擎在线推理场景下推理接入点的查看与管理操作，涵盖状态监控、API调用、版本切换、指标告警配置、分析统计及安全审计等相关功能。
+- [为 AI 生成产物添加隐式水印](https://ark.volcengine.com/region:cn-beijing/docs/add-invisible-watermark-to-ai-generated-content.md): 火山方舟为API客户提供针对图片、视频等AI生成产物添加文件元数据隐性标识的隐式水印能力，本文介绍该功能的字段信息、接入方式、验证方法等内容，助力用户满足AI生成合成内容标识的相关法规要求。
+- [安心体验模式细则说明](https://ark.volcengine.com/region:cn-beijing/docs/free-tokens-only-mode.md): 本文详细说明火山方舟安心体验模式的规则、生效范围、操作入口、API调用错误码及常见问题，该模式仅消耗平台赠送的50w token免费额度，额度用尽后服务自动暂停以避免产生额外费用。
+- [开通管理](https://ark.volcengine.com/region:cn-beijing/docs/activation-management.md): 开通管理页支持查看商品开通状态、免费额度消耗、用量上限、推理与精调定价、模型级别限流，可配置开通/关闭服务，同时提供开通模型服务、安心体验模式、用量上限设置等相关规则说明。
+- [控制台-推理安全审计](https://ark.volcengine.com/region:cn-beijing/docs/console-inference-security-audit.md): 本文介绍火山方舟控制台的推理安全审计功能，涵盖入口查看、安全监控看板、推理安全可视图等内容，帮助用户监控推理过程的安全状态与审计行为。
+- [控制台-精调安全审计](https://ark.volcengine.com/region:cn-beijing/docs/console-fine-tuning-security-audit.md): 本文介绍火山方舟控制台精调安全审计功能，可查看精调任务的安全状态监控、行为审计日志，通过安全监控看板直观了解风险与防护措施，保障模型精调过程安全。
+- [控制台-推理接入点安全监控总览](https://ark.volcengine.com/region:cn-beijing/docs/console-inference-endpoint-security-monitoring-overview.md): 本文介绍火山方舟控制台中推理接入点安全监控总览的内容，帮助用户查看账号下接入点的安全防护能力、安全风险事件及存在风险的接入点，快速掌握接入点安全状态。
+- [用量统计](https://ark.volcengine.com/region:cn-beijing/docs/usage-statistics.md): 在控制台进入用量统计页面，可查看对应项目的调用量统计数据，支持按在线推理、批量推理、推理代工等维度拆分统计用量，最大支持查询近30天数据，可按天或按小时粒度查看tokens、调用次数等相关用量指标。
+- [项目配置](https://ark.volcengine.com/region:cn-beijing/docs/project-configuration.md): 本文介绍火山方舟的项目配置相关内容，涵盖配额管理、项目授权等核心功能，帮助您管理账号及项目的资源配额，完成 TOS 对象、知识库等资源的授权操作，实现精细化权限管控。
+- [网络配置](https://ark.volcengine.com/region:cn-beijing/docs/network-configuration.md): 本文介绍通过开通PrivateLink服务、配置私有网络VPC实现私网访问火山方舟资源服务的操作步骤，以及对应的连通性测试方法。
+- [Token 计算器](https://ark.volcengine.com/region:cn-beijing/docs/token-calculator.md): Token计算器是一款在线工具，可精确预估平台上文本、多模态、视频生成类模型的Token消耗，帮助用户在调用模型API前了解任务资源占用情况，评估并管理成本。
+- [安全管理总览](https://ark.volcengine.com/region:cn-beijing/docs/security-management-overview.md): 本文介绍火山方舟安全管理总览，涵盖模型推理、精调全生命周期的安全保障，包含安全监控、内容安全、密钥管理等核心模块，助力用户管控安全风险，保障业务数据合规安全。
+- [内容安全护栏](https://ark.volcengine.com/region:cn-beijing/docs/content-safety-guardrails.md): 火山方舟平台提供的内容安全护栏功能可在豆包模型原生安全能力之上，自动识别过滤用户调用推理点过程中的涉敏、涉黄等风险，同时涵盖不同护栏方案对比、自定义审核方案配置流程、使用限制及相关费用说明。
+- [火山方舟大模型服务安全白皮书](https://ark.volcengine.com/region:cn-beijing/docs/volcengine-ark-model-service-security-whitepaper.md): 本文介绍火山方舟大模型服务安全相关内容，阐述其全栈安全防护体系，助力企业级 AI 应用安全落地，为 AI 生态健康繁荣发展提供参考。
+- [火山方舟互信计算架构白皮书](https://ark.volcengine.com/region:cn-beijing/docs/volcengine-ark-confidential-computing-whitepaper.md): 本文介绍火山方舟互信计算架构白皮书，帮助您了解火山方舟的互信计算架构相关内容，获取该官方文档的权威信息，助力您掌握火山方舟的核心技术架构。
+- [推理会话数据应用层加密方案](https://ark.volcengine.com/region:cn-beijing/docs/application-layer-encryption-for-inference-session-data.md): 火山方舟提供推理会话数据端到端应用层加密方案，基于ECIES实现0-RTT协议，支持通过指定版本的Python SDK、Java SDK在本地完成推理会话内容的加解密，保障传输安全。
+- [精调安全防护能力介绍](https://ark.volcengine.com/region:cn-beijing/docs/fine-tuning-security-protection-overview.md): 本文介绍火山方舟平台针对模型精调场景的安全防护能力，涵盖数据加密、密钥管理、安全审计等内容，保障精调过程的数据与模型安全可控。
+- [通过堡垒机进入安全沙箱的运维流程](https://ark.volcengine.com/region:cn-beijing/docs/operations-process-for-accessing-secure-sandbox-via-bastion-host.md): 本文介绍火山方舟中通过堡垒机进入安全沙箱的运维流程，涵盖适用范围、申请准备及审批登录等内容，帮助模型提供方、用户等相关人员了解操作步骤，保障运维操作的安全性与可审计性。
+- [常见问题](https://ark.volcengine.com/region:cn-beijing/docs/modelark-faq.md): 该文档汇总了火山方舟在计费、在线推理、批量推理、精调、TPM保障包等场景下的常见问题及对应解决方案。
+- [火山方舟大模型服务平台专用条款](https://ark.volcengine.com/region:cn-beijing/docs/volcengine-ark-platform-terms.md): 本文介绍火山方舟大模型服务平台专用条款，明确其适用范围、术语定义、服务使用规则等内容，规范用户使用火山方舟服务的权利义务，保障双方合法权益。
+- [火山方舟体验中心服务规则和免责声明](https://ark.volcengine.com/region:cn-beijing/docs/volcengine-ark-experience-center-terms-and-disclaimer.md): 本文为火山方舟体验中心服务规则和免责声明，明确火山方舟大模型服务平台体验服务的使用条件、用户权责、内容使用规范、第三方技术相关约定及违规处理等事项。
+- [火山引擎数据授权使用协议](https://ark.volcengine.com/region:cn-beijing/docs/volcengine-data-authorization-agreement.md): 本文介绍火山引擎数据授权使用协议，明确用户与火山引擎就 AI Coding/Agent 数据授权的相关条款，提醒用户审慎阅读协议内容，保障双方合法权益，同时说明数据安全相关措施。
+- [ArkClaw 服务规则](https://ark.volcengine.com/region:cn-beijing/docs/arkclaw-service-rules.md): 本文件为火山引擎方舟平台体验中心的ArkClaw服务规则，明确了该服务的适用范围、使用权限、权责划分、第三方软件使用要求及免费体验相关限制，面向Agent Plan/Coding Plan用户作出规范说明。
+- [Computer Use Agent 服务规则](https://ark.volcengine.com/region:cn-beijing/docs/cua-service-rules.md): 本文介绍火山方舟 Agent Plan 中 Computer Use Agent 服务的使用规则，涵盖服务规则适用说明、功能说明、微软服务条款等内容，帮助用户明确使用该服务的相关要求。
+- [Harness 能力说明和产品专用条款](https://ark.volcengine.com/region:cn-beijing/docs/harness-rules.md): 本文介绍火山方舟 Harness 能力说明及产品专用条款，涵盖 Harness 适用范围、核心能力内容、开通使用步骤、套餐额度与计费规则等，帮助用户了解 Agent Plan 中 Harness 功能的相关规则。
+- [豆包模型服务协议](https://ark.volcengine.com/region:cn-beijing/docs/doubao-model-service-agreement.md): 本协议为2026年9月23日生效的豆包大模型服务协议，明确了火山引擎通过火山方舟大模型服务平台向用户提供豆包系列大模型服务的授权范围、使用限制、合规要求、数据访问使用规则、知识产权归属等双方权利义务相关约定。
+- [火山引擎豆包大模型商标使用规范](https://ark.volcengine.com/region:cn-beijing/docs/volcengine-doubao-trademark-usage-specification.md): 本文介绍火山引擎豆包大模型商标使用规范，明确商标定义与适用范围，规定商标使用的总体要求、视觉规范、文字表述规范及违规处理等内容，帮助使用方合规使用相关商标，维护品牌合法权益。
+- [月之暗面模型服务协议](https://ark.volcengine.com/region:cn-beijing/docs/moonshot-model-service-agreement.md): 本文介绍火山方舟平台上月之暗面模型的服务协议，涵盖协议适用范围、账号注册要求、双方权利义务、协议终止等内容，帮助用户明确使用服务的相关规则。
+- [智谱AI模型服务协议](https://ark.volcengine.com/region:cn-beijing/docs/zhipu-ai-model-service-agreement.md): 本文介绍智谱 AI 模型服务协议，明确智谱 AI 与客户就使用其模型服务的权利义务，涵盖协议签署方式、产品服务内容、许可范围及限制等核心条款。
+- [PromptPilot 服务专用条款和数据授权使用协议](https://ark.volcengine.com/region:cn-beijing/docs/promptpilot-service-terms-and-data-authorization-agreement.md): 本文介绍火山方舟平台上 PromptPilot 服务的专用条款及数据授权使用规则，明确用户使用服务的权利义务，规范服务使用流程，保障用户合法权益。
+- [影眸模型服务协议](https://ark.volcengine.com/region:cn-beijing/docs/yingmou-model-service-agreement.md): 本文件为影眸科技（上海）有限公司提供的影眸模型服务协议，明确了用户使用ChatAvatar与Rodin相关3D资产生成服务的服务条款、账户规则、支付规则、内容权责、知识产权等约束内容。
+- [数美模型服务协议](https://ark.volcengine.com/region:cn-beijing/docs/shumei-model-service-agreement.md): 本协议为Hitem3D服务使用协议，约定用户使用Hitem3D API生成2D/3D内容过程中的服务内容、账户管理、知识产权、费用支付、隐私保护等双方权利义务相关事项。
+- [开源模型许可证](https://ark.volcengine.com/region:cn-beijing/docs/open-source-model-licenses.md): 本文档列明DeepSeek、GLM、Kimi等多款开源模型对应的许可证信息，使用相关开源模型时需遵守对应模型的协议及许可证要求。
+- [客户应用上架指南-算法备案资质申请流程](https://ark.volcengine.com/region:cn-beijing/docs/customer-app-listing-guide-algorithm-filing-application-process.md): 本文介绍使用深度合成或生成式人工智能服务的应用满足应用商店、小程序平台资质要求的算法备案资质申请流程，涵盖申请条件、申请步骤与材料使用办法。
+- [大模型备案说明(含算法备案及人工智能备案)](https://ark.volcengine.com/region:cn-beijing/docs/model-filing-guide-algorithm-filing-and-ai-filing.md): 本文介绍大模型备案相关规则，涵盖算法备案、人工智能备案的适用场景、申请要求及相关法规依据，帮助您了解火山方舟平台下大模型备案的相关内容。
+- [火山方舟模型备案信息公示](https://ark.volcengine.com/region:cn-beijing/docs/volcengine-ark-model-filing-disclosure.md): 本文介绍火山方舟的模型备案相关信息，公示算法备案编号与模型备案编号，为用户提供备案资质的查询参考。
+- [MCP 云产品一键授权开通相关协议](https://ark.volcengine.com/region:cn-beijing/docs/mcp-cloud-product-one-click-authorization-agreement.md): 本文介绍火山方舟 MCP 功能一键授权开通相关服务时，需同意的多款云产品对应的服务条款及计费说明，帮助用户明确授权流程中的协议要求。
+- [知识库产品服务和专用条款](https://ark.volcengine.com/region:cn-beijing/docs/knowledge-base-product-terms.md): 本文介绍火山方舟的知识库产品服务及专用条款相关内容，帮助用户清晰了解该产品的服务范畴与对应的专用条款信息，为使用或了解相关服务提供参考。
+- [豆包助手专区服务专用条款和数据授权使用协议](https://ark.volcengine.com/region:cn-beijing/docs/doubao-assistant-terms-and-data-authorization-agreement.md): 本文为火山方舟平台的豆包助手专区服务专用条款与数据授权使用协议，明确用户使用服务的规则及数据授权相关约定，帮助用户了解协议内容，保障自身合法权益。
+- [平台客户行为准则及违约处理规则](https://ark.volcengine.com/region:cn-beijing/docs/breach-of-contract-rules.md): 本规则是火山引擎相关服务协议的组成部分，明确了接入Seedance系列模型API的平台客户的适用范围、终端用户管理要求、各类违规行为对应的处置措施与违约金标准。
+- [方舟售后支持范围](https://ark.volcengine.com/region:cn-beijing/docs/ark-after-sales-support-scope.md): 本文介绍火山方舟的售后支持范围，明确火山方舟支持的服务内容与不包含的服务边界，帮助用户清晰了解火山方舟售后服务的覆盖范围，避免不必要的误解。
+- [版权和人像素材使用规则](https://ark.volcengine.com/region:cn-beijing/docs/copyright-and-portrait-material-usage-rules.md): 本文为火山引擎方舟大模型平台的版权和人像素材功能使用规则，明确了素材定义、使用行为边界、各类场景限制、审核要求、权责划分及后续调整说明。
+
+## AI 套件
+
+- [章节全文](https://ark.volcengine.com/llms-full/ai-suite.txt)
+- [ArkCLI 快速入门](https://ark.volcengine.com/region:cn-beijing/docs/ark-cli.md): Ark CLI是火山方舟平台的官方命令行工具，支持在本地终端完成认证与资源管理，也可接入AI Agent通过自然语言触发模型调用、推理接入点管理、内容生成、用量账单查询等操作，本文介绍其安装登录、使用方法、核心能力与命令语法参考。
+- [身份与配置](https://ark.volcengine.com/region:cn-beijing/docs/auth-and-configuration.md): 该文档介绍ArkCLI的身份与配置相关命令，涵盖auth认证凭证管理、config本地配置管理、profile五元组身份切面操作以及resources资源解析功能。
+- [模型与套餐](https://ark.volcengine.com/region:cn-beijing/docs/models-and-plans.md): ArkCLI 提供模型、套餐、IAM、文档检索相关命令，支持公共基础模型查询激活、自定义模型管理、套餐席位与API Key管理、IAM身份查询及方舟平台文档检索等操作。
+- [对话与生成](https://ark.volcengine.com/region:cn-beijing/docs/chat-and-generation.md): 该文档介绍ArkCLI的对话与生成相关能力，涵盖+chat、+gen、+understand三条数据面工作流，以及chat、gen域的会话与任务记录事后查询、删除等管理操作，支持临时API Key等免配置执行。
+- [用量与诊断](https://ark.volcengine.com/region:cn-beijing/docs/usage-and-diagnostics.md): 该文档介绍ArkCLI的用量与诊断相关命令，涵盖billing、doctor、usage三类命令的功能、参数与使用场景，支持查询账单明细、错误码归因、推理量统计等操作。
+- [推理与训练](https://ark.volcengine.com/region:cn-beijing/docs/inference-and-training.md): 该文档为ArkCLI的推理与训练命令参考，涵盖推理接入点生命周期管理、精调训练任务操作以及训练数据集全生命周期管理的相关命令用法。
+- [工具与平台](https://ark.volcengine.com/region:cn-beijing/docs/tools-and-platform.md): 接入与工具：把方舟能力配置进第三方 Agent、安装内嵌 Skills、生成调用示例、原始 API 兜底，以及 CLI 自升级与体验入口。 - helper 配置 model/provider 与 Harness 工具能力； +connect 安装二进制内嵌 Skills； +code-example 生成多语言调用示
+- [Managed Agents](https://ark.volcengine.com/region:cn-beijing/docs/ark-cli-managed-agents.md): ARK Managed Agents 提供 Agent、Skill、Env、Session、File、Memory Store、Vault 的完整生命周期管理，以及围绕会话的高频快捷工作流，包含多组对应操作命令与相关参数配置。
+- [ArkExp 快速入门](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-arkexp-quickstart.md): ArkExp是面向本地工作环境的AI-native CLI，可将火山方舟模型能力带到本地终端，支持用户在当前工作目录中用自然语言完成知识问答、内容处理、命令执行和任务管理等操作。
+- [ArkExp 命令参考](https://ark.volcengine.com/region:cn-beijing/docs/agent-plan-personal-arkexp-command-reference.md): 本文是面向通用模型体验、任务处理与本地工作流的CLI工具ArkExp的命令参考，收录其各类斜杠命令用法、/api传输切换规则、快捷键、扩展能力等相关使用说明。
+- [选择读取方式](https://ark.volcengine.com/region:cn-beijing/docs/read-docs-with-ai-agents.md): 本文介绍AI Agent按目标站点能力选择官方文档读取方式，涵盖结构化检索、Markdown镜像与HTML页面，同时说明ark-docs-reader Skill的安装和读取规则配置。
+- [文档 MCP](https://ark.volcengine.com/region:cn-beijing/docs/tutorials-mcp.md): Ark Docs MCP 是方舟官方提供的远程 Model Context Protocol Server，在支持 MCP 的 AI 编程助手中完成配置后，可直接检索方舟平台的文档、API 参考、代码示例与模型信息，降低幻觉，避免使用过时参数与已下线接口。
+- [llms.txt](https://ark.volcengine.com/region:cn-beijing/docs/read-ark-docs-with-llms-txt.md): llms.txt系列文件可供未接入文档MCP、可访问公网URL的AI Agent使用，支持通过索引发现目标文档后按需读取对应Markdown内容以减少无关上下文，同时提供llms-full.txt等相关文件及多种使用方式、Agent读取规则配置指引。
+- [通过 URL](https://ark.volcengine.com/region:cn-beijing/docs/read-docs-from-urls.md): 本文介绍AI Agent通过文档页面URL读取HTML数据与Markdown镜像的两种方式，对比二者的特性、适用场景，同时说明HTML页面的正文提取处理要求及直接读取规则配置方法。
+- [文档 Skill](https://ark.volcengine.com/region:cn-beijing/docs/ark-document-skills.md): 本文介绍方舟文档提供的各类Skill，涵盖各Skill的功能说明、安装要求与操作指引，涉及文档检索、模型评测、迁移方案分析以及Seedance系列视频生成提示词优化等相关内容。

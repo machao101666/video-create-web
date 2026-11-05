@@ -1,0 +1,27 @@
+{
+  "id": "Qmvje2086",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Qmvje2086",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "467e05eea840f3b2d279043b54dd31f70d3b63da8e747e07ca5ce1510517f66c",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/assets?Action=GetAsset\n查询单个素材的处理状态与详情。建议每 5 秒轮询一次，状态变为 Active 或 Failed 后停止。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "Id",
+        "type": "string",
+        "required": true,
+        "description": "素材 ID",
+        "children": []
+      },
+      {
+        "name": "ProjectName",
+        "type": "string",
+        "required": false,
+        "description": "项目名称，默认\ndefault",
+        "children": []
+      }
+    ]
+  },
+  "chars": 1645
+}

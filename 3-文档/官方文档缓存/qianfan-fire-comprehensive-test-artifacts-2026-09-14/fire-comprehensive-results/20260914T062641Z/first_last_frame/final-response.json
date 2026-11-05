@@ -1,0 +1,29 @@
+{
+  "log_id": "as-7t7q8gaj0h",
+  "id": "6aa793a2f33764a7c585391e",
+  "status": "success",
+  "err_code": "",
+  "usage": {
+    "duration": "4",
+    "resolution": "480p",
+    "total_tokens": 40594
+  },
+  "result": {
+    "model": "S2.0-Mini",
+    "content": {
+      "video_url": "https://bj.bcebos.com/qianfan-modelbuilder/video/24b71bbfcbdd4f82b2be3393766cecce/006768e0d61f4af5b9c732046c907097/6aa793a2f33764a7c585391e/video-v6jgpmja1ohcd9vo4ebotgg3.mp4",
+      "last_frame_url": ""
+    },
+    "seed": 35911,
+    "resolution": "480p",
+    "ratio": "16:9",
+    "duration": 4,
+    "framespersecond": 24,
+    "execution_expires_after": 172800,
+    "generate_audio": false,
+    "output_format": "mp4",
+    "tools": null
+  },
+  "created_at": 1789367202000,
+  "updated_at": 1789367427000
+}

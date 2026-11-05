@@ -1,0 +1,98 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/9mvi4g8hu
+
+DELETE
+https://qianfan.baidubce.com/v2/mm/fire/generations/tasks/{taskID}
+对指定任务执行取消（排队中）或删除（已结束）操作，删除后不支持查询。
+权限说明
+调用本 API，需使用 API Key 鉴权。具体流程请参见
+认证鉴权
+。
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+URL 参数
+taskID
+string
+要取消或删除的视频生成任务 ID
+必选
+请求结构
+复制
+DELETE
+/
+v2
+/
+mm
+/
+fire
+/
+generations
+/
+tasks
+/
+{taskID}
+HTTP
+/
+1.1
+Host
+: qianfan.baidubce.com
+Authorization
+: Bearer
+<
+API_KEY
+>
+示例代码
+请求示例
+复制
+curl
+--request
+DELETE
+\
+--url
+'https://qianfan.baidubce.com/v2/mm/fire/generations/tasks/6ace09ac1758829633e243e1'
+\
+--header
+'Authorization: Bearer <API_KEY>'
+返回响应
+Headers 参数
+除公共头域外，无其它特殊头域
+返回参数
+(空对象)
+object {0}
+操作成功时 HTTP 状态码为 200，返回空对象
+{}
+可选
+显示子属性
+隐藏子属性
+暂无参数
+响应示例
+复制
+{}
+不同状态下的操作
+当前状态
+是否支持 DELETE
+操作含义
+操作后状态
+queued
+是
+取消排队
+cancelled
+running
+否
+不支持
+—
+succeeded
+是
+删除记录，后续不可查询
+—
+failed
+是
+删除记录，后续不可查询
+—
+expired
+是
+删除记录，后续不可查询
+—
+cancelled
+否
+不支持
+—

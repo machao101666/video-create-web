@@ -1,0 +1,1270 @@
+{
+  "video_matrix": [
+    {
+      "case": "text_only_fast_1x1_4s",
+      "request": {
+        "model": "S2.0-Fast",
+        "resolution": "480p",
+        "ratio": "1:1",
+        "duration": 4,
+        "content": [
+          {
+            "type": "text",
+            "text": "一只柯基在草地奔跑，阳光明媚"
+          }
+        ]
+      },
+      "create_http": 200,
+      "create_body": {
+        "id": "6ad86aeafe2d6a167644301a"
+      },
+      "task_id": "6ad86aeafe2d6a167644301a",
+      "terminal_status": "succeeded",
+      "final_body": {
+        "id": "6ad86aeafe2d6a167644301a",
+        "model": "S2.0-Fast",
+        "status": "succeeded",
+        "content": {
+          "video_url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad86aeafe2d6a167644301a/video-6ad86aeafe2d6a167644301a.mp4?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T07%3A36%3A13Z%2F86400%2Fhost%2F67fd54ebc4ecd22f85ff1a58b89d4e47ebb3a606d0d65e64d81898e633e1cd72"
+        },
+        "usage": {
+          "total_tokens": 38800,
+          "completion_tokens": 38800
+        },
+        "seed": 42430,
+        "resolution": "480p",
+        "ratio": "1:1",
+        "duration": 4,
+        "framespersecond": 24,
+        "generate_audio": true,
+        "priority": 0,
+        "output_format": "mp4",
+        "execution_expires_after": 172800,
+        "created_at": 1792568042,
+        "updated_at": 1792568140
+      },
+      "poll_count": 17,
+      "elapsed_s": 131.8,
+      "ffprobe": {
+        "bytes": 1180725,
+        "duration": 4.096,
+        "width": 640,
+        "height": 640,
+        "vcodec": "h264",
+        "major_brand": "isom",
+        "has_audio": true,
+        "acodec": "aac"
+      },
+      "cleanup_delete_http": 200
+    },
+    {
+      "case": "text_audio_wm_lastframe_s20_7s",
+      "request": {
+        "model": "S2.0",
+        "resolution": "720p",
+        "ratio": "4:3",
+        "duration": 7,
+        "generate_audio": true,
+        "watermark": true,
+        "return_last_frame": true,
+        "content": [
+          {
+            "type": "text",
+            "text": "海边日落，海浪拍打礁石，电影质感"
+          }
+        ]
+      },
+      "create_http": 200,
+      "create_body": {
+        "id": "6ad86b6e74e13f3150a48726"
+      },
+      "task_id": "6ad86b6e74e13f3150a48726",
+      "terminal_status": "succeeded",
+      "final_body": {
+        "id": "6ad86b6e74e13f3150a48726",
+        "model": "S2.0",
+        "status": "succeeded",
+        "content": {
+          "video_url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad86b6e74e13f3150a48726/video-6ad86b6e74e13f3150a48726.mp4?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T07%3A41%3A35Z%2F86400%2Fhost%2F41865d792a2192a39070545d3e07a6c61cbd471929830333c8d57abafe092280",
+          "last_frame_url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad86b6e74e13f3150a48726/video-6ad86b6e74e13f3150a48726.png?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T07%3A41%3A35Z%2F86400%2Fhost%2Fb9761b1463efb7d2cb180c5660d8117d1e1b4377579508a4de2085fa7194ae41"
+        },
+        "usage": {
+          "total_tokens": 153058,
+          "completion_tokens": 153058
+        },
+        "seed": 64150,
+        "resolution": "720p",
+        "ratio": "4:3",
+        "duration": 7,
+        "framespersecond": 24,
+        "generate_audio": true,
+        "priority": 0,
+        "output_format": "mp4",
+        "execution_expires_after": 172800,
+        "created_at": 1792568175,
+        "updated_at": 1792568381
+      },
+      "poll_count": 40,
+      "elapsed_s": 320.4,
+      "ffprobe": {
+        "bytes": 4239443,
+        "duration": 7.059,
+        "width": 1112,
+        "height": 834,
+        "vcodec": "h264",
+        "major_brand": "isom",
+        "has_audio": true,
+        "acodec": "aac"
+      },
+      "cleanup_delete_http": 200
+    },
+    {
+      "case": "s20_1080p_1x1_4s",
+      "request": {
+        "model": "S2.0",
+        "resolution": "1080p",
+        "ratio": "1:1",
+        "duration": 4,
+        "content": [
+          {
+            "type": "text",
+            "text": "微距花朵绽放"
+          }
+        ]
+      },
+      "create_http": 200,
+      "create_body": {
+        "id": "6ad86cedcf42eb1bf3275420"
+      },
+      "task_id": "6ad86cedcf42eb1bf3275420",
+      "terminal_status": "succeeded",
+      "final_body": {
+        "id": "6ad86cedcf42eb1bf3275420",
+        "model": "S2.0",
+        "status": "succeeded",
+        "content": {
+          "video_url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad86cedcf42eb1bf3275420/video-6ad86cedcf42eb1bf3275420.mp4?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T07%3A47%3A17Z%2F86400%2Fhost%2F3c23984a492da59d12f0d4e719fe820cda9ab28fee8eea0fae7afbd11374db39"
+        },
+        "usage": {
+          "total_tokens": 196425,
+          "completion_tokens": 196425
+        },
+        "seed": 3918,
+        "resolution": "1080p",
+        "ratio": "1:1",
+        "duration": 4,
+        "framespersecond": 24,
+        "generate_audio": true,
+        "priority": 0,
+        "output_format": "mp4",
+        "execution_expires_after": 172800,
+        "created_at": 1792568558,
+        "updated_at": 1792568751
+      },
+      "poll_count": 35,
+      "elapsed_s": 280.4,
+      "ffprobe": {
+        "bytes": 3038062,
+        "duration": 4.063,
+        "width": 1440,
+        "height": 1440,
+        "vcodec": "h264",
+        "major_brand": "isom",
+        "has_audio": true,
+        "acodec": "aac"
+      },
+      "cleanup_delete_http": 200
+    },
+    {
+      "case": "s20_4k_16x9_4s",
+      "request": {
+        "model": "S2.0",
+        "resolution": "4k",
+        "ratio": "16:9",
+        "duration": 4,
+        "content": [
+          {
+            "type": "text",
+            "text": "航拍雪山云海"
+          }
+        ]
+      },
+      "create_http": 200,
+      "create_body": {
+        "id": "6ad86e06c4b306574991ce04"
+      },
+      "task_id": "6ad86e06c4b306574991ce04",
+      "terminal_status": "succeeded",
+      "final_body": {
+        "id": "6ad86e06c4b306574991ce04",
+        "model": "S2.0",
+        "status": "succeeded",
+        "content": {
+          "video_url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad86e06c4b306574991ce04/video-6ad86e06c4b306574991ce04.mp4?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T07%3A56%3A13Z%2F86400%2Fhost%2F00ed78ea7aac7746d385c71738aaa682e04772eccf949079b893684df1c13635"
+        },
+        "usage": {
+          "total_tokens": 785700,
+          "completion_tokens": 785700
+        },
+        "seed": 32726,
+        "resolution": "4k",
+        "ratio": "16:9",
+        "duration": 4,
+        "framespersecond": 24,
+        "generate_audio": true,
+        "priority": 0,
+        "output_format": "mp4",
+        "execution_expires_after": 172800,
+        "created_at": 1792568840,
+        "updated_at": 1792569181
+      },
+      "poll_count": 66,
+      "elapsed_s": 534.8,
+      "ffprobe": {
+        "bytes": 11803220,
+        "duration": 4.064,
+        "width": 3840,
+        "height": 2160,
+        "vcodec": "h264",
+        "major_brand": "isom",
+        "has_audio": true,
+        "acodec": "aac"
+      },
+      "cleanup_delete_http": 200
+    },
+    {
+      "case": "duration_15s_mini_16x9",
+      "request": {
+        "model": "S2.0-Mini",
+        "resolution": "480p",
+        "ratio": "16:9",
+        "duration": 15,
+        "content": [
+          {
+            "type": "text",
+            "text": "森林溪流四季流转"
+          }
+        ]
+      },
+      "create_http": 200,
+      "create_body": {
+        "id": "6ad8701fd5566963bcebfcf5"
+      },
+      "task_id": "6ad8701fd5566963bcebfcf5",
+      "terminal_status": "succeeded",
+      "final_body": {
+        "id": "6ad8701fd5566963bcebfcf5",
+        "model": "S2.0-Mini",
+        "status": "succeeded",
+        "content": {
+          "video_url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad8701fd5566963bcebfcf5/video-6ad8701fd5566963bcebfcf5.mp4?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T07%3A59%3A23Z%2F86400%2Fhost%2F10df5395f9033114c3723ffdcd39df49fe33f6a5582bc6a5fee3511628a70596"
+        },
+        "usage": {
+          "total_tokens": 151078,
+          "completion_tokens": 151078
+        },
+        "seed": 87260,
+        "resolution": "480p",
+        "ratio": "16:9",
+        "duration": 15,
+        "framespersecond": 24,
+        "generate_audio": true,
+        "priority": 0,
+        "output_format": "mp4",
+        "execution_expires_after": 172800,
+        "created_at": 1792569375,
+        "updated_at": 1792569555
+      },
+      "poll_count": 24,
+      "elapsed_s": 188.7,
+      "ffprobe": {
+        "bytes": 9603797,
+        "duration": 15.104,
+        "width": 864,
+        "height": 496,
+        "vcodec": "h264",
+        "major_brand": "isom",
+        "has_audio": true,
+        "acodec": "aac"
+      },
+      "cleanup_delete_http": 200
+    },
+    {
+      "case": "web_search_mini_9x16",
+      "request": {
+        "model": "S2.0-Mini",
+        "resolution": "480p",
+        "ratio": "9:16",
+        "duration": 4,
+        "content": [
+          {
+            "type": "text",
+            "text": "今天的热点新闻画面"
+          }
+        ],
+        "tools": [
+          {
+            "type": "web_search"
+          }
+        ]
+      },
+      "create_http": 200,
+      "create_body": {
+        "id": "6ad870ddc7dcd6a842beb9c6"
+      },
+      "task_id": "6ad870ddc7dcd6a842beb9c6",
+      "terminal_status": "succeeded",
+      "final_body": {
+        "id": "6ad870ddc7dcd6a842beb9c6",
+        "model": "S2.0-Mini",
+        "status": "succeeded",
+        "content": {
+          "video_url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad870ddc7dcd6a842beb9c6/video-6ad870ddc7dcd6a842beb9c6.mp4?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T08%3A03%3A07Z%2F86400%2Fhost%2F68dea5ac81d4ed7197bfb45142777f99d58b81bc223f948ed592516b9c71beb9"
+        },
+        "usage": {
+          "total_tokens": 40594,
+          "completion_tokens": 40594,
+          "tool_usage": {}
+        },
+        "seed": 5390,
+        "resolution": "480p",
+        "ratio": "9:16",
+        "duration": 4,
+        "framespersecond": 24,
+        "generate_audio": true,
+        "priority": 0,
+        "output_format": "mp4",
+        "execution_expires_after": 172800,
+        "tools": [
+          {
+            "type": "web_search"
+          }
+        ],
+        "created_at": 1792569566,
+        "updated_at": 1792569717
+      },
+      "poll_count": 28,
+      "elapsed_s": 222.3,
+      "ffprobe": {
+        "bytes": 1328683,
+        "duration": 4.096,
+        "width": 496,
+        "height": 864,
+        "vcodec": "h264",
+        "major_brand": "isom",
+        "has_audio": true,
+        "acodec": "aac"
+      },
+      "cleanup_delete_http": 200
+    },
+    {
+      "case": "s25_text_720p_5s",
+      "request": {
+        "model": "S2.5",
+        "resolution": "720p",
+        "ratio": "16:9",
+        "duration": 5,
+        "content": [
+          {
+            "type": "text",
+            "text": "赛博朋克城市夜景，霓虹闪烁"
+          }
+        ]
+      },
+      "create_http": 200,
+      "create_body": {
+        "id": "6ad871bc790c81a40b7dd123"
+      },
+      "task_id": "6ad871bc790c81a40b7dd123",
+      "terminal_status": "succeeded",
+      "final_body": {
+        "id": "6ad871bc790c81a40b7dd123",
+        "model": "S2.5",
+        "status": "succeeded",
+        "content": {
+          "video_url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad871bc790c81a40b7dd123/video-6ad871bc790c81a40b7dd123.mp4?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T08%3A07%3A24Z%2F86400%2Fhost%2F056b8d3b7dd497a0406035cd712ece322cdc0c9cd6323d3063016746e29e8efc"
+        },
+        "usage": {
+          "total_tokens": 108900,
+          "completion_tokens": 108900
+        },
+        "seed": 12490,
+        "resolution": "720p",
+        "ratio": "16:9",
+        "duration": 5,
+        "framespersecond": 24,
+        "generate_audio": true,
+        "priority": 0,
+        "output_format": "mp4",
+        "execution_expires_after": 172800,
+        "created_at": 1792569789,
+        "updated_at": 1792569932
+      },
+      "poll_count": 32,
+      "elapsed_s": 255.3,
+      "ffprobe": {
+        "bytes": 10307903,
+        "duration": 5.056,
+        "width": 1280,
+        "height": 720,
+        "vcodec": "h264",
+        "major_brand": "isom",
+        "has_audio": true,
+        "acodec": "aac"
+      },
+      "cleanup_delete_http": 200
+    },
+    {
+      "case": "s25_mov_720p_5s",
+      "request": {
+        "model": "S2.5",
+        "resolution": "720p",
+        "ratio": "21:9",
+        "duration": 5,
+        "output_format": "mov",
+        "content": [
+          {
+            "type": "text",
+            "text": "专业调色测试，宽银幕空镜"
+          }
+        ]
+      },
+      "create_http": 200,
+      "create_body": {
+        "id": "6ad872bdc7dcd6a842beb9c7"
+      },
+      "task_id": "6ad872bdc7dcd6a842beb9c7",
+      "terminal_status": "succeeded",
+      "final_body": {
+        "id": "6ad872bdc7dcd6a842beb9c7",
+        "model": "S2.5",
+        "status": "succeeded",
+        "content": {
+          "video_url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad872bdc7dcd6a842beb9c7/video-6ad872bdc7dcd6a842beb9c7.mov?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T08%3A11%3A40Z%2F86400%2Fhost%2Fb20ee60ab8ba608307d5a3564a6629b489e485be48053e337d0cbc19c44a2143"
+        },
+        "usage": {
+          "total_tokens": 109431,
+          "completion_tokens": 109431
+        },
+        "seed": 48650,
+        "resolution": "720p",
+        "ratio": "21:9",
+        "duration": 5,
+        "framespersecond": 24,
+        "generate_audio": true,
+        "priority": 0,
+        "output_format": "mov",
+        "execution_expires_after": 172800,
+        "created_at": 1792570046,
+        "updated_at": 1792570209
+      },
+      "poll_count": 32,
+      "elapsed_s": 255.2,
+      "ffprobe": {
+        "bytes": 5569605,
+        "duration": 5.05,
+        "width": 1470,
+        "height": 630,
+        "vcodec": "h264",
+        "major_brand": "qt  ",
+        "has_audio": true,
+        "acodec": "aac"
+      },
+      "cleanup_delete_http": 200
+    },
+    {
+      "case": "reference_video_mini_16x9",
+      "request": {
+        "model": "S2.0-Mini",
+        "resolution": "480p",
+        "ratio": "16:9",
+        "duration": 4,
+        "content": [
+          {
+            "type": "text",
+            "text": "参考该视频运动"
+          },
+          {
+            "type": "video_url",
+            "video_url": {
+              "url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad86a0ccf42eb1bf327541e/video-6ad86a0ccf42eb1bf327541e.mp4?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T07%3A34%3A01Z%2F86400%2Fhost%2F184a7ff7082626d61da2b04f8559f3964dfd80a47b9ba1f050d6130f01653f48"
+            },
+            "role": "reference_video"
+          }
+        ]
+      },
+      "create_http": 200,
+      "create_body": {
+        "id": "6ad873becf42eb1bf3275421"
+      },
+      "task_id": "6ad873becf42eb1bf3275421",
+      "terminal_status": "succeeded",
+      "final_body": {
+        "id": "6ad873becf42eb1bf3275421",
+        "model": "S2.0-Mini",
+        "status": "succeeded",
+        "content": {
+          "video_url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad873becf42eb1bf3275421/video-6ad873becf42eb1bf3275421.mp4?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T08%3A13%3A28Z%2F86400%2Fhost%2F49643a1af9f40d89e337ad7e1ebd86704c0383e62724b81d499041cabaccb4a1"
+        },
+        "usage": {
+          "total_tokens": 80770,
+          "completion_tokens": 80770
+        },
+        "seed": 48729,
+        "resolution": "480p",
+        "ratio": "16:9",
+        "duration": 4,
+        "framespersecond": 24,
+        "generate_audio": true,
+        "priority": 0,
+        "output_format": "mp4",
+        "execution_expires_after": 172800,
+        "created_at": 1792570309,
+        "updated_at": 1792570382
+      },
+      "poll_count": 14,
+      "elapsed_s": 106.7,
+      "ffprobe": {
+        "bytes": 2138639,
+        "duration": 4.096,
+        "width": 864,
+        "height": 496,
+        "vcodec": "h264",
+        "major_brand": "isom",
+        "has_audio": true,
+        "acodec": "aac"
+      },
+      "cleanup_delete_http": 200
+    },
+    {
+      "case": "video_audio_mini_4x3",
+      "request": {
+        "model": "S2.0-Mini",
+        "resolution": "480p",
+        "ratio": "4:3",
+        "duration": 4,
+        "content": [
+          {
+            "type": "text",
+            "text": "视频配音"
+          },
+          {
+            "type": "video_url",
+            "video_url": {
+              "url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad86a0ccf42eb1bf327541e/video-6ad86a0ccf42eb1bf327541e.mp4?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T07%3A34%3A01Z%2F86400%2Fhost%2F184a7ff7082626d61da2b04f8559f3964dfd80a47b9ba1f050d6130f01653f48"
+            },
+            "role": "reference_video"
+          },
+          {
+            "type": "audio_url",
+            "audio_url": {
+              "url": "https://static-test.manyani.cn/userUpload/1785915643246_20260805154043-25bf4c342cea4b4c865d883fa05c1880.mp3"
+            },
+            "role": "reference_audio"
+          }
+        ]
+      },
+      "create_http": 200,
+      "create_body": {
+        "id": "6ad87429c7dcd6a842beb9c8"
+      },
+      "task_id": "6ad87429c7dcd6a842beb9c8",
+      "terminal_status": "succeeded",
+      "final_body": {
+        "id": "6ad87429c7dcd6a842beb9c8",
+        "model": "S2.0-Mini",
+        "status": "succeeded",
+        "content": {
+          "video_url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad87429c7dcd6a842beb9c8/video-6ad87429c7dcd6a842beb9c8.mp4?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T08%3A15%3A16Z%2F86400%2Fhost%2F3db575472c5d442e21943d4cc73993974cecd3a9731d038bab1f30af564972cd"
+        },
+        "usage": {
+          "total_tokens": 79371,
+          "completion_tokens": 79371
+        },
+        "seed": 86649,
+        "resolution": "480p",
+        "ratio": "4:3",
+        "duration": 4,
+        "framespersecond": 24,
+        "generate_audio": true,
+        "priority": 0,
+        "output_format": "mp4",
+        "execution_expires_after": 172800,
+        "created_at": 1792570420,
+        "updated_at": 1792570503
+      },
+      "poll_count": 14,
+      "elapsed_s": 106.8,
+      "ffprobe": {
+        "bytes": 2060389,
+        "duration": 4.096,
+        "width": 752,
+        "height": 560,
+        "vcodec": "h264",
+        "major_brand": "isom",
+        "has_audio": true,
+        "acodec": "aac"
+      },
+      "cleanup_delete_http": 200
+    },
+    {
+      "case": "first_last_frame_mini_4s",
+      "request": {
+        "model": "S2.0-Mini",
+        "resolution": "480p",
+        "ratio": "16:9",
+        "duration": 4,
+        "content": [
+          {
+            "type": "text",
+            "text": "镜头推进"
+          },
+          {
+            "type": "image_url",
+            "image_url": {
+              "url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad86b6e74e13f3150a48726/video-6ad86b6e74e13f3150a48726.png?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T07%3A41%3A35Z%2F86400%2Fhost%2Fb9761b1463efb7d2cb180c5660d8117d1e1b4377579508a4de2085fa7194ae41"
+            },
+            "role": "first_frame"
+          },
+          {
+            "type": "image_url",
+            "image_url": {
+              "url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad86b6e74e13f3150a48726/video-6ad86b6e74e13f3150a48726.png?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T07%3A41%3A35Z%2F86400%2Fhost%2Fb9761b1463efb7d2cb180c5660d8117d1e1b4377579508a4de2085fa7194ae41"
+            },
+            "role": "last_frame"
+          }
+        ]
+      },
+      "create_http": 200,
+      "create_body": {
+        "id": "6ad87eabc9b5ca765e4a9c5e"
+      },
+      "task_id": "6ad87eabc9b5ca765e4a9c5e",
+      "terminal_status": "succeeded",
+      "final_body": {
+        "id": "6ad87eabc9b5ca765e4a9c5e",
+        "model": "S2.0-Mini",
+        "status": "succeeded",
+        "content": {
+          "video_url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad87eabc9b5ca765e4a9c5e/video-6ad87eabc9b5ca765e4a9c5e.mp4?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T09%3A01%3A28Z%2F86400%2Fhost%2F54c8c4ec721d607049f87db8cc9360bcfdff40c2f14778f7a5b9dd639a961736"
+        },
+        "usage": {
+          "total_tokens": 40594,
+          "completion_tokens": 40594
+        },
+        "seed": 24798,
+        "resolution": "480p",
+        "ratio": "16:9",
+        "duration": 4,
+        "framespersecond": 24,
+        "generate_audio": true,
+        "priority": 0,
+        "output_format": "mp4",
+        "execution_expires_after": 172800,
+        "created_at": 1792573102,
+        "updated_at": 1792573214
+      },
+      "poll_count": 24,
+      "elapsed_s": 188.6,
+      "ffprobe": {
+        "bytes": 1281351,
+        "duration": 4.096,
+        "width": 864,
+        "height": 496,
+        "vcodec": "h264",
+        "major_brand": "isom",
+        "has_audio": true,
+        "acodec": "aac"
+      },
+      "cleanup_delete_http": 200
+    },
+    {
+      "case": "multi_reference_image_mini_3x4",
+      "request": {
+        "model": "S2.0-Mini",
+        "resolution": "480p",
+        "ratio": "3:4",
+        "duration": 4,
+        "content": [
+          {
+            "type": "text",
+            "text": "参考风格生成"
+          },
+          {
+            "type": "image_url",
+            "image_url": {
+              "url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad86b6e74e13f3150a48726/video-6ad86b6e74e13f3150a48726.png?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T07%3A41%3A35Z%2F86400%2Fhost%2Fb9761b1463efb7d2cb180c5660d8117d1e1b4377579508a4de2085fa7194ae41"
+            },
+            "role": "reference_image"
+          }
+        ]
+      },
+      "create_http": 200,
+      "create_body": {
+        "id": "6ad87f6874e13f3150a48728"
+      },
+      "task_id": "6ad87f6874e13f3150a48728",
+      "terminal_status": "succeeded",
+      "final_body": {
+        "id": "6ad87f6874e13f3150a48728",
+        "model": "S2.0-Mini",
+        "status": "succeeded",
+        "content": {
+          "video_url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad87f6874e13f3150a48728/video-6ad87f6874e13f3150a48728.mp4?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T09%3A03%3A07Z%2F86400%2Fhost%2Fbc20595bd87a6848238ca02975ccdad12a1194bd45afa477e1db94deae7bf324"
+        },
+        "usage": {
+          "total_tokens": 39891,
+          "completion_tokens": 39891
+        },
+        "seed": 41321,
+        "resolution": "480p",
+        "ratio": "3:4",
+        "duration": 4,
+        "framespersecond": 24,
+        "generate_audio": true,
+        "priority": 0,
+        "output_format": "mp4",
+        "execution_expires_after": 172800,
+        "created_at": 1792573291,
+        "updated_at": 1792573360
+      },
+      "poll_count": 13,
+      "elapsed_s": 98.4,
+      "ffprobe": {
+        "bytes": 1285467,
+        "duration": 4.096,
+        "width": 560,
+        "height": 752,
+        "vcodec": "h264",
+        "major_brand": "isom",
+        "has_audio": true,
+        "acodec": "aac"
+      },
+      "cleanup_delete_http": 200
+    },
+    {
+      "case": "image_first_frame_mini_16x9",
+      "request": {
+        "model": "S2.0-Mini",
+        "resolution": "480p",
+        "ratio": "16:9",
+        "duration": 4,
+        "content": [
+          {
+            "type": "text",
+            "text": "缓慢平移"
+          },
+          {
+            "type": "image_url",
+            "image_url": {
+              "url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad86b6e74e13f3150a48726/video-6ad86b6e74e13f3150a48726.png?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T07%3A41%3A35Z%2F86400%2Fhost%2Fb9761b1463efb7d2cb180c5660d8117d1e1b4377579508a4de2085fa7194ae41"
+            },
+            "role": "first_frame"
+          }
+        ]
+      },
+      "create_http": 200,
+      "create_body": {
+        "id": "6ad87fcc63df727648d1e185"
+      },
+      "task_id": "6ad87fcc63df727648d1e185",
+      "terminal_status": "succeeded",
+      "final_body": {
+        "id": "6ad87fcc63df727648d1e185",
+        "model": "S2.0-Mini",
+        "status": "succeeded",
+        "content": {
+          "video_url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad87fcc63df727648d1e185/video-6ad87fcc63df727648d1e185.mp4?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T09%3A05%3A52Z%2F86400%2Fhost%2F6bafe6242a0b0b4b9d6d7c1288af3850242508bc9be6a33e02155b8dbf0d93b7"
+        },
+        "usage": {
+          "total_tokens": 40594,
+          "completion_tokens": 40594
+        },
+        "seed": 67453,
+        "resolution": "480p",
+        "ratio": "16:9",
+        "duration": 4,
+        "framespersecond": 24,
+        "generate_audio": true,
+        "priority": 0,
+        "output_format": "mp4",
+        "execution_expires_after": 172800,
+        "created_at": 1792573389,
+        "updated_at": 1792573466
+      },
+      "poll_count": 21,
+      "elapsed_s": 164.8,
+      "ffprobe": {
+        "bytes": 1536587,
+        "duration": 4.096,
+        "width": 864,
+        "height": 496,
+        "vcodec": "h264",
+        "major_brand": "isom",
+        "has_audio": true,
+        "acodec": "aac"
+      },
+      "cleanup_delete_http": 200
+    },
+    {
+      "case": "image_video_audio_mini_3x4",
+      "request": {
+        "model": "S2.0-Mini",
+        "resolution": "480p",
+        "ratio": "3:4",
+        "duration": 4,
+        "content": [
+          {
+            "type": "text",
+            "text": "三模态"
+          },
+          {
+            "type": "image_url",
+            "image_url": {
+              "url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad86b6e74e13f3150a48726/video-6ad86b6e74e13f3150a48726.png?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T07%3A41%3A35Z%2F86400%2Fhost%2Fb9761b1463efb7d2cb180c5660d8117d1e1b4377579508a4de2085fa7194ae41"
+            },
+            "role": "reference_image"
+          },
+          {
+            "type": "video_url",
+            "video_url": {
+              "url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad86a0ccf42eb1bf327541e/video-6ad86a0ccf42eb1bf327541e.mp4?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T07%3A34%3A01Z%2F86400%2Fhost%2F184a7ff7082626d61da2b04f8559f3964dfd80a47b9ba1f050d6130f01653f48"
+            },
+            "role": "reference_video"
+          },
+          {
+            "type": "audio_url",
+            "audio_url": {
+              "url": "https://static-test.manyani.cn/userUpload/1785915643246_20260805154043-25bf4c342cea4b4c865d883fa05c1880.mp3"
+            },
+            "role": "reference_audio"
+          }
+        ]
+      },
+      "create_http": 200,
+      "create_body": {
+        "id": "6ad8807156e3917c7e566012"
+      },
+      "task_id": "6ad8807156e3917c7e566012",
+      "terminal_status": "succeeded",
+      "final_body": {
+        "id": "6ad8807156e3917c7e566012",
+        "model": "S2.0-Mini",
+        "status": "succeeded",
+        "content": {
+          "video_url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad8807156e3917c7e566012/video-6ad8807156e3917c7e566012.mp4?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T09%3A08%3A04Z%2F86400%2Fhost%2F7fcd25407d435b9bd469c5bd59d5c957e3c3721ff34cb3b27df7d52cdb60dff0"
+        },
+        "usage": {
+          "total_tokens": 79371,
+          "completion_tokens": 79371
+        },
+        "seed": 74733,
+        "resolution": "480p",
+        "ratio": "3:4",
+        "duration": 4,
+        "framespersecond": 24,
+        "generate_audio": true,
+        "priority": 0,
+        "output_format": "mp4",
+        "execution_expires_after": 172800,
+        "created_at": 1792573561,
+        "updated_at": 1792573656
+      },
+      "poll_count": 17,
+      "elapsed_s": 131.2,
+      "ffprobe": {
+        "bytes": 1991008,
+        "duration": 4.096,
+        "width": 560,
+        "height": 752,
+        "vcodec": "h264",
+        "major_brand": "isom",
+        "has_audio": true,
+        "acodec": "aac"
+      },
+      "cleanup_delete_http": 200
+    },
+    {
+      "case": "image_audio_mini_9x16",
+      "request": {
+        "model": "S2.0-Mini",
+        "resolution": "480p",
+        "ratio": "9:16",
+        "duration": 4,
+        "content": [
+          {
+            "type": "text",
+            "text": "图配音"
+          },
+          {
+            "type": "image_url",
+            "image_url": {
+              "url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad86b6e74e13f3150a48726/video-6ad86b6e74e13f3150a48726.png?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T07%3A41%3A35Z%2F86400%2Fhost%2Fb9761b1463efb7d2cb180c5660d8117d1e1b4377579508a4de2085fa7194ae41"
+            },
+            "role": "reference_image"
+          },
+          {
+            "type": "audio_url",
+            "audio_url": {
+              "url": "https://static-test.manyani.cn/userUpload/1785915643246_20260805154043-25bf4c342cea4b4c865d883fa05c1880.mp3"
+            },
+            "role": "reference_audio"
+          }
+        ]
+      },
+      "create_http": 200,
+      "create_body": {
+        "id": "6ad880f5d5566963bcebfcf8"
+      },
+      "task_id": "6ad880f5d5566963bcebfcf8",
+      "terminal_status": "succeeded",
+      "final_body": {
+        "id": "6ad880f5d5566963bcebfcf8",
+        "model": "S2.0-Mini",
+        "status": "succeeded",
+        "content": {
+          "video_url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad880f5d5566963bcebfcf8/video-6ad880f5d5566963bcebfcf8.mp4?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T09%3A10%3A49Z%2F86400%2Fhost%2F9201a3b7099edd8ea493e1e87cbcf0c0c57cf8ca641125dc5e05dfe12ba3790b"
+        },
+        "usage": {
+          "total_tokens": 40594,
+          "completion_tokens": 40594
+        },
+        "seed": 26629,
+        "resolution": "480p",
+        "ratio": "9:16",
+        "duration": 4,
+        "framespersecond": 24,
+        "generate_audio": true,
+        "priority": 0,
+        "output_format": "mp4",
+        "execution_expires_after": 172800,
+        "created_at": 1792573689,
+        "updated_at": 1792573765
+      },
+      "poll_count": 21,
+      "elapsed_s": 163.4,
+      "ffprobe": {
+        "bytes": 1090536,
+        "duration": 4.096,
+        "width": 496,
+        "height": 864,
+        "vcodec": "h264",
+        "major_brand": "isom",
+        "has_audio": true,
+        "acodec": "aac"
+      },
+      "cleanup_delete_http": 200
+    },
+    {
+      "case": "s25_audio_only_720p_5s",
+      "request": {
+        "model": "S2.5",
+        "resolution": "720p",
+        "ratio": "16:9",
+        "duration": 5,
+        "content": [
+          {
+            "type": "text",
+            "text": "根据音频生成画面"
+          },
+          {
+            "type": "audio_url",
+            "audio_url": {
+              "url": "https://static-test.manyani.cn/userUpload/1785915643246_20260805154043-25bf4c342cea4b4c865d883fa05c1880.mp3"
+            },
+            "role": "reference_audio"
+          }
+        ]
+      },
+      "create_http": 200,
+      "create_body": {
+        "id": "6ad88199c4b306574991ce05"
+      },
+      "task_id": "6ad88199c4b306574991ce05",
+      "terminal_status": "failed",
+      "final_body": {
+        "id": "6ad88199c4b306574991ce05",
+        "model": "S2.5",
+        "status": "failed",
+        "error": {
+          "code": "OutputVideoSensitiveContentDetected.PolicyViolation",
+          "message": "The request failed because the output video may be related to copyright restrictions. Request id: c5678df7-2049-4fef-819c-cbf5cb80712a"
+        },
+        "generate_audio": true,
+        "priority": 0,
+        "output_format": "mp4",
+        "execution_expires_after": 172800,
+        "created_at": 1792573853,
+        "updated_at": 1792574083
+      },
+      "poll_count": 35,
+      "elapsed_s": 280.0,
+      "cleanup_delete_http": 200
+    }
+  ],
+  "param_validation": [
+    {
+      "case": "missing_model",
+      "error": "create_task() missing 1 required positional argument: 'model'"
+    },
+    {
+      "case": "bad_model",
+      "http": 401,
+      "body": {
+        "error": {
+          "code": "invalid_model",
+          "message": "The model does not exist or you do not have access to it.",
+          "type": "invalid_request_error"
+        },
+        "id": "as-e847unyqvk"
+      },
+      "accepted": true,
+      "note": "意外入队，已删除",
+      "cleanup_http": 404
+    },
+    {
+      "case": "missing_content",
+      "error": "create_task() missing 1 required positional argument: 'content'"
+    },
+    {
+      "case": "empty_content",
+      "http": 400,
+      "body": {
+        "error": {
+          "code": "InvalidParameter",
+          "message": "content must contain between 1 and 100 items Request id: 3b238f3b-9eb8-4611-aa73-4619483f422e",
+          "param": "content",
+          "type": "BadRequest"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "case": "duration_too_small",
+      "http": 400,
+      "body": {
+        "error": {
+          "code": "InvalidParameter",
+          "message": "duration must be between 4 and 15 for seedance-2.0 Request id: 7a534354-6357-4642-9f4e-334a26d9cd42",
+          "param": "duration",
+          "type": "BadRequest"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "case": "duration_too_big",
+      "http": 400,
+      "body": {
+        "error": {
+          "code": "InvalidParameter",
+          "message": "duration must be between 4 and 15 for seedance-2.0 Request id: 156b001d-3f8a-4e82-9077-94205552147a",
+          "param": "duration",
+          "type": "BadRequest"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "case": "bad_ratio",
+      "http": 400,
+      "body": {
+        "error": {
+          "code": "InvalidParameter",
+          "message": "invalid ratio Request id: 6cd87ad9-53ae-4d33-831c-84183dabc485",
+          "param": "ratio",
+          "type": "BadRequest"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "case": "bad_resolution",
+      "http": 400,
+      "body": {
+        "error": {
+          "code": "InvalidParameter",
+          "message": "resolution \"360p\" is not supported by seedance-2.0 Request id: 6448a54c-e532-4431-8687-c0557bd5dac3",
+          "param": "resolution",
+          "type": "BadRequest"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "case": "overlong_prompt",
+      "http": 200,
+      "body": {
+        "id": "6ad882b3c7dcd6a842beb9c9"
+      },
+      "accepted": true,
+      "note": "意外入队，已删除",
+      "cleanup_http": 400
+    },
+    {
+      "case": "bad_content_type",
+      "http": 400,
+      "body": {
+        "error": {
+          "code": "InvalidParameter",
+          "message": "invalid content type \"document\", must be one of text/image_url/video_url/audio_url Request id: 3ba1b7f1-df5d-40bc-be6c-a80bbe9374f2",
+          "param": "content",
+          "type": "BadRequest"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "case": "web_search_object_form",
+      "http": 400,
+      "body": {
+        "error": {
+          "code": "InvalidParameter",
+          "message": "parameters are malformed Request id: 649e5cf1-0eca-439f-96ec-dd97b486adf2",
+          "param": "parameters",
+          "type": "BadRequest"
+        }
+      },
+      "accepted": false
+    }
+  ],
+  "assets": [
+    {
+      "create_group_http": 200,
+      "group_id": "qf-group-20261021171531-e0mhc",
+      "items": [
+        {
+          "asset_type": "Image",
+          "url": "https://www.baidu.com/img/PCfb_5bf082d29588c07f842ccde3f97243ea.png",
+          "create_http": 200,
+          "asset_id": "qf-asset-20261021171531-halfs",
+          "active_status": "Active",
+          "active_s": 36.5,
+          "get_detail": {
+            "Id": "qf-asset-20261021171531-halfs",
+            "GroupId": "qf-group-20261021171531-e0mhc",
+            "Name": "smoke-Image",
+            "AssetType": "Image",
+            "URL": "https://www.baidu.com/img/PCfb_5bf082d29588c07f842ccde3f97243ea.png",
+            "Status": "Active",
+            "Moderation": {
+              "Strategy": "Default"
+            },
+            "CreateTime": "2026-10-21T09:15:31Z",
+            "UpdateTime": "2026-10-21T09:16:05Z"
+          },
+          "list_http": 200,
+          "list_total": 1,
+          "update_http": 200,
+          "delete_http": 200,
+          "delete_result": {}
+        },
+        {
+          "asset_type": "Video",
+          "url": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad86a0ccf42eb1bf327541e/video-6ad86a0ccf42eb1bf327541e.mp4?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T07%3A34%3A01Z%2F86400%2Fhost%2F184a7ff7082626d61da2b04f8559f3964dfd80a47b9ba1f050d6130f01653f48",
+          "create_http": 200,
+          "asset_id": "qf-asset-20261021171610-67v4k",
+          "active_status": "Active",
+          "active_s": 36.6,
+          "get_detail": {
+            "Id": "qf-asset-20261021171610-67v4k",
+            "GroupId": "qf-group-20261021171531-e0mhc",
+            "Name": "smoke-Video",
+            "AssetType": "Video",
+            "URL": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad86a0ccf42eb1bf327541e/video-6ad86a0ccf42eb1bf327541e.mp4?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T07%3A34%3A01Z%2F86400%2Fhost%2F184a7ff7082626d61da2b04f8559f3964dfd80a47b9ba1f050d6130f01653f48",
+            "Status": "Active",
+            "Moderation": {
+              "Strategy": "Default"
+            },
+            "CreateTime": "2026-10-21T09:16:10Z",
+            "UpdateTime": "2026-10-21T09:16:45Z"
+          },
+          "list_http": 200,
+          "list_total": 1,
+          "update_http": 200,
+          "delete_http": 200,
+          "delete_result": {}
+        },
+        {
+          "asset_type": "Audio",
+          "url": "https://static-test.manyani.cn/userUpload/1785915643246_20260805154043-25bf4c342cea4b4c865d883fa05c1880.mp3",
+          "create_http": 200,
+          "asset_id": "qf-asset-20261021171648-tj0yq",
+          "active_status": "Active",
+          "active_s": 31.5,
+          "get_detail": {
+            "Id": "qf-asset-20261021171648-tj0yq",
+            "GroupId": "qf-group-20261021171531-e0mhc",
+            "Name": "smoke-Audio",
+            "AssetType": "Audio",
+            "URL": "https://static-test.manyani.cn/userUpload/1785915643246_20260805154043-25bf4c342cea4b4c865d883fa05c1880.mp3",
+            "Status": "Active",
+            "Moderation": {
+              "Strategy": "Default"
+            },
+            "CreateTime": "2026-10-21T09:16:48Z",
+            "UpdateTime": "2026-10-21T09:16:48Z"
+          },
+          "list_http": 200,
+          "list_total": 1,
+          "update_http": 200,
+          "delete_http": 200,
+          "delete_result": {}
+        }
+      ],
+      "delete_group_http": 200,
+      "delete_group_result": {}
+    }
+  ],
+  "liveness": [
+    {
+      "create_http": 200,
+      "create_result": {
+        "GroupId": "qf-group-20261021171720-2480ae03",
+        "H5Link": "https://qianfan.baidubce.com/v2/mm/fire/assets/visual-validate/status?ticket=ab5fc3187a90eea9b55ef6cf3b067f4d5036b5a30585d211e82f860d103fe12d"
+      },
+      "query_http": 200,
+      "query_result": {
+        "GroupId": "qf-group-20261021171720-2480ae03",
+        "Status": "running"
+      },
+      "cleanup_http": 200
+    }
+  ],
+  "contract": [
+    {
+      "item": "视频任务终态枚举（实测）",
+      "value": [
+        "failed",
+        "succeeded"
+      ],
+      "doc": [
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled"
+      ]
+    },
+    {
+      "item": "素材 CreateTime 实际格式",
+      "value": "2026-10-21T09:15:31Z",
+      "doc_example": "2026-09-17 12:02:00（无 Z）"
+    },
+    {
+      "item": "GetAsset 是否含文档外字段 Moderation",
+      "value": true,
+      "moderation": {
+        "Strategy": "Default"
+      }
+    }
+  ],
+  "media": {
+    "IMG1": "https://www.baidu.com/img/PCfb_5bf082d29588c07f842ccde3f97243ea.png",
+    "IMG2": "https://static-test.manyani.cn/userUpload/1783498454197_20260708161414-92a7a22a3e1f414ab8c7b3bce98b9f81.jpg",
+    "AUD": "https://static-test.manyani.cn/userUpload/1785915643246_20260805154043-25bf4c342cea4b4c865d883fa05c1880.mp3",
+    "VIDEO_URL": "http://qianfan-mm-router.bj.bcebos.com/24b71bbfcbdd4f82b2be3393766cecce/bffae17d9b73492b8685f2901ebf99c5/6ad86a0ccf42eb1bf327541e/video-6ad86a0ccf42eb1bf327541e.mp4?authorization=bce-auth-v1%2FALTAKEDe5Wum0DnGzeUzScVC94%2F2026-10-21T07%3A34%3A01Z%2F86400%2Fhost%2F184a7ff7082626d61da2b04f8559f3964dfd80a47b9ba1f050d6130f01653f48",
+    "seed_task": "6ad86a0ccf42eb1bf327541e",
+    "seed_status": "succeeded"
+  }
+}

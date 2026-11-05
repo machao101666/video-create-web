@@ -1,0 +1,29 @@
+{
+  "model": "S2.0-Mini",
+  "content": [
+    {
+      "type": "text",
+      "text": "从〖图片 1〗自然过渡到〖图片 2〗，采用稳定的电影感镜头，保持景物写实，不添加文字或人物。"
+    },
+    {
+      "type": "image_url",
+      "image_url": {
+        "url": "https://picsum.photos/id/29/1280/720"
+      },
+      "role": "first_frame"
+    },
+    {
+      "type": "image_url",
+      "image_url": {
+        "url": "https://picsum.photos/id/28/1280/720"
+      },
+      "role": "last_frame"
+    }
+  ],
+  "return_last_frame": false,
+  "generate_audio": false,
+  "ratio": "16:9",
+  "duration": 4,
+  "resolution": "480p",
+  "watermark": false
+}

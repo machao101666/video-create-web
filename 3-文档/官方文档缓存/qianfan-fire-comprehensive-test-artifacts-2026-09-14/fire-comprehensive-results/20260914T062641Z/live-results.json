@@ -1,0 +1,3993 @@
+{
+  "text_only_fast_1x1": {
+    "kind": "positive",
+    "features": [
+      "text-only",
+      "S2.0-Fast",
+      "1:1",
+      "watermark=false",
+      "return_last=false"
+    ],
+    "request": {
+      "model": "S2.0-Fast",
+      "content": [
+        {
+          "type": "text",
+          "text": "写实电影感的晨雾森林，镜头平稳向前移动，树叶轻微摇曳，无人物、文字或标志。"
+        }
+      ],
+      "return_last_frame": false,
+      "generate_audio": false,
+      "ratio": "1:1",
+      "duration": 4,
+      "resolution": "480p",
+      "watermark": false
+    },
+    "create_http_status": 200,
+    "create_latency_s": 0.408,
+    "create_response": {
+      "code": 0,
+      "message": "",
+      "request_id": "as-ams1dixeru",
+      "data": {
+        "task_id": "6aa793a15bb0b94e9c29ed6c",
+        "task_status": "submitted",
+        "created_at": 1789367201000,
+        "updated_at": 1789367201000,
+        "task_info": {}
+      }
+    },
+    "task_id": "6aa793a15bb0b94e9c29ed6c",
+    "status": "succeeded",
+    "timeline": [
+      {
+        "poll": 1,
+        "http_status": 200,
+        "latency_s": 0.256,
+        "status": "running"
+      },
+      {
+        "poll": 2,
+        "http_status": 200,
+        "latency_s": 0.296,
+        "status": "running"
+      },
+      {
+        "poll": 3,
+        "http_status": 200,
+        "latency_s": 0.151,
+        "status": "running"
+      },
+      {
+        "poll": 4,
+        "http_status": 200,
+        "latency_s": 0.296,
+        "status": "running"
+      },
+      {
+        "poll": 5,
+        "http_status": 200,
+        "latency_s": 0.336,
+        "status": "running"
+      },
+      {
+        "poll": 6,
+        "http_status": 200,
+        "latency_s": 0.498,
+        "status": "running"
+      },
+      {
+        "poll": 7,
+        "http_status": 200,
+        "latency_s": 0.264,
+        "status": "running"
+      },
+      {
+        "poll": 8,
+        "http_status": 200,
+        "latency_s": 0.267,
+        "status": "running"
+      },
+      {
+        "poll": 9,
+        "http_status": 200,
+        "latency_s": 0.299,
+        "status": "running"
+      },
+      {
+        "poll": 10,
+        "http_status": 200,
+        "latency_s": 0.32,
+        "status": "running"
+      },
+      {
+        "poll": 11,
+        "http_status": 200,
+        "latency_s": 0.271,
+        "status": "running"
+      },
+      {
+        "poll": 12,
+        "http_status": 200,
+        "latency_s": 0.274,
+        "status": "running"
+      },
+      {
+        "poll": 13,
+        "http_status": 200,
+        "latency_s": 0.18,
+        "status": "succeeded"
+      }
+    ],
+    "final_response": {
+      "log_id": "as-098c8jx3ee",
+      "id": "6aa793a15bb0b94e9c29ed6c",
+      "status": "success",
+      "err_code": "",
+      "usage": {
+        "duration": "4",
+        "resolution": "480p",
+        "total_tokens": 38800
+      },
+      "result": {
+        "model": "S2.0-Fast",
+        "content": {
+          "video_url": "https://bj.bcebos.com/qianfan-modelbuilder/video/24b71bbfcbdd4f82b2be3393766cecce/006768e0d61f4af5b9c732046c907097/6aa793a15bb0b94e9c29ed6c/video-2g4b63p6vgpblfw40spjfuu8.mp4",
+          "last_frame_url": ""
+        },
+        "seed": 41791,
+        "resolution": "480p",
+        "ratio": "1:1",
+        "duration": 4,
+        "framespersecond": 24,
+        "execution_expires_after": 172800,
+        "generate_audio": false,
+        "output_format": "mp4",
+        "tools": null
+      },
+      "created_at": 1789367201000,
+      "updated_at": 1789367366000
+    }
+  },
+  "text_only_s20_720p_audio_watermark_7s": {
+    "kind": "positive",
+    "features": [
+      "S2.0",
+      "720p",
+      "4:3",
+      "duration=7",
+      "generate_audio",
+      "watermark",
+      "return_last"
+    ],
+    "request": {
+      "model": "S2.0",
+      "content": [
+        {
+          "type": "text",
+          "text": "宁静海岸日出，海浪缓慢拍岸，镜头从礁石平稳抬升；生成自然海浪环境声，不出现人物或品牌。"
+        }
+      ],
+      "return_last_frame": true,
+      "generate_audio": true,
+      "ratio": "4:3",
+      "duration": 7,
+      "resolution": "720p",
+      "watermark": true
+    },
+    "create_http_status": 200,
+    "create_latency_s": 0.525,
+    "create_response": {
+      "code": 0,
+      "message": "",
+      "request_id": "as-sjkjdftx4g",
+      "data": {
+        "task_id": "6aa793a2f33764a7c585391d",
+        "task_status": "submitted",
+        "created_at": 1789367202000,
+        "updated_at": 1789367202000,
+        "task_info": {}
+      }
+    },
+    "task_id": "6aa793a2f33764a7c585391d",
+    "status": "succeeded",
+    "timeline": [
+      {
+        "poll": 1,
+        "http_status": 200,
+        "latency_s": 0.172,
+        "status": "running"
+      },
+      {
+        "poll": 2,
+        "http_status": 200,
+        "latency_s": 0.164,
+        "status": "running"
+      },
+      {
+        "poll": 3,
+        "http_status": 200,
+        "latency_s": 0.186,
+        "status": "running"
+      },
+      {
+        "poll": 4,
+        "http_status": 200,
+        "latency_s": 0.251,
+        "status": "running"
+      },
+      {
+        "poll": 5,
+        "http_status": 200,
+        "latency_s": 0.16,
+        "status": "running"
+      },
+      {
+        "poll": 6,
+        "http_status": 200,
+        "latency_s": 0.189,
+        "status": "running"
+      },
+      {
+        "poll": 7,
+        "http_status": 200,
+        "latency_s": 0.197,
+        "status": "running"
+      },
+      {
+        "poll": 8,
+        "http_status": 200,
+        "latency_s": 0.184,
+        "status": "running"
+      },
+      {
+        "poll": 9,
+        "http_status": 200,
+        "latency_s": 0.498,
+        "status": "running"
+      },
+      {
+        "poll": 10,
+        "http_status": 200,
+        "latency_s": 0.181,
+        "status": "running"
+      },
+      {
+        "poll": 11,
+        "http_status": 200,
+        "latency_s": 0.391,
+        "status": "running"
+      },
+      {
+        "poll": 12,
+        "http_status": 200,
+        "latency_s": 0.168,
+        "status": "running"
+      },
+      {
+        "poll": 13,
+        "http_status": 200,
+        "latency_s": 0.288,
+        "status": "running"
+      },
+      {
+        "poll": 14,
+        "http_status": 200,
+        "latency_s": 0.303,
+        "status": "running"
+      },
+      {
+        "poll": 15,
+        "http_status": 200,
+        "latency_s": 0.353,
+        "status": "running"
+      },
+      {
+        "poll": 16,
+        "http_status": 200,
+        "latency_s": 0.258,
+        "status": "running"
+      },
+      {
+        "poll": 17,
+        "http_status": 200,
+        "latency_s": 0.185,
+        "status": "running"
+      },
+      {
+        "poll": 18,
+        "http_status": 200,
+        "latency_s": 0.149,
+        "status": "running"
+      },
+      {
+        "poll": 19,
+        "http_status": 200,
+        "latency_s": 0.268,
+        "status": "running"
+      },
+      {
+        "poll": 20,
+        "http_status": 200,
+        "latency_s": 0.458,
+        "status": "running"
+      },
+      {
+        "poll": 21,
+        "http_status": 200,
+        "latency_s": 0.356,
+        "status": "running"
+      },
+      {
+        "poll": 22,
+        "http_status": 200,
+        "latency_s": 0.17,
+        "status": "running"
+      },
+      {
+        "poll": 23,
+        "http_status": 200,
+        "latency_s": 0.332,
+        "status": "succeeded"
+      }
+    ],
+    "final_response": {
+      "log_id": "as-hda658aywv",
+      "id": "6aa793a2f33764a7c585391d",
+      "status": "success",
+      "err_code": "",
+      "usage": {
+        "duration": "7",
+        "resolution": "720p",
+        "total_tokens": 153058
+      },
+      "result": {
+        "model": "S2.0",
+        "content": {
+          "video_url": "https://bj.bcebos.com/qianfan-modelbuilder/video/24b71bbfcbdd4f82b2be3393766cecce/006768e0d61f4af5b9c732046c907097/6aa793a2f33764a7c585391d/video-r1zebli0vo2cwd8y3958zgux.mp4",
+          "last_frame_url": "https://ark-acg-cn-beijing.tos-cn-beijing.volces.com/doubao-seedance-2-0/02178936720418500000000000000000000ffffac1745464feaf0_last-frame.png"
+        },
+        "seed": 59951,
+        "resolution": "720p",
+        "ratio": "4:3",
+        "duration": 7,
+        "framespersecond": 24,
+        "execution_expires_after": 172800,
+        "generate_audio": true,
+        "output_format": "mp4",
+        "tools": null
+      },
+      "created_at": 1789367202000,
+      "updated_at": 1789367507000
+    }
+  },
+  "first_last_frame": {
+    "kind": "positive",
+    "features": [
+      "first-frame",
+      "last-frame"
+    ],
+    "request": {
+      "model": "S2.0-Mini",
+      "content": [
+        {
+          "type": "text",
+          "text": "从〖图片 1〗自然过渡到〖图片 2〗，采用稳定的电影感镜头，保持景物写实，不添加文字或人物。"
+        },
+        {
+          "type": "image_url",
+          "image_url": {
+            "url": "https://picsum.photos/id/29/1280/720"
+          },
+          "role": "first_frame"
+        },
+        {
+          "type": "image_url",
+          "image_url": {
+            "url": "https://picsum.photos/id/28/1280/720"
+          },
+          "role": "last_frame"
+        }
+      ],
+      "return_last_frame": false,
+      "generate_audio": false,
+      "ratio": "16:9",
+      "duration": 4,
+      "resolution": "480p",
+      "watermark": false
+    },
+    "create_http_status": 200,
+    "create_latency_s": 0.292,
+    "create_response": {
+      "code": 0,
+      "message": "",
+      "request_id": "as-88jt95gndm",
+      "data": {
+        "task_id": "6aa793a2f33764a7c585391e",
+        "task_status": "submitted",
+        "created_at": 1789367202000,
+        "updated_at": 1789367202000,
+        "task_info": {}
+      }
+    },
+    "task_id": "6aa793a2f33764a7c585391e",
+    "status": "succeeded",
+    "timeline": [
+      {
+        "poll": 1,
+        "http_status": 200,
+        "latency_s": 0.617,
+        "status": "running"
+      },
+      {
+        "poll": 2,
+        "http_status": 200,
+        "latency_s": 0.286,
+        "status": "running"
+      },
+      {
+        "poll": 3,
+        "http_status": 200,
+        "latency_s": 0.473,
+        "status": "running"
+      },
+      {
+        "poll": 4,
+        "http_status": 200,
+        "latency_s": 0.254,
+        "status": "running"
+      },
+      {
+        "poll": 5,
+        "http_status": 200,
+        "latency_s": 0.179,
+        "status": "running"
+      },
+      {
+        "poll": 6,
+        "http_status": 200,
+        "latency_s": 0.159,
+        "status": "running"
+      },
+      {
+        "poll": 7,
+        "http_status": 200,
+        "latency_s": 0.266,
+        "status": "running"
+      },
+      {
+        "poll": 8,
+        "http_status": 200,
+        "latency_s": 0.151,
+        "status": "running"
+      },
+      {
+        "poll": 9,
+        "http_status": 200,
+        "latency_s": 0.156,
+        "status": "running"
+      },
+      {
+        "poll": 10,
+        "http_status": 200,
+        "latency_s": 0.266,
+        "status": "running"
+      },
+      {
+        "poll": 11,
+        "http_status": 200,
+        "latency_s": 0.411,
+        "status": "running"
+      },
+      {
+        "poll": 12,
+        "http_status": 200,
+        "latency_s": 0.292,
+        "status": "running"
+      },
+      {
+        "poll": 13,
+        "http_status": 200,
+        "latency_s": 0.274,
+        "status": "running"
+      },
+      {
+        "poll": 14,
+        "http_status": 200,
+        "latency_s": 0.293,
+        "status": "running"
+      },
+      {
+        "poll": 15,
+        "http_status": 200,
+        "latency_s": 0.171,
+        "status": "running"
+      },
+      {
+        "poll": 16,
+        "http_status": 200,
+        "latency_s": 0.249,
+        "status": "running"
+      },
+      {
+        "poll": 17,
+        "http_status": 200,
+        "latency_s": 0.256,
+        "status": "succeeded"
+      }
+    ],
+    "final_response": {
+      "log_id": "as-7t7q8gaj0h",
+      "id": "6aa793a2f33764a7c585391e",
+      "status": "success",
+      "err_code": "",
+      "usage": {
+        "duration": "4",
+        "resolution": "480p",
+        "total_tokens": 40594
+      },
+      "result": {
+        "model": "S2.0-Mini",
+        "content": {
+          "video_url": "https://bj.bcebos.com/qianfan-modelbuilder/video/24b71bbfcbdd4f82b2be3393766cecce/006768e0d61f4af5b9c732046c907097/6aa793a2f33764a7c585391e/video-v6jgpmja1ohcd9vo4ebotgg3.mp4",
+          "last_frame_url": ""
+        },
+        "seed": 35911,
+        "resolution": "480p",
+        "ratio": "16:9",
+        "duration": 4,
+        "framespersecond": 24,
+        "execution_expires_after": 172800,
+        "generate_audio": false,
+        "output_format": "mp4",
+        "tools": null
+      },
+      "created_at": 1789367202000,
+      "updated_at": 1789367427000
+    }
+  },
+  "multi_reference_image_3x4": {
+    "kind": "positive",
+    "features": [
+      "multi-reference-image",
+      "3:4"
+    ],
+    "request": {
+      "model": "S2.0-Mini",
+      "content": [
+        {
+          "type": "text",
+          "text": "综合三张参考图的自然风景元素，生成连贯写实的旅行电影镜头，无人物、文字或标志。"
+        },
+        {
+          "type": "image_url",
+          "image_url": {
+            "url": "https://picsum.photos/id/27/1280/720"
+          },
+          "role": "reference_image"
+        },
+        {
+          "type": "image_url",
+          "image_url": {
+            "url": "https://picsum.photos/id/28/1280/720"
+          },
+          "role": "reference_image"
+        },
+        {
+          "type": "image_url",
+          "image_url": {
+            "url": "https://picsum.photos/id/29/1280/720"
+          },
+          "role": "reference_image"
+        }
+      ],
+      "return_last_frame": false,
+      "generate_audio": false,
+      "ratio": "3:4",
+      "duration": 4,
+      "resolution": "480p",
+      "watermark": false
+    },
+    "create_http_status": 200,
+    "create_latency_s": 0.305,
+    "create_response": {
+      "code": 0,
+      "message": "",
+      "request_id": "as-sfgu0t27j2",
+      "data": {
+        "task_id": "6aa793a25bb0b94e9c29ed6d",
+        "task_status": "submitted",
+        "created_at": 1789367202000,
+        "updated_at": 1789367202000,
+        "task_info": {}
+      }
+    },
+    "task_id": "6aa793a25bb0b94e9c29ed6d",
+    "status": "succeeded",
+    "timeline": [
+      {
+        "poll": 1,
+        "http_status": 200,
+        "latency_s": 0.511,
+        "status": "running"
+      },
+      {
+        "poll": 2,
+        "http_status": 200,
+        "latency_s": 0.356,
+        "status": "running"
+      },
+      {
+        "poll": 3,
+        "http_status": 200,
+        "latency_s": 0.275,
+        "status": "running"
+      },
+      {
+        "poll": 4,
+        "http_status": 200,
+        "latency_s": 0.262,
+        "status": "running"
+      },
+      {
+        "poll": 5,
+        "http_status": 200,
+        "latency_s": 0.264,
+        "status": "running"
+      },
+      {
+        "poll": 6,
+        "http_status": 200,
+        "latency_s": 0.16,
+        "status": "running"
+      },
+      {
+        "poll": 7,
+        "http_status": 200,
+        "latency_s": 0.299,
+        "status": "running"
+      },
+      {
+        "poll": 8,
+        "http_status": 200,
+        "latency_s": 0.277,
+        "status": "running"
+      },
+      {
+        "poll": 9,
+        "http_status": 200,
+        "latency_s": 0.25,
+        "status": "running"
+      },
+      {
+        "poll": 10,
+        "http_status": 200,
+        "latency_s": 0.266,
+        "status": "running"
+      },
+      {
+        "poll": 11,
+        "http_status": 200,
+        "latency_s": 0.345,
+        "status": "succeeded"
+      }
+    ],
+    "final_response": {
+      "log_id": "as-4e3fggvhmx",
+      "id": "6aa793a25bb0b94e9c29ed6d",
+      "status": "success",
+      "err_code": "",
+      "usage": {
+        "duration": "4",
+        "resolution": "480p",
+        "total_tokens": 39891
+      },
+      "result": {
+        "model": "S2.0-Mini",
+        "content": {
+          "video_url": "https://bj.bcebos.com/qianfan-modelbuilder/video/24b71bbfcbdd4f82b2be3393766cecce/006768e0d61f4af5b9c732046c907097/6aa793a25bb0b94e9c29ed6d/video-42tpev8jns5vpfnlsgmd7np0.mp4",
+          "last_frame_url": ""
+        },
+        "seed": 0,
+        "resolution": "480p",
+        "ratio": "3:4",
+        "duration": 4,
+        "framespersecond": 24,
+        "execution_expires_after": 172800,
+        "generate_audio": false,
+        "tools": null
+      },
+      "created_at": 1789367202000,
+      "updated_at": 1789367347000
+    }
+  },
+  "reference_video": {
+    "kind": "positive",
+    "features": [
+      "reference-video"
+    ],
+    "request": {
+      "model": "S2.0-Mini",
+      "content": [
+        {
+          "type": "text",
+          "text": "沿用〖视频 1〗的运镜节奏，生成稳定写实的自然风景短片，无文字或标志。"
+        },
+        {
+          "type": "video_url",
+          "video_url": {
+            "url": "https://samplelib.com/lib/preview/mp4/sample-5s.mp4"
+          },
+          "role": "reference_video"
+        }
+      ],
+      "return_last_frame": false,
+      "generate_audio": false,
+      "ratio": "16:9",
+      "duration": 4,
+      "resolution": "480p",
+      "watermark": false
+    },
+    "create_http_status": 200,
+    "create_latency_s": 0.627,
+    "create_response": {
+      "code": 0,
+      "message": "",
+      "request_id": "as-0rbefj2vwj",
+      "data": {
+        "task_id": "6aa793a35bb0b94e9c29ed6e",
+        "task_status": "submitted",
+        "created_at": 1789367203000,
+        "updated_at": 1789367203000,
+        "task_info": {}
+      }
+    },
+    "task_id": "6aa793a35bb0b94e9c29ed6e",
+    "status": "succeeded",
+    "timeline": [
+      {
+        "poll": 1,
+        "http_status": 200,
+        "latency_s": 0.14,
+        "status": "running"
+      },
+      {
+        "poll": 2,
+        "http_status": 200,
+        "latency_s": 0.461,
+        "status": "running"
+      },
+      {
+        "poll": 3,
+        "http_status": 200,
+        "latency_s": 0.161,
+        "status": "running"
+      },
+      {
+        "poll": 4,
+        "http_status": 200,
+        "latency_s": 0.296,
+        "status": "running"
+      },
+      {
+        "poll": 5,
+        "http_status": 200,
+        "latency_s": 0.179,
+        "status": "running"
+      },
+      {
+        "poll": 6,
+        "http_status": 200,
+        "latency_s": 0.434,
+        "status": "running"
+      },
+      {
+        "poll": 7,
+        "http_status": 200,
+        "latency_s": 0.178,
+        "status": "running"
+      },
+      {
+        "poll": 8,
+        "http_status": 200,
+        "latency_s": 0.16,
+        "status": "running"
+      },
+      {
+        "poll": 9,
+        "http_status": 200,
+        "latency_s": 0.27,
+        "status": "running"
+      },
+      {
+        "poll": 10,
+        "http_status": 200,
+        "latency_s": 0.165,
+        "status": "running"
+      },
+      {
+        "poll": 11,
+        "http_status": 200,
+        "latency_s": 0.164,
+        "status": "running"
+      },
+      {
+        "poll": 12,
+        "http_status": 200,
+        "latency_s": 0.198,
+        "status": "running"
+      },
+      {
+        "poll": 13,
+        "http_status": 200,
+        "latency_s": 0.295,
+        "status": "running"
+      },
+      {
+        "poll": 14,
+        "http_status": 200,
+        "latency_s": 0.301,
+        "status": "running"
+      },
+      {
+        "poll": 15,
+        "http_status": 200,
+        "latency_s": 0.167,
+        "status": "running"
+      },
+      {
+        "poll": 16,
+        "http_status": 200,
+        "latency_s": 0.273,
+        "status": "running"
+      },
+      {
+        "poll": 17,
+        "http_status": 200,
+        "latency_s": 0.252,
+        "status": "running"
+      },
+      {
+        "poll": 18,
+        "http_status": 200,
+        "latency_s": 0.307,
+        "status": "running"
+      },
+      {
+        "poll": 19,
+        "http_status": 200,
+        "latency_s": 0.273,
+        "status": "running"
+      },
+      {
+        "poll": 20,
+        "http_status": 200,
+        "latency_s": 0.504,
+        "status": "succeeded"
+      }
+    ],
+    "final_response": {
+      "log_id": "as-uj9bxw9rif",
+      "id": "6aa793a35bb0b94e9c29ed6e",
+      "status": "success",
+      "err_code": "",
+      "usage": {
+        "duration": "4",
+        "resolution": "480p",
+        "total_tokens": 90814
+      },
+      "result": {
+        "model": "S2.0-Mini",
+        "content": {
+          "video_url": "https://bj.bcebos.com/qianfan-modelbuilder/video/24b71bbfcbdd4f82b2be3393766cecce/006768e0d61f4af5b9c732046c907097/6aa793a35bb0b94e9c29ed6e/video-8ttcfi2hxkdzxqdswccq4zxn.mp4",
+          "last_frame_url": ""
+        },
+        "seed": 90265,
+        "resolution": "480p",
+        "ratio": "16:9",
+        "duration": 4,
+        "framespersecond": 24,
+        "execution_expires_after": 172800,
+        "generate_audio": false,
+        "output_format": "mp4",
+        "tools": null
+      },
+      "created_at": 1789367203000,
+      "updated_at": 1789367465000
+    }
+  },
+  "image_audio_9x16": {
+    "kind": "positive",
+    "features": [
+      "image+audio",
+      "reference-audio",
+      "9:16",
+      "generate_audio"
+    ],
+    "request": {
+      "model": "S2.0-Mini",
+      "content": [
+        {
+          "type": "text",
+          "text": "使用〖图片 1〗作为视觉参考、〖音频 1〗作为背景音，生成竖屏写实风景短片。"
+        },
+        {
+          "type": "image_url",
+          "image_url": {
+            "url": "https://picsum.photos/id/27/1280/720"
+          },
+          "role": "reference_image"
+        },
+        {
+          "type": "audio_url",
+          "audio_url": {
+            "url": "https://samplelib.com/lib/preview/mp3/sample-3s.mp3"
+          },
+          "role": "reference_audio"
+        }
+      ],
+      "return_last_frame": false,
+      "generate_audio": true,
+      "ratio": "9:16",
+      "duration": 4,
+      "resolution": "480p",
+      "watermark": false
+    },
+    "create_http_status": 200,
+    "create_latency_s": 0.27,
+    "create_response": {
+      "code": 0,
+      "message": "",
+      "request_id": "as-83thqchrh0",
+      "data": {
+        "task_id": "6aa793a3f33764a7c585391f",
+        "task_status": "submitted",
+        "created_at": 1789367203000,
+        "updated_at": 1789367203000,
+        "task_info": {}
+      }
+    },
+    "task_id": "6aa793a3f33764a7c585391f",
+    "status": "succeeded",
+    "timeline": [
+      {
+        "poll": 1,
+        "http_status": 200,
+        "latency_s": 0.488,
+        "status": "created"
+      },
+      {
+        "poll": 2,
+        "http_status": 200,
+        "latency_s": 0.159,
+        "status": "created"
+      },
+      {
+        "poll": 3,
+        "http_status": 200,
+        "latency_s": 0.264,
+        "status": "created"
+      },
+      {
+        "poll": 4,
+        "http_status": 200,
+        "latency_s": 0.354,
+        "status": "created"
+      },
+      {
+        "poll": 5,
+        "http_status": 200,
+        "latency_s": 0.308,
+        "status": "created"
+      },
+      {
+        "poll": 6,
+        "http_status": 200,
+        "latency_s": 0.15,
+        "status": "created"
+      },
+      {
+        "poll": 7,
+        "http_status": 200,
+        "latency_s": 0.255,
+        "status": "created"
+      },
+      {
+        "poll": 8,
+        "http_status": 200,
+        "latency_s": 0.145,
+        "status": "created"
+      },
+      {
+        "poll": 9,
+        "http_status": 200,
+        "latency_s": 0.169,
+        "status": "created"
+      },
+      {
+        "poll": 10,
+        "http_status": 200,
+        "latency_s": 0.159,
+        "status": "created"
+      },
+      {
+        "poll": 11,
+        "http_status": 200,
+        "latency_s": 0.258,
+        "status": "running"
+      },
+      {
+        "poll": 12,
+        "http_status": 200,
+        "latency_s": 0.442,
+        "status": "running"
+      },
+      {
+        "poll": 13,
+        "http_status": 200,
+        "latency_s": 0.147,
+        "status": "running"
+      },
+      {
+        "poll": 14,
+        "http_status": 200,
+        "latency_s": 0.459,
+        "status": "running"
+      },
+      {
+        "poll": 15,
+        "http_status": 200,
+        "latency_s": 0.345,
+        "status": "running"
+      },
+      {
+        "poll": 16,
+        "http_status": 200,
+        "latency_s": 0.307,
+        "status": "running"
+      },
+      {
+        "poll": 17,
+        "http_status": 200,
+        "latency_s": 0.17,
+        "status": "running"
+      },
+      {
+        "poll": 18,
+        "http_status": 200,
+        "latency_s": 0.288,
+        "status": "running"
+      },
+      {
+        "poll": 19,
+        "http_status": 200,
+        "latency_s": 0.28,
+        "status": "running"
+      },
+      {
+        "poll": 20,
+        "http_status": 200,
+        "latency_s": 0.332,
+        "status": "running"
+      },
+      {
+        "poll": 21,
+        "http_status": 200,
+        "latency_s": 0.169,
+        "status": "running"
+      },
+      {
+        "poll": 22,
+        "http_status": 200,
+        "latency_s": 0.311,
+        "status": "running"
+      },
+      {
+        "poll": 23,
+        "http_status": 200,
+        "latency_s": 0.295,
+        "status": "running"
+      },
+      {
+        "poll": 24,
+        "http_status": 200,
+        "latency_s": 0.275,
+        "status": "succeeded"
+      }
+    ],
+    "final_response": {
+      "log_id": "as-gyafgfwqy4",
+      "id": "6aa793a3f33764a7c585391f",
+      "status": "success",
+      "err_code": "",
+      "usage": {
+        "duration": "4",
+        "resolution": "480p",
+        "total_tokens": 40594
+      },
+      "result": {
+        "model": "S2.0-Mini",
+        "content": {
+          "video_url": "https://bj.bcebos.com/qianfan-modelbuilder/video/24b71bbfcbdd4f82b2be3393766cecce/006768e0d61f4af5b9c732046c907097/6aa793a3f33764a7c585391f/video-euhq0uugn5x29qejyg93itpb.mp4",
+          "last_frame_url": ""
+        },
+        "seed": 12409,
+        "resolution": "480p",
+        "ratio": "9:16",
+        "duration": 4,
+        "framespersecond": 24,
+        "execution_expires_after": 172800,
+        "generate_audio": true,
+        "output_format": "mp4",
+        "tools": null
+      },
+      "created_at": 1789367203000,
+      "updated_at": 1789367516000
+    }
+  },
+  "image_video_21x9": {
+    "kind": "positive",
+    "features": [
+      "image+video",
+      "21:9"
+    ],
+    "request": {
+      "model": "S2.0-Mini",
+      "content": [
+        {
+          "type": "text",
+          "text": "使用〖图片 1〗的色彩和〖视频 1〗的运镜，生成超宽幅自然风景短片。"
+        },
+        {
+          "type": "image_url",
+          "image_url": {
+            "url": "https://picsum.photos/id/28/1280/720"
+          },
+          "role": "reference_image"
+        },
+        {
+          "type": "video_url",
+          "video_url": {
+            "url": "https://samplelib.com/lib/preview/mp4/sample-5s.mp4"
+          },
+          "role": "reference_video"
+        }
+      ],
+      "return_last_frame": false,
+      "generate_audio": false,
+      "ratio": "21:9",
+      "duration": 4,
+      "resolution": "480p",
+      "watermark": false
+    },
+    "create_http_status": 200,
+    "create_latency_s": 0.311,
+    "create_response": {
+      "code": 0,
+      "message": "",
+      "request_id": "as-ti3drswmwd",
+      "data": {
+        "task_id": "6aa793a436d05f09fb37bb76",
+        "task_status": "submitted",
+        "created_at": 1789367204000,
+        "updated_at": 1789367204000,
+        "task_info": {}
+      }
+    },
+    "task_id": "6aa793a436d05f09fb37bb76",
+    "status": "succeeded",
+    "timeline": [
+      {
+        "poll": 1,
+        "http_status": 200,
+        "latency_s": 0.276,
+        "status": "created"
+      },
+      {
+        "poll": 2,
+        "http_status": 200,
+        "latency_s": 0.167,
+        "status": "created"
+      },
+      {
+        "poll": 3,
+        "http_status": 200,
+        "latency_s": 0.299,
+        "status": "created"
+      },
+      {
+        "poll": 4,
+        "http_status": 200,
+        "latency_s": 0.283,
+        "status": "created"
+      },
+      {
+        "poll": 5,
+        "http_status": 200,
+        "latency_s": 0.315,
+        "status": "created"
+      },
+      {
+        "poll": 6,
+        "http_status": 200,
+        "latency_s": 0.164,
+        "status": "created"
+      },
+      {
+        "poll": 7,
+        "http_status": 200,
+        "latency_s": 0.257,
+        "status": "created"
+      },
+      {
+        "poll": 8,
+        "http_status": 200,
+        "latency_s": 0.557,
+        "status": "created"
+      },
+      {
+        "poll": 9,
+        "http_status": 200,
+        "latency_s": 0.259,
+        "status": "created"
+      },
+      {
+        "poll": 10,
+        "http_status": 200,
+        "latency_s": 0.176,
+        "status": "created"
+      },
+      {
+        "poll": 11,
+        "http_status": 200,
+        "latency_s": 0.421,
+        "status": "created"
+      },
+      {
+        "poll": 12,
+        "http_status": 200,
+        "latency_s": 0.31,
+        "status": "created"
+      },
+      {
+        "poll": 13,
+        "http_status": 200,
+        "latency_s": 0.273,
+        "status": "created"
+      },
+      {
+        "poll": 14,
+        "http_status": 200,
+        "latency_s": 0.291,
+        "status": "created"
+      },
+      {
+        "poll": 15,
+        "http_status": 200,
+        "latency_s": 0.174,
+        "status": "created"
+      },
+      {
+        "poll": 16,
+        "http_status": 200,
+        "latency_s": 0.251,
+        "status": "created"
+      },
+      {
+        "poll": 17,
+        "http_status": 200,
+        "latency_s": 0.269,
+        "status": "running"
+      },
+      {
+        "poll": 18,
+        "http_status": 200,
+        "latency_s": 0.297,
+        "status": "running"
+      },
+      {
+        "poll": 19,
+        "http_status": 200,
+        "latency_s": 0.262,
+        "status": "running"
+      },
+      {
+        "poll": 20,
+        "http_status": 200,
+        "latency_s": 0.364,
+        "status": "running"
+      },
+      {
+        "poll": 21,
+        "http_status": 200,
+        "latency_s": 0.35,
+        "status": "running"
+      },
+      {
+        "poll": 22,
+        "http_status": 200,
+        "latency_s": 0.311,
+        "status": "running"
+      },
+      {
+        "poll": 23,
+        "http_status": 200,
+        "latency_s": 0.563,
+        "status": "running"
+      },
+      {
+        "poll": 24,
+        "http_status": 200,
+        "latency_s": 0.328,
+        "status": "running"
+      },
+      {
+        "poll": 25,
+        "http_status": 200,
+        "latency_s": 0.273,
+        "status": "running"
+      },
+      {
+        "poll": 26,
+        "http_status": 200,
+        "latency_s": 0.196,
+        "status": "running"
+      },
+      {
+        "poll": 27,
+        "http_status": 200,
+        "latency_s": 0.267,
+        "status": "running"
+      },
+      {
+        "poll": 28,
+        "http_status": 200,
+        "latency_s": 0.308,
+        "status": "running"
+      },
+      {
+        "poll": 29,
+        "http_status": 200,
+        "latency_s": 0.308,
+        "status": "running"
+      },
+      {
+        "poll": 30,
+        "http_status": 200,
+        "latency_s": 0.181,
+        "status": "running"
+      },
+      {
+        "poll": 31,
+        "http_status": 200,
+        "latency_s": 0.164,
+        "status": "running"
+      },
+      {
+        "poll": 32,
+        "http_status": 200,
+        "latency_s": 0.483,
+        "status": "running"
+      },
+      {
+        "poll": 33,
+        "http_status": 200,
+        "latency_s": 0.193,
+        "status": "running"
+      },
+      {
+        "poll": 34,
+        "http_status": 200,
+        "latency_s": 0.319,
+        "status": "running"
+      },
+      {
+        "poll": 35,
+        "http_status": 200,
+        "latency_s": 0.182,
+        "status": "succeeded"
+      }
+    ],
+    "final_response": {
+      "log_id": "as-0dzqxg1h0n",
+      "id": "6aa793a436d05f09fb37bb76",
+      "status": "success",
+      "err_code": "",
+      "usage": {
+        "duration": "4",
+        "resolution": "480p",
+        "total_tokens": 90814
+      },
+      "result": {
+        "model": "S2.0-Mini",
+        "content": {
+          "video_url": "https://bj.bcebos.com/qianfan-modelbuilder/video/24b71bbfcbdd4f82b2be3393766cecce/006768e0d61f4af5b9c732046c907097/6aa793a436d05f09fb37bb76/video-ftpv2g4uyp50h8ouqv6yrin0.mp4",
+          "last_frame_url": ""
+        },
+        "seed": 0,
+        "resolution": "480p",
+        "ratio": "21:9",
+        "duration": 4,
+        "framespersecond": 24,
+        "execution_expires_after": 172800,
+        "generate_audio": false,
+        "tools": null
+      },
+      "created_at": 1789367204000,
+      "updated_at": 1789367652000
+    }
+  },
+  "video_audio_4x3": {
+    "kind": "positive",
+    "features": [
+      "video+audio",
+      "4:3",
+      "generate_audio"
+    ],
+    "request": {
+      "model": "S2.0-Mini",
+      "content": [
+        {
+          "type": "text",
+          "text": "沿用〖视频 1〗的镜头节奏，并使用〖音频 1〗作为背景音，生成写实自然短片。"
+        },
+        {
+          "type": "video_url",
+          "video_url": {
+            "url": "https://samplelib.com/lib/preview/mp4/sample-5s.mp4"
+          },
+          "role": "reference_video"
+        },
+        {
+          "type": "audio_url",
+          "audio_url": {
+            "url": "https://samplelib.com/lib/preview/mp3/sample-3s.mp3"
+          },
+          "role": "reference_audio"
+        }
+      ],
+      "return_last_frame": false,
+      "generate_audio": true,
+      "ratio": "4:3",
+      "duration": 4,
+      "resolution": "480p",
+      "watermark": false
+    },
+    "create_http_status": 200,
+    "create_latency_s": 0.27,
+    "create_response": {
+      "code": 0,
+      "message": "",
+      "request_id": "as-uwjmwf1g22",
+      "data": {
+        "task_id": "6aa793a45bb0b94e9c29ed6f",
+        "task_status": "submitted",
+        "created_at": 1789367204000,
+        "updated_at": 1789367204000,
+        "task_info": {}
+      }
+    },
+    "task_id": "6aa793a45bb0b94e9c29ed6f",
+    "status": "succeeded",
+    "timeline": [
+      {
+        "poll": 1,
+        "http_status": 200,
+        "latency_s": 0.245,
+        "status": "created"
+      },
+      {
+        "poll": 2,
+        "http_status": 200,
+        "latency_s": 0.421,
+        "status": "created"
+      },
+      {
+        "poll": 3,
+        "http_status": 200,
+        "latency_s": 0.308,
+        "status": "created"
+      },
+      {
+        "poll": 4,
+        "http_status": 200,
+        "latency_s": 0.328,
+        "status": "created"
+      },
+      {
+        "poll": 5,
+        "http_status": 200,
+        "latency_s": 0.946,
+        "status": "created"
+      },
+      {
+        "poll": 6,
+        "http_status": 200,
+        "latency_s": 0.163,
+        "status": "created"
+      },
+      {
+        "poll": 7,
+        "http_status": 200,
+        "latency_s": 0.492,
+        "status": "created"
+      },
+      {
+        "poll": 8,
+        "http_status": 200,
+        "latency_s": 0.317,
+        "status": "created"
+      },
+      {
+        "poll": 9,
+        "http_status": 200,
+        "latency_s": 0.267,
+        "status": "created"
+      },
+      {
+        "poll": 10,
+        "http_status": 200,
+        "latency_s": 0.301,
+        "status": "created"
+      },
+      {
+        "poll": 11,
+        "http_status": 200,
+        "latency_s": 0.613,
+        "status": "created"
+      },
+      {
+        "poll": 12,
+        "http_status": 200,
+        "latency_s": 0.303,
+        "status": "created"
+      },
+      {
+        "poll": 13,
+        "http_status": 200,
+        "latency_s": 0.169,
+        "status": "created"
+      },
+      {
+        "poll": 14,
+        "http_status": 200,
+        "latency_s": 0.185,
+        "status": "created"
+      },
+      {
+        "poll": 15,
+        "http_status": 200,
+        "latency_s": 0.278,
+        "status": "created"
+      },
+      {
+        "poll": 16,
+        "http_status": 200,
+        "latency_s": 0.179,
+        "status": "created"
+      },
+      {
+        "poll": 17,
+        "http_status": 200,
+        "latency_s": 0.18,
+        "status": "created"
+      },
+      {
+        "poll": 18,
+        "http_status": 200,
+        "latency_s": 0.451,
+        "status": "created"
+      },
+      {
+        "poll": 19,
+        "http_status": 200,
+        "latency_s": 0.188,
+        "status": "created"
+      },
+      {
+        "poll": 20,
+        "http_status": 200,
+        "latency_s": 0.273,
+        "status": "created"
+      },
+      {
+        "poll": 21,
+        "http_status": 200,
+        "latency_s": 0.347,
+        "status": "running"
+      },
+      {
+        "poll": 22,
+        "http_status": 200,
+        "latency_s": 0.166,
+        "status": "running"
+      },
+      {
+        "poll": 23,
+        "http_status": 200,
+        "latency_s": 0.193,
+        "status": "running"
+      },
+      {
+        "poll": 24,
+        "http_status": 200,
+        "latency_s": 0.269,
+        "status": "running"
+      },
+      {
+        "poll": 25,
+        "http_status": 200,
+        "latency_s": 0.161,
+        "status": "running"
+      },
+      {
+        "poll": 26,
+        "http_status": 200,
+        "latency_s": 0.298,
+        "status": "running"
+      },
+      {
+        "poll": 27,
+        "http_status": 200,
+        "latency_s": 0.399,
+        "status": "running"
+      },
+      {
+        "poll": 28,
+        "http_status": 200,
+        "latency_s": 0.161,
+        "status": "running"
+      },
+      {
+        "poll": 29,
+        "http_status": 200,
+        "latency_s": 0.838,
+        "status": "running"
+      },
+      {
+        "poll": 30,
+        "http_status": 200,
+        "latency_s": 0.373,
+        "status": "running"
+      },
+      {
+        "poll": 31,
+        "http_status": 200,
+        "latency_s": 0.176,
+        "status": "running"
+      },
+      {
+        "poll": 32,
+        "http_status": 200,
+        "latency_s": 0.193,
+        "status": "running"
+      },
+      {
+        "poll": 33,
+        "http_status": 200,
+        "latency_s": 0.375,
+        "status": "running"
+      },
+      {
+        "poll": 34,
+        "http_status": 200,
+        "latency_s": 0.294,
+        "status": "running"
+      },
+      {
+        "poll": 35,
+        "http_status": 200,
+        "latency_s": 0.308,
+        "status": "running"
+      },
+      {
+        "poll": 36,
+        "http_status": 200,
+        "latency_s": 0.271,
+        "status": "running"
+      },
+      {
+        "poll": 37,
+        "http_status": 200,
+        "latency_s": 0.293,
+        "status": "running"
+      },
+      {
+        "poll": 38,
+        "http_status": 200,
+        "latency_s": 0.194,
+        "status": "running"
+      },
+      {
+        "poll": 39,
+        "http_status": 200,
+        "latency_s": 0.255,
+        "status": "running"
+      },
+      {
+        "poll": 40,
+        "http_status": 200,
+        "latency_s": 0.41,
+        "status": "running"
+      },
+      {
+        "poll": 41,
+        "http_status": 200,
+        "latency_s": 0.159,
+        "status": "running"
+      },
+      {
+        "poll": 42,
+        "http_status": 200,
+        "latency_s": 0.292,
+        "status": "running"
+      },
+      {
+        "poll": 43,
+        "http_status": 200,
+        "latency_s": 0.167,
+        "status": "running"
+      },
+      {
+        "poll": 44,
+        "http_status": 200,
+        "latency_s": 0.217,
+        "status": "running"
+      },
+      {
+        "poll": 45,
+        "http_status": 200,
+        "latency_s": 0.393,
+        "status": "running"
+      },
+      {
+        "poll": 46,
+        "http_status": 200,
+        "latency_s": 0.395,
+        "status": "running"
+      },
+      {
+        "poll": 47,
+        "http_status": 200,
+        "latency_s": 0.301,
+        "status": "succeeded"
+      }
+    ],
+    "final_response": {
+      "log_id": "as-123bqjjbmg",
+      "id": "6aa793a45bb0b94e9c29ed6f",
+      "status": "success",
+      "err_code": "",
+      "usage": {
+        "duration": "4",
+        "resolution": "480p",
+        "total_tokens": 89241
+      },
+      "result": {
+        "model": "S2.0-Mini",
+        "content": {
+          "video_url": "https://bj.bcebos.com/qianfan-modelbuilder/video/24b71bbfcbdd4f82b2be3393766cecce/006768e0d61f4af5b9c732046c907097/6aa793a45bb0b94e9c29ed6f/video-w19yetd8p5rgvil6kev9x3lr.mp4",
+          "last_frame_url": ""
+        },
+        "seed": 0,
+        "resolution": "480p",
+        "ratio": "4:3",
+        "duration": 4,
+        "framespersecond": 24,
+        "execution_expires_after": 172800,
+        "generate_audio": true,
+        "tools": null
+      },
+      "created_at": 1789367204000,
+      "updated_at": 1789367785000
+    }
+  },
+  "image_video_audio": {
+    "kind": "positive",
+    "features": [
+      "image+video+audio",
+      "generate_audio"
+    ],
+    "request": {
+      "model": "S2.0-Mini",
+      "content": [
+        {
+          "type": "text",
+          "text": "融合〖图片 1〗的场景、〖视频 1〗的运动和〖音频 1〗的背景音，生成写实风景短片。"
+        },
+        {
+          "type": "image_url",
+          "image_url": {
+            "url": "https://picsum.photos/id/29/1280/720"
+          },
+          "role": "reference_image"
+        },
+        {
+          "type": "video_url",
+          "video_url": {
+            "url": "https://samplelib.com/lib/preview/mp4/sample-5s.mp4"
+          },
+          "role": "reference_video"
+        },
+        {
+          "type": "audio_url",
+          "audio_url": {
+            "url": "https://samplelib.com/lib/preview/mp3/sample-3s.mp3"
+          },
+          "role": "reference_audio"
+        }
+      ],
+      "return_last_frame": false,
+      "generate_audio": true,
+      "ratio": "3:4",
+      "duration": 4,
+      "resolution": "480p",
+      "watermark": false
+    },
+    "create_http_status": 200,
+    "create_latency_s": 0.261,
+    "create_response": {
+      "code": 0,
+      "message": "",
+      "request_id": "as-h41pp1na1u",
+      "data": {
+        "task_id": "6aa793a4f33764a7c5853920",
+        "task_status": "submitted",
+        "created_at": 1789367204000,
+        "updated_at": 1789367204000,
+        "task_info": {}
+      }
+    },
+    "task_id": "6aa793a4f33764a7c5853920",
+    "status": "succeeded",
+    "timeline": [
+      {
+        "poll": 1,
+        "http_status": 200,
+        "latency_s": 0.169,
+        "status": "created"
+      },
+      {
+        "poll": 2,
+        "http_status": 200,
+        "latency_s": 0.505,
+        "status": "created"
+      },
+      {
+        "poll": 3,
+        "http_status": 200,
+        "latency_s": 0.582,
+        "status": "created"
+      },
+      {
+        "poll": 4,
+        "http_status": 200,
+        "latency_s": 0.523,
+        "status": "created"
+      },
+      {
+        "poll": 5,
+        "http_status": 200,
+        "latency_s": 0.486,
+        "status": "created"
+      },
+      {
+        "poll": 6,
+        "http_status": 200,
+        "latency_s": 0.249,
+        "status": "created"
+      },
+      {
+        "poll": 7,
+        "http_status": 200,
+        "latency_s": 0.283,
+        "status": "created"
+      },
+      {
+        "poll": 8,
+        "http_status": 200,
+        "latency_s": 0.251,
+        "status": "created"
+      },
+      {
+        "poll": 9,
+        "http_status": 200,
+        "latency_s": 0.164,
+        "status": "created"
+      },
+      {
+        "poll": 10,
+        "http_status": 200,
+        "latency_s": 0.311,
+        "status": "created"
+      },
+      {
+        "poll": 11,
+        "http_status": 200,
+        "latency_s": 0.256,
+        "status": "created"
+      },
+      {
+        "poll": 12,
+        "http_status": 200,
+        "latency_s": 0.18,
+        "status": "created"
+      },
+      {
+        "poll": 13,
+        "http_status": 200,
+        "latency_s": 0.502,
+        "status": "created"
+      },
+      {
+        "poll": 14,
+        "http_status": 200,
+        "latency_s": 0.172,
+        "status": "created"
+      },
+      {
+        "poll": 15,
+        "http_status": 200,
+        "latency_s": 0.194,
+        "status": "created"
+      },
+      {
+        "poll": 16,
+        "http_status": 200,
+        "latency_s": 0.328,
+        "status": "created"
+      },
+      {
+        "poll": 17,
+        "http_status": 200,
+        "latency_s": 0.305,
+        "status": "created"
+      },
+      {
+        "poll": 18,
+        "http_status": 200,
+        "latency_s": 0.376,
+        "status": "created"
+      },
+      {
+        "poll": 19,
+        "http_status": 200,
+        "latency_s": 0.361,
+        "status": "created"
+      },
+      {
+        "poll": 20,
+        "http_status": 200,
+        "latency_s": 0.174,
+        "status": "created"
+      },
+      {
+        "poll": 21,
+        "http_status": 200,
+        "latency_s": 0.378,
+        "status": "created"
+      },
+      {
+        "poll": 22,
+        "http_status": 200,
+        "latency_s": 0.163,
+        "status": "created"
+      },
+      {
+        "poll": 23,
+        "http_status": 200,
+        "latency_s": 0.31,
+        "status": "created"
+      },
+      {
+        "poll": 24,
+        "http_status": 200,
+        "latency_s": 0.299,
+        "status": "running"
+      },
+      {
+        "poll": 25,
+        "http_status": 200,
+        "latency_s": 0.165,
+        "status": "running"
+      },
+      {
+        "poll": 26,
+        "http_status": 200,
+        "latency_s": 0.161,
+        "status": "running"
+      },
+      {
+        "poll": 27,
+        "http_status": 200,
+        "latency_s": 0.296,
+        "status": "running"
+      },
+      {
+        "poll": 28,
+        "http_status": 200,
+        "latency_s": 0.295,
+        "status": "running"
+      },
+      {
+        "poll": 29,
+        "http_status": 200,
+        "latency_s": 0.257,
+        "status": "running"
+      },
+      {
+        "poll": 30,
+        "http_status": 200,
+        "latency_s": 0.147,
+        "status": "running"
+      },
+      {
+        "poll": 31,
+        "http_status": 200,
+        "latency_s": 0.17,
+        "status": "running"
+      },
+      {
+        "poll": 32,
+        "http_status": 200,
+        "latency_s": 0.158,
+        "status": "running"
+      },
+      {
+        "poll": 33,
+        "http_status": 200,
+        "latency_s": 0.299,
+        "status": "running"
+      },
+      {
+        "poll": 34,
+        "http_status": 200,
+        "latency_s": 0.195,
+        "status": "running"
+      },
+      {
+        "poll": 35,
+        "http_status": 200,
+        "latency_s": 0.154,
+        "status": "running"
+      },
+      {
+        "poll": 36,
+        "http_status": 200,
+        "latency_s": 0.305,
+        "status": "running"
+      },
+      {
+        "poll": 37,
+        "http_status": 200,
+        "latency_s": 0.178,
+        "status": "running"
+      },
+      {
+        "poll": 38,
+        "http_status": 200,
+        "latency_s": 0.175,
+        "status": "running"
+      },
+      {
+        "poll": 39,
+        "http_status": 200,
+        "latency_s": 0.166,
+        "status": "running"
+      },
+      {
+        "poll": 40,
+        "http_status": 200,
+        "latency_s": 0.151,
+        "status": "running"
+      },
+      {
+        "poll": 41,
+        "http_status": 200,
+        "latency_s": 0.534,
+        "status": "running"
+      },
+      {
+        "poll": 42,
+        "http_status": 200,
+        "latency_s": 0.253,
+        "status": "running"
+      },
+      {
+        "poll": 43,
+        "http_status": 200,
+        "latency_s": 0.176,
+        "status": "running"
+      },
+      {
+        "poll": 44,
+        "http_status": 200,
+        "latency_s": 0.569,
+        "status": "running"
+      },
+      {
+        "poll": 45,
+        "http_status": 200,
+        "latency_s": 0.217,
+        "status": "running"
+      },
+      {
+        "poll": 46,
+        "http_status": 200,
+        "latency_s": 0.306,
+        "status": "succeeded"
+      }
+    ],
+    "final_response": {
+      "log_id": "as-zw9794vgjg",
+      "id": "6aa793a4f33764a7c5853920",
+      "status": "success",
+      "err_code": "",
+      "usage": {
+        "duration": "4",
+        "resolution": "480p",
+        "total_tokens": 89241
+      },
+      "result": {
+        "model": "S2.0-Mini",
+        "content": {
+          "video_url": "https://bj.bcebos.com/qianfan-modelbuilder/video/24b71bbfcbdd4f82b2be3393766cecce/006768e0d61f4af5b9c732046c907097/6aa793a4f33764a7c5853920/video-3p7zj3jwquva8dmqph7s2kof.mp4",
+          "last_frame_url": ""
+        },
+        "seed": 41442,
+        "resolution": "480p",
+        "ratio": "3:4",
+        "duration": 4,
+        "framespersecond": 24,
+        "execution_expires_after": 172800,
+        "generate_audio": true,
+        "output_format": "mp4",
+        "tools": null
+      },
+      "created_at": 1789367204000,
+      "updated_at": 1789367777000
+    }
+  },
+  "web_search_tool": {
+    "kind": "positive",
+    "features": [
+      "tools.web_search"
+    ],
+    "request": {
+      "model": "S2.0-Mini",
+      "content": [
+        {
+          "type": "text",
+          "text": "生成一段写实的西湖清晨风景短片，天气和季节细节自然，不出现人物、文字或品牌。"
+        }
+      ],
+      "return_last_frame": false,
+      "generate_audio": false,
+      "ratio": "9:16",
+      "duration": 4,
+      "resolution": "480p",
+      "watermark": false,
+      "tools": {
+        "type": "web_search"
+      }
+    },
+    "create_http_status": 400,
+    "create_latency_s": 0.192,
+    "create_response": {
+      "error": {
+        "code": "malformed_json",
+        "message": "json: cannot unmarshal object into struct field CreateQianfanVideoFireSeries.tools of type []model.FireSeriesTools",
+        "type": "invalid_request_error"
+      },
+      "id": "as-qxdu8dq5e6"
+    },
+    "task_id": "as-qxdu8dq5e6",
+    "status": null,
+    "timeline": []
+  },
+  "s20_1080p": {
+    "kind": "positive",
+    "features": [
+      "1080p"
+    ],
+    "request": {
+      "model": "S2.0",
+      "content": [
+        {
+          "type": "text",
+          "text": "写实雪山湖泊航拍镜头，水面轻微波动，云层缓慢移动，无人物、文字或标志。"
+        }
+      ],
+      "return_last_frame": false,
+      "generate_audio": false,
+      "ratio": "1:1",
+      "duration": 4,
+      "resolution": "1080p",
+      "watermark": false
+    },
+    "create_http_status": 200,
+    "create_latency_s": 0.256,
+    "create_response": {
+      "code": 0,
+      "message": "",
+      "request_id": "as-yph4sg09xf",
+      "data": {
+        "task_id": "6aa793a536d05f09fb37bb77",
+        "task_status": "submitted",
+        "created_at": 1789367205000,
+        "updated_at": 1789367205000,
+        "task_info": {}
+      }
+    },
+    "task_id": "6aa793a536d05f09fb37bb77",
+    "status": "succeeded",
+    "timeline": [
+      {
+        "poll": 1,
+        "http_status": 200,
+        "latency_s": 0.679,
+        "status": "running"
+      },
+      {
+        "poll": 2,
+        "http_status": 200,
+        "latency_s": 0.225,
+        "status": "running"
+      },
+      {
+        "poll": 3,
+        "http_status": 200,
+        "latency_s": 0.157,
+        "status": "running"
+      },
+      {
+        "poll": 4,
+        "http_status": 200,
+        "latency_s": 0.293,
+        "status": "running"
+      },
+      {
+        "poll": 5,
+        "http_status": 200,
+        "latency_s": 0.172,
+        "status": "running"
+      },
+      {
+        "poll": 6,
+        "http_status": 200,
+        "latency_s": 0.412,
+        "status": "running"
+      },
+      {
+        "poll": 7,
+        "http_status": 200,
+        "latency_s": 0.291,
+        "status": "running"
+      },
+      {
+        "poll": 8,
+        "http_status": 200,
+        "latency_s": 0.268,
+        "status": "running"
+      },
+      {
+        "poll": 9,
+        "http_status": 200,
+        "latency_s": 0.391,
+        "status": "running"
+      },
+      {
+        "poll": 10,
+        "http_status": 200,
+        "latency_s": 0.498,
+        "status": "running"
+      },
+      {
+        "poll": 11,
+        "http_status": 200,
+        "latency_s": 0.158,
+        "status": "running"
+      },
+      {
+        "poll": 12,
+        "http_status": 200,
+        "latency_s": 0.435,
+        "status": "running"
+      },
+      {
+        "poll": 13,
+        "http_status": 200,
+        "latency_s": 0.16,
+        "status": "running"
+      },
+      {
+        "poll": 14,
+        "http_status": 200,
+        "latency_s": 0.153,
+        "status": "running"
+      },
+      {
+        "poll": 15,
+        "http_status": 200,
+        "latency_s": 0.327,
+        "status": "running"
+      },
+      {
+        "poll": 16,
+        "http_status": 200,
+        "latency_s": 0.171,
+        "status": "running"
+      },
+      {
+        "poll": 17,
+        "http_status": 200,
+        "latency_s": 0.291,
+        "status": "running"
+      },
+      {
+        "poll": 18,
+        "http_status": 200,
+        "latency_s": 0.3,
+        "status": "running"
+      },
+      {
+        "poll": 19,
+        "http_status": 200,
+        "latency_s": 0.177,
+        "status": "running"
+      },
+      {
+        "poll": 20,
+        "http_status": 200,
+        "latency_s": 0.297,
+        "status": "running"
+      },
+      {
+        "poll": 21,
+        "http_status": 200,
+        "latency_s": 0.25,
+        "status": "running"
+      },
+      {
+        "poll": 22,
+        "http_status": 200,
+        "latency_s": 0.271,
+        "status": "running"
+      },
+      {
+        "poll": 23,
+        "http_status": 200,
+        "latency_s": 0.18,
+        "status": "running"
+      },
+      {
+        "poll": 24,
+        "http_status": 200,
+        "latency_s": 0.266,
+        "status": "running"
+      },
+      {
+        "poll": 25,
+        "http_status": 200,
+        "latency_s": 0.598,
+        "status": "running"
+      },
+      {
+        "poll": 26,
+        "http_status": 200,
+        "latency_s": 0.341,
+        "status": "running"
+      },
+      {
+        "poll": 27,
+        "http_status": 200,
+        "latency_s": 0.185,
+        "status": "running"
+      },
+      {
+        "poll": 28,
+        "http_status": 200,
+        "latency_s": 0.278,
+        "status": "running"
+      },
+      {
+        "poll": 29,
+        "http_status": 200,
+        "latency_s": 0.42,
+        "status": "running"
+      },
+      {
+        "poll": 30,
+        "http_status": 200,
+        "latency_s": 0.353,
+        "status": "running"
+      },
+      {
+        "poll": 31,
+        "http_status": 200,
+        "latency_s": 0.302,
+        "status": "running"
+      },
+      {
+        "poll": 32,
+        "http_status": 200,
+        "latency_s": 0.495,
+        "status": "running"
+      },
+      {
+        "poll": 33,
+        "http_status": 200,
+        "latency_s": 0.216,
+        "status": "running"
+      },
+      {
+        "poll": 34,
+        "http_status": 200,
+        "latency_s": 0.427,
+        "status": "running"
+      },
+      {
+        "poll": 35,
+        "http_status": 200,
+        "latency_s": 0.282,
+        "status": "running"
+      },
+      {
+        "poll": 36,
+        "http_status": 200,
+        "latency_s": 0.28,
+        "status": "running"
+      },
+      {
+        "poll": 37,
+        "http_status": 200,
+        "latency_s": 0.295,
+        "status": "running"
+      },
+      {
+        "poll": 38,
+        "http_status": 200,
+        "latency_s": 0.222,
+        "status": "running"
+      },
+      {
+        "poll": 39,
+        "http_status": 200,
+        "latency_s": 0.308,
+        "status": "succeeded"
+      }
+    ],
+    "final_response": {
+      "log_id": "as-pd9n924gd2",
+      "id": "6aa793a536d05f09fb37bb77",
+      "status": "success",
+      "err_code": "",
+      "usage": {
+        "duration": "4",
+        "resolution": "1080p",
+        "total_tokens": 196425
+      },
+      "result": {
+        "model": "S2.0",
+        "content": {
+          "video_url": "https://bj.bcebos.com/qianfan-modelbuilder/video/24b71bbfcbdd4f82b2be3393766cecce/006768e0d61f4af5b9c732046c907097/6aa793a536d05f09fb37bb77/video-h2v4r4xz8q7u961l7bkyrp01.mp4",
+          "last_frame_url": ""
+        },
+        "seed": 65251,
+        "resolution": "1080p",
+        "ratio": "1:1",
+        "duration": 4,
+        "framespersecond": 24,
+        "execution_expires_after": 172800,
+        "generate_audio": false,
+        "output_format": "mp4",
+        "tools": null
+      },
+      "created_at": 1789367205000,
+      "updated_at": 1789367693000
+    }
+  },
+  "s20_4k": {
+    "kind": "positive",
+    "features": [
+      "4k"
+    ],
+    "request": {
+      "model": "S2.0",
+      "content": [
+        {
+          "type": "text",
+          "text": "写实海岸悬崖的电影级远景，镜头缓慢横移，光影自然，无人物、文字或标志。"
+        }
+      ],
+      "return_last_frame": false,
+      "generate_audio": false,
+      "ratio": "16:9",
+      "duration": 4,
+      "resolution": "4k",
+      "watermark": false
+    },
+    "create_http_status": 200,
+    "create_latency_s": 0.177,
+    "create_response": {
+      "code": 0,
+      "message": "",
+      "request_id": "as-310mfzk69m",
+      "data": {
+        "task_id": "6aa793a5f33764a7c5853921",
+        "task_status": "submitted",
+        "created_at": 1789367205000,
+        "updated_at": 1789367205000,
+        "task_info": {}
+      }
+    },
+    "task_id": "6aa793a5f33764a7c5853921",
+    "status": "succeeded",
+    "timeline": [
+      {
+        "poll": 1,
+        "http_status": 200,
+        "latency_s": 0.291,
+        "status": "running"
+      },
+      {
+        "poll": 2,
+        "http_status": 200,
+        "latency_s": 0.469,
+        "status": "running"
+      },
+      {
+        "poll": 3,
+        "http_status": 200,
+        "latency_s": 0.294,
+        "status": "running"
+      },
+      {
+        "poll": 4,
+        "http_status": 200,
+        "latency_s": 0.172,
+        "status": "running"
+      },
+      {
+        "poll": 5,
+        "http_status": 200,
+        "latency_s": 0.695,
+        "status": "running"
+      },
+      {
+        "poll": 6,
+        "http_status": 200,
+        "latency_s": 0.169,
+        "status": "running"
+      },
+      {
+        "poll": 7,
+        "http_status": 200,
+        "latency_s": 0.45,
+        "status": "running"
+      },
+      {
+        "poll": 8,
+        "http_status": 200,
+        "latency_s": 0.171,
+        "status": "running"
+      },
+      {
+        "poll": 9,
+        "http_status": 200,
+        "latency_s": 0.146,
+        "status": "running"
+      },
+      {
+        "poll": 10,
+        "http_status": 200,
+        "latency_s": 0.265,
+        "status": "running"
+      },
+      {
+        "poll": 11,
+        "http_status": 200,
+        "latency_s": 0.162,
+        "status": "running"
+      },
+      {
+        "poll": 12,
+        "http_status": 200,
+        "latency_s": 0.296,
+        "status": "running"
+      },
+      {
+        "poll": 13,
+        "http_status": 200,
+        "latency_s": 0.351,
+        "status": "running"
+      },
+      {
+        "poll": 14,
+        "http_status": 200,
+        "latency_s": 0.186,
+        "status": "running"
+      },
+      {
+        "poll": 15,
+        "http_status": 200,
+        "latency_s": 0.266,
+        "status": "running"
+      },
+      {
+        "poll": 16,
+        "http_status": 200,
+        "latency_s": 0.178,
+        "status": "running"
+      },
+      {
+        "poll": 17,
+        "http_status": 200,
+        "latency_s": 0.424,
+        "status": "running"
+      },
+      {
+        "poll": 18,
+        "http_status": 200,
+        "latency_s": 0.318,
+        "status": "running"
+      },
+      {
+        "poll": 19,
+        "http_status": 200,
+        "latency_s": 0.431,
+        "status": "running"
+      },
+      {
+        "poll": 20,
+        "http_status": 200,
+        "latency_s": 0.334,
+        "status": "running"
+      },
+      {
+        "poll": 21,
+        "http_status": 200,
+        "latency_s": 0.167,
+        "status": "running"
+      },
+      {
+        "poll": 22,
+        "http_status": 200,
+        "latency_s": 0.168,
+        "status": "running"
+      },
+      {
+        "poll": 23,
+        "http_status": 200,
+        "latency_s": 0.29,
+        "status": "running"
+      },
+      {
+        "poll": 24,
+        "http_status": 200,
+        "latency_s": 0.469,
+        "status": "running"
+      },
+      {
+        "poll": 25,
+        "http_status": 200,
+        "latency_s": 0.162,
+        "status": "running"
+      },
+      {
+        "poll": 26,
+        "http_status": 200,
+        "latency_s": 0.434,
+        "status": "running"
+      },
+      {
+        "poll": 27,
+        "http_status": 200,
+        "latency_s": 0.311,
+        "status": "running"
+      },
+      {
+        "poll": 28,
+        "http_status": 200,
+        "latency_s": 0.392,
+        "status": "running"
+      },
+      {
+        "poll": 29,
+        "http_status": 200,
+        "latency_s": 0.266,
+        "status": "running"
+      },
+      {
+        "poll": 30,
+        "http_status": 200,
+        "latency_s": 0.254,
+        "status": "running"
+      },
+      {
+        "poll": 31,
+        "http_status": 200,
+        "latency_s": 0.561,
+        "status": "running"
+      },
+      {
+        "poll": 32,
+        "http_status": 200,
+        "latency_s": 0.163,
+        "status": "running"
+      },
+      {
+        "poll": 33,
+        "http_status": 200,
+        "latency_s": 0.228,
+        "status": "running"
+      },
+      {
+        "poll": 34,
+        "http_status": 200,
+        "latency_s": 0.298,
+        "status": "running"
+      },
+      {
+        "poll": 35,
+        "http_status": 200,
+        "latency_s": 0.331,
+        "status": "running"
+      },
+      {
+        "poll": 36,
+        "http_status": 200,
+        "latency_s": 0.558,
+        "status": "running"
+      },
+      {
+        "poll": 37,
+        "http_status": 200,
+        "latency_s": 0.151,
+        "status": "running"
+      },
+      {
+        "poll": 38,
+        "http_status": 200,
+        "latency_s": 0.158,
+        "status": "running"
+      },
+      {
+        "poll": 39,
+        "http_status": 200,
+        "latency_s": 0.267,
+        "status": "running"
+      },
+      {
+        "poll": 40,
+        "http_status": 200,
+        "latency_s": 0.182,
+        "status": "running"
+      },
+      {
+        "poll": 41,
+        "http_status": 200,
+        "latency_s": 1.019,
+        "status": "succeeded"
+      }
+    ],
+    "final_response": {
+      "log_id": "as-xuhi285khp",
+      "id": "6aa793a5f33764a7c5853921",
+      "status": "success",
+      "err_code": "",
+      "usage": {
+        "duration": "4",
+        "resolution": "4k",
+        "total_tokens": 785700
+      },
+      "result": {
+        "model": "S2.0",
+        "content": {
+          "video_url": "https://bj.bcebos.com/qianfan-modelbuilder/video/24b71bbfcbdd4f82b2be3393766cecce/006768e0d61f4af5b9c732046c907097/6aa793a5f33764a7c5853921/video-5pkvyrhfh1oud6ni5jwas2gt.mp4",
+          "last_frame_url": ""
+        },
+        "seed": 87643,
+        "resolution": "4k",
+        "ratio": "16:9",
+        "duration": 4,
+        "framespersecond": 24,
+        "execution_expires_after": 172800,
+        "generate_audio": false,
+        "output_format": "mp4",
+        "tools": null
+      },
+      "created_at": 1789367205000,
+      "updated_at": 1789367715000
+    }
+  },
+  "duration_15s": {
+    "kind": "positive",
+    "features": [
+      "duration=15"
+    ],
+    "request": {
+      "model": "S2.0-Mini",
+      "content": [
+        {
+          "type": "text",
+          "text": "写实森林溪流，镜头连续平稳前进，光线和树叶自然变化，无人物、文字或标志。"
+        }
+      ],
+      "return_last_frame": false,
+      "generate_audio": false,
+      "ratio": "16:9",
+      "duration": 15,
+      "resolution": "480p",
+      "watermark": false
+    },
+    "create_http_status": 200,
+    "create_latency_s": 0.176,
+    "create_response": {
+      "code": 0,
+      "message": "",
+      "request_id": "as-ficg51577y",
+      "data": {
+        "task_id": "6aa793a536d05f09fb37bb78",
+        "task_status": "submitted",
+        "created_at": 1789367205000,
+        "updated_at": 1789367205000,
+        "task_info": {}
+      }
+    },
+    "task_id": "6aa793a536d05f09fb37bb78",
+    "status": "succeeded",
+    "timeline": [
+      {
+        "poll": 1,
+        "http_status": 200,
+        "latency_s": 0.165,
+        "status": "created"
+      },
+      {
+        "poll": 2,
+        "http_status": 200,
+        "latency_s": 0.143,
+        "status": "created"
+      },
+      {
+        "poll": 3,
+        "http_status": 200,
+        "latency_s": 0.175,
+        "status": "created"
+      },
+      {
+        "poll": 4,
+        "http_status": 200,
+        "latency_s": 0.164,
+        "status": "created"
+      },
+      {
+        "poll": 5,
+        "http_status": 200,
+        "latency_s": 0.289,
+        "status": "created"
+      },
+      {
+        "poll": 6,
+        "http_status": 200,
+        "latency_s": 0.156,
+        "status": "created"
+      },
+      {
+        "poll": 7,
+        "http_status": 200,
+        "latency_s": 0.17,
+        "status": "created"
+      },
+      {
+        "poll": 8,
+        "http_status": 200,
+        "latency_s": 0.151,
+        "status": "created"
+      },
+      {
+        "poll": 9,
+        "http_status": 200,
+        "latency_s": 0.267,
+        "status": "created"
+      },
+      {
+        "poll": 10,
+        "http_status": 200,
+        "latency_s": 0.261,
+        "status": "created"
+      },
+      {
+        "poll": 11,
+        "http_status": 200,
+        "latency_s": 0.207,
+        "status": "created"
+      },
+      {
+        "poll": 12,
+        "http_status": 200,
+        "latency_s": 0.627,
+        "status": "created"
+      },
+      {
+        "poll": 13,
+        "http_status": 200,
+        "latency_s": 0.311,
+        "status": "created"
+      },
+      {
+        "poll": 14,
+        "http_status": 200,
+        "latency_s": 0.293,
+        "status": "created"
+      },
+      {
+        "poll": 15,
+        "http_status": 200,
+        "latency_s": 0.276,
+        "status": "created"
+      },
+      {
+        "poll": 16,
+        "http_status": 200,
+        "latency_s": 0.315,
+        "status": "created"
+      },
+      {
+        "poll": 17,
+        "http_status": 200,
+        "latency_s": 0.347,
+        "status": "created"
+      },
+      {
+        "poll": 18,
+        "http_status": 200,
+        "latency_s": 0.299,
+        "status": "created"
+      },
+      {
+        "poll": 19,
+        "http_status": 200,
+        "latency_s": 0.303,
+        "status": "created"
+      },
+      {
+        "poll": 20,
+        "http_status": 200,
+        "latency_s": 0.454,
+        "status": "created"
+      },
+      {
+        "poll": 21,
+        "http_status": 200,
+        "latency_s": 0.613,
+        "status": "created"
+      },
+      {
+        "poll": 22,
+        "http_status": 200,
+        "latency_s": 0.285,
+        "status": "created"
+      },
+      {
+        "poll": 23,
+        "http_status": 200,
+        "latency_s": 0.352,
+        "status": "created"
+      },
+      {
+        "poll": 24,
+        "http_status": 200,
+        "latency_s": 0.262,
+        "status": "created"
+      },
+      {
+        "poll": 25,
+        "http_status": 200,
+        "latency_s": 0.288,
+        "status": "created"
+      },
+      {
+        "poll": 26,
+        "http_status": 200,
+        "latency_s": 0.302,
+        "status": "created"
+      },
+      {
+        "poll": 27,
+        "http_status": 200,
+        "latency_s": 0.182,
+        "status": "created"
+      },
+      {
+        "poll": 28,
+        "http_status": 200,
+        "latency_s": 1.549,
+        "status": "created"
+      },
+      {
+        "poll": 29,
+        "http_status": 200,
+        "latency_s": 0.28,
+        "status": "created"
+      },
+      {
+        "poll": 30,
+        "http_status": 200,
+        "latency_s": 0.301,
+        "status": "created"
+      },
+      {
+        "poll": 31,
+        "http_status": 200,
+        "latency_s": 0.323,
+        "status": "created"
+      },
+      {
+        "poll": 32,
+        "http_status": 200,
+        "latency_s": 0.223,
+        "status": "created"
+      },
+      {
+        "poll": 33,
+        "http_status": 200,
+        "latency_s": 0.218,
+        "status": "created"
+      },
+      {
+        "poll": 34,
+        "http_status": 200,
+        "latency_s": 0.157,
+        "status": "created"
+      },
+      {
+        "poll": 35,
+        "http_status": 200,
+        "latency_s": 0.298,
+        "status": "running"
+      },
+      {
+        "poll": 36,
+        "http_status": 200,
+        "latency_s": 0.259,
+        "status": "running"
+      },
+      {
+        "poll": 37,
+        "http_status": 200,
+        "latency_s": 0.253,
+        "status": "running"
+      },
+      {
+        "poll": 38,
+        "http_status": 200,
+        "latency_s": 0.274,
+        "status": "running"
+      },
+      {
+        "poll": 39,
+        "http_status": 200,
+        "latency_s": 0.165,
+        "status": "running"
+      },
+      {
+        "poll": 40,
+        "http_status": 200,
+        "latency_s": 0.302,
+        "status": "running"
+      },
+      {
+        "poll": 41,
+        "http_status": 200,
+        "latency_s": 0.519,
+        "status": "running"
+      },
+      {
+        "poll": 42,
+        "http_status": 200,
+        "latency_s": 0.606,
+        "status": "running"
+      },
+      {
+        "poll": 43,
+        "http_status": 200,
+        "latency_s": 0.466,
+        "status": "running"
+      },
+      {
+        "poll": 44,
+        "http_status": 200,
+        "latency_s": 0.267,
+        "status": "running"
+      },
+      {
+        "poll": 45,
+        "http_status": 200,
+        "latency_s": 0.458,
+        "status": "running"
+      },
+      {
+        "poll": 46,
+        "http_status": 200,
+        "latency_s": 0.168,
+        "status": "running"
+      },
+      {
+        "poll": 47,
+        "http_status": 200,
+        "latency_s": 0.185,
+        "status": "running"
+      },
+      {
+        "poll": 48,
+        "http_status": 200,
+        "latency_s": 0.296,
+        "status": "running"
+      },
+      {
+        "poll": 49,
+        "http_status": 200,
+        "latency_s": 0.231,
+        "status": "running"
+      },
+      {
+        "poll": 50,
+        "http_status": 200,
+        "latency_s": 0.305,
+        "status": "running"
+      },
+      {
+        "poll": 51,
+        "http_status": 200,
+        "latency_s": 0.174,
+        "status": "running"
+      },
+      {
+        "poll": 52,
+        "http_status": 200,
+        "latency_s": 0.317,
+        "status": "running"
+      },
+      {
+        "poll": 53,
+        "http_status": 200,
+        "latency_s": 0.511,
+        "status": "running"
+      },
+      {
+        "poll": 54,
+        "http_status": 200,
+        "latency_s": 0.282,
+        "status": "running"
+      },
+      {
+        "poll": 55,
+        "http_status": 200,
+        "latency_s": 0.155,
+        "status": "succeeded"
+      }
+    ],
+    "final_response": {
+      "log_id": "as-vn6iug7k2s",
+      "id": "6aa793a536d05f09fb37bb78",
+      "status": "success",
+      "err_code": "",
+      "usage": {
+        "duration": "15",
+        "resolution": "480p",
+        "total_tokens": 151078
+      },
+      "result": {
+        "model": "S2.0-Mini",
+        "content": {
+          "video_url": "https://bj.bcebos.com/qianfan-modelbuilder/video/24b71bbfcbdd4f82b2be3393766cecce/006768e0d61f4af5b9c732046c907097/6aa793a536d05f09fb37bb78/video-a6ip1jl7m03loja7tqdkhdwp.mp4",
+          "last_frame_url": ""
+        },
+        "seed": 25407,
+        "resolution": "480p",
+        "ratio": "16:9",
+        "duration": 15,
+        "framespersecond": 24,
+        "execution_expires_after": 172800,
+        "generate_audio": false,
+        "output_format": "mp4",
+        "tools": null
+      },
+      "created_at": 1789367205000,
+      "updated_at": 1789367877000
+    }
+  },
+  "execution_timeout_1s": {
+    "kind": "positive",
+    "features": [
+      "execution_expires_after=1",
+      "expected-expiry-or-validation"
+    ],
+    "request": {
+      "model": "S2.0-Mini",
+      "content": [
+        {
+          "type": "text",
+          "text": "写实草原日落，镜头缓慢推进，无人物、文字或标志。"
+        }
+      ],
+      "return_last_frame": false,
+      "generate_audio": false,
+      "ratio": "16:9",
+      "duration": 4,
+      "resolution": "480p",
+      "watermark": false,
+      "execution_expires_after": 1
+    },
+    "create_http_status": 200,
+    "create_latency_s": 0.173,
+    "create_response": {
+      "code": 0,
+      "message": "",
+      "request_id": "as-zcgygwh4bv",
+      "data": {
+        "task_id": "6aa793a536d05f09fb37bb79",
+        "task_status": "submitted",
+        "created_at": 1789367205000,
+        "updated_at": 1789367205000,
+        "task_info": {}
+      }
+    },
+    "task_id": "6aa793a536d05f09fb37bb79",
+    "status": "succeeded",
+    "timeline": [
+      {
+        "poll": 1,
+        "http_status": 200,
+        "latency_s": 0.149,
+        "status": "created"
+      },
+      {
+        "poll": 2,
+        "http_status": 200,
+        "latency_s": 0.187,
+        "status": "created"
+      },
+      {
+        "poll": 3,
+        "http_status": 200,
+        "latency_s": 0.156,
+        "status": "created"
+      },
+      {
+        "poll": 4,
+        "http_status": 200,
+        "latency_s": 0.288,
+        "status": "created"
+      },
+      {
+        "poll": 5,
+        "http_status": 200,
+        "latency_s": 0.157,
+        "status": "created"
+      },
+      {
+        "poll": 6,
+        "http_status": 200,
+        "latency_s": 0.184,
+        "status": "created"
+      },
+      {
+        "poll": 7,
+        "http_status": 200,
+        "latency_s": 0.151,
+        "status": "created"
+      },
+      {
+        "poll": 8,
+        "http_status": 200,
+        "latency_s": 0.292,
+        "status": "created"
+      },
+      {
+        "poll": 9,
+        "http_status": 200,
+        "latency_s": 0.157,
+        "status": "created"
+      },
+      {
+        "poll": 10,
+        "http_status": 200,
+        "latency_s": 0.26,
+        "status": "created"
+      },
+      {
+        "poll": 11,
+        "http_status": 200,
+        "latency_s": 0.309,
+        "status": "created"
+      },
+      {
+        "poll": 12,
+        "http_status": 200,
+        "latency_s": 0.178,
+        "status": "created"
+      },
+      {
+        "poll": 13,
+        "http_status": 200,
+        "latency_s": 0.306,
+        "status": "created"
+      },
+      {
+        "poll": 14,
+        "http_status": 200,
+        "latency_s": 0.415,
+        "status": "created"
+      },
+      {
+        "poll": 15,
+        "http_status": 200,
+        "latency_s": 0.282,
+        "status": "created"
+      },
+      {
+        "poll": 16,
+        "http_status": 200,
+        "latency_s": 0.173,
+        "status": "created"
+      },
+      {
+        "poll": 17,
+        "http_status": 200,
+        "latency_s": 0.596,
+        "status": "created"
+      },
+      {
+        "poll": 18,
+        "http_status": 200,
+        "latency_s": 0.618,
+        "status": "created"
+      },
+      {
+        "poll": 19,
+        "http_status": 200,
+        "latency_s": 0.283,
+        "status": "created"
+      },
+      {
+        "poll": 20,
+        "http_status": 200,
+        "latency_s": 0.323,
+        "status": "created"
+      },
+      {
+        "poll": 21,
+        "http_status": 200,
+        "latency_s": 0.285,
+        "status": "created"
+      },
+      {
+        "poll": 22,
+        "http_status": 200,
+        "latency_s": 0.299,
+        "status": "created"
+      },
+      {
+        "poll": 23,
+        "http_status": 200,
+        "latency_s": 0.3,
+        "status": "created"
+      },
+      {
+        "poll": 24,
+        "http_status": 200,
+        "latency_s": 0.506,
+        "status": "created"
+      },
+      {
+        "poll": 25,
+        "http_status": 200,
+        "latency_s": 0.469,
+        "status": "created"
+      },
+      {
+        "poll": 26,
+        "http_status": 200,
+        "latency_s": 0.28,
+        "status": "created"
+      },
+      {
+        "poll": 27,
+        "http_status": 200,
+        "latency_s": 0.275,
+        "status": "created"
+      },
+      {
+        "poll": 28,
+        "http_status": 200,
+        "latency_s": 0.172,
+        "status": "created"
+      },
+      {
+        "poll": 29,
+        "http_status": 200,
+        "latency_s": 0.301,
+        "status": "created"
+      },
+      {
+        "poll": 30,
+        "http_status": 200,
+        "latency_s": 0.176,
+        "status": "created"
+      },
+      {
+        "poll": 31,
+        "http_status": 200,
+        "latency_s": 0.186,
+        "status": "created"
+      },
+      {
+        "poll": 32,
+        "http_status": 200,
+        "latency_s": 0.296,
+        "status": "created"
+      },
+      {
+        "poll": 33,
+        "http_status": 200,
+        "latency_s": 0.163,
+        "status": "created"
+      },
+      {
+        "poll": 34,
+        "http_status": 200,
+        "latency_s": 0.341,
+        "status": "created"
+      },
+      {
+        "poll": 35,
+        "http_status": 200,
+        "latency_s": 0.299,
+        "status": "created"
+      },
+      {
+        "poll": 36,
+        "http_status": 200,
+        "latency_s": 0.277,
+        "status": "created"
+      },
+      {
+        "poll": 37,
+        "http_status": 200,
+        "latency_s": 0.311,
+        "status": "created"
+      },
+      {
+        "poll": 38,
+        "http_status": 200,
+        "latency_s": 0.488,
+        "status": "created"
+      },
+      {
+        "poll": 39,
+        "http_status": 200,
+        "latency_s": 0.276,
+        "status": "created"
+      },
+      {
+        "poll": 40,
+        "http_status": 200,
+        "latency_s": 0.324,
+        "status": "created"
+      },
+      {
+        "poll": 41,
+        "http_status": 200,
+        "latency_s": 0.39,
+        "status": "created"
+      },
+      {
+        "poll": 42,
+        "http_status": 200,
+        "latency_s": 0.315,
+        "status": "created"
+      },
+      {
+        "poll": 43,
+        "http_status": 200,
+        "latency_s": 0.23,
+        "status": "created"
+      },
+      {
+        "poll": 44,
+        "http_status": 200,
+        "latency_s": 0.374,
+        "status": "created"
+      },
+      {
+        "poll": 45,
+        "http_status": 200,
+        "latency_s": 0.361,
+        "status": "created"
+      },
+      {
+        "poll": 46,
+        "http_status": 200,
+        "latency_s": 0.529,
+        "status": "running"
+      },
+      {
+        "poll": 47,
+        "http_status": 200,
+        "latency_s": 0.415,
+        "status": "running"
+      },
+      {
+        "poll": 48,
+        "http_status": 200,
+        "latency_s": 0.369,
+        "status": "running"
+      },
+      {
+        "poll": 49,
+        "http_status": 200,
+        "latency_s": 0.329,
+        "status": "running"
+      },
+      {
+        "poll": 50,
+        "http_status": 200,
+        "latency_s": 0.263,
+        "status": "running"
+      },
+      {
+        "poll": 51,
+        "http_status": 200,
+        "latency_s": 0.184,
+        "status": "running"
+      },
+      {
+        "poll": 52,
+        "http_status": 200,
+        "latency_s": 0.85,
+        "status": "running"
+      },
+      {
+        "poll": 53,
+        "http_status": 200,
+        "latency_s": 0.217,
+        "status": "running"
+      },
+      {
+        "poll": 54,
+        "http_status": 200,
+        "latency_s": 0.308,
+        "status": "running"
+      },
+      {
+        "poll": 55,
+        "http_status": 200,
+        "latency_s": 0.301,
+        "status": "running"
+      },
+      {
+        "poll": 56,
+        "http_status": 200,
+        "latency_s": 0.191,
+        "status": "running"
+      },
+      {
+        "poll": 57,
+        "http_status": 200,
+        "latency_s": 0.17,
+        "status": "running"
+      },
+      {
+        "poll": 58,
+        "http_status": 200,
+        "latency_s": 0.303,
+        "status": "running"
+      },
+      {
+        "poll": 59,
+        "http_status": 200,
+        "latency_s": 0.571,
+        "status": "running"
+      },
+      {
+        "poll": 60,
+        "http_status": 200,
+        "latency_s": 0.169,
+        "status": "running"
+      },
+      {
+        "poll": 61,
+        "http_status": 200,
+        "latency_s": 0.309,
+        "status": "running"
+      },
+      {
+        "poll": 62,
+        "http_status": 200,
+        "latency_s": 0.553,
+        "status": "running"
+      },
+      {
+        "poll": 63,
+        "http_status": 200,
+        "latency_s": 0.407,
+        "status": "running"
+      },
+      {
+        "poll": 64,
+        "http_status": 200,
+        "latency_s": 0.315,
+        "status": "running"
+      },
+      {
+        "poll": 65,
+        "http_status": 200,
+        "latency_s": 0.285,
+        "status": "running"
+      },
+      {
+        "poll": 66,
+        "http_status": 200,
+        "latency_s": 0.29,
+        "status": "running"
+      },
+      {
+        "poll": 67,
+        "http_status": 200,
+        "latency_s": 0.19,
+        "status": "running"
+      },
+      {
+        "poll": 68,
+        "http_status": 200,
+        "latency_s": 0.31,
+        "status": "succeeded"
+      }
+    ],
+    "final_response": {
+      "log_id": "as-np8i5xzkwc",
+      "id": "6aa793a536d05f09fb37bb79",
+      "status": "success",
+      "err_code": "",
+      "usage": {
+        "duration": "4",
+        "resolution": "480p",
+        "total_tokens": 40594
+      },
+      "result": {
+        "model": "S2.0-Mini",
+        "content": {
+          "video_url": "https://bj.bcebos.com/qianfan-modelbuilder/video/24b71bbfcbdd4f82b2be3393766cecce/006768e0d61f4af5b9c732046c907097/6aa793a536d05f09fb37bb79/video-ialuyy1i7f287k5gkcp7ac00.mp4",
+          "last_frame_url": ""
+        },
+        "seed": 51222,
+        "resolution": "480p",
+        "ratio": "16:9",
+        "duration": 4,
+        "framespersecond": 24,
+        "execution_expires_after": 172800,
+        "generate_audio": false,
+        "output_format": "mp4",
+        "tools": null
+      },
+      "created_at": 1789367205000,
+      "updated_at": 1789368003000
+    }
+  },
+  "queued_cancel": {
+    "kind": "cancel",
+    "features": [
+      "cancel-queued-task"
+    ],
+    "create_http_status": 200,
+    "create_response": {
+      "code": 0,
+      "message": "",
+      "request_id": "as-a7b8bghryp",
+      "data": {
+        "task_id": "6aa793a5f33764a7c5853922",
+        "task_status": "submitted",
+        "created_at": 1789367205000,
+        "updated_at": 1789367205000,
+        "task_info": {}
+      }
+    },
+    "task_id": "6aa793a5f33764a7c5853922",
+    "cancel_http_status": 200,
+    "cancel_response": {
+      "log_id": 3540581507990971921,
+      "task_id": "6aa793a5f33764a7c5853922",
+      "task_status": "Canceled",
+      "error_code": 0,
+      "error_msg": ""
+    },
+    "status": "canceled"
+  },
+  "negative_missing_model": {
+    "kind": "negative",
+    "http_status": 400,
+    "response": {
+      "error": {
+        "code": "invalid_argument",
+        "message": "you must provide a model parameter",
+        "type": "invalid_request_error"
+      },
+      "id": "as-xyjze3p6n4"
+    },
+    "rejected": true,
+    "unexpected_task_id": "as-xyjze3p6n4",
+    "cleanup": {
+      "http_status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_video_generation_argument",
+          "message": "task_id is invalid, please check parameter",
+          "type": "invalid_request_error"
+        },
+        "id": "as-qxmebvr120"
+      }
+    }
+  },
+  "negative_invalid_model": {
+    "kind": "negative",
+    "http_status": 404,
+    "response": {
+      "error": {
+        "code": "no_such_model",
+        "message": "API name not exist",
+        "type": "invalid_request_error"
+      },
+      "id": "as-i4sak6ptdp"
+    },
+    "rejected": true,
+    "unexpected_task_id": "as-i4sak6ptdp",
+    "cleanup": {
+      "http_status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_video_generation_argument",
+          "message": "task_id is invalid, please check parameter",
+          "type": "invalid_request_error"
+        },
+        "id": "as-ahs4s7xfjm"
+      }
+    }
+  },
+  "negative_missing_content": {
+    "kind": "negative",
+    "http_status": 400,
+    "response": {
+      "error": {
+        "code": "malformed_json",
+        "message": "content is required",
+        "type": "invalid_request_error"
+      },
+      "id": "as-1yqp5crfcy"
+    },
+    "rejected": true,
+    "unexpected_task_id": "as-1yqp5crfcy",
+    "cleanup": {
+      "http_status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_video_generation_argument",
+          "message": "task_id is invalid, please check parameter",
+          "type": "invalid_request_error"
+        },
+        "id": "as-kd0g8phkgq"
+      }
+    }
+  },
+  "negative_empty_content": {
+    "kind": "negative",
+    "http_status": 400,
+    "response": {
+      "error": {
+        "code": "malformed_json",
+        "message": "content is required",
+        "type": "invalid_request_error"
+      },
+      "id": "as-d0nga27ihp"
+    },
+    "rejected": true,
+    "unexpected_task_id": "as-d0nga27ihp",
+    "cleanup": {
+      "http_status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_video_generation_argument",
+          "message": "task_id is invalid, please check parameter",
+          "type": "invalid_request_error"
+        },
+        "id": "as-7m5rcxj11k"
+      }
+    }
+  },
+  "negative_duration_below_min": {
+    "kind": "negative",
+    "http_status": 400,
+    "response": {
+      "error": {
+        "code": "malformed_json",
+        "message": "duration incorrect",
+        "type": "invalid_request_error"
+      },
+      "id": "as-8uqke37zzu"
+    },
+    "rejected": true,
+    "unexpected_task_id": "as-8uqke37zzu",
+    "cleanup": {
+      "http_status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_video_generation_argument",
+          "message": "task_id is invalid, please check parameter",
+          "type": "invalid_request_error"
+        },
+        "id": "as-ajkkwie1mk"
+      }
+    }
+  },
+  "negative_duration_above_max": {
+    "kind": "negative",
+    "http_status": 400,
+    "response": {
+      "error": {
+        "code": "malformed_json",
+        "message": "duration incorrect",
+        "type": "invalid_request_error"
+      },
+      "id": "as-31hvyyyimp"
+    },
+    "rejected": true,
+    "unexpected_task_id": "as-31hvyyyimp",
+    "cleanup": {
+      "http_status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_video_generation_argument",
+          "message": "task_id is invalid, please check parameter",
+          "type": "invalid_request_error"
+        },
+        "id": "as-4mm2ns7era"
+      }
+    }
+  },
+  "negative_invalid_ratio": {
+    "kind": "negative",
+    "http_status": 400,
+    "response": {
+      "error": {
+        "code": "malformed_json",
+        "message": "ratio incorrect",
+        "type": "invalid_request_error"
+      },
+      "id": "as-yje6izqzes"
+    },
+    "rejected": true,
+    "unexpected_task_id": "as-yje6izqzes",
+    "cleanup": {
+      "http_status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_video_generation_argument",
+          "message": "task_id is invalid, please check parameter",
+          "type": "invalid_request_error"
+        },
+        "id": "as-ufp5a2g28j"
+      }
+    }
+  },
+  "negative_invalid_resolution": {
+    "kind": "negative",
+    "http_status": 400,
+    "response": {
+      "error": {
+        "code": "malformed_json",
+        "message": "resolution incorrect",
+        "type": "invalid_request_error"
+      },
+      "id": "as-m3sw8f0hay"
+    },
+    "rejected": true,
+    "unexpected_task_id": "as-m3sw8f0hay",
+    "cleanup": {
+      "http_status": 400,
+      "response": {
+        "error": {
+          "code": "invalid_video_generation_argument",
+          "message": "task_id is invalid, please check parameter",
+          "type": "invalid_request_error"
+        },
+        "id": "as-cwd4ursex9"
+      }
+    }
+  },
+  "negative_text_over_2500_chars": {
+    "kind": "negative",
+    "http_status": 200,
+    "response": {
+      "code": 0,
+      "message": "",
+      "request_id": "as-hfwwshny5x",
+      "data": {
+        "task_id": "6aa793aaf33764a7c5853923",
+        "task_status": "submitted",
+        "created_at": 1789367210000,
+        "updated_at": 1789367210000,
+        "task_info": {}
+      }
+    },
+    "rejected": false,
+    "unexpected_task_id": "6aa793aaf33764a7c5853923",
+    "cleanup": {
+      "http_status": 200,
+      "response": {
+        "log_id": 896181175120383938,
+        "task_id": "6aa793aaf33764a7c5853923",
+        "task_status": "Canceled",
+        "error_code": 0,
+        "error_msg": ""
+      }
+    }
+  },
+  "negative_invalid_content_type": {
+    "kind": "negative",
+    "http_status": 200,
+    "response": {
+      "code": 0,
+      "message": "",
+      "request_id": "as-2eew903evs",
+      "data": {
+        "task_id": "6aa793ab36d05f09fb37bb7a",
+        "task_status": "submitted",
+        "created_at": 1789367211000,
+        "updated_at": 1789367211000,
+        "task_info": {}
+      }
+    },
+    "rejected": false,
+    "unexpected_task_id": "6aa793ab36d05f09fb37bb7a",
+    "cleanup": {
+      "http_status": 200,
+      "response": {
+        "log_id": 699837058724051819,
+        "task_id": "6aa793ab36d05f09fb37bb7a",
+        "task_status": "Canceled",
+        "error_code": 0,
+        "error_msg": ""
+      }
+    }
+  },
+  "negative_image_below_min_dimension": {
+    "kind": "negative",
+    "http_status": 200,
+    "response": {
+      "code": 0,
+      "message": "",
+      "request_id": "as-hwa2ppp9hj",
+      "data": {
+        "task_id": "6aa793ac36d05f09fb37bb7b",
+        "task_status": "submitted",
+        "created_at": 1789367212000,
+        "updated_at": 1789367212000,
+        "task_info": {}
+      }
+    },
+    "rejected": false,
+    "unexpected_task_id": "6aa793ac36d05f09fb37bb7b",
+    "cleanup": {
+      "http_status": 200,
+      "response": {
+        "log_id": 8556906234844905347,
+        "task_id": "6aa793ac36d05f09fb37bb7b",
+        "task_status": "Canceled",
+        "error_code": 0,
+        "error_msg": ""
+      }
+    }
+  }
+}

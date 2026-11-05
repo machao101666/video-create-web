@@ -1,0 +1,590 @@
+https://platform.vidu.cn/docs/api-reference/solutions/general/one-click-general-film
+
+模型
+解决方案
+产品价格
+技术文档
+体验台
+支持
+生态伙伴计划
+白皮书下载
+帮助中心
+关于
+公司介绍
+新闻动态
+开始接入
+当前页面
+搜索文档
+搜索文档标题、目录、正文标题、表格和全文内容。
+搜索文档
+⌘K / Ctrl K
+概览
+平台介绍
+模型地图
+产品定价
+功能清单
+常见问题
+场景示例中心
+Vidu主体示例中心
+接口文档
+更新公告
+Vidu Q-视频模型
+Vidu Q4 Preview
+Vidu Q3
+Vidu Q2
+Vidu Q1
+Vidu S2 数字人
+HOT
+图片生成
+音频生成
+可控文生音效
+声音复刻
+文生音频
+语音合成
+一键解决方案
+特效
+泛互
+漫剧
+广告
+通用
+任务管理接口
+查询任务详情
+查询任务列表
+取消任务
+查询账户余额
+创建与管理主体库
+其他说明
+回调签名算法
+错误码清单
+MCP服务
+条款和协议
+用户协议
+隐私协议
+充值协议
+个人信息收集清单
+第三方共享信息清单和第三方SDK目录
+开放平台隐私政策
+隐私政策摘要
+一键生成通用成片 | Vidu API
+一键解决方案
+通用
+一键生成通用成片
+复制页面
+复制页面
+当前页面
+当前页面
+目录
+POST
+创建任务
+GET
+查询生成物
+POST
+编辑任务
+POST
+合成任务
+创建任务
+POST
+/ent/v2/one-click/general_one_click
+查询生成物
+GET
+/ent/v2/one-click/general_one_click/{id}
+编辑任务
+POST
+/ent/v2/one-click/general_one_click/{id}/edit
+合成任务
+POST
+/ent/v2/one-click/general_one_click/{id}/compose
+请求头
+Authorization
+string
+*
+将 {your api key} 替换为您的 token
+示例值:
+Token {your api key}
+Body 参数
+images
+string
+*
+用户生成时需要使用的媒体、物品或风格图片
+注1：支持传入 Base64 编码或图片 URL（缺省可访问）；
+注2：支持输入 1\~7 张图；
+注3：图片支持 png、jpeg、jpg、webp格式；
+注4：图片比例需要小于 1:4 或者 4:1；
+注5：图片大小不超过 50 MB；
+注6：请注意，base64 decode之后字节长度需要小于10M，且编码必须包含适当的内容类型字符串，base64,(base64_encode)normal
+示例值:
+data:image/png
+prompt
+string
+用户提示词
+生成成片的文本描述。
+注1：字符长度不能超过 3000 个字符
+aspect_ratio
+string
+输出比例，默认16:9
+可选值 1:1、16:9、9:16、4:3、3:4
+duration
+integer
+*
+时长，1～180s
+callback_url
+string
+Callback 协议
+需要您在创建任务时主动设置 callback_url，请求方法为 POST，当视频生成任务有状态变化时，Vidu 将向此地址发送包含任务最新状态的回调请求。回调请求内容结构与查询任务API的返回体一致
+回调返回的"status"包括以下状态：
+processing 任务处理中
+success 任务完成（如发送失败，回调三次）
+failed 任务失败（如发送失败，回调三次）
+Vidu采用回调签名算法进行认证，详情见：
+回调签名算法
+payload
+string
+透传参数
+不做任何处理，仅数据传输
+注：最多1048576个字符
+返回结果
+请求头
+Authorization
+string
+*
+将 {your api key} 替换为您的 token
+示例值:
+Token {your api key}
+路径参数
+id
+string
+*
+成片id或子任务id
+返回结果
+请求头
+Authorization
+string
+*
+将 {your api key} 替换为您的 token
+示例值:
+Token {your api key}
+路径参数
+id
+string
+*
+暂无说明
+Body 参数
+id
+string
+*
+任务id，放在path路径中
+job_id
+string
+*
+要编辑的分镜id
+prompt
+string
+*
+用户提示词
+生成mv视频的文本描述。
+注1：字符长度不能超过 3000 个字符
+callback_url
+string
+Callback 协议
+需要您在创建任务时主动设置 callback_url，请求方法为 POST，当视频生成任务有状态变化时，Vidu 将向此地址发送包含任务最新状态的回调请求。回调请求内容结构与查询任务API的返回体一致
+回调返回的"status"包括以下状态：
+processing 任务处理中
+success 任务完成（如发送失败，回调三次）
+failed 任务失败（如发送失败，回调三次）
+Vidu采用回调签名算法进行认证，详情见：[回调签名算法](#)
+返回结果
+请求头
+Authorization
+string
+*
+将 {your api key} 替换为您的 token
+示例值:
+Token {your api key}
+路径参数
+id
+string
+*
+暂无说明
+Body 参数
+id
+string
+*
+任务id，放在path路径中
+job_ids
+string
+*
+要合成的分镜列表
+callback_url
+string
+Callback 协议
+需要您在创建任务时主动设置 callback_url，请求方法为 POST，当视频生成任务有状态变化时，Vidu 将向此地址发送包含任务最新状态的回调请求。回调请求内容结构与查询任务API的返回体一致
+回调返回的"status"包括以下状态：
+processing 任务处理中
+success 任务完成（如发送失败，回调三次）
+failed 任务失败（如发送失败，回调三次）
+Vidu采用回调签名算法进行认证，详情见：
+回调签名算法
+返回结果
+cURL
+请求示例
+curl
+--request
+POST
+\
+--url
+'https://api.vidu.cn/ent/v2/one-click/general_one_click'
+\
+--header
+'Authorization: Token {your api key}'
+\
+--header
+'Content-Type: application/json'
+\
+--data
+'{
+"images": "data:image/png",
+"prompt": "",
+"aspect_ratio": "16:9",
+"duration": 15,
+"callback_url": "string",
+"payload": "string"
+}'
+200
+返回示例
+{
+"id"
+:
+"your_id_here"
+}
+cURL
+请求示例
+curl
+--request
+GET
+\
+--url
+'https://api.vidu.cn/ent/v2/one-click/general_one_click/{id}'
+\
+--header
+'Authorization: Token {your api key}'
+200
+返回示例
+{
+"id"
+:
+"901243326567555072"
+,
+"type"
+:
+"one_click"
+,
+"creator_id"
+:
+"869085108764676096"
+,
+"state"
+:
+"success"
+,
+"input"
+:
+""
+,
+"job_records"
+: [
+{
+"type"
+:
+"generate_video"
+,
+"jobs"
+: [
+{
+"id"
+:
+"901245331704909824"
+,
+"type"
+:
+"generate_video"
+,
+"input"
+:
+""
+,
+"output"
+:
+""
+,
+"state"
+:
+"success"
+,
+"created_at"
+:
+"2025-12-24T02:59:06.937309Z"
+,
+"updated_at"
+:
+"2025-12-24T02:59:35.473978Z"
+,
+"err_code"
+:
+""
+,
+"err_msg"
+:
+""
+,
+"signed_url"
+:
+"your_url"
+,
+"mv_generate_video_input"
+: {
+"duration"
+:
+3
+,
+"prompt"
+:
+"2.5d建模风格，明亮活泼的色调，极光在北极圈上空舞动，粒子光效闪烁，镜头缓慢推进，营造神秘又欢快的氛围。"
+,
+"lyric_text"
+:
+"前奏"
+,
+"signed_images"
+: []
+},
+"index"
+:
+0
+}
+],
+"index"
+:
+0
+},
+{
+"type"
+:
+"compose"
+,
+"jobs"
+: [
+{
+"id"
+:
+"901245503243554816"
+,
+"type"
+:
+"compose"
+,
+"input"
+:
+""
+,
+"output"
+:
+""
+,
+"state"
+:
+"success"
+,
+"created_at"
+:
+"2025-12-24T02:59:47.431993Z"
+,
+"updated_at"
+:
+"2025-12-24T03:00:13.727780Z"
+,
+"err_code"
+:
+""
+,
+"err_msg"
+:
+""
+,
+"signed_url"
+:
+"your_url"
+,
+"index"
+:
+0
+}
+],
+"index"
+:
+0
+}
+],
+"created_at"
+:
+"2025-12-24T02:51:34.070650Z"
+,
+"updated_at"
+:
+"2025-12-24T03:00:13.734086Z"
+,
+"err_code"
+:
+""
+,
+"err_msg"
+:
+""
+,
+"signed_url"
+:
+"your_url"
+}
+cURL
+请求示例
+curl
+--request
+POST
+\
+--url
+'https://api.vidu.cn/ent/v2/one-click/general_one_click/string/edit'
+\
+--header
+'Authorization: Token {your api key}'
+\
+--header
+'Content-Type: application/json'
+\
+--data
+'{
+"id": "string",
+"job_id": "901334076999344129",
+"prompt": "2.5D建模风格，欢快愉悦氛围，近景，男主角在海角天边的沙滩上跳舞，海浪轻拍脚踝，镜头跟随她的旋转动作，展现她笑容和活力。",
+"callback_url": "string"
+}'
+200
+返回示例
+{
+"id"
+:
+"your_job_id_here"
+}
+cURL
+请求示例
+curl
+--request
+POST
+\
+--url
+'https://api.vidu.cn/ent/v2/one-click/general_one_click/string/compose'
+\
+--header
+'Authorization: Token {your api key}'
+\
+--header
+'Content-Type: application/json'
+\
+--data
+'{
+"id": "string",
+"job_ids": [
+"id1",
+"id2",
+"id3",
+"id4",
+"id5",
+"id6"
+],
+"callback_url": "string"
+}'
+200
+返回示例
+{
+"id"
+:
+"your_job_id_here"
+}
+200
+OK
+application/json
+返回参数
+id
+string
+本次任务vidu生成的任务id
+200
+OK
+application/json
+返回参数
+id
+string
+本次任务vidu生成的任务id
+200
+OK
+application/json
+返回参数
+id
+string
+本次任务vidu生成的任务id
+200
+OK
+application/json
+返回参数
+展开全部
+id
+string
+任务ID
+state
+string
+处理状态
+可选值：
+created 创建成功
+processing 任务处理中
+success 任务成功
+failed 任务失败
+err_code
+string
+错误码，具体见错误码表
+err_msg
+string
+错误相关信息
+created_at
+string
+创建时间
+signed_url
+string
+成片生成视url(小于3分钟有效)
+job_records
+array
+分镜列表+合成视频
+type
+string
+可选值：
+generate_video 视频分镜
+compose 合成所有分镜
+index
+integer
+分镜索引
+jobs
+array
+单个分镜修改历史
+jobs.id
+string
+子任务id
+jobs.type
+string
+generate_video/compose
+jobs.state
+string
+处理状态
+可选值：
+created 创建成功
+processing 任务处理中
+success 任务成功
+failed 任务失败
+jobs.signed_url
+string
+分镜或合成生成视 url

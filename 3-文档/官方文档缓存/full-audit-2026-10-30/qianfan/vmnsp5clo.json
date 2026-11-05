@@ -1,0 +1,20 @@
+{
+  "id": "vmnsp5clo",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/vmnsp5clo",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "8c3ae13ab297417d418401b6905311a124c7462d1c18c2f31fa02aa1356a5ed8",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-elements/delete-elements\n本接口用于删除指定自定义主体，返回任务状态信息。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "element_id",
+        "type": "string",
+        "required": true,
+        "description": "要删除的主体ID，仅支持删除自定义主体。",
+        "children": []
+      }
+    ]
+  },
+  "chars": 990
+}

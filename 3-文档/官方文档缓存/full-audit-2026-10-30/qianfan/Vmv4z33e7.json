@@ -1,0 +1,151 @@
+{
+  "id": "Vmv4z33e7",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Vmv4z33e7",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "dcb7332294de1e1164fb6be56cacc4325a8d4b9d67e9a890b2484b7ebe7bfd69",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n本接口支持通过定义主体并结合提示词，精准生成包含特定人物、语音及动作的主体一致性视频，接口返回\ntask_id\n用于后续查询结果。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "model",
+        "type": "string",
+        "required": true,
+        "description": "模型名称。\nVQ2\n：最新模型\nVQ1\n：画面清晰，平滑转场，运镜稳定\nV2.0\n：生成速度快\nVQ2-Pro\n：新模型，效果好，细节丰富，目前仅支持非主体调用",
+        "children": []
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": true,
+        "description": "任务类型，固定值：\nreference2video\n。",
+        "children": []
+      },
+      {
+        "name": "model_parameters",
+        "type": "object {10}",
+        "required": true,
+        "description": "",
+        "children": [
+          {
+            "name": "subjects",
+            "type": "array",
+            "required": true,
+            "description": "图片主体信息，用于定义视频中的特定角色或主体。支持 1-3 个主体，所有主体图片总和需在 1-7 张之间。\nsubjects\n与\nimages\n为互斥参数，仅能选择其中一种方式传参。\n当\naudio\n为\ntrue\n时，必须使用\nsubjects\n参数。\n当\naudio\n为\nfalse\n时，可选择\nsubjects\n（生成无声视频）或\nimages\n。",
+            "children": [
+              {
+                "name": "items",
+                "type": "object {3}",
+                "required": false,
+                "description": "",
+                "children": [
+                  {
+                    "name": "id",
+                    "type": "string",
+                    "required": true,
+                    "description": "主体ID。后续在\nprompt\n中可以通过\n@主体id\n的方式引用该主体，保持角色一致性。",
+                    "children": []
+                  },
+                  {
+                    "name": "images",
+                    "type": "array",
+                    "required": true,
+                    "description": "主体参考图，该特定主体的参考图片 URL 列表。每个主体最多支持 3 张图片。",
+                    "children": [
+                      {
+                        "name": "items",
+                        "type": "string",
+                        "required": false,
+                        "description": "",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "voice_id",
+                    "type": "string",
+                    "required": true,
+                    "description": "音色ID，决定视频中该主体的声音音色。\n参数为空时：系统自动推荐音色。\n指定音色：请参考\n新音色列表\n枚举值。\n声音复刻：支持使用\n声音复刻API\n生成的\nvoice_id\n。",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "images",
+            "type": "array",
+            "required": false,
+            "description": "通用参考图像，当不使用主体定义\nsubjects\n时，通过此参数传入 1-7 张参考图。\nsubjects\n和\nimages\n参数二选一。如\nsubjects\n参数有值，此参数必须为空。\n支持\npng\n,\njpeg\n,\njpg\n,\nwebp\n格式。\n支持 URL (需公网可访问) 或 Base64，Base64 解码后 < 10MB， 符合格式：\ndata:image/png;base64,{base64_encode}\n图片像素不能小于 128*128，比例需在 1:4 到 4:1 之间，大小不超过 50MB。",
+            "children": [
+              {
+                "name": "items",
+                "type": "string",
+                "required": false,
+                "description": "",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "prompt",
+            "type": "string",
+            "required": true,
+            "description": "提示词，用于描述生成的视频内容。\n字符长度不能超过 1500 个字符。",
+            "children": []
+          },
+          {
+            "name": "bgm",
+            "type": "boolean",
+            "required": false,
+            "description": "是否为生成的视频添加背景音乐，默认值：\nfalse\n。\ntrue\n：开启。系统将从预设 BGM 库中自动挑选并适配适合视频时长的音乐。\nfalse\n：关闭。不添加背景音乐。\n生效限制：\n当\naudio\n参数为\ntrue\n时，\nbgm\n参数不生效。\n当使用\nVQ2\n系列模型且视频时长 (duration) 设置为 9秒 或 10秒 时，\nbgm\n参数不生效。",
+            "children": []
+          },
+          {
+            "name": "duration",
+            "type": "integer",
+            "required": false,
+            "description": "视频时长（秒）。\nVQ2\n：默认设置为 5 秒，支持自定义设置 1 至 10 秒 的任意整数时长。\nVQ1\n：默认设置为 5 秒，仅支持 5 秒 固定时长。\nV2.0\n：默认设置为 4 秒，仅支持 4 秒 固定时长。",
+            "children": []
+          },
+          {
+            "name": "audio",
+            "type": "boolean",
+            "required": false,
+            "description": "音视频开关，默认值：\nfalse\n。\ntrue\n：启用音视频。必须传入\nsubjects\n参数，此时\nbgm\n参数失效。\nfalse\n：仅生成视频画面。\nsubjects\n与\nimages\n参数可选其一，且\nbgm\n参数生效。",
+            "children": []
+          },
+          {
+            "name": "aspect_ratio",
+            "type": "string",
+            "required": false,
+            "description": "画面比例，默认值：16:9\n通用可选值：16:9, 9:16, 1:1\nVQ2\n模型仅支持 4:3, 3:4。",
+            "children": []
+          },
+          {
+            "name": "resolution",
+            "type": "string",
+            "required": false,
+            "description": "分辨率，默认值取决于模型与时长。\nVQ2 (1-10s)\n：默认 720p。可选：540p, 720p, 1080p。\nVQ1 (5s)\n：默认 1080p。可选：1080p。\nV2.0 (4s)\n：默认 360p。可选：360p, 720p。",
+            "children": []
+          },
+          {
+            "name": "movement_amplitude",
+            "type": "string",
+            "required": false,
+            "description": "运动幅度，默认值：\nauto\n可选值：\nauto\n,\nsmall\n,\nmedium\n,\nlarge\n。\n使用\nVQ2\n模型时该参数不生效。",
+            "children": []
+          },
+          {
+            "name": "seed",
+            "type": "integer",
+            "required": false,
+            "description": "随机种子。\n当未传入种子或传入值为0时，系统将自动生成随机数作为种子，确保每次生成结果具有随机性。\n用户可传入非零整数值作为固定种子，以实现结果的可复现性。",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "chars": 5718
+}

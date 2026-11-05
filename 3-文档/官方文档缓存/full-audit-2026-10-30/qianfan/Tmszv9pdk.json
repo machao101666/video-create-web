@@ -1,0 +1,20 @@
+{
+  "id": "Tmszv9pdk",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Tmszv9pdk",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "5357a507871c61fef2589cf6609b5c1874b4dd27a0ccdbd11723ee75a4cc6492",
+  "endpoint": "DELETE\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries\n本接口对指定的视频生成任务执行取消或删除操作，实际执行的操作由任务当前状态自动决定。\n只支持排队中（\nqueued\n）状态的任务被取消，取消状态保留 24 小时后自动删除。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "task_id",
+        "type": "string",
+        "required": true,
+        "description": "需要取消或者删除的视频生成任务 ID。\n任务状态不同，调用 DELETE 接口，执行的操作有所不同，具体说明如下：\nqueued\n：支持 DELETE 操作，任务取消排队，任务状态被变更为\ncancelled\n。\nrunning\n：不支持 DELETE 操作。\nsucceeded\n：支持 DELETE 操作，删除视频生成任务记录，后续将不支持查询。\nfailed\n：支持 DELETE 操作，删除视频生成任务记录，后续将不支持查询。\ncancelled\n：不支持 DELETE 操作。\nexpired\n：支持 DELETE 操作，删除视频生成任务记录，后续将不支持查询。",
+        "children": []
+      }
+    ]
+  },
+  "chars": 1648
+}

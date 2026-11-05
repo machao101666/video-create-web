@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fire 系列人脸认证中心 · 网页端</title>
+<link rel="stylesheet" href="desktop.css">
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="logo-wrap"><span class="logo-badge">千帆</span><span class="logo-txt">fire 系列人脸认证中心</span></div>
+    <div class="topbar-user">machao25</div>
+  </div>
+</div>
+
+<main class="page">
+  <section class="hero">
+    <h1>fire 系列人脸认证中心</h1>
+    <div class="hero-notice">
+      <p class="notice-head">⚠️ 注意：</p>
+      <p><b>1.</b> 请在 <b>30 分钟内</b> 按顺序完成各渠道认证。</p>
+      <p><b>2.</b> 人脸校验较严格，若认证失败请重新发起对应渠道认证。</p>
+    </div>
+    <div class="overview">
+      <div class="ov-txt"><span id="doneCount">0</span>/<span id="totalCount">3</span> 已认证</div>
+      <div class="ov-bar"><i id="ovBar" style="width:0%"></i></div>
+    </div>
+  </section>
+
+  <section class="grid" id="vendorGrid"></section>
+
+  <p class="foot-tip">认证信息仅用于对应渠道的合规校验，千帆不会存储您的人脸原始数据。</p>
+</main>
+
+<!-- 认证弹窗 -->
+<div class="modal-mask" id="modalMask">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modalClose">×</button>
+
+    <!-- 须知 -->
+    <div class="m-screen active" id="m-intro">
+      <div class="m-face">
+        <svg viewBox="0 0 120 120" width="84" height="84"><circle cx="60" cy="60" r="56" fill="none" stroke="#2d6cff" stroke-width="4" stroke-dasharray="6 8"/><circle cx="45" cy="52" r="5" fill="#2d6cff"/><circle cx="75" cy="52" r="5" fill="#2d6cff"/><path d="M44 78 Q60 92 76 78" stroke="#2d6cff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+      </div>
+      <h2 id="mVendor">活体认证</h2>
+      <p class="m-sub">即将进行人脸活体检测，请按屏幕提示完成动作</p>
+      <ul class="m-rules">
+        <li>光线充足，避免逆光</li>
+        <li>正对摄像头，露出完整面部</li>
+        <li>摘下口罩、墨镜等遮挡物</li>
+        <li>按提示完成点头动作</li>
+      </ul>
+      <label class="m-agree"><input type="checkbox" id="mAgree"> 我已阅读并同意 <a>《人脸信息处理授权》</a></label>
+      <button class="m-btn-primary" id="mStart" disabled>开始认证</button>
+    </div>
+
+    <!-- 活体 -->
+    <div class="m-screen" id="m-live">
+      <div class="m-cam">
+        <div class="cam-ring" id="camRing">
+          <div class="scan-line"></div>
+          <div class="cam-face">
+            <svg viewBox="0 0 120 120" width="150" height="150"><circle cx="45" cy="52" r="6" fill="#fff"/><circle cx="75" cy="52" r="6" fill="#fff"/><path d="M44 80 Q60 88 76 80" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="m-prompt" id="mPrompt">请将面部置于框内</div>
+      <div class="m-bar"><i id="mLiveBar" style="width:0%"></i></div>
+    </div>
+
+    <!-- 结果 -->
+    <div class="m-screen" id="m-result"></div>
+  </div>
+</div>
+
+<script src="desktop.js"></script>
+</body>
+</html>

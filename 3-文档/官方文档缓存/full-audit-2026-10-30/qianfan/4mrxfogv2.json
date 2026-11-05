@@ -1,0 +1,48 @@
+{
+  "id": "4mrxfogv2",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/4mrxfogv2",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "64a100aeb2a1c398f256a14a8fc04c1346130ba12597d723216f0d83adac6907",
+  "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries/list\n查询视频生成任务列表。根据\nmodel\n等条件分页获取视频生成任务信息，支持按任务状态、任务 ID 筛选。",
+  "parameters": {
+    "Query 参数": [
+      {
+        "name": "model",
+        "type": "string",
+        "required": false,
+        "description": "任务使用的模型名称，根据\nmodel\n获取视频生成结果信息\n枚举值：\nS2.0\n、\nS2.0-Fast\n、\nS2.0-Mini",
+        "children": []
+      },
+      {
+        "name": "page_num",
+        "type": "integer",
+        "required": false,
+        "description": "返回结果页码\n默认值：\n1",
+        "children": []
+      },
+      {
+        "name": "page_size",
+        "type": "integer",
+        "required": false,
+        "description": "每页结果数量\n默认值：\n20",
+        "children": []
+      },
+      {
+        "name": "filter.status",
+        "type": "string",
+        "required": false,
+        "description": "查询任务状态。可选值：\nqueued\n：排队中的任务\nrunning\n：运行中任务\ncancelled\n：取消的任务\nsucceeded\n：成功的任务\nfailed\n：失败的任务",
+        "children": []
+      },
+      {
+        "name": "filter.task_ids",
+        "type": "string",
+        "required": false,
+        "description": "查询特定任务，传入需要查询的视频生成任务的 ID。需通过重复参数名的方式传递，示例：filter.task_ids=id1&filter.task_ids=id2。",
+        "children": []
+      }
+    ]
+  },
+  "chars": 3548
+}

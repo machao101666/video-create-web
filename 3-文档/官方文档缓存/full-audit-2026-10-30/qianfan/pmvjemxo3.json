@@ -1,0 +1,27 @@
+{
+  "id": "pmvjemxo3",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/pmvjemxo3",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "eb6080d7c5d0efce080d8d2dd4bebbb0a8d3a21e71a5b27a7018536f5268f450",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/assets?Action=UpdateAsset\n修改素材的名称，素材 ID 不变。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "Id",
+        "type": "string",
+        "required": true,
+        "description": "素材 ID",
+        "children": []
+      },
+      {
+        "name": "Name",
+        "type": "string",
+        "required": true,
+        "description": "新的素材名称",
+        "children": []
+      }
+    ]
+  },
+  "chars": 965
+}

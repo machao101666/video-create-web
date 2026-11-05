@@ -1,0 +1,181 @@
+{
+  "id": "Dmn5nik46",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Dmn5nik46",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "adcde45be4cc850de008b74f02f07f633cd6520bb935ef4b9cebc143e0cee165",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n根据输入的一张首帧图像和文本提示词生成视频，支持尾帧控制、多镜头分镜、动态笔刷及指定音色等高级运镜与生成能力，返回\ntask_id\n用于后续查询结果。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "model",
+        "type": "string",
+        "required": true,
+        "description": "模型ID。\n支持模型:\nK2.5-Turbo\n,\nK2.6\n,\nK3.0\n。",
+        "children": []
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": true,
+        "description": "任务类型。\n固定值：\nimg2video\n。",
+        "children": []
+      },
+      {
+        "name": "model_parameters",
+        "type": "object {13}",
+        "required": true,
+        "description": "模型参数配置。",
+        "children": [
+          {
+            "name": "image",
+            "type": "string",
+            "required": true,
+            "description": "首帧参考图像。\n数据格式：支持 HTTP URL 或 Base64 编码字符串。\n格式约束：\n● Base64 编码\n不可包含\n头部前缀（如\ndata:image/png;base64,\n）。\n● 文件格式支持\n.jpg\n/\n.jpeg\n/\n.png\n。\n● 文件大小 ≤ 10MB。\n● 分辨率 ≥ 300x300px。\n● 宽高比范围：1:2.5 ~ 2.5:1。\n注：\nimage\n参数与\nimage_tail\n参数至少二选一，二者不能同时为空",
+            "children": []
+          },
+          {
+            "name": "prompt",
+            "type": "string",
+            "required": true,
+            "description": "正向提示词，用于描述视频内容。\n长度限制：最大 2500 字符。\n注：当\nmulti_shot\n参数为\nfalse\n或当\nshot_type\n参数为\nintelligence\n时，当前参数必填",
+            "children": []
+          },
+          {
+            "name": "image_tail",
+            "type": "string",
+            "required": false,
+            "description": "尾帧参考图像（用于首尾帧控制）。\n格式同\nimage\n参数。\n注：\nimage_tail\n参数与\ndynamic_masks\n参数不能同时使用。",
+            "children": []
+          },
+          {
+            "name": "multi_shot",
+            "type": "boolean",
+            "required": false,
+            "description": "是否生成多镜头视频。默认值：\nfalse\n。\n当值为\ntrue\n时，\nprompt\n参数无效。\n当值为\nfalse\n时，\nshot_type\n及\nmulti_prompt\n参数无效。",
+            "children": []
+          },
+          {
+            "name": "shot_type",
+            "type": "string",
+            "required": false,
+            "description": "分镜方式。\ncustomize\n：自定义配置\nintelligence\n：智能生成\n注：当\nmulti_shot\n为\ntrue\n时，此参数必填。",
+            "children": []
+          },
+          {
+            "name": "negative_prompt",
+            "type": "string",
+            "required": false,
+            "description": "负向提示词，用于描述不希望出现的画面内容。\n长度限制：最大 2500 字符。",
+            "children": []
+          },
+          {
+            "name": "multi_prompt",
+            "type": "array",
+            "required": false,
+            "description": "各分镜提示词信息。当\nmulti_shot\n为\ntrue\n且\nshot_type\n为\ncustomize\n时，此参数不得为空。\n● 最小支持 1 个分镜，最多支持 6 个分镜。\n● 所有分镜的时长之和必须等于当前任务的总时长。\n● 每个分镜的时长不小于 1 秒，且不大于总时长。\n● 每个分镜相关内容的最大长度不超过512字符。",
+            "children": [
+              {
+                "name": "items",
+                "type": "object {3}",
+                "required": false,
+                "description": "",
+                "children": [
+                  {
+                    "name": "index",
+                    "type": "integer",
+                    "required": true,
+                    "description": "分镜序号",
+                    "children": []
+                  },
+                  {
+                    "name": "prompt",
+                    "type": "string",
+                    "required": true,
+                    "description": "该分镜的提示词内容。最大长度不超过 512 个字符。",
+                    "children": []
+                  },
+                  {
+                    "name": "duration",
+                    "type": "string",
+                    "required": true,
+                    "description": "该分镜的时长，单位为秒（s）。",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "element_list",
+            "type": "array",
+            "required": false,
+            "description": "参考主体列表。最多支持 3 个参考主体。\n包含视频定制主体（角色主体）和图片定制主体（多图主体），基于主体库中的 ID 配置。",
+            "children": [
+              {
+                "name": "items",
+                "type": "object {1}",
+                "required": false,
+                "description": "",
+                "children": [
+                  {
+                    "name": "element_id",
+                    "type": "integer",
+                    "required": true,
+                    "description": "参考主体 ID。",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "voice_list",
+            "type": "array",
+            "required": false,
+            "description": "指定音色列表。\n一次视频生成任务最多包含 2 个音色 ID。\n计费说明：若列表非空且\nprompt\n中引用了对应音色，将按指定音色计费。",
+            "children": [
+              {
+                "name": "items",
+                "type": "object {1}",
+                "required": false,
+                "description": "",
+                "children": [
+                  {
+                    "name": "voice_id",
+                    "type": "string",
+                    "required": true,
+                    "description": "音色 ID。\n需使用系统预置音色 ID或音色定制接口返回的 ID。\n注：不支持对口型API的\nvoice_id\n。",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "sound",
+            "type": "string",
+            "required": false,
+            "description": "音频生成开关。\n默认值：\noff\n枚举值：\n●\non\n：开启音频生成。\n●\noff\n：关闭音频生成。\n仅\nK2.6\n及后续版本模型支持。",
+            "children": []
+          },
+          {
+            "name": "mode",
+            "type": "string",
+            "required": false,
+            "description": "视频生成模式，控制生成质量与耗时的平衡。\n枚举值：\n●\nstd\n：标准模式，兼顾生成速度与质量，生成720P视频。\n●\npro\n：专业模式，优先保证视频细节与质量，生成1080P视频。\n注：具体模型支持情况请参考\n能力地图\n。",
+            "children": []
+          },
+          {
+            "name": "duration",
+            "type": "string",
+            "required": false,
+            "description": "视频时长（秒）。\n枚举值：3，4，5，6，7，8，9，10，11，12，13，14，15。\n注：具体模型支持情况请参考\n能力地图\n。",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "chars": 3897
+}

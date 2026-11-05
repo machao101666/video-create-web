@@ -1,0 +1,128 @@
+{
+  "id": "Amn5nik2z",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Amn5nik2z",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "b7a837b108fdcc3504a3168a1379e7b09c086076d2114bc7716fa9f296a2270a",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n根据输入的文本提示词生成视频，返回\ntask_id\n用于后续查询结果。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "model",
+        "type": "string",
+        "required": true,
+        "description": "模型ID。\n支持模型:\nK2.5-Turbo\n,\nK2.6\n,\nK3.0\n。",
+        "children": []
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": true,
+        "description": "任务类型。\n固定值:\ntext2video\n。",
+        "children": []
+      },
+      {
+        "name": "model_parameters",
+        "type": "object {9}",
+        "required": true,
+        "description": "",
+        "children": [
+          {
+            "name": "multi_shot",
+            "type": "boolean",
+            "required": false,
+            "description": "是否生成多镜头视频，默认值：\nfalse\n。\n当前参数为\ntrue\n时，\nprompt\n参数无效。\n当前参数为\nfalse\n时，\nshot_type\n参数及\nmulti_prompt\n参数无效。",
+            "children": []
+          },
+          {
+            "name": "shot_type",
+            "type": "string",
+            "required": false,
+            "description": "分镜方式\ncustomize\n：自定义配置\nintelligence\n：智能生成\n当\nmulti_shot\n参数为\ntrue\n时，当前参数必填。",
+            "children": []
+          },
+          {
+            "name": "prompt",
+            "type": "string",
+            "required": true,
+            "description": "正向提示词，用于描述希望生成的视频内容。\n字符⻓度不能超过 2500 个字符。",
+            "children": []
+          },
+          {
+            "name": "negative_prompt",
+            "type": "string",
+            "required": false,
+            "description": "反向提示词，用于描述不希望生成的视频内容。\n字符⻓度不能超过 2500 个字符。",
+            "children": []
+          },
+          {
+            "name": "multi_prompt",
+            "type": "array",
+            "required": false,
+            "description": "各分镜提示词，可包含正向描述和负向描述\n最多支持6个分镜，最小支持1个分镜\n每个分镜相关内容的最大长度不超过512字符\n每个分镜的时长大于1秒小于当前任务的总时长\n所有分镜的时长之和等于当前任务的总时长\n注：当\nmulti-shot\n参数为\ntrue\n且\nshot-type\n参数为\ncustomize\n时，当前参数不得为空",
+            "children": [
+              {
+                "name": "items",
+                "type": "object {3}",
+                "required": false,
+                "description": "",
+                "children": [
+                  {
+                    "name": "index",
+                    "type": "integer",
+                    "required": true,
+                    "description": "分镜序号",
+                    "children": []
+                  },
+                  {
+                    "name": "prompt",
+                    "type": "string",
+                    "required": true,
+                    "description": "该分镜的提示词内容。最大长度不超过 512 个字符。",
+                    "children": []
+                  },
+                  {
+                    "name": "duration",
+                    "type": "string",
+                    "required": true,
+                    "description": "该分镜的时长，单位为秒（s）。",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "sound",
+            "type": "string",
+            "required": false,
+            "description": "是否生成音效。默认值：\noff\n。\non\n：同步生成与画面内容匹配的音效/环境声。\noff\n：仅生成视频画面，不包含音频。\n注：本参数仅在\nK2.6\n及后续版本模型中生效。",
+            "children": []
+          },
+          {
+            "name": "mode",
+            "type": "string",
+            "required": false,
+            "description": "视频生成模式。默认值：\nstd\n。\nstd\n（标准模式）：适合日常使用，性价比高，生成720P视频。\npro\n（专业模式）：适合对画质有较高要求的场景，生成视频质量更佳，生成1080P视频。\n注：不同模型版本支持的模式范围有所差异，请参见\n能力地图\n。",
+            "children": []
+          },
+          {
+            "name": "aspect_ratio",
+            "type": "string",
+            "required": false,
+            "description": "画面比例。\n指定生成视频的宽高比。\n支持：16:9（横屏）、9:16（竖屏）、1:1（方形）。",
+            "children": []
+          },
+          {
+            "name": "duration",
+            "type": "string",
+            "required": false,
+            "description": "视频时长。\n指定生成视频的时长，单位为秒（s）。\n枚举值：3，4，5，6，7，8，9，10，11，12，13，14，15。\n注：不同模型版本支持的模式范围有所差异，请参见\n能力地图\n。",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "chars": 3295
+}

@@ -1,0 +1,509 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/amrysjm7y
+
+POST
+https://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries
+创建视频生成任务，根据输入的文本提示词、图片、音频或视频生成视频，返回
+task_id
+用于后续查询结果。
+权限说明
+调用本文API，需使用API Key鉴权方式。使用API Key鉴权调用API流程，具体调用流程，请查看
+认证鉴权
+。
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Body 参数
+model
+string
+模型名称
+枚举值：
+S2.0
+、
+S2.0-Fast
+、
+S2.0-Mini
+必选
+content
+array
+输入给模型，生成视频的信息，支持文本、图片、音频、视频。支持以下几种组合：
+文本
+文本（可选）+ 图片
+文本（可选）+ 视频
+文本（可选）+ 图片 + 音频
+文本（可选）+ 图片 + 视频
+文本（可选）+ 视频 + 音频
+文本（可选）+ 图片 + 视频 + 音频
+必选
+显示子属性
+隐藏子属性
+items
+object {6}
+显示子属性
+隐藏子属性
+role
+string
+首帧：需要传入 1 个
+image_url
+对象，字段
+role
+为
+first_frame
+或不填
+首尾帧：需要传入 2 个
+image_url
+对象，且字段
+role
+必填
+first_frame
+、
+last_frame
+多图生视频：必填，每张参考图对应的字段
+role
+均为：
+reference_image
+视频：
+reference_video
+音频：
+reference_audio
+可选
+text
+string
+输入给模型的文本提示词，描述期望生成的视频正向提示词，用于描述希望生成的视频内容，字符长度不能超过 2500 个字符。
+可选
+type
+string
+内容类型。可选值:
+text
+、
+image_url
+、
+video_url
+、
+audio_url
+可选
+audio_url
+object {1}
+输入给模型的音频对象
+可选
+显示子属性
+隐藏子属性
+url
+string
+数据格式：支持 HTTP URL 或 Base64 编码字符串。
+格式约束：
+data:audio/<音频格式>;base64,<Base64编码>
+，注意
+<音频格式>
+需小写，如
+data:audio/wav;base64,{base64_audio}
+格式：
+wav
+、
+mp3
+时长：单个音频时长
+[2, 15]s
+，最多传入
+3
+段参考音频，所有音频总时长
+< 15s
+。
+大小：单个音频不
+< 15MB
+，总文件
+< 64MB
+可选
+image_url
+object {1}
+输入给模型的图片对象
+可选
+显示子属性
+隐藏子属性
+url
+string
+数据格式：支持 HTTP URL 或 Base64 编码字符串。
+格式约束：
+data:image/<图片格式>;base64,<Base64编码>
+，注意
+<图片格式>
+需小写，如
+data:image/png;base64,{base64_image}
+。
+图片格式：
+jpeg
+、
+png
+、
+webp
+、
+bmp
+、
+tiff
+、
+gif
+、
+heic
+、
+heif
+。
+宽高比（宽/高）：
+[0.4, 2.5]
+宽高长度（px）：
+[300, 6000]
+大小：单张
+< 30MB
+，总共不超
+64MB
+。
+图片数量：
+图生视频-首帧：
+1
+张
+图生视频-首尾帧：
+2
+张
+多图生视频：
+1~9
+张
+可选
+video_url
+object {1}
+输入给模型的视频对象
+可选
+显示子属性
+隐藏子属性
+url
+string
+数据格式：支持 HTTP URL，视频编码
+H.264/AVC
+、
+H.265/HEVC
+和音频编码
+AAC
+、
+MP3
+的
+mov
+与
+MP4
+。
+分辨率：
+480p
+、
+720p
+、
+1080p
+、
+4k
+时长：单个视频时长
+[2, 15]s
+，最多传入
+3
+个参考视频，所有视频总时长
+< 15s
+。
+尺寸：
+宽高比（宽/高）：
+[0.4, 2.5]
+宽高长度（px）：
+[300, 6000]
+总像素数：
+[640×640=409600, 3326×2494=8295044]
+，即宽和高的乘积符合
+[409600, 8295044]
+的区间要求。
+大小：单个视频不超过
+200MB
+。
+帧率（FPS）：
+[24, 60]
+可选
+return_last_frame
+boolean
+false
+：不返回生成视频的尾帧图像
+true
+：返回生成视频的尾帧图像，可用于连贯视频生产工作流
+可选
+generate_audio
+boolean
+true
+：模型输出的视频包含同步音频。
+false
+：模型输出的视频为无声视频。
+可选
+tools
+object {1}
+可选
+显示子属性
+隐藏子属性
+type
+string
+type 参数：
+web_search
+，联网搜索工具可选
+可选
+resolution
+string
+都支持
+480p
+720p
+仅部分支持
+1080p
+4k
+可选
+ratio
+string
+枚举值：
+16:9
+、
+4:3
+、
+1:1
+、
+3:4
+、
+9:16
+、
+21:9
+可选
+duration
+integer
+枚举值：
+4-15秒
+可选
+watermark
+boolean
+false
+：生成视频不含水印。
+true
+：生成视频右下角会展示 AI 生成水印
+可选
+请求结构
+复制
+POST
+/
+beta
+/
+video
+/
+generations
+/
+qianfan
+-
+video
+/
+fireseries
+HTTP
+/
+1.1
+HOST
+: qianfan.baidubce.com
+Authorization
+: Bearer
+<
+API
+Key
+>
+Content
+-
+Type
+: application
+/
+json
+{
+"model"
+:
+"S2.0"
+,
+"content"
+: [
+{
+"type"
+:
+"text"
+,
+"text"
+:
+"全程使用【视频 1】的第一视角构图，全程使用【音频 1】作为背景音乐。第一人称视角果茶宣传广告..."
+},
+{
+"type"
+:
+"image_url"
+,
+"image_url"
+: {
+"url"
+:
+"https://example.com/assets/picture1.jpg"
+},
+"role"
+:
+"reference_image"
+},
+{
+"type"
+:
+"video_url"
+,
+"video_url"
+: {
+"url"
+:
+"https://example.com/assets/video1.mp4"
+},
+"role"
+:
+"reference_video"
+}
+],
+"return_last_frame"
+:
+true
+,
+"generate_audio"
+:
+true
+,
+"ratio"
+:
+"16:9"
+,
+"duration"
+:
+11
+,
+"resolution"
+:
+"720p"
+,
+"watermark"
+:
+false
+}
+示例代码
+默认示例
+复制
+curl
+-X
+POST
+"https://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries"
+\
+-H
+"Authorization: Bearer bce-v3/ALTAK-*************eb1c5e9ddc8cf3edf18ef6d03f1517ec9408"
+\
+-H
+"Content-Type: application/json"
+\
+-d
+'{
+"model": "S2.0",
+"content": [
+{
+"type": "text",
+"text": "全程使用【视频 1】的第一视角构图，全程使用【音频 1】作为背景音乐。第一人称视角果茶宣传广告..."
+},
+{
+"type": "image_url",
+"image_url": {
+"url": "https://example.com/assets/picture1.jpg"
+},
+"role": "reference_image"
+},
+{
+"type": "video_url",
+"video_url": {
+"url": "https://example.com/assets/video1.mp4"
+},
+"role": "reference_video"
+}
+],
+"return_last_frame": true,
+"generate_audio": true,
+"ratio": "16:9",
+"duration": 11,
+"resolution": "720p",
+"watermark": false
+}'
+返回响应
+Headers 参数
+除公共头域外，无其它特殊头域
+返回参数
+code
+integer
+状态码，0 表示成功
+可选
+message
+string
+提示信息，成功时为空串
+可选
+request_id
+string
+本次请求 ID
+可选
+data
+object {5}
+任务创建结果（见下）
+可选
+显示子属性
+隐藏子属性
+task_id
+string
+视频生成任务 ID，用于后续查询
+可选
+task_status
+string
+任务状态，创建后为 submitted
+可选
+created_at
+integer
+创建时间，Unix 毫秒时间戳（13 位）
+可选
+updated_at
+integer
+更新时间，Unix 毫秒时间戳
+可选
+task_info
+object {0}
+任务附加信息，创建时通常为空对象 {}
+可选
+显示子属性
+隐藏子属性
+暂无参数
+成功示例
+复制
+{
+"code"
+:
+0
+,
+"message"
+:
+""
+,
+"request_id"
+:
+"as-unfi9347z4"
+,
+"data"
+: {
+"task_id"
+:
+"6aab8ff436d05f09fb37ef2a"
+,
+"task_status"
+:
+"submitted"
+,
+"created_at"
+:
+1789628404000
+,
+"updated_at"
+:
+1789628404000
+,
+"task_info"
+: {}
+}
+}

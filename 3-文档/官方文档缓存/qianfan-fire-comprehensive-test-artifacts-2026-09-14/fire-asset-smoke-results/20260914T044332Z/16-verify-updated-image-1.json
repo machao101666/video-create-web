@@ -1,0 +1,27 @@
+{
+  "request": null,
+  "http_status": 200,
+  "latency_s": 0.242,
+  "response": {
+    "code": 0,
+    "message": "success",
+    "request_id": "as-4fwj093azb",
+    "result": {
+      "Id": "6aa77b7936d05f09fb37ba47",
+      "Name": "codex-fire-image-updated-20260914-044332",
+      "URL": "https://ark-media-asset.tos-cn-beijing.volces.com/2122459029/091412433724826057.",
+      "AssetType": "Image",
+      "GroupId": "6aa77b76f33764a7c58537cc",
+      "Status": "Active",
+      "Moderation": {
+        "Strategy": "Default"
+      },
+      "Error": {
+        "Code": "",
+        "Message": ""
+      },
+      "CreateTime": "2026-09-14T04:43:37Z",
+      "UpdateTime": "2026-09-14T04:43:53Z"
+    }
+  }
+}

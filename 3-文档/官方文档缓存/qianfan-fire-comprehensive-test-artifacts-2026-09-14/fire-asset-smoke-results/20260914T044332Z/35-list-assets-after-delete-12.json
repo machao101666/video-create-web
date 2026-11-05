@@ -1,0 +1,80 @@
+{
+  "request": {
+    "Filter": {
+      "GroupIds": [
+        "6aa77b76f33764a7c58537cc"
+      ],
+      "GroupType": "AIGC"
+    },
+    "PageNumber": 1,
+    "PageSize": 10
+  },
+  "http_status": 200,
+  "latency_s": 0.261,
+  "response": {
+    "code": 0,
+    "message": "success",
+    "request_id": "as-9qdfnsmifi",
+    "result": {
+      "TotalCount": 3,
+      "Items": [
+        {
+          "Id": "6aa77b81f33764a7c58537cf",
+          "Name": "codex-fire-audio-updated-20260914-044332",
+          "URL": "https://ark-media-asset.tos-cn-beijing.volces.com/2122459029/091412434493142910.mp3",
+          "GroupId": "6aa77b76f33764a7c58537cc",
+          "AssetType": "Audio",
+          "Status": "Active",
+          "Moderation": {
+            "Strategy": "Default"
+          },
+          "Error": {
+            "Code": "",
+            "Message": ""
+          },
+          "ProjectName": "hnhfy",
+          "CreateTime": "2026-09-14T04:43:45Z",
+          "UpdateTime": "2026-09-14T04:43:56Z"
+        },
+        {
+          "Id": "6aa77b7f5bb0b94e9c29ebfe",
+          "Name": "codex-fire-video-updated-20260914-044332",
+          "URL": "https://ark-media-asset.tos-cn-beijing.volces.com/2122459029/091412434200827041.mp4",
+          "GroupId": "6aa77b76f33764a7c58537cc",
+          "AssetType": "Video",
+          "Status": "Active",
+          "Moderation": {
+            "Strategy": "Default"
+          },
+          "Error": {
+            "Code": "",
+            "Message": ""
+          },
+          "ProjectName": "hnhfy",
+          "CreateTime": "2026-09-14T04:43:43Z",
+          "UpdateTime": "2026-09-14T04:43:54Z"
+        },
+        {
+          "Id": "6aa77b7936d05f09fb37ba47",
+          "Name": "codex-fire-image-updated-20260914-044332",
+          "URL": "https://ark-media-asset.tos-cn-beijing.volces.com/2122459029/091412433724826057.",
+          "GroupId": "6aa77b76f33764a7c58537cc",
+          "AssetType": "Image",
+          "Status": "Active",
+          "Moderation": {
+            "Strategy": "Default"
+          },
+          "Error": {
+            "Code": "",
+            "Message": ""
+          },
+          "ProjectName": "hnhfy",
+          "CreateTime": "2026-09-14T04:43:37Z",
+          "UpdateTime": "2026-09-14T04:43:53Z"
+        }
+      ],
+      "PageNumber": 1,
+      "PageSize": 10
+    }
+  }
+}

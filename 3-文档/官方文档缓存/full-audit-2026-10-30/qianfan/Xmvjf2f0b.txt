@@ -1,0 +1,188 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/Xmvjf2f0b
+
+POST
+https://qianfan.baidubce.com/v2/mm/fire/assets?Action=GetVisualValidateResult
+使用建立会话返回的
+GroupId
+查询真人认证结果，通过返回的
+Status
+判断认证进度；认证完成后该真人素材组即可用于上传真人素材。
+权限说明
+调用本 API，需使用 API Key 鉴权。具体流程请参见
+认证鉴权
+。
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Body 参数
+GroupId
+string
+建立真人认证会话返回的真人素材组 ID
+必选
+ProjectName
+string
+项目名称，默认
+default
+可选
+请求结构
+复制
+POST
+/
+v2
+/
+mm
+/
+fire
+/
+assets
+?
+Action
+=
+GetVisualValidateResult
+HTTP
+/
+1.1
+Host
+:
+qianfan.baidubce.com
+Authorization
+: Bearer
+<
+API_KEY
+>
+Content
+-
+Type
+: application
+/
+json
+{
+"GroupId"
+:
+"qf-group-xxxxxxxxxxxxx"
+}
+示例代码
+请求示例
+复制
+curl
+-X
+POST
+"https://qianfan.baidubce.com/v2/mm/fire/assets?Action=GetVisualValidateResult"
+-H
+"Authorization: Bearer <API_KEY>"
+-H
+"Content-Type: application/json"
+-d
+'{
+"GroupId": "qf-group-xxxxxxxxxxxxx"
+}'
+返回响应
+Headers 参数
+除公共头域外，无其它特殊头域
+返回参数
+Result
+object {2}
+结果信息
+可选
+显示子属性
+隐藏子属性
+GroupId
+string
+真人素材组 ID，与建立会话返回的
+GroupId
+一致
+可选
+Status
+string
+认证状态，可选值：
+·
+running
+：认证进行中（终端用户尚未完成 H5 活体认证），请继续轮询
+·
+completed
+：认证已完成，该真人素材组可用于上传真人素材
+可选
+响应示例（认证中）
+响应示例（认证完成）
+JSON
+复制
+{
+"ResponseMetadata"
+: {
+"RequestId"
+:
+"d1d811fe-1713-4cf7-a807-d062d1ef72fb"
+,
+"Action"
+:
+"GetVisualValidateResult"
+,
+"Version"
+:
+"2024-01-01"
+,
+"Service"
+:
+"qianfan"
+,
+"Region"
+:
+"cn-beijing"
+},
+"Result"
+: {
+"GroupId"
+:
+"qf-group-xxxxxxxxxxxxx"
+,
+"Status"
+:
+"running"
+}
+}
+JSON
+复制
+{
+"ResponseMetadata"
+: {
+"RequestId"
+:
+"d1d811fe-1713-4cf7-a807-d062d1ef72fb"
+,
+"Action"
+:
+"GetVisualValidateResult"
+,
+"Version"
+:
+"2024-01-01"
+,
+"Service"
+:
+"qianfan"
+,
+"Region"
+:
+"cn-beijing"
+},
+"Result"
+: {
+"GroupId"
+:
+"qf-group-xxxxxxxxxxxxx"
+,
+"Status"
+:
+"completed"
+}
+}
+状态判定
+接口 HTTP 状态码恒为 200，通过
+Result.Status
+判断认证进度：
+running
+：认证进行中，建议每 3~5 秒轮询一次并设置总等待上限
+completed
+：认证已完成，可使用该
+GroupId
+上传真人素材

@@ -1,0 +1,20 @@
+{
+  "id": "xmv7u5oh2",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/xmv7u5oh2",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "5ad1ff926f09c5979a02040f3bf5352814672e2e097bc5c9f7f4fc5a216c7f96",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets-group/real-person-verify/result\n使用 BytedToken 查询真人认证结果。认证成功后返回真人素材组 ID，可用于后续上传真人素材。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "BytedToken",
+        "type": "string",
+        "required": true,
+        "description": "创建真人认证会话接口返回的凭证",
+        "children": []
+      }
+    ]
+  },
+  "chars": 2102
+}

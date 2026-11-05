@@ -1,0 +1,20 @@
+{
+  "model": "S2.0-Mini",
+  "content": [
+    {
+      "type": "text",
+      "text": "生成一段写实的西湖清晨风景短片，天气和季节细节自然，不出现人物、文字或品牌。"
+    }
+  ],
+  "return_last_frame": false,
+  "generate_audio": false,
+  "ratio": "9:16",
+  "duration": 4,
+  "resolution": "480p",
+  "watermark": false,
+  "tools": [
+    {
+      "type": "web_search"
+    }
+  ]
+}

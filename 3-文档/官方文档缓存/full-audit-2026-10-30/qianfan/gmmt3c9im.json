@@ -1,0 +1,20 @@
+{
+  "id": "gmmt3c9im",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/gmmt3c9im",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "084288d958d957feab6250eecf8bfe0abea5240ea5151f1acd599fb2fc0a2394",
+  "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/image/qianfan-image-v1\n查询图像生成任务状态，根据\ntask_id\n获取图像生成任务的当前状态及相关详情信息。",
+  "parameters": {
+    "Query 参数": [
+      {
+        "name": "task_id",
+        "type": "string",
+        "required": true,
+        "description": "图像生成任务的\ntask_id\n，用于查询对应任务的状态及结果。",
+        "children": []
+      }
+    ]
+  },
+  "chars": 2375
+}

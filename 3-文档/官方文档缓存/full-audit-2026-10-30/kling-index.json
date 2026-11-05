@@ -1,0 +1,1892 @@
+[
+  {
+    "route": "api/assets/account-info",
+    "file": "api__assets__account-info.json",
+    "endpoints": [
+      {
+        "id": "query-resource-pack-list",
+        "method": "GET",
+        "path": "/account/costs"
+      }
+    ]
+  },
+  {
+    "route": "api/assets/account-usage",
+    "file": "api__assets__account-usage.json",
+    "endpoints": [
+      {
+        "id": "query-resource-pack-list",
+        "method": "GET",
+        "path": "/account/costs"
+      }
+    ]
+  },
+  {
+    "route": "api/assets/billing-deduction/balance",
+    "file": "api__assets__billing-deduction__balance.json",
+    "endpoints": [
+      {
+        "id": "query-balance-deduction-details",
+        "method": "POST",
+        "path": "/account/billing/balance"
+      }
+    ]
+  },
+  {
+    "route": "api/assets/billing-deduction/package",
+    "file": "api__assets__billing-deduction__package.json",
+    "endpoints": [
+      {
+        "id": "query-package-deduction-details",
+        "method": "POST",
+        "path": "/account/billing/package"
+      }
+    ]
+  },
+  {
+    "route": "api/ecommerce-replication/apparel",
+    "file": "api__ecommerce-replication__apparel.json",
+    "endpoints": [
+      {
+        "id": "create-clothing-dupe",
+        "method": "POST",
+        "path": "/solutions/e-commerce/clothing_dupe"
+      },
+      {
+        "id": "query-clothing-dupe-by-id",
+        "method": "GET",
+        "path": "/solutions"
+      },
+      {
+        "id": "query-clothing-dupe-cursor",
+        "method": "POST",
+        "path": "/solutions"
+      }
+    ]
+  },
+  {
+    "route": "api/ecommerce-replication/drama-subtitle",
+    "file": "api__ecommerce-replication__drama-subtitle.json",
+    "endpoints": [
+      {
+        "id": "create-drama-subtitle",
+        "method": "POST",
+        "path": "/solutions/drama_subtitle"
+      },
+      {
+        "id": "query-drama-subtitle-by-id",
+        "method": "GET",
+        "path": "/solutions"
+      },
+      {
+        "id": "query-drama-subtitle-cursor",
+        "method": "POST",
+        "path": "/solutions"
+      }
+    ]
+  },
+  {
+    "route": "api/ecommerce-replication/goods-studio",
+    "file": "api__ecommerce-replication__goods-studio.json",
+    "endpoints": [
+      {
+        "id": "create-goods-studio",
+        "method": "POST",
+        "path": "/solutions/e-commerce/goods_studio"
+      },
+      {
+        "id": "query-goods-studio-by-id",
+        "method": "GET",
+        "path": "/solutions"
+      },
+      {
+        "id": "query-goods-studio-cursor",
+        "method": "POST",
+        "path": "/solutions"
+      }
+    ]
+  },
+  {
+    "route": "api/ecommerce-replication/video-commerce",
+    "file": "api__ecommerce-replication__video-commerce.json",
+    "endpoints": [
+      {
+        "id": "create-video-commerce",
+        "method": "POST",
+        "path": "/solutions/talking_agent"
+      },
+      {
+        "id": "query-video-commerce-by-id",
+        "method": "GET",
+        "path": "/solutions"
+      },
+      {
+        "id": "query-video-commerce-cursor",
+        "method": "POST",
+        "path": "/solutions"
+      }
+    ]
+  },
+  {
+    "route": "api/ecommerce-replication/virtual-try-on",
+    "file": "api__ecommerce-replication__virtual-try-on.json",
+    "endpoints": [
+      {
+        "id": "create-virtual-try-on",
+        "method": "POST",
+        "path": "/solutions/virtual_try_on"
+      },
+      {
+        "id": "query-virtual-try-on-by-id",
+        "method": "GET",
+        "path": "/solutions"
+      },
+      {
+        "id": "query-virtual-try-on-cursor",
+        "method": "POST",
+        "path": "/solutions"
+      }
+    ]
+  },
+  {
+    "route": "api/effects/video-effects",
+    "file": "api__effects__video-effects.json",
+    "endpoints": [
+      {
+        "id": "create-video-effects",
+        "method": "POST",
+        "path": "/v1/videos/effects"
+      },
+      {
+        "id": "query-video-effects-single",
+        "method": "GET",
+        "path": "/v1/videos/effects/{id}"
+      },
+      {
+        "id": "query-video-effects-list",
+        "method": "GET",
+        "path": "/v1/videos/effects"
+      }
+    ]
+  },
+  {
+    "route": "api/image/1-0/image-generation",
+    "file": "api__image__1-0__image-generation.json",
+    "endpoints": [
+      {
+        "id": "create-image-generation",
+        "method": "POST",
+        "path": "/v1/images/generations"
+      },
+      {
+        "id": "query-image-generation-single",
+        "method": "GET",
+        "path": "/v1/images/generations/{id}"
+      },
+      {
+        "id": "query-image-generation-list",
+        "method": "GET",
+        "path": "/v1/images/generations"
+      }
+    ]
+  },
+  {
+    "route": "api/image/1-5/image-generation",
+    "file": "api__image__1-5__image-generation.json",
+    "endpoints": [
+      {
+        "id": "create-image-generation",
+        "method": "POST",
+        "path": "/v1/images/generations"
+      },
+      {
+        "id": "query-image-generation-single",
+        "method": "GET",
+        "path": "/v1/images/generations/{id}"
+      },
+      {
+        "id": "query-image-generation-list",
+        "method": "GET",
+        "path": "/v1/images/generations"
+      }
+    ]
+  },
+  {
+    "route": "api/image/2-0-new/image-generation",
+    "file": "api__image__2-0-new__image-generation.json",
+    "endpoints": [
+      {
+        "id": "create-image-generation",
+        "method": "POST",
+        "path": "/v1/images/generations"
+      },
+      {
+        "id": "query-image-generation-single",
+        "method": "GET",
+        "path": "/v1/images/generations/{id}"
+      },
+      {
+        "id": "query-image-generation-list",
+        "method": "GET",
+        "path": "/v1/images/generations"
+      }
+    ]
+  },
+  {
+    "route": "api/image/2-0/image-generation",
+    "file": "api__image__2-0__image-generation.json",
+    "endpoints": [
+      {
+        "id": "create-image-generation",
+        "method": "POST",
+        "path": "/v1/images/generations"
+      },
+      {
+        "id": "query-image-generation-single",
+        "method": "GET",
+        "path": "/v1/images/generations/{id}"
+      },
+      {
+        "id": "query-image-generation-list",
+        "method": "GET",
+        "path": "/v1/images/generations"
+      }
+    ]
+  },
+  {
+    "route": "api/image/2-0/multi-image-to-image",
+    "file": "api__image__2-0__multi-image-to-image.json",
+    "endpoints": [
+      {
+        "id": "create-multi-image-to-image",
+        "method": "POST",
+        "path": "/v1/images/multi-image2image"
+      },
+      {
+        "id": "query-multi-image-to-image-single",
+        "method": "GET",
+        "path": "/v1/images/multi-image2image/{id}"
+      },
+      {
+        "id": "query-multi-image-to-image-list",
+        "method": "GET",
+        "path": "/v1/images/multi-image2image"
+      }
+    ]
+  },
+  {
+    "route": "api/image/2-1/image-generation",
+    "file": "api__image__2-1__image-generation.json",
+    "endpoints": [
+      {
+        "id": "create-image-generation",
+        "method": "POST",
+        "path": "/v1/images/generations"
+      },
+      {
+        "id": "query-image-generation-single",
+        "method": "GET",
+        "path": "/v1/images/generations/{id}"
+      },
+      {
+        "id": "query-image-generation-list",
+        "method": "GET",
+        "path": "/v1/images/generations"
+      }
+    ]
+  },
+  {
+    "route": "api/image/2-1/multi-image-to-image",
+    "file": "api__image__2-1__multi-image-to-image.json",
+    "endpoints": [
+      {
+        "id": "create-multi-image-to-image",
+        "method": "POST",
+        "path": "/v1/images/multi-image2image"
+      },
+      {
+        "id": "query-multi-image-to-image-single",
+        "method": "GET",
+        "path": "/v1/images/multi-image2image/{id}"
+      },
+      {
+        "id": "query-multi-image-to-image-list",
+        "method": "GET",
+        "path": "/v1/images/multi-image2image"
+      }
+    ]
+  },
+  {
+    "route": "api/image/3-0-omni/image-generation",
+    "file": "api__image__3-0-omni__image-generation.json",
+    "endpoints": [
+      {
+        "id": "create-image-generation",
+        "method": "POST",
+        "path": "/v1/images/generations"
+      },
+      {
+        "id": "query-image-generation-single",
+        "method": "GET",
+        "path": "/v1/images/generations/{id}"
+      },
+      {
+        "id": "query-image-generation-list",
+        "method": "GET",
+        "path": "/v1/images/generations"
+      }
+    ]
+  },
+  {
+    "route": "api/image/3-0-omni/image-omni",
+    "file": "api__image__3-0-omni__image-omni.json",
+    "endpoints": [
+      {
+        "id": "create-omni-image",
+        "method": "POST",
+        "path": "/v1/images/omni-image"
+      },
+      {
+        "id": "query-omni-image-single",
+        "method": "GET",
+        "path": "/v1/images/omni-image/{id}"
+      },
+      {
+        "id": "query-omni-image-list",
+        "method": "GET",
+        "path": "/v1/images/omni-image"
+      }
+    ]
+  },
+  {
+    "route": "api/image/common/outpainting",
+    "file": "api__image__common__outpainting.json",
+    "endpoints": [
+      {
+        "id": "create-image-expand",
+        "method": "POST",
+        "path": "/v1/images/editing/expand"
+      },
+      {
+        "id": "query-image-expand-single",
+        "method": "GET",
+        "path": "/v1/images/editing/expand/{id}"
+      },
+      {
+        "id": "query-image-expand-list",
+        "method": "GET",
+        "path": "/v1/images/editing/expand"
+      }
+    ]
+  },
+  {
+    "route": "api/image/common/subject-completion",
+    "file": "api__image__common__subject-completion.json",
+    "endpoints": [
+      {
+        "id": "create-ai-multi-shot",
+        "method": "POST",
+        "path": "/v1/general/ai-multi-shot"
+      },
+      {
+        "id": "query-ai-multi-shot-single",
+        "method": "GET",
+        "path": "/v1/general/ai-multi-shot/{id}"
+      },
+      {
+        "id": "query-ai-multi-shot-list",
+        "method": "GET",
+        "path": "/v1/general/ai-multi-shot"
+      }
+    ]
+  },
+  {
+    "route": "api/image/image-expansion",
+    "file": "api__image__image-expansion.json",
+    "endpoints": [
+      {
+        "id": "create-image-expand",
+        "method": "POST",
+        "path": "/v1/images/editing/expand"
+      },
+      {
+        "id": "query-image-expand-single",
+        "method": "GET",
+        "path": "/v1/images/editing/expand/{id}"
+      },
+      {
+        "id": "query-image-expand-list",
+        "method": "GET",
+        "path": "/v1/images/editing/expand"
+      }
+    ]
+  },
+  {
+    "route": "api/image/image-generation",
+    "file": "api__image__image-generation.json",
+    "endpoints": [
+      {
+        "id": "create-image-generation",
+        "method": "POST",
+        "path": "/v1/images/generations"
+      },
+      {
+        "id": "query-image-generation-single",
+        "method": "GET",
+        "path": "/v1/images/generations/{id}"
+      },
+      {
+        "id": "query-image-generation-list",
+        "method": "GET",
+        "path": "/v1/images/generations"
+      }
+    ]
+  },
+  {
+    "route": "api/image/image-omni",
+    "file": "api__image__image-omni.json",
+    "endpoints": [
+      {
+        "id": "create-omni-image",
+        "method": "POST",
+        "path": "/v1/images/omni-image"
+      },
+      {
+        "id": "query-omni-image-single",
+        "method": "GET",
+        "path": "/v1/images/omni-image/{id}"
+      },
+      {
+        "id": "query-omni-image-list",
+        "method": "GET",
+        "path": "/v1/images/omni-image"
+      }
+    ]
+  },
+  {
+    "route": "api/image/o1/image-editing",
+    "file": "api__image__o1__image-editing.json",
+    "endpoints": [
+      {
+        "id": "create-image-generation",
+        "method": "POST",
+        "path": "/v1/images/generations"
+      },
+      {
+        "id": "query-image-generation-single",
+        "method": "GET",
+        "path": "/v1/images/generations/{id}"
+      },
+      {
+        "id": "query-image-generation-list",
+        "method": "GET",
+        "path": "/v1/images/generations"
+      }
+    ]
+  },
+  {
+    "route": "api/image/o1/image-generation",
+    "file": "api__image__o1__image-generation.json",
+    "endpoints": [
+      {
+        "id": "create-omni-image",
+        "method": "POST",
+        "path": "/v1/images/omni-image"
+      },
+      {
+        "id": "query-omni-image-single",
+        "method": "GET",
+        "path": "/v1/images/omni-image/{id}"
+      },
+      {
+        "id": "query-omni-image-list",
+        "method": "GET",
+        "path": "/v1/images/omni-image"
+      }
+    ]
+  },
+  {
+    "route": "api/image/reference-to-image",
+    "file": "api__image__reference-to-image.json",
+    "endpoints": [
+      {
+        "id": "create-multi-image-to-image",
+        "method": "POST",
+        "path": "/v1/images/multi-image2image"
+      },
+      {
+        "id": "query-multi-image-to-image-single",
+        "method": "GET",
+        "path": "/v1/images/multi-image2image/{id}"
+      },
+      {
+        "id": "query-multi-image-to-image-list",
+        "method": "GET",
+        "path": "/v1/images/multi-image2image"
+      }
+    ]
+  },
+  {
+    "route": "api/image/virtual-try-on",
+    "file": "api__image__virtual-try-on.json",
+    "endpoints": [
+      {
+        "id": "create-virtual-try-on",
+        "method": "POST",
+        "path": "/v1/images/kolors-virtual-try-on"
+      },
+      {
+        "id": "query-virtual-try-on-single",
+        "method": "GET",
+        "path": "/v1/images/kolors-virtual-try-on/{id}"
+      },
+      {
+        "id": "query-virtual-try-on-list",
+        "method": "GET",
+        "path": "/v1/images/kolors-virtual-try-on"
+      }
+    ]
+  },
+  {
+    "route": "api/video/1-0/image-to-video",
+    "file": "api__video__1-0__image-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-image-to-video",
+        "method": "POST",
+        "path": "/v1/videos/image2video"
+      },
+      {
+        "id": "query-image-to-video-single",
+        "method": "GET",
+        "path": "/v1/videos/image2video/{id}"
+      },
+      {
+        "id": "query-image-to-video-list",
+        "method": "GET",
+        "path": "/v1/videos/image2video"
+      }
+    ]
+  },
+  {
+    "route": "api/video/1-0/text-to-video",
+    "file": "api__video__1-0__text-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-text-to-video",
+        "method": "POST",
+        "path": "/v1/videos/text2video"
+      },
+      {
+        "id": "query-text-to-video-single",
+        "method": "GET",
+        "path": "/v1/videos/text2video/{id}"
+      },
+      {
+        "id": "query-text-to-video-list",
+        "method": "GET",
+        "path": "/v1/videos/text2video"
+      }
+    ]
+  },
+  {
+    "route": "api/video/1-0/video-extension",
+    "file": "api__video__1-0__video-extension.json",
+    "endpoints": [
+      {
+        "id": "create-video-extend",
+        "method": "POST",
+        "path": "/v1/videos/video-extend"
+      },
+      {
+        "id": "query-video-extend-single",
+        "method": "GET",
+        "path": "/v1/videos/video-extend/{id}"
+      },
+      {
+        "id": "query-video-extend-list",
+        "method": "GET",
+        "path": "/v1/videos/video-extend"
+      }
+    ]
+  },
+  {
+    "route": "api/video/1-5/image-to-video",
+    "file": "api__video__1-5__image-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-image-to-video",
+        "method": "POST",
+        "path": "/v1/videos/image2video"
+      },
+      {
+        "id": "query-image-to-video-single",
+        "method": "GET",
+        "path": "/v1/videos/image2video/{id}"
+      },
+      {
+        "id": "query-image-to-video-list",
+        "method": "GET",
+        "path": "/v1/videos/image2video"
+      }
+    ]
+  },
+  {
+    "route": "api/video/1-5/video-extension",
+    "file": "api__video__1-5__video-extension.json",
+    "endpoints": [
+      {
+        "id": "create-video-extend",
+        "method": "POST",
+        "path": "/v1/videos/video-extend"
+      },
+      {
+        "id": "query-video-extend-single",
+        "method": "GET",
+        "path": "/v1/videos/video-extend/{id}"
+      },
+      {
+        "id": "query-video-extend-list",
+        "method": "GET",
+        "path": "/v1/videos/video-extend"
+      }
+    ]
+  },
+  {
+    "route": "api/video/1-6/image-to-video",
+    "file": "api__video__1-6__image-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-image-to-video",
+        "method": "POST",
+        "path": "/v1/videos/image2video"
+      },
+      {
+        "id": "query-image-to-video-single",
+        "method": "GET",
+        "path": "/v1/videos/image2video/{id}"
+      },
+      {
+        "id": "query-image-to-video-list",
+        "method": "GET",
+        "path": "/v1/videos/image2video"
+      }
+    ]
+  },
+  {
+    "route": "api/video/1-6/multi-elements",
+    "file": "api__video__1-6__multi-elements.json",
+    "endpoints": [
+      {
+        "id": "init-selection",
+        "method": "POST",
+        "path": "/v1/videos/multi-elements/init-selection"
+      },
+      {
+        "id": "add-selection",
+        "method": "POST",
+        "path": "/v1/videos/multi-elements/add-selection"
+      },
+      {
+        "id": "delete-selection",
+        "method": "POST",
+        "path": "/v1/videos/multi-elements/delete-selection"
+      },
+      {
+        "id": "clear-selection",
+        "method": "POST",
+        "path": "/v1/videos/multi-elements/clear-selection"
+      },
+      {
+        "id": "preview-selection",
+        "method": "POST",
+        "path": "/v1/videos/multi-elements/preview-selection"
+      },
+      {
+        "id": "create-multi-elements",
+        "method": "POST",
+        "path": "/v1/videos/multi-elements"
+      },
+      {
+        "id": "query-multi-elements-single",
+        "method": "GET",
+        "path": "/v1/videos/multi-elements/{id}"
+      },
+      {
+        "id": "query-multi-elements-list",
+        "method": "GET",
+        "path": "/v1/videos/multi-elements"
+      }
+    ]
+  },
+  {
+    "route": "api/video/1-6/multi-image-to-video",
+    "file": "api__video__1-6__multi-image-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-multi-image-to-video",
+        "method": "POST",
+        "path": "/v1/videos/multi-image2video"
+      },
+      {
+        "id": "query-multi-image-to-video-single",
+        "method": "GET",
+        "path": "/v1/videos/multi-image2video/{id}"
+      },
+      {
+        "id": "query-multi-image-to-video-list",
+        "method": "GET",
+        "path": "/v1/videos/multi-image2video"
+      }
+    ]
+  },
+  {
+    "route": "api/video/1-6/text-to-video",
+    "file": "api__video__1-6__text-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-text-to-video",
+        "method": "POST",
+        "path": "/v1/videos/text2video"
+      },
+      {
+        "id": "query-text-to-video-single",
+        "method": "GET",
+        "path": "/v1/videos/text2video/{id}"
+      },
+      {
+        "id": "query-text-to-video-list",
+        "method": "GET",
+        "path": "/v1/videos/text2video"
+      }
+    ]
+  },
+  {
+    "route": "api/video/1-6/video-extension",
+    "file": "api__video__1-6__video-extension.json",
+    "endpoints": [
+      {
+        "id": "create-video-extend",
+        "method": "POST",
+        "path": "/v1/videos/video-extend"
+      },
+      {
+        "id": "query-video-extend-single",
+        "method": "GET",
+        "path": "/v1/videos/video-extend/{id}"
+      },
+      {
+        "id": "query-video-extend-list",
+        "method": "GET",
+        "path": "/v1/videos/video-extend"
+      }
+    ]
+  },
+  {
+    "route": "api/video/2-0-master/image-to-video",
+    "file": "api__video__2-0-master__image-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-image-to-video",
+        "method": "POST",
+        "path": "/v1/videos/image2video"
+      },
+      {
+        "id": "query-image-to-video-single",
+        "method": "GET",
+        "path": "/v1/videos/image2video/{id}"
+      },
+      {
+        "id": "query-image-to-video-list",
+        "method": "GET",
+        "path": "/v1/videos/image2video"
+      }
+    ]
+  },
+  {
+    "route": "api/video/2-0-master/text-to-video",
+    "file": "api__video__2-0-master__text-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-text-to-video",
+        "method": "POST",
+        "path": "/v1/videos/text2video"
+      },
+      {
+        "id": "query-text-to-video-single",
+        "method": "GET",
+        "path": "/v1/videos/text2video/{id}"
+      },
+      {
+        "id": "query-text-to-video-list",
+        "method": "GET",
+        "path": "/v1/videos/text2video"
+      }
+    ]
+  },
+  {
+    "route": "api/video/2-1-master/image-to-video",
+    "file": "api__video__2-1-master__image-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-image-to-video",
+        "method": "POST",
+        "path": "/v1/videos/image2video"
+      },
+      {
+        "id": "query-image-to-video-single",
+        "method": "GET",
+        "path": "/v1/videos/image2video/{id}"
+      },
+      {
+        "id": "query-image-to-video-list",
+        "method": "GET",
+        "path": "/v1/videos/image2video"
+      }
+    ]
+  },
+  {
+    "route": "api/video/2-1-master/text-to-video",
+    "file": "api__video__2-1-master__text-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-text-to-video",
+        "method": "POST",
+        "path": "/v1/videos/text2video"
+      },
+      {
+        "id": "query-text-to-video-single",
+        "method": "GET",
+        "path": "/v1/videos/text2video/{id}"
+      },
+      {
+        "id": "query-text-to-video-list",
+        "method": "GET",
+        "path": "/v1/videos/text2video"
+      }
+    ]
+  },
+  {
+    "route": "api/video/2-1/image-to-video",
+    "file": "api__video__2-1__image-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-image-to-video",
+        "method": "POST",
+        "path": "/v1/videos/image2video"
+      },
+      {
+        "id": "query-image-to-video-single",
+        "method": "GET",
+        "path": "/v1/videos/image2video/{id}"
+      },
+      {
+        "id": "query-image-to-video-list",
+        "method": "GET",
+        "path": "/v1/videos/image2video"
+      }
+    ]
+  },
+  {
+    "route": "api/video/2-5-turbo/image-to-video",
+    "file": "api__video__2-5-turbo__image-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-image-to-video",
+        "method": "POST",
+        "path": "/image-to-video/kling-2.5-turbo"
+      },
+      {
+        "id": "query-image-to-video-single",
+        "method": "GET",
+        "path": "/tasks"
+      },
+      {
+        "id": "query-image-to-video-list",
+        "method": "POST",
+        "path": "/tasks"
+      }
+    ]
+  },
+  {
+    "route": "api/video/2-5-turbo/image-to-video/legacy",
+    "file": "api__video__2-5-turbo__image-to-video__legacy.json",
+    "endpoints": [
+      {
+        "id": "create-image-to-video",
+        "method": "POST",
+        "path": "/v1/videos/image2video"
+      },
+      {
+        "id": "query-image-to-video-single",
+        "method": "GET",
+        "path": "/v1/videos/image2video/{id}"
+      },
+      {
+        "id": "query-image-to-video-list",
+        "method": "GET",
+        "path": "/v1/videos/image2video"
+      }
+    ]
+  },
+  {
+    "route": "api/video/2-5-turbo/text-to-video",
+    "file": "api__video__2-5-turbo__text-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-text-to-video",
+        "method": "POST",
+        "path": "/text-to-video/kling-2.5-turbo"
+      },
+      {
+        "id": "query-text-to-video-single",
+        "method": "GET",
+        "path": "/tasks"
+      },
+      {
+        "id": "query-text-to-video-list",
+        "method": "POST",
+        "path": "/tasks"
+      }
+    ]
+  },
+  {
+    "route": "api/video/2-5-turbo/text-to-video/legacy",
+    "file": "api__video__2-5-turbo__text-to-video__legacy.json",
+    "endpoints": [
+      {
+        "id": "create-text-to-video",
+        "method": "POST",
+        "path": "/v1/videos/text2video"
+      },
+      {
+        "id": "query-text-to-video-single",
+        "method": "GET",
+        "path": "/v1/videos/text2video/{id}"
+      },
+      {
+        "id": "query-text-to-video-list",
+        "method": "GET",
+        "path": "/v1/videos/text2video"
+      }
+    ]
+  },
+  {
+    "route": "api/video/2-6/image-to-video",
+    "file": "api__video__2-6__image-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-image-to-video",
+        "method": "POST",
+        "path": "/image-to-video/kling-2.6"
+      },
+      {
+        "id": "query-image-to-video-single",
+        "method": "GET",
+        "path": "/tasks"
+      },
+      {
+        "id": "query-image-to-video-list",
+        "method": "POST",
+        "path": "/tasks"
+      }
+    ]
+  },
+  {
+    "route": "api/video/2-6/image-to-video/legacy",
+    "file": "api__video__2-6__image-to-video__legacy.json",
+    "endpoints": [
+      {
+        "id": "create-image-to-video",
+        "method": "POST",
+        "path": "/v1/videos/image2video"
+      },
+      {
+        "id": "query-image-to-video-single",
+        "method": "GET",
+        "path": "/v1/videos/image2video/{id}"
+      },
+      {
+        "id": "query-image-to-video-list",
+        "method": "GET",
+        "path": "/v1/videos/image2video"
+      }
+    ]
+  },
+  {
+    "route": "api/video/2-6/motion-control",
+    "file": "api__video__2-6__motion-control.json",
+    "endpoints": [
+      {
+        "id": "create-motion-control",
+        "method": "POST",
+        "path": "/motion-control/kling-2.6"
+      },
+      {
+        "id": "query-motion-control-single",
+        "method": "GET",
+        "path": "/tasks"
+      },
+      {
+        "id": "query-motion-control-list",
+        "method": "POST",
+        "path": "/tasks"
+      }
+    ]
+  },
+  {
+    "route": "api/video/2-6/motion-control/legacy",
+    "file": "api__video__2-6__motion-control__legacy.json",
+    "endpoints": [
+      {
+        "id": "create-motion-control",
+        "method": "POST",
+        "path": "/v1/videos/motion-control"
+      },
+      {
+        "id": "query-motion-control-single",
+        "method": "GET",
+        "path": "/v1/videos/motion-control/{id}"
+      },
+      {
+        "id": "query-motion-control-list",
+        "method": "GET",
+        "path": "/v1/videos/motion-control"
+      }
+    ]
+  },
+  {
+    "route": "api/video/2-6/text-to-video",
+    "file": "api__video__2-6__text-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-text-to-video",
+        "method": "POST",
+        "path": "/text-to-video/kling-2.6"
+      },
+      {
+        "id": "query-text-to-video-single",
+        "method": "GET",
+        "path": "/tasks"
+      },
+      {
+        "id": "query-text-to-video-list",
+        "method": "POST",
+        "path": "/tasks"
+      }
+    ]
+  },
+  {
+    "route": "api/video/2-6/text-to-video/legacy",
+    "file": "api__video__2-6__text-to-video__legacy.json",
+    "endpoints": [
+      {
+        "id": "create-text-to-video",
+        "method": "POST",
+        "path": "/v1/videos/text2video"
+      },
+      {
+        "id": "query-text-to-video-single",
+        "method": "GET",
+        "path": "/v1/videos/text2video/{id}"
+      },
+      {
+        "id": "query-text-to-video-list",
+        "method": "GET",
+        "path": "/v1/videos/text2video"
+      }
+    ]
+  },
+  {
+    "route": "api/video/3-0-omni/image-to-video",
+    "file": "api__video__3-0-omni__image-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-image-to-video",
+        "method": "POST",
+        "path": "/image-to-video/kling-3.0"
+      },
+      {
+        "id": "query-image-to-video-single",
+        "method": "GET",
+        "path": "/tasks"
+      },
+      {
+        "id": "query-image-to-video-list",
+        "method": "POST",
+        "path": "/tasks"
+      }
+    ]
+  },
+  {
+    "route": "api/video/3-0-omni/image-to-video/legacy",
+    "file": "api__video__3-0-omni__image-to-video__legacy.json",
+    "endpoints": [
+      {
+        "id": "create-image-to-video",
+        "method": "POST",
+        "path": "/v1/videos/image2video"
+      },
+      {
+        "id": "query-image-to-video-single",
+        "method": "GET",
+        "path": "/v1/videos/image2video/{id}"
+      },
+      {
+        "id": "query-image-to-video-list",
+        "method": "GET",
+        "path": "/v1/videos/image2video"
+      }
+    ]
+  },
+  {
+    "route": "api/video/3-0-omni/motion-control",
+    "file": "api__video__3-0-omni__motion-control.json",
+    "endpoints": [
+      {
+        "id": "create-motion-control",
+        "method": "POST",
+        "path": "/motion-control/kling-3.0"
+      },
+      {
+        "id": "query-motion-control-single",
+        "method": "GET",
+        "path": "/tasks"
+      },
+      {
+        "id": "query-motion-control-list",
+        "method": "POST",
+        "path": "/tasks"
+      }
+    ]
+  },
+  {
+    "route": "api/video/3-0-omni/motion-control/legacy",
+    "file": "api__video__3-0-omni__motion-control__legacy.json",
+    "endpoints": [
+      {
+        "id": "create-motion-control",
+        "method": "POST",
+        "path": "/v1/videos/motion-control"
+      },
+      {
+        "id": "query-motion-control-single",
+        "method": "GET",
+        "path": "/v1/videos/motion-control/{id}"
+      },
+      {
+        "id": "query-motion-control-list",
+        "method": "GET",
+        "path": "/v1/videos/motion-control"
+      }
+    ]
+  },
+  {
+    "route": "api/video/3-0-omni/text-to-video",
+    "file": "api__video__3-0-omni__text-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-text-to-video",
+        "method": "POST",
+        "path": "/text-to-video/kling-3.0"
+      },
+      {
+        "id": "query-text-to-video-single",
+        "method": "GET",
+        "path": "/tasks"
+      },
+      {
+        "id": "query-text-to-video-list",
+        "method": "POST",
+        "path": "/tasks"
+      }
+    ]
+  },
+  {
+    "route": "api/video/3-0-omni/text-to-video/legacy",
+    "file": "api__video__3-0-omni__text-to-video__legacy.json",
+    "endpoints": [
+      {
+        "id": "create-text-to-video",
+        "method": "POST",
+        "path": "/v1/videos/text2video"
+      },
+      {
+        "id": "query-text-to-video-single",
+        "method": "GET",
+        "path": "/v1/videos/text2video/{id}"
+      },
+      {
+        "id": "query-text-to-video-list",
+        "method": "GET",
+        "path": "/v1/videos/text2video"
+      }
+    ]
+  },
+  {
+    "route": "api/video/3-0-omni/video-omni",
+    "file": "api__video__3-0-omni__video-omni.json",
+    "endpoints": [
+      {
+        "id": "create-omni-video",
+        "method": "POST",
+        "path": "/omni-video/kling-3.0-omni"
+      },
+      {
+        "id": "query-omni-video-single",
+        "method": "GET",
+        "path": "/tasks"
+      },
+      {
+        "id": "query-omni-video-list",
+        "method": "POST",
+        "path": "/tasks"
+      }
+    ]
+  },
+  {
+    "route": "api/video/3-0-omni/video-omni/legacy",
+    "file": "api__video__3-0-omni__video-omni__legacy.json",
+    "endpoints": [
+      {
+        "id": "create-omni-video",
+        "method": "POST",
+        "path": "/v1/videos/omni-video"
+      },
+      {
+        "id": "query-omni-video",
+        "method": "GET",
+        "path": "/v1/videos/omni-video/{id}"
+      },
+      {
+        "id": "query-omni-video-list",
+        "method": "GET",
+        "path": "/v1/videos/omni-video"
+      }
+    ]
+  },
+  {
+    "route": "api/video/3-0-turbo/image-to-video",
+    "file": "api__video__3-0-turbo__image-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-image-to-video",
+        "method": "POST",
+        "path": "/image-to-video/kling-3.0-turbo"
+      },
+      {
+        "id": "query-image-to-video-single",
+        "method": "GET",
+        "path": "/tasks"
+      },
+      {
+        "id": "query-image-to-video-list",
+        "method": "POST",
+        "path": "/tasks"
+      }
+    ]
+  },
+  {
+    "route": "api/video/3-0-turbo/text-to-video",
+    "file": "api__video__3-0-turbo__text-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-text-to-video",
+        "method": "POST",
+        "path": "/text-to-video/kling-3.0-turbo"
+      },
+      {
+        "id": "query-text-to-video-single",
+        "method": "GET",
+        "path": "/tasks"
+      },
+      {
+        "id": "query-text-to-video-list",
+        "method": "POST",
+        "path": "/tasks"
+      }
+    ]
+  },
+  {
+    "route": "api/video/4-0-flash/image-to-video",
+    "file": "api__video__4-0-flash__image-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-image-to-video",
+        "method": "POST",
+        "path": "/image-to-video/kling-4.0-flash"
+      },
+      {
+        "id": "query-image-to-video-single",
+        "method": "GET",
+        "path": "/tasks"
+      },
+      {
+        "id": "query-image-to-video-list",
+        "method": "POST",
+        "path": "/tasks"
+      }
+    ]
+  },
+  {
+    "route": "api/video/4-0-flash/text-to-video",
+    "file": "api__video__4-0-flash__text-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-text-to-video",
+        "method": "POST",
+        "path": "/text-to-video/kling-4.0-flash"
+      },
+      {
+        "id": "query-text-to-video-single",
+        "method": "GET",
+        "path": "/tasks"
+      },
+      {
+        "id": "query-text-to-video-list",
+        "method": "POST",
+        "path": "/tasks"
+      }
+    ]
+  },
+  {
+    "route": "api/video/4-0-flash/video-omni",
+    "file": "api__video__4-0-flash__video-omni.json",
+    "endpoints": [
+      {
+        "id": "create-omni-video",
+        "method": "POST",
+        "path": "/omni-video/kling-4.0-flash"
+      },
+      {
+        "id": "query-omni-video-single",
+        "method": "GET",
+        "path": "/tasks"
+      },
+      {
+        "id": "query-omni-video-list",
+        "method": "POST",
+        "path": "/tasks"
+      }
+    ]
+  },
+  {
+    "route": "api/video/4-0/elements",
+    "file": "api__video__4-0__elements.json",
+    "endpoints": [
+      {
+        "id": "create-element",
+        "method": "POST",
+        "path": "/v1/general/advanced-custom-elements"
+      },
+      {
+        "id": "query-custom-element-single",
+        "method": "GET",
+        "path": "/v1/general/advanced-custom-elements/{id}"
+      },
+      {
+        "id": "query-custom-elements-list",
+        "method": "GET",
+        "path": "/v1/general/advanced-custom-elements"
+      },
+      {
+        "id": "query-presets-elements-list",
+        "method": "GET",
+        "path": "/v1/general/advanced-presets-elements"
+      },
+      {
+        "id": "delete-element",
+        "method": "POST",
+        "path": "/v1/general/delete-advanced-elements"
+      }
+    ]
+  },
+  {
+    "route": "api/video/4-0/image-to-video",
+    "file": "api__video__4-0__image-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-image-to-video",
+        "method": "POST",
+        "path": "/image-to-video/kling-4.0"
+      },
+      {
+        "id": "query-image-to-video-single",
+        "method": "GET",
+        "path": "/tasks"
+      },
+      {
+        "id": "query-image-to-video-list",
+        "method": "POST",
+        "path": "/tasks"
+      }
+    ]
+  },
+  {
+    "route": "api/video/4-0/text-to-video",
+    "file": "api__video__4-0__text-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-text-to-video",
+        "method": "POST",
+        "path": "/text-to-video/kling-4.0"
+      },
+      {
+        "id": "query-text-to-video-single",
+        "method": "GET",
+        "path": "/tasks"
+      },
+      {
+        "id": "query-text-to-video-list",
+        "method": "POST",
+        "path": "/tasks"
+      }
+    ]
+  },
+  {
+    "route": "api/video/4-0/video-omni",
+    "file": "api__video__4-0__video-omni.json",
+    "endpoints": [
+      {
+        "id": "create-omni-video",
+        "method": "POST",
+        "path": "/omni-video/kling-4.0"
+      },
+      {
+        "id": "query-omni-video-single",
+        "method": "GET",
+        "path": "/tasks"
+      },
+      {
+        "id": "query-omni-video-list",
+        "method": "POST",
+        "path": "/tasks"
+      }
+    ]
+  },
+  {
+    "route": "api/video/4-0/voice-customization",
+    "file": "api__video__4-0__voice-customization.json",
+    "endpoints": [
+      {
+        "id": "create-custom-voice",
+        "method": "POST",
+        "path": "/v1/general/custom-voices"
+      },
+      {
+        "id": "query-custom-voice-single",
+        "method": "GET",
+        "path": "/v1/general/custom-voices/{id}"
+      },
+      {
+        "id": "query-custom-voices-list",
+        "method": "GET",
+        "path": "/v1/general/custom-voices"
+      },
+      {
+        "id": "query-presets-voices-list",
+        "method": "GET",
+        "path": "/v1/general/presets-voices"
+      },
+      {
+        "id": "delete-custom-voice",
+        "method": "POST",
+        "path": "/v1/general/delete-voices"
+      }
+    ]
+  },
+  {
+    "route": "api/video/audio-generation/text-to-audio",
+    "file": "api__video__audio-generation__text-to-audio.json",
+    "endpoints": [
+      {
+        "id": "create-text-to-audio",
+        "method": "POST",
+        "path": "/v1/audio/text-to-audio"
+      },
+      {
+        "id": "query-text-to-audio-single",
+        "method": "GET",
+        "path": "/v1/audio/text-to-audio/{id}"
+      },
+      {
+        "id": "query-text-to-audio-list",
+        "method": "GET",
+        "path": "/v1/audio/text-to-audio"
+      }
+    ]
+  },
+  {
+    "route": "api/video/audio-generation/video-to-audio",
+    "file": "api__video__audio-generation__video-to-audio.json",
+    "endpoints": [
+      {
+        "id": "create-video-to-audio",
+        "method": "POST",
+        "path": "/v1/audio/video-to-audio"
+      },
+      {
+        "id": "query-video-to-audio-single",
+        "method": "GET",
+        "path": "/v1/audio/video-to-audio/{id}"
+      },
+      {
+        "id": "query-video-to-audio-list",
+        "method": "GET",
+        "path": "/v1/audio/video-to-audio"
+      }
+    ]
+  },
+  {
+    "route": "api/video/avatar",
+    "file": "api__video__avatar.json",
+    "endpoints": [
+      {
+        "id": "create-avatar",
+        "method": "POST",
+        "path": "/v1/videos/avatar/image2video"
+      },
+      {
+        "id": "query-avatar-single",
+        "method": "GET",
+        "path": "/v1/videos/avatar/image2video/{id}"
+      },
+      {
+        "id": "query-avatar-list",
+        "method": "GET",
+        "path": "/v1/videos/avatar/image2video"
+      }
+    ]
+  },
+  {
+    "route": "api/video/avatar/text-to-speech",
+    "file": "api__video__avatar__text-to-speech.json",
+    "endpoints": [
+      {
+        "id": "create-tts",
+        "method": "POST",
+        "path": "/v1/audio/tts"
+      }
+    ]
+  },
+  {
+    "route": "api/video/extend-video",
+    "file": "api__video__extend-video.json",
+    "endpoints": [
+      {
+        "id": "create-video-extend",
+        "method": "POST",
+        "path": "/v1/videos/video-extend"
+      },
+      {
+        "id": "query-video-extend-single",
+        "method": "GET",
+        "path": "/v1/videos/video-extend/{id}"
+      },
+      {
+        "id": "query-video-extend-list",
+        "method": "GET",
+        "path": "/v1/videos/video-extend"
+      }
+    ]
+  },
+  {
+    "route": "api/video/image-recognition",
+    "file": "api__video__image-recognition.json",
+    "endpoints": [
+      {
+        "id": "create-image-recognize",
+        "method": "POST",
+        "path": "/v1/videos/image-recognize"
+      }
+    ]
+  },
+  {
+    "route": "api/video/image-to-video",
+    "file": "api__video__image-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-image-to-video",
+        "method": "POST",
+        "path": "/v1/videos/image2video"
+      },
+      {
+        "id": "query-image-to-video-single",
+        "method": "GET",
+        "path": "/v1/videos/image2video/{id}"
+      },
+      {
+        "id": "query-image-to-video-list",
+        "method": "GET",
+        "path": "/v1/videos/image2video"
+      }
+    ]
+  },
+  {
+    "route": "api/video/lip-sync",
+    "file": "api__video__lip-sync.json",
+    "endpoints": [
+      {
+        "id": "create-lip-sync",
+        "method": "POST",
+        "path": "/v1/videos/advanced-lip-sync"
+      },
+      {
+        "id": "query-lip-sync-single",
+        "method": "GET",
+        "path": "/v1/videos/advanced-lip-sync/{id}"
+      },
+      {
+        "id": "query-lip-sync-list",
+        "method": "GET",
+        "path": "/v1/videos/advanced-lip-sync"
+      }
+    ]
+  },
+  {
+    "route": "api/video/lip-sync/face-detection",
+    "file": "api__video__lip-sync__face-detection.json",
+    "endpoints": [
+      {
+        "id": "identify-face",
+        "method": "POST",
+        "path": "/v1/videos/identify-face"
+      }
+    ]
+  },
+  {
+    "route": "api/video/motion-control/2-6",
+    "file": "api__video__motion-control__2-6.json",
+    "endpoints": [
+      {
+        "id": "create-motion-control",
+        "method": "POST",
+        "path": "/motion-control/kling-2.6"
+      },
+      {
+        "id": "query-motion-control-single",
+        "method": "GET",
+        "path": "/tasks"
+      },
+      {
+        "id": "query-motion-control-list",
+        "method": "POST",
+        "path": "/tasks"
+      }
+    ]
+  },
+  {
+    "route": "api/video/motion-control/2-6/legacy",
+    "file": "api__video__motion-control__2-6__legacy.json",
+    "endpoints": [
+      {
+        "id": "create-motion-control",
+        "method": "POST",
+        "path": "/v1/videos/motion-control"
+      },
+      {
+        "id": "query-motion-control-single",
+        "method": "GET",
+        "path": "/v1/videos/motion-control/{id}"
+      },
+      {
+        "id": "query-motion-control-list",
+        "method": "GET",
+        "path": "/v1/videos/motion-control"
+      }
+    ]
+  },
+  {
+    "route": "api/video/motion-control",
+    "file": "api__video__motion-control.json",
+    "endpoints": [
+      {
+        "id": "create-motion-control",
+        "method": "POST",
+        "path": "/motion-control/kling-3.0"
+      },
+      {
+        "id": "query-motion-control-single",
+        "method": "GET",
+        "path": "/tasks"
+      },
+      {
+        "id": "query-motion-control-list",
+        "method": "POST",
+        "path": "/tasks"
+      }
+    ]
+  },
+  {
+    "route": "api/video/motion-control/legacy",
+    "file": "api__video__motion-control__legacy.json",
+    "endpoints": [
+      {
+        "id": "create-motion-control",
+        "method": "POST",
+        "path": "/v1/videos/motion-control"
+      },
+      {
+        "id": "query-motion-control-single",
+        "method": "GET",
+        "path": "/v1/videos/motion-control/{id}"
+      },
+      {
+        "id": "query-motion-control-list",
+        "method": "GET",
+        "path": "/v1/videos/motion-control"
+      }
+    ]
+  },
+  {
+    "route": "api/video/multi-elements",
+    "file": "api__video__multi-elements.json",
+    "endpoints": [
+      {
+        "id": "init-selection",
+        "method": "POST",
+        "path": "/v1/videos/multi-elements/init-selection"
+      },
+      {
+        "id": "add-selection",
+        "method": "POST",
+        "path": "/v1/videos/multi-elements/add-selection"
+      },
+      {
+        "id": "delete-selection",
+        "method": "POST",
+        "path": "/v1/videos/multi-elements/delete-selection"
+      },
+      {
+        "id": "clear-selection",
+        "method": "POST",
+        "path": "/v1/videos/multi-elements/clear-selection"
+      },
+      {
+        "id": "preview-selection",
+        "method": "POST",
+        "path": "/v1/videos/multi-elements/preview-selection"
+      },
+      {
+        "id": "create-multi-elements",
+        "method": "POST",
+        "path": "/v1/videos/multi-elements"
+      },
+      {
+        "id": "query-multi-elements-single",
+        "method": "GET",
+        "path": "/v1/videos/multi-elements/{id}"
+      },
+      {
+        "id": "query-multi-elements-list",
+        "method": "GET",
+        "path": "/v1/videos/multi-elements"
+      }
+    ]
+  },
+  {
+    "route": "api/video/o1/video-omni",
+    "file": "api__video__o1__video-omni.json",
+    "endpoints": [
+      {
+        "id": "create-omni-video",
+        "method": "POST",
+        "path": "/omni-video/kling-o1"
+      },
+      {
+        "id": "query-omni-video-single",
+        "method": "GET",
+        "path": "/tasks"
+      },
+      {
+        "id": "query-omni-video-list",
+        "method": "POST",
+        "path": "/tasks"
+      }
+    ]
+  },
+  {
+    "route": "api/video/o1/video-omni/legacy",
+    "file": "api__video__o1__video-omni__legacy.json",
+    "endpoints": [
+      {
+        "id": "create-omni-video",
+        "method": "POST",
+        "path": "/v1/videos/omni-video"
+      },
+      {
+        "id": "query-omni-video",
+        "method": "GET",
+        "path": "/v1/videos/omni-video/{id}"
+      },
+      {
+        "id": "query-omni-video-list",
+        "method": "GET",
+        "path": "/v1/videos/omni-video"
+      }
+    ]
+  },
+  {
+    "route": "api/video/reference-to-video",
+    "file": "api__video__reference-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-multi-image-to-video",
+        "method": "POST",
+        "path": "/v1/videos/multi-image2video"
+      },
+      {
+        "id": "query-multi-image-to-video-single",
+        "method": "GET",
+        "path": "/v1/videos/multi-image2video/{id}"
+      },
+      {
+        "id": "query-multi-image-to-video-list",
+        "method": "GET",
+        "path": "/v1/videos/multi-image2video"
+      }
+    ]
+  },
+  {
+    "route": "api/video/text-to-video",
+    "file": "api__video__text-to-video.json",
+    "endpoints": [
+      {
+        "id": "create-text-to-video",
+        "method": "POST",
+        "path": "/v1/videos/text2video"
+      },
+      {
+        "id": "query-text-to-video-single",
+        "method": "GET",
+        "path": "/v1/videos/text2video/{id}"
+      },
+      {
+        "id": "query-text-to-video-list",
+        "method": "GET",
+        "path": "/v1/videos/text2video"
+      }
+    ]
+  },
+  {
+    "route": "api/video/video-omni",
+    "file": "api__video__video-omni.json",
+    "endpoints": [
+      {
+        "id": "create-omni-video",
+        "method": "POST",
+        "path": "/v1/videos/omni-video"
+      },
+      {
+        "id": "query-omni-video",
+        "method": "GET",
+        "path": "/v1/videos/omni-video/{id}"
+      },
+      {
+        "id": "query-omni-video-list",
+        "method": "GET",
+        "path": "/v1/videos/omni-video"
+      }
+    ]
+  }
+]

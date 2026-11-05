@@ -1,0 +1,80 @@
+[
+  {
+    "poll": 1,
+    "http_status": 200,
+    "latency_s": 0.256,
+    "status": "running"
+  },
+  {
+    "poll": 2,
+    "http_status": 200,
+    "latency_s": 0.296,
+    "status": "running"
+  },
+  {
+    "poll": 3,
+    "http_status": 200,
+    "latency_s": 0.151,
+    "status": "running"
+  },
+  {
+    "poll": 4,
+    "http_status": 200,
+    "latency_s": 0.296,
+    "status": "running"
+  },
+  {
+    "poll": 5,
+    "http_status": 200,
+    "latency_s": 0.336,
+    "status": "running"
+  },
+  {
+    "poll": 6,
+    "http_status": 200,
+    "latency_s": 0.498,
+    "status": "running"
+  },
+  {
+    "poll": 7,
+    "http_status": 200,
+    "latency_s": 0.264,
+    "status": "running"
+  },
+  {
+    "poll": 8,
+    "http_status": 200,
+    "latency_s": 0.267,
+    "status": "running"
+  },
+  {
+    "poll": 9,
+    "http_status": 200,
+    "latency_s": 0.299,
+    "status": "running"
+  },
+  {
+    "poll": 10,
+    "http_status": 200,
+    "latency_s": 0.32,
+    "status": "running"
+  },
+  {
+    "poll": 11,
+    "http_status": 200,
+    "latency_s": 0.271,
+    "status": "running"
+  },
+  {
+    "poll": 12,
+    "http_status": 200,
+    "latency_s": 0.274,
+    "status": "running"
+  },
+  {
+    "poll": 13,
+    "http_status": 200,
+    "latency_s": 0.18,
+    "status": "succeeded"
+  }
+]

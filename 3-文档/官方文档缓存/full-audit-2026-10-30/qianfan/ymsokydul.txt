@@ -1,0 +1,382 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/ymsokydul
+
+POST
+https://qianfan.baidubce.com/beta/video/generations/qianfan-video/m-series/video_regeneration
+本接口以成功生成的 768P 视频为源，创建目标分辨率为 2K 的视频再生成任务，在保持原有画面内容的基础上提升清晰度。
+本接口调用成功后，请使用返回的
+task_id
+调用查询视频生成任务接口轮询任务状态，待任务状态变为
+succeeded
+后从响应中获取视频访问地址。
+权限说明
+调用本 API，需使用 API Key 鉴权。具体流程请参见
+认证鉴权
+。
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Body 参数
+model
+string
+任务使用的模型名称。
+当前支持：
+qianfan-video-v4
+。
+必选
+source_task_id
+string
+768P 源视频生成任务的
+task_id
+，接口以该任务的产物为源进行再生成。
+源任务须满足以下条件：
+属于当前账号。
+任务状态为
+succeeded
+。
+创建于最近 7 天内，且仍可通过查询任务接口查询到。
+必选
+content
+array
+输入内容项列表，必须原样提交生成 768P 源视频时实际送入模型的全部输入。
+text
+须使用当时实际送入模型的最终提示词，不可使用提示词优化前的原始提示词。
+参考图片、视频和音频须与生成源视频时完全一致，任何输入不一致都可能导致再生成结果不符合预期。
+须包含且仅包含一个
+role
+取值为
+base_video
+的源视频内容项。
+必选
+显示子属性
+隐藏子属性
+items
+object {6}
+显示子属性
+隐藏子属性
+type
+string
+内容项的类型。
+text
+：文本提示词。
+image_url
+：图片输入。
+video_url
+：视频输入。
+audio_url
+：音频输入。
+必选
+role
+string
+内容项的位置或用途，媒体类内容项条件必填。
+base_video
+：视频再生成的源视频，须显式设置，且一次请求中有且仅有一个。
+first_frame
+：首帧图片，用于图生视频。仅传入一张图片且未设置该字段时，默认按
+first_frame
+处理。
+last_frame
+：尾帧图片，用于图生视频首尾帧模式，须与
+first_frame
+成对使用。
+reference_image
+：参考图片，用于多模态参考生视频。
+reference_video
+：参考视频，用于多模态参考生视频。
+reference_audio
+：参考音频，用于多模态参考生视频。
+可选
+text
+string
+文本提示词，
+type
+取值为
+text
+时必填。
+可选
+image_url
+object {1}
+图片输入对象，
+type
+取值为
+image_url
+时必填。
+格式：JPG、JPEG、PNG、WEBP、HEIC、HEIF。
+大小：单个文件不超过 30 MB。
+尺寸：宽和高均为 256~5760 px，宽高比（宽/高）为 0.4~2.5。
+数量：首帧最多 1 张，尾帧最多 1 张，参考图片最多 9 张。
+可选
+显示子属性
+隐藏子属性
+url
+string
+图片的公网可访问 URL。
+必选
+video_url
+object {1}
+视频输入对象，
+type
+取值为
+video_url
+时必填。
+格式：MP4、MOV，视频编码支持 H.264/AVC、H.265/HEVC，音频编码支持 AAC、MP3。
+大小：单个文件不超过 50 MB。
+时长：单个文件 2~15 秒，多个文件总时长不超过 15 秒。
+尺寸：宽和高均为 256~5760 px，宽高比（宽/高）为 0.4~2.5。
+帧率：23.976~60 fps。
+数量：最多 3 个。
+当
+role
+取值为
+base_video
+时，源视频还须符合 768P 输出规格：包含音轨，帧率为 24 fps，宽和高均可被 32 整除，画面面积不超过 1032192 像素（768 x 1344），总帧数为 107~362 帧且以 17 帧为步长递增（约 4~15 秒）。本接口不支持任意视频的通用再生成。
+可选
+显示子属性
+隐藏子属性
+url
+string
+视频的公网可访问 URL。
+必选
+audio_url
+object {1}
+音频输入对象，
+type
+取值为
+audio_url
+时必填。
+格式：WAV、MP3。
+大小：单个文件不超过 15 MB。
+时长：单个文件 2~15 秒，多个文件总时长不超过 15 秒。
+数量：最多 3 个。
+可选
+显示子属性
+隐藏子属性
+url
+string
+音频的公网可访问 URL。
+必选
+resolution
+string
+视频再生成的目标分辨率。
+当前仅支持
+2K
+。
+必选
+aigc_watermark
+boolean
+是否在生成视频中添加 AIGC 标识水印。
+true
+：添加。
+false
+：不添加，默认值。
+可选
+请求结构
+复制
+POST
+/
+beta
+/
+video
+/
+generations
+/
+qianfan
+-
+video
+/
+m
+-
+series
+/
+video_regeneration
+HTTP
+/
+1.1
+Host
+: qianfan.baidubce.com
+Authorization
+: Bearer
+<
+API_KEY
+>
+Content
+-
+Type
+: application
+/
+json
+{
+"model"
+:
+"qianfan-video-v4"
+,
+"source_task_id"
+:
+"6a7b2b4c20e153ebae376f38"
+,
+"content"
+: [
+{
+"type"
+:
+"video_url"
+,
+"role"
+:
+"base_video"
+,
+"video_url"
+: {
+"url"
+:
+"https://example.invalid/videos/source-768p.mp4"
+}
+},
+{
+"type"
+:
+"text"
+,
+"text"
+:
+"生成 768P 源视频时实际送入模型的最终提示词。"
+}
+],
+"resolution"
+:
+"2K"
+}
+示例代码
+请求示例
+复制
+curl
+--request
+POST
+\
+--url
+'https://qianfan.baidubce.com/beta/video/generations/qianfan-video/m-series/video_regeneration'
+\
+--header
+'Authorization: Bearer <API_KEY>'
+\
+--header
+'Content-Type: application/json'
+\
+--data
+'{
+"model": "qianfan-video-v4",
+"source_task_id": "6a7b2b4c20e153ebae376f38",
+"content": [
+{
+"type": "video_url",
+"role": "base_video",
+"video_url": {
+"url": "https://example.invalid/videos/source-768p.mp4"
+}
+},
+{
+"type": "text",
+"text": "生成 768P 源视频时实际送入模型的最终提示词。"
+}
+],
+"resolution": "2K"
+}'
+返回响应
+Headers 参数
+除公共头域外，无其它特殊头域
+返回参数
+code
+integer
+业务状态码。
+0
+：请求成功。
+非
+0
+：请求失败，失败原因见
+message
+。
+可选
+message
+string
+错误描述信息。请求成功时为空字符串。
+可选
+request_id
+string
+本次请求的唯一标识，可用于问题排查与追溯。
+可选
+data
+object {5}
+任务创建结果。
+可选
+显示子属性
+隐藏子属性
+task_id
+string
+任务 ID，可调用查询任务接口获取任务状态和生成结果。
+可选
+task_status
+string
+任务状态。
+submitted
+：已提交，任务创建成功后返回该状态。
+queued
+：排队中。
+running
+：运行中。
+succeeded
+：已成功。
+failed
+：已失败。
+cancelled
+：已取消。
+可选
+created_at
+integer
+任务创建时间，Unix 时间戳，单位：毫秒。
+可选
+updated_at
+integer
+任务状态最近一次更新时间，Unix 时间戳，单位：毫秒。
+可选
+task_info
+object
+任务附加信息。任务刚提交时为空对象。
+可选
+显示子属性
+隐藏子属性
+响应示例
+复制
+{
+"code"
+:
+0
+,
+"message"
+:
+""
+,
+"request_id"
+:
+"as-nehfnh17ey"
+,
+"data"
+: {
+"task_id"
+:
+"6a7c24a920e153ebae376f6c"
+,
+"task_status"
+:
+"submitted"
+,
+"created_at"
+:
+1786520745000
+,
+"updated_at"
+:
+1786520745000
+,
+"task_info"
+: {}
+}
+}

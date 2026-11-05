@@ -1,0 +1,226 @@
+{
+  "id": "Nmn5nik6g",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Nmn5nik6g",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "acc61a8ed76fcd51cdcf5dcbab3dbac1eb20e9a2d6ce98700929652e846a9787",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n本接口基于多模态输入创建视频生成或编辑任务，返回\ntask_id\n用于后续查询结果。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "model",
+        "type": "string",
+        "required": true,
+        "description": "模型ID。\n支持模型:\nKO1\n、\nK3O\n。\n注：具体模型支持情况请参考\n能力地图\n。",
+        "children": []
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": true,
+        "description": "任务类型。\n固定值:\nomni-video",
+        "children": []
+      },
+      {
+        "name": "model_parameters",
+        "type": "object {12}",
+        "required": true,
+        "description": "模型参数配置",
+        "children": [
+          {
+            "name": "multi_shot",
+            "type": "boolean",
+            "required": false,
+            "description": "是否生成多镜头视频。默认值：\nfalse\n。\n● 当前参数为\ntrue\n时，\nprompt\n参数无效。\n● 当前参数为\nfalse\n时，\nshot_type\n参数及\nmulti_prompt\n参数无效。",
+            "children": []
+          },
+          {
+            "name": "shot_type",
+            "type": "string",
+            "required": false,
+            "description": "分镜方式。\n枚举值：\ncustomize\n（自定义分镜）、\nintelligence\n（智能分镜）。\n注：当\nmulti_shot\n参数为\ntrue\n时，当前参数必填。",
+            "children": []
+          },
+          {
+            "name": "prompt",
+            "type": "string",
+            "required": true,
+            "description": "文本提示词。包含正向描述与负向描述。\n长度限制：最大 2500 字符。\nOmni模型可通过\nPrompt\n与主体、图片、视频等内容实现多种能力\n通过<<<>>>的格式来指定某个主体、图片、视频，如：<<<element_1>>>、<<<image_1>>>、<<<video_1>>>\n可将提示词模板化以生成多镜头视频，模板格式为：\n镜头n,m,words;镜头n,m,words;\n（使用半角符号分隔），其中：\nn：分镜序号，最多支持 6 个分镜，最少支持 1 个分镜；\nm：分镜时长，每个分镜时长不小于 1 秒，所有分镜时长之和等于视频总时长；\nwords：分镜提示词，最大长度 512 字符。\n注：当\nmulti_shot\n参数为\nfalse\n，或\nmulti_shot\n参数为\ntrue\n且\nshot_type\n参数为\nintelligence\n时，当前参数不得为空。",
+            "children": []
+          },
+          {
+            "name": "multi_prompt",
+            "type": "array",
+            "required": false,
+            "description": "各分镜信息，如提示词、时长等。\n● 最多支持 6 个分镜，最小支持 1 个分镜。\n● 每个分镜相关内容的最大长度不超过 512字符。\n● 每个分镜的时长不大于当前任务的总时长，不小于 1秒。\n● 所有分镜的时长之和等于当前任务的总时长。\n注：当\nmulti_shot\n参数为\ntrue\n且\nshot_type\n参数为\ncustomize\n时，当前参数不得为空。",
+            "children": [
+              {
+                "name": "items",
+                "type": "object {3}",
+                "required": false,
+                "description": "",
+                "children": [
+                  {
+                    "name": "index",
+                    "type": "integer",
+                    "required": true,
+                    "description": "分镜序号",
+                    "children": []
+                  },
+                  {
+                    "name": "prompt",
+                    "type": "string",
+                    "required": true,
+                    "description": "该分镜的提示词内容。最大长度不超过 512 个字符。",
+                    "children": []
+                  },
+                  {
+                    "name": "duration",
+                    "type": "string",
+                    "required": true,
+                    "description": "该分镜的时长，单位为秒（s）。",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "image_list",
+            "type": "array",
+            "required": false,
+            "description": "参考图列表。包括主体、场景、风格等参考图片，也可作为首帧或尾帧生成视频。\n● 暂时不支持仅尾帧，即有尾帧图时必须有首帧图。\n● 使用首帧或首尾帧生成视频时，不能使用视频编辑功能。\n● 图片格式支持\n.jpg\n/\n.jpeg\n/\n.png\n。文件大小 ≤ 10MB，尺寸 ≥ 300px，比例在 1:2.5 ~ 2.5:1 之间。\n● 有参考视频时，图片和主体数量之和不得超过 4；无参考视频时不得超过 7。\n● 使用\nkling-video-o1\n模型时，数组中图片数量超过 2 张时，不支持设置首尾帧。",
+            "children": [
+              {
+                "name": "items",
+                "type": "object {2}",
+                "required": false,
+                "description": "",
+                "children": [
+                  {
+                    "name": "type",
+                    "type": "string",
+                    "required": false,
+                    "description": "定义图片是否为首尾帧：\nfirst_frame\n为首帧，\nend_frame\n为尾帧。",
+                    "children": []
+                  },
+                  {
+                    "name": "image_url",
+                    "type": "string",
+                    "required": true,
+                    "description": "参考图片 URL 或 Base64 编码（公网可访问）",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "element_list",
+            "type": "array",
+            "required": false,
+            "description": "参考主体列表。基于主体库中主体的 ID 配置。\n主体分为视频定制主体（简称：视频角色主体）和图片定制主体（简称：多图主体），适用范围不同，具体如下：\n● 无参考视频：\n仅有视频角色主体：数量 ≤ 3；\n仅有多图主体：参考图片 + 多图主体数量 ≤ 7；\n同时有视频角色主体和多图主体：视频角色主体数量 ≤ 3，参考图片 + 多图主体数量 ≤ 4；\n● 有参考视频：\n仅有多图主体：参考图片 + 多图主体数量 ≤ 4；\n不支持使用视频角色主体；\n● 特殊模型限制：\nkling-v3-omni\n模型：使用首帧或尾帧生成视频时，最多支持 3 个主体；\nkling-video-o1\n模型：使用首尾帧生成视频时，不支持主体。",
+            "children": [
+              {
+                "name": "items",
+                "type": "object {1}",
+                "required": false,
+                "description": "",
+                "children": [
+                  {
+                    "name": "element_id",
+                    "type": "integer",
+                    "required": true,
+                    "description": "参考主体 ID。",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "video_list",
+            "type": "array",
+            "required": false,
+            "description": "参考视频，通过 URL 方式获取。\n通过\nrefer_type\n参数区分参考视频类型：\nfeature\n：特征参考视频，\nbase\n：待编辑视频\n● 参考视频为待编辑视频（\nbase\n）时，不能定义视频首尾帧。\n● 有参考视频时，外层\nsound\n参数值只能为\noff\n。\n● 视频格式仅支持 MP4/MOV，大小不超过 200MB。\n● 时长不少于 3 秒，宽高尺寸介于 720px(含) 和 2160px(含) 之间，帧率 24fps~60fps（输出为 24fps）。\n● 至多仅支持上传 1 段视频。",
+            "children": [
+              {
+                "name": "items",
+                "type": "object {3}",
+                "required": false,
+                "description": "",
+                "children": [
+                  {
+                    "name": "video_url",
+                    "type": "string",
+                    "required": true,
+                    "description": "参考视频 URL",
+                    "children": []
+                  },
+                  {
+                    "name": "refer_type",
+                    "type": "string",
+                    "required": false,
+                    "description": "feature\n为特征参考视频，\nbase\n为待编辑视频（默认）。",
+                    "children": []
+                  },
+                  {
+                    "name": "keep_original_sound",
+                    "type": "string",
+                    "required": false,
+                    "description": "是否保留视频原声（对特征参考视频也生效）。\nyes\n：保留，\nno\n：不保留。",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "sound",
+            "type": "string",
+            "required": false,
+            "description": "生成视频时是否同时生成声音。\n枚举值：\non\n，\noff\n，默认\noff\n。",
+            "children": []
+          },
+          {
+            "name": "mode",
+            "type": "string",
+            "required": false,
+            "description": "视频生成模式。默认值：\npro\n。\nstd\n（标准模式）：适合日常使用，性价比高，生成720P视频。\npro\n（专业模式）：适合对画质有较高要求的场景，生成视频质量更佳，生成1080P视频。\n4k\n（4K模式）：高表现（同pro），生成视频质量更佳，输出视频分辨率为4K。",
+            "children": []
+          },
+          {
+            "name": "aspect_ratio",
+            "type": "string",
+            "required": false,
+            "description": "画面比例。\n指定生成视频的宽高比。\n支持：16:9（横屏）、9:16（竖屏）、1:1（方形）。\n未使用首帧参考或视频编辑功能时，当前参数必填",
+            "children": []
+          },
+          {
+            "name": "duration",
+            "type": "string",
+            "required": false,
+            "description": "视频时长。\n指定生成视频的时长，单位为秒（s）。默认5秒。\n枚举值：3，4，5，6，7，8，9，10，11，12，13，14，15。\n使用视频编辑功能时，输出结果与传入视频时长相同，此时当前参数无效，按输入视频时长向下取整计量计费。\n注：具体模型支持情况请参考\n能力地图\n。",
+            "children": []
+          },
+          {
+            "name": "watermark_info",
+            "type": "object {1}",
+            "required": false,
+            "description": "是否同时生成含水印的结果。\n通过\nenabled\n参数定义，具体格式为：\n\"watermark_info\":{ \"enabled\": boolean }\n。\ntrue\n为生成，\nfalse\n为不生成。\n注：暂不支持自定义水印。",
+            "children": [
+              {
+                "name": "enabled",
+                "type": "boolean",
+                "required": false,
+                "description": "是否生成含水印结果。\ntrue\n：生成；\nfalse\n：不生成。",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "chars": 5049
+}

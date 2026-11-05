@@ -1,0 +1,27 @@
+{
+  "id": "Immt4i8ar",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Immt4i8ar",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "ec7650497354b2331297db6631ef5869a8b0a154f9127257d2e6ca3364e20646",
+  "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-elements?task_id={task_id}&model={model}\n查询单个自定义主体信息，返回任务状态及主体详情数据。",
+  "parameters": {
+    "Query 参数": [
+      {
+        "name": "model",
+        "type": "string",
+        "required": false,
+        "description": "模型名称，用于指定查询单个主体所使用的模型。默认值：\nCustom-Elements",
+        "children": []
+      },
+      {
+        "name": "task_id",
+        "type": "string",
+        "required": true,
+        "description": "任务ID，图片生成的任务ID请求路径参数。",
+        "children": []
+      }
+    ]
+  },
+  "chars": 3066
+}

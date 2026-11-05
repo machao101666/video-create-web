@@ -1,0 +1,673 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/Umszsytbn
+
+POST
+https://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries
+本接口用于创建视频生成任务，输入支持文本、图片、音频、视频及样片任务 ID 的多种组合。
+本接口为异步接口，仅返回任务 ID，需调用查询视频生成任务接口获取任务状态和生成结果。任务 ID 仅保存 7 天，超时后将自动清除。
+权限说明
+调用本 API，需使用 API Key 鉴权。具体流程请参见
+认证鉴权
+。
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Body 参数
+model
+string
+模型 ID（Model ID）。
+S2.5
+必选
+content
+array
+输入给模型，生成视频的信息，支持文本、图片、音频、视频、样片任务 ID。支持以下几种组合：
+文本
+文本（可选）+ 图片
+文本（可选）+ 视频
+文本（可选）+ 图片 + 音频
+文本（可选）+ 图片 + 视频
+文本（可选）+ 视频 + 音频
+文本（可选）+ 图片 + 视频 + 音频
+样片任务 ID：样片指使用模型成功生成的样片视频，模型可基于样片生成高质量正式视频。
+必选
+显示子属性
+隐藏子属性
+items
+object {6}
+显示子属性
+隐藏子属性
+type
+string
+内容项的类型。
+text
+：文本提示词。
+image_url
+：图片输入。
+video_url
+：视频输入。
+audio_url
+：音频输入。
+必选
+role
+string
+内容项的用途，媒体类内容项使用。
+first_frame
+：首帧图片，用于图生视频-首帧/首尾帧场景。
+last_frame
+：尾帧图片，用于图生视频-首尾帧场景。
+reference_image
+：参考图片，用于多模态参考生视频。
+reference_video
+：参考视频，用于多模态参考生视频、视频编辑或视频延长。
+reference_audio
+：参考音频，用于多模态参考生视频。
+可选
+text
+string
+文本提示词，
+type
+取值为
+text
+时必填。开启音频生成时，建议将对话部分置于双引号内以优化音频生成效果。
+可选
+image_url
+object {1}
+图片输入对象，
+type
+取值为
+image_url
+时必填。
+可选
+显示子属性
+隐藏子属性
+url
+string
+图片的公网可访问 URL。
+必选
+video_url
+object {1}
+视频输入对象，
+type
+取值为
+video_url
+时必填。
+视频编辑任务：传入的待编辑视频时长需在 4~30 秒内，否则将触发报错。
+推荐在视频编辑、视频延长场景使用 MOV 格式作为输入。
+可选
+显示子属性
+隐藏子属性
+url
+string
+视频的公网可访问 URL。
+必选
+audio_url
+object {1}
+音频输入对象，
+type
+取值为
+audio_url
+时必填。
+可选
+显示子属性
+隐藏子属性
+url
+string
+音频的公网可访问 URL。
+必选
+return_last_frame
+boolean
+是否返回生成视频的尾帧图像。
+true
+：返回生成视频的尾帧图像。
+false
+：不返回生成视频的尾帧图像。
+可选
+execution_expires_after
+integer
+任务超时阈值。指定任务提交后的过期时间（单位：秒），从
+created_at
+时间戳开始计算。默认值
+172800
+秒，即 48 小时。取值范围：3600~259200。
+建议根据业务场景设置合适的超时时间。超过该时间后任务会被自动终止，并标记为
+expired
+状态。
+可选
+resolution
+string
+生成视频的分辨率。
+480p
+：480p 分辨率。
+720p
+：720p 分辨率。
+1080p
+：1080p 分辨率。
+可选
+ratio
+string
+生成视频的宽高比，默认值
+adaptive
+。
+不同场景的取值要求如下：
+文生视频：支持在可选宽高比中自行设置，或由模型根据提示词在可选宽高比中自动选择，支持
+adaptive
+或指定宽高比。
+首帧或首尾帧生视频：自动保持输出视频和首帧图片的宽高比一致，默认且仅支持
+adaptive
+。
+全模态生视频——视频编辑/视频延长：自动保持输出视频和待编辑/待延长视频的宽高比一致，不支持另行设置，默认且仅支持
+adaptive
+。
+全模态生视频——参考生视频：支持在可选宽高比中自行设置，或由模型根据提示词在可选宽高比中自动选择，支持
+adaptive
+或指定宽高比。
+可选
+duration
+integer
+生成视频的时长，单位：秒。
+duration
+和
+frames
+二选一即可，
+frames
+的优先级高于
+duration
+。如果您希望生成整数秒的视频，建议指定
+duration
+。
+视频编辑任务：自动保持输出视频和输入视频的时长基本一致（输出时长可能略短于输入视频，误差约 0.4 秒），仅支持配置
+duration
+为
+-1
+，不支持指定具体输出时长。传入的待编辑视频时长需在 4~30 秒内，否则将触发报错。
+其他任务类型：模型在有效取值范围内自主选择合适的视频长度（整数秒）。默认值
+-1
+；取值范围 4~30；或设置为
+-1
+（智能选择）。
+可选
+watermark
+boolean
+生成视频是否包含水印。
+false
+：不含水印。
+true
+：含有水印。
+可选
+generate_audio
+boolean
+控制生成的视频是否包含与画面同步的声音。默认值
+true
+。
+true
+：模型输出的视频包含同步音频，模型会基于文本提示词与视觉内容自动生成匹配的人声、音效及背景音乐。建议将对话部分置于双引号内以优化音频生成效果，例如：男人叫住女人说："你记住，以后不可以用手指指月亮。"
+false
+：模型输出的视频为无声视频。
+可选
+omni_reference_task_type
+string
+全模态参考生视频任务包括参考生视频、视频编辑和视频延长 3 类子任务。不同任务类型对参数有特殊限制，为减少任务创建后异步报错的情况，可通过本参数指定子任务类型，以提前校验对应限制。
+auto
+：默认值，由模型根据输入素材和提示词自动判定任务类型，再校验参数取值。如果参数与实际任务类型不兼容，任务将触发异步报错。
+reference
+：参考生视频任务，即基于参考图片、参考视频或参考音频生成新视频。设置
+reference
+时，
+ratio
+或
+duration
+无特殊限制。
+edit
+：视频编辑任务，即对原视频的画面或音频进行编辑操作。设置
+edit
+时，
+content
+中必须至少包含一个
+reference_video
+，且视频时长必须为 4~30 秒；
+ratio
+必须为
+adaptive
+；
+duration
+必须为
+-1
+。
+extend
+：视频延长任务，即对原视频向前或向后延长。设置
+extend
+时，
+content
+中必须至少包含一个
+reference_video
+；
+ratio
+必须为
+adaptive
+。
+可选
+output_format
+string
+输出视频的格式。
+mp4
+：通用格式，兼容性最好，采用标准色彩精度，可在网页、移动端、各类播放器及分发平台直接播放。
+mov
+：面向专业场景的高色彩精度格式，更好地保持画面色彩与亮度一致性，适用于调色、抠像、合成等对色彩还原要求高的专业后期加工。推荐在视频编辑、视频延长场景使用
+mov
+格式作为输入和输出。
+可选
+tools
+object {2}
+配置模型要调用的工具。
+可选
+显示子属性
+隐藏子属性
+type
+string
+工具类型
+可选
+web_search
+string
+联网搜索工具。开启联网搜索后，模型会根据用户的提示词自主判断是否搜索互联网内容（如商品、天气等）。可提升生成视频的时效性，但也会增加一定的时延。
+可选
+请求结构
+复制
+POST
+/
+beta
+/
+video
+/
+generations
+/
+qianfan
+-
+video
+/
+fireseries
+HTTP
+/
+1.1
+Host
+: qianfan.baidubce.com
+Authorization
+: Bearer
+<
+API_KEY
+>
+Content
+-
+Type
+: application
+/
+json
+{
+"model"
+:
+"S2.5"
+,
+"content"
+: [
+{
+"type"
+:
+"text"
+,
+"text"
+:
+"全程使用【视频 1】的第一视角构图，全程使用【音频 1】作为背景音乐。第一人称视角果茶宣传广告..."
+},
+{
+"type"
+:
+"image_url"
+,
+"image_url"
+: {
+"url"
+:
+"https://example.invalid/assets/picture1.jpg"
+},
+"role"
+:
+"reference_image"
+},
+{
+"type"
+:
+"video_url"
+,
+"video_url"
+: {
+"url"
+:
+"https://example.invalid/assets/video1.mp4"
+},
+"role"
+:
+"reference_video"
+}
+],
+"return_last_frame"
+:
+true
+,
+"generate_audio"
+:
+true
+,
+"ratio"
+:
+"16:9"
+,
+"duration"
+:
+11
+,
+"resolution"
+:
+"720p"
+,
+"watermark"
+:
+false
+}
+示例代码
+文生视频
+参考生视频
+视频编辑
+视频延长
+首尾帧生视频
+curl
+复制
+curl
+--request
+POST
+\
+--url
+'https://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries'
+\
+--header
+'Authorization: Bearer <API_KEY>'
+\
+--header
+'Content-Type: application/json'
+\
+--data
+'{
+"model": "S2.5",
+"content": [
+{
+"type": "text",
+"text": "一只猫在草地上奔跑，阳光明媚，电影质感"
+}
+],
+"generate_audio": true,
+"ratio": "16:9",
+"duration": 30,
+"output_format": "mov",
+"watermark": false
+}'
+curl
+复制
+curl
+--request
+POST
+\
+--url
+'https://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries'
+\
+--header
+'Authorization: Bearer <API_KEY>'
+\
+--header
+'Content-Type: application/json'
+\
+--data
+'{
+"model": "S2.5",
+"content": [
+{
+"type": "text",
+"text": "参考图中角色，生成一段城市街道行走的视频"
+},
+{
+"type": "image_url",
+"image_url": {
+"url": "https://example.invalid/assets/picture1.jpg"
+},
+"role": "reference_image"
+}
+],
+"omni_reference_task_type": "auto",
+"generate_audio": true,
+"ratio": "adaptive",
+"duration": -1,
+"watermark": false
+}'
+curl
+复制
+curl
+--request
+POST
+\
+--url
+'https://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries'
+\
+--header
+'Authorization: Bearer <API_KEY>'
+\
+--header
+'Content-Type: application/json'
+\
+--data
+'{
+"model": "S2.5",
+"content": [
+{
+"type": "text",
+"text": "删除视频中的所有人，只保留背景"
+},
+{
+"type": "video_url",
+"video_url": {
+"url": "https://example.invalid/assets/video1.mp4"
+},
+"role": "reference_video"
+}
+],
+"omni_reference_task_type": "edit",
+"generate_audio": true,
+"ratio": "adaptive",
+"duration": -1,
+"output_format": "mov",
+"watermark": false
+}'
+curl
+复制
+curl
+--request
+POST
+\
+--url
+'https://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries'
+\
+--header
+'Authorization: Bearer <API_KEY>'
+\
+--header
+'Content-Type: application/json'
+\
+--data
+'{
+"model": "S2.5",
+"content": [
+{
+"type": "text",
+"text": "向后延长该视频，镜头继续跟随人物前行"
+},
+{
+"type": "video_url",
+"video_url": {
+"url": "https://example.invalid/assets/video1.mp4"
+},
+"role": "reference_video"
+}
+],
+"omni_reference_task_type": "extend",
+"generate_audio": true,
+"ratio": "adaptive",
+"duration": 10,
+"output_format": "mov",
+"watermark": false
+}'
+curl
+复制
+curl
+--request
+POST
+\
+--url
+'https://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries'
+\
+--header
+'Authorization: Bearer <API_KEY>'
+\
+--header
+'Content-Type: application/json'
+\
+--data
+'{
+"model": "S2.5",
+"content": [
+{
+"type": "text",
+"text": "女孩慢慢转身，微风吹过"
+},
+{
+"type": "image_url",
+"image_url": {
+"url": "https://example.invalid/assets/first_frame.jpg"
+},
+"role": "first_frame"
+},
+{
+"type": "image_url",
+"image_url": {
+"url": "https://example.invalid/assets/last_frame.jpg"
+},
+"role": "last_frame"
+}
+],
+"generate_audio": false,
+"ratio": "adaptive",
+"duration": 5,
+"return_last_frame": true,
+"watermark": false
+}'
+返回响应
+Headers 参数
+除公共头域外，无其它特殊头域
+返回参数
+code
+integer
+状态码，请求成功时为
+0
+。
+可选
+message
+string
+提示信息，请求成功时为空字符串。
+可选
+request_id
+string
+本次请求的 ID。
+可选
+data
+object {5}
+任务创建结果。
+可选
+显示子属性
+隐藏子属性
+task_id
+string
+视频生成任务 ID。仅保存 7 天（从
+created_at
+时间戳开始计算），超时后将自动清除。
+创建视频生成任务为异步接口，获取任务 ID 后需要通过查询视频生成任务接口来查询任务状态。任务成功后会输出生成视频的
+video_url
+。
+可选
+task_status
+string
+任务状态。
+可选
+created_at
+integer
+任务创建时间的 Unix 时间戳（毫秒）。
+可选
+updated_at
+integer
+任务当前状态更新时间的 Unix 时间戳（毫秒）。
+可选
+task_info
+object
+任务附加信息，创建任务时为空对象。
+可选
+显示子属性
+隐藏子属性
+响应示例
+复制
+{
+"code"
+:
+0
+,
+"message"
+:
+""
+,
+"request_id"
+:
+"as-db7c0jgz8w"
+,
+"data"
+: {
+"task_id"
+:
+"6a869ba0e4783f4556a816ed"
+,
+"task_status"
+:
+"submitted"
+,
+"created_at"
+:
+1787206560000
+,
+"updated_at"
+:
+1787206560000
+,
+"task_info"
+: {}
+}
+}
+错误码
+错误码
+HTTP 状态
+说明
+invalid_video_generation_argument
+400
+参数不合法
+invalid_request_error
+400
+请求格式错误
+task_id is invalid
+400
+查询时未传 task_id
+InvalidParameter.TaskTypeConstraint
+异步
+参数不满足子任务类型约束
+InvalidParameter.TaskTypeMismatch
+异步
+声明的任务类型与模型实际判定不一致

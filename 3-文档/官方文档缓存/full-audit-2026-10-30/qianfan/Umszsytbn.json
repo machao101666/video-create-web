@@ -1,0 +1,187 @@
+{
+  "id": "Umszsytbn",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Umszsytbn",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "ee7785dcb763c6728225d1161f1b5bbb3c677b1a568c0a9b6db4bbfb9abc8876",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries\n本接口用于创建视频生成任务，输入支持文本、图片、音频、视频及样片任务 ID 的多种组合。\n本接口为异步接口，仅返回任务 ID，需调用查询视频生成任务接口获取任务状态和生成结果。任务 ID 仅保存 7 天，超时后将自动清除。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "model",
+        "type": "string",
+        "required": true,
+        "description": "模型 ID（Model ID）。\nS2.5",
+        "children": []
+      },
+      {
+        "name": "content",
+        "type": "array",
+        "required": true,
+        "description": "输入给模型，生成视频的信息，支持文本、图片、音频、视频、样片任务 ID。支持以下几种组合：\n文本\n文本（可选）+ 图片\n文本（可选）+ 视频\n文本（可选）+ 图片 + 音频\n文本（可选）+ 图片 + 视频\n文本（可选）+ 视频 + 音频\n文本（可选）+ 图片 + 视频 + 音频\n样片任务 ID：样片指使用模型成功生成的样片视频，模型可基于样片生成高质量正式视频。",
+        "children": [
+          {
+            "name": "items",
+            "type": "object {6}",
+            "required": false,
+            "description": "",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "required": true,
+                "description": "内容项的类型。\ntext\n：文本提示词。\nimage_url\n：图片输入。\nvideo_url\n：视频输入。\naudio_url\n：音频输入。",
+                "children": []
+              },
+              {
+                "name": "role",
+                "type": "string",
+                "required": false,
+                "description": "内容项的用途，媒体类内容项使用。\nfirst_frame\n：首帧图片，用于图生视频-首帧/首尾帧场景。\nlast_frame\n：尾帧图片，用于图生视频-首尾帧场景。\nreference_image\n：参考图片，用于多模态参考生视频。\nreference_video\n：参考视频，用于多模态参考生视频、视频编辑或视频延长。\nreference_audio\n：参考音频，用于多模态参考生视频。",
+                "children": []
+              },
+              {
+                "name": "text",
+                "type": "string",
+                "required": false,
+                "description": "文本提示词，\ntype\n取值为\ntext\n时必填。开启音频生成时，建议将对话部分置于双引号内以优化音频生成效果。",
+                "children": []
+              },
+              {
+                "name": "image_url",
+                "type": "object {1}",
+                "required": false,
+                "description": "图片输入对象，\ntype\n取值为\nimage_url\n时必填。",
+                "children": [
+                  {
+                    "name": "url",
+                    "type": "string",
+                    "required": true,
+                    "description": "图片的公网可访问 URL。",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "name": "video_url",
+                "type": "object {1}",
+                "required": false,
+                "description": "视频输入对象，\ntype\n取值为\nvideo_url\n时必填。\n视频编辑任务：传入的待编辑视频时长需在 4~30 秒内，否则将触发报错。\n推荐在视频编辑、视频延长场景使用 MOV 格式作为输入。",
+                "children": [
+                  {
+                    "name": "url",
+                    "type": "string",
+                    "required": true,
+                    "description": "视频的公网可访问 URL。",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "name": "audio_url",
+                "type": "object {1}",
+                "required": false,
+                "description": "音频输入对象，\ntype\n取值为\naudio_url\n时必填。",
+                "children": [
+                  {
+                    "name": "url",
+                    "type": "string",
+                    "required": true,
+                    "description": "音频的公网可访问 URL。",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "return_last_frame",
+        "type": "boolean",
+        "required": false,
+        "description": "是否返回生成视频的尾帧图像。\ntrue\n：返回生成视频的尾帧图像。\nfalse\n：不返回生成视频的尾帧图像。",
+        "children": []
+      },
+      {
+        "name": "execution_expires_after",
+        "type": "integer",
+        "required": false,
+        "description": "任务超时阈值。指定任务提交后的过期时间（单位：秒），从\ncreated_at\n时间戳开始计算。默认值\n172800\n秒，即 48 小时。取值范围：3600~259200。\n建议根据业务场景设置合适的超时时间。超过该时间后任务会被自动终止，并标记为\nexpired\n状态。",
+        "children": []
+      },
+      {
+        "name": "resolution",
+        "type": "string",
+        "required": false,
+        "description": "生成视频的分辨率。\n480p\n：480p 分辨率。\n720p\n：720p 分辨率。\n1080p\n：1080p 分辨率。",
+        "children": []
+      },
+      {
+        "name": "ratio",
+        "type": "string",
+        "required": false,
+        "description": "生成视频的宽高比，默认值\nadaptive\n。\n不同场景的取值要求如下：\n文生视频：支持在可选宽高比中自行设置，或由模型根据提示词在可选宽高比中自动选择，支持\nadaptive\n或指定宽高比。\n首帧或首尾帧生视频：自动保持输出视频和首帧图片的宽高比一致，默认且仅支持\nadaptive\n。\n全模态生视频——视频编辑/视频延长：自动保持输出视频和待编辑/待延长视频的宽高比一致，不支持另行设置，默认且仅支持\nadaptive\n。\n全模态生视频——参考生视频：支持在可选宽高比中自行设置，或由模型根据提示词在可选宽高比中自动选择，支持\nadaptive\n或指定宽高比。",
+        "children": []
+      },
+      {
+        "name": "duration",
+        "type": "integer",
+        "required": false,
+        "description": "生成视频的时长，单位：秒。\nduration\n和\nframes\n二选一即可，\nframes\n的优先级高于\nduration\n。如果您希望生成整数秒的视频，建议指定\nduration\n。\n视频编辑任务：自动保持输出视频和输入视频的时长基本一致（输出时长可能略短于输入视频，误差约 0.4 秒），仅支持配置\nduration\n为\n-1\n，不支持指定具体输出时长。传入的待编辑视频时长需在 4~30 秒内，否则将触发报错。\n其他任务类型：模型在有效取值范围内自主选择合适的视频长度（整数秒）。默认值\n-1\n；取值范围 4~30；或设置为\n-1\n（智能选择）。",
+        "children": []
+      },
+      {
+        "name": "watermark",
+        "type": "boolean",
+        "required": false,
+        "description": "生成视频是否包含水印。\nfalse\n：不含水印。\ntrue\n：含有水印。",
+        "children": []
+      },
+      {
+        "name": "generate_audio",
+        "type": "boolean",
+        "required": false,
+        "description": "控制生成的视频是否包含与画面同步的声音。默认值\ntrue\n。\ntrue\n：模型输出的视频包含同步音频，模型会基于文本提示词与视觉内容自动生成匹配的人声、音效及背景音乐。建议将对话部分置于双引号内以优化音频生成效果，例如：男人叫住女人说：\"你记住，以后不可以用手指指月亮。\"\nfalse\n：模型输出的视频为无声视频。",
+        "children": []
+      },
+      {
+        "name": "omni_reference_task_type",
+        "type": "string",
+        "required": false,
+        "description": "全模态参考生视频任务包括参考生视频、视频编辑和视频延长 3 类子任务。不同任务类型对参数有特殊限制，为减少任务创建后异步报错的情况，可通过本参数指定子任务类型，以提前校验对应限制。\nauto\n：默认值，由模型根据输入素材和提示词自动判定任务类型，再校验参数取值。如果参数与实际任务类型不兼容，任务将触发异步报错。\nreference\n：参考生视频任务，即基于参考图片、参考视频或参考音频生成新视频。设置\nreference\n时，\nratio\n或\nduration\n无特殊限制。\nedit\n：视频编辑任务，即对原视频的画面或音频进行编辑操作。设置\nedit\n时，\ncontent\n中必须至少包含一个\nreference_video\n，且视频时长必须为 4~30 秒；\nratio\n必须为\nadaptive\n；\nduration\n必须为\n-1\n。\nextend\n：视频延长任务，即对原视频向前或向后延长。设置\nextend\n时，\ncontent\n中必须至少包含一个\nreference_video\n；\nratio\n必须为\nadaptive\n。",
+        "children": []
+      },
+      {
+        "name": "output_format",
+        "type": "string",
+        "required": false,
+        "description": "输出视频的格式。\nmp4\n：通用格式，兼容性最好，采用标准色彩精度，可在网页、移动端、各类播放器及分发平台直接播放。\nmov\n：面向专业场景的高色彩精度格式，更好地保持画面色彩与亮度一致性，适用于调色、抠像、合成等对色彩还原要求高的专业后期加工。推荐在视频编辑、视频延长场景使用\nmov\n格式作为输入和输出。",
+        "children": []
+      },
+      {
+        "name": "tools",
+        "type": "object {2}",
+        "required": false,
+        "description": "配置模型要调用的工具。",
+        "children": [
+          {
+            "name": "type",
+            "type": "string",
+            "required": false,
+            "description": "工具类型",
+            "children": []
+          },
+          {
+            "name": "web_search",
+            "type": "string",
+            "required": false,
+            "description": "联网搜索工具。开启联网搜索后，模型会根据用户的提示词自主判断是否搜索互联网内容（如商品、天气等）。可提升生成视频的时效性，但也会增加一定的时延。",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "chars": 7692
+}

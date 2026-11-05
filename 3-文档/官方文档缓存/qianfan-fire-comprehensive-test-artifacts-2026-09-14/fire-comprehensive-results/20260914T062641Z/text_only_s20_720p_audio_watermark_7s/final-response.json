@@ -1,0 +1,29 @@
+{
+  "log_id": "as-hda658aywv",
+  "id": "6aa793a2f33764a7c585391d",
+  "status": "success",
+  "err_code": "",
+  "usage": {
+    "duration": "7",
+    "resolution": "720p",
+    "total_tokens": 153058
+  },
+  "result": {
+    "model": "S2.0",
+    "content": {
+      "video_url": "https://bj.bcebos.com/qianfan-modelbuilder/video/24b71bbfcbdd4f82b2be3393766cecce/006768e0d61f4af5b9c732046c907097/6aa793a2f33764a7c585391d/video-r1zebli0vo2cwd8y3958zgux.mp4",
+      "last_frame_url": "https://ark-acg-cn-beijing.tos-cn-beijing.volces.com/doubao-seedance-2-0/02178936720418500000000000000000000ffffac1745464feaf0_last-frame.png"
+    },
+    "seed": 59951,
+    "resolution": "720p",
+    "ratio": "4:3",
+    "duration": 7,
+    "framespersecond": 24,
+    "execution_expires_after": 172800,
+    "generate_audio": true,
+    "output_format": "mp4",
+    "tools": null
+  },
+  "created_at": 1789367202000,
+  "updated_at": 1789367507000
+}

@@ -1,0 +1,18 @@
+{
+  "request": {
+    "GroupId": "6aa77b76f33764a7c58537cc",
+    "URL": "https://samplelib.com/lib/preview/mp3/sample-3s.mp3",
+    "Name": "codex-fire-audio-20260914-044332",
+    "AssetType": "Audio"
+  },
+  "http_status": 200,
+  "latency_s": 1.068,
+  "response": {
+    "code": 0,
+    "message": "",
+    "request_id": "as-dabs6ii8bm",
+    "result": {
+      "id": "6aa77b81f33764a7c58537cf"
+    }
+  }
+}

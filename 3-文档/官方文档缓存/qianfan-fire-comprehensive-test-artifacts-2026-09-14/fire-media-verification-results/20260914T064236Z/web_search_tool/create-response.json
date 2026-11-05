@@ -1,0 +1,43 @@
+{
+  "features": [
+    "tools.web_search",
+    "server-required-array-form"
+  ],
+  "request": {
+    "model": "S2.0-Mini",
+    "content": [
+      {
+        "type": "text",
+        "text": "生成一段写实的西湖清晨风景短片，天气和季节细节自然，不出现人物、文字或品牌。"
+      }
+    ],
+    "return_last_frame": false,
+    "generate_audio": false,
+    "ratio": "9:16",
+    "duration": 4,
+    "resolution": "480p",
+    "watermark": false,
+    "tools": [
+      {
+        "type": "web_search"
+      }
+    ]
+  },
+  "create_http_status": 200,
+  "create_latency_s": 0.262,
+  "create_response": {
+    "code": 0,
+    "message": "",
+    "request_id": "as-ahpyxenrpf",
+    "data": {
+      "task_id": "6aa7975ff33764a7c5853956",
+      "task_status": "submitted",
+      "created_at": 1789368159000,
+      "updated_at": 1789368159000,
+      "task_info": {}
+    }
+  },
+  "task_id": "6aa7975ff33764a7c5853956",
+  "status": "queued",
+  "timeline": []
+}

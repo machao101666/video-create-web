@@ -1,0 +1,62 @@
+{
+  "id": "rmszuyolo",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/rmszuyolo",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "df9a674b055af3d6adfbf041417a2a5503602e49b2d4a1d1d76558add13205da",
+  "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries/list\n本接口分页查询视频生成任务列表，支持按任务状态、任务 ID、推理接入点 ID 和服务等级筛选。\n任务记录仅保留最近 7 天；已取消的任务仅能查询到 24 小时内取消的记录。",
+  "parameters": {
+    "Query 参数": [
+      {
+        "name": "page_num",
+        "type": "integer",
+        "required": false,
+        "description": "页码，取值范围：1~500。",
+        "children": []
+      },
+      {
+        "name": "page_size",
+        "type": "integer",
+        "required": false,
+        "description": "每页数据量，取值范围：1~500。",
+        "children": []
+      },
+      {
+        "name": "filter.status",
+        "type": "string",
+        "required": false,
+        "description": "过滤参数，查询某个任务状态。\nqueued\n：排队中的任务。\nrunning\n：运行中任务。\ncancelled\n：取消的任务，只能查询到 24 小时内取消的任务。取消任务超出 24 小时，会被删除。\nsucceeded\n：成功的任务。\nfailed\n：失败的任务。",
+        "children": []
+      },
+      {
+        "name": "filter.task_ids",
+        "type": "string",
+        "required": false,
+        "description": "视频生成任务 ID，精确搜索。\n支持同时搜索多个任务 ID。多个任务 ID 之间通过\n&\n连接。",
+        "children": []
+      },
+      {
+        "name": "filter.model",
+        "type": "string",
+        "required": false,
+        "description": "与返回参数不同，为任务使用的推理接入点 ID，精确搜索。",
+        "children": []
+      },
+      {
+        "name": "model",
+        "type": "string",
+        "required": false,
+        "description": "按模型 ID 过滤，如\nS2.5\n。\n说明：该参数在实测 cURL 中确认可用（无\nfilter.\n前缀），与\nfilter.model\n的关系待确认。",
+        "children": []
+      },
+      {
+        "name": "filter.service_tier",
+        "type": "string",
+        "required": false,
+        "description": "处理任务使用的服务等级。\ndefault\n：在线推理模式。\nflex\n：离线推理模式。",
+        "children": []
+      }
+    ]
+  },
+  "chars": 3896
+}

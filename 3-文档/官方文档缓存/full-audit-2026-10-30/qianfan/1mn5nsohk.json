@@ -1,0 +1,27 @@
+{
+  "id": "1mn5nsohk",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/1mn5nsohk",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "3c7a22bc741d94ec6cab13a076d6e802c345384065a396e2a0130ea88791e86f",
+  "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n通过\ntask id\n查询生成视频的任务状态。",
+  "parameters": {
+    "Query 参数": [
+      {
+        "name": "task_id",
+        "type": "string",
+        "required": true,
+        "description": "创建视频接口生成的任务ID。",
+        "children": []
+      },
+      {
+        "name": "model",
+        "type": "string",
+        "required": false,
+        "description": "创建当前任务的模型。",
+        "children": []
+      }
+    ]
+  },
+  "chars": 2114
+}

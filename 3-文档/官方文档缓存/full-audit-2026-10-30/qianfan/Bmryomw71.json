@@ -1,0 +1,78 @@
+{
+  "id": "Bmryomw71",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Bmryomw71",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "d9f0cfde1d0f7ff18090ef32533d3f4e80046128fa58c878abbe883c5c1116bc",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets-group/list\n查询符合筛选条件的素材资产组合列表。支持按素材资产组合 Id、类型、名称筛选，支持分页和排序。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "Filter",
+        "type": "object {3}",
+        "required": true,
+        "description": "搜索的过滤条件。",
+        "children": [
+          {
+            "name": "Name",
+            "type": "string",
+            "required": false,
+            "description": "Asset Group（素材资产组合）的名称，上限为 64 个字符。",
+            "children": []
+          },
+          {
+            "name": "GroupIds",
+            "type": "array",
+            "required": true,
+            "description": "Asset Group（素材资产组合）的 Id 列表。",
+            "children": [
+              {
+                "name": "items",
+                "type": "string",
+                "required": false,
+                "description": "",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "GroupType",
+            "type": "string",
+            "required": true,
+            "description": "Asset Group（素材资产组合）的类型。可选值：\nAIGC\n：虚拟人像\nLivenessFace\n：真人素材",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "PageNumber",
+        "type": "integer",
+        "required": true,
+        "description": "搜索页码，列表分页",
+        "children": []
+      },
+      {
+        "name": "PageSize",
+        "type": "integer",
+        "required": true,
+        "description": "每页展示数量，上限为\n100",
+        "children": []
+      },
+      {
+        "name": "SortBy",
+        "type": "string",
+        "required": false,
+        "description": "排序字段。可选值：\nCreateTime\n：根据创建时间排序\nUpdateTime\n：根据更新时间排序",
+        "children": []
+      },
+      {
+        "name": "SortOrder",
+        "type": "string",
+        "required": false,
+        "description": "排序顺序。默认降序（\nDesc\n），可选升序（\nAsc\n）",
+        "children": []
+      }
+    ]
+  },
+  "chars": 2648
+}

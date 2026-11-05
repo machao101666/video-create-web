@@ -1,0 +1,1 @@
+{"ResponseMetadata":{"RequestId":"20260916160518CA249DC9B1E3E79B7DD1","Error":{"Code":"ParameterMissing","Message":"The parameter [DocumentID or DocumentCode] is missing."},"Region":"-","HasPass":false,"Service":"PlatformFE"}}

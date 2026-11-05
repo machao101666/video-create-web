@@ -1,0 +1,20 @@
+{
+  "id": "4mryrkz24",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/4mryrkz24",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "4371b97ad43edd659116e8541bb9869b2137526c7f5e581a14678fef739a4f4f",
+  "endpoint": "DELETE\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets\n删除素材资产。根据素材资产的\nid\n删除指定的素材资产，删除后的素材资产将不支持查询和使用。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "Id",
+        "type": "string",
+        "required": true,
+        "description": "需要删除的素材资产 Id",
+        "children": []
+      }
+    ]
+  },
+  "chars": 985
+}

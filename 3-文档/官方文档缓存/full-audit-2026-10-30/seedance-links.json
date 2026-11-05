@@ -1,0 +1,214 @@
+[
+  {
+    "text": "文档指南",
+    "href": "/region:cn-beijing/docs/product-overview"
+  },
+  {
+    "text": "订阅 [Agent/Coding Plan]",
+    "href": "/region:cn-beijing/docs/agent-plan-personal-plan-overview"
+  },
+  {
+    "text": "获取 API Key 并配置",
+    "href": "/region:cn-beijing/docs/api-key"
+  },
+  {
+    "text": "资源",
+    "href": "/region:cn-beijing/docs/product-update-announcements"
+  },
+  {
+    "text": "AI 套件",
+    "href": "/region:cn-beijing/docs/ark-cli"
+  },
+  {
+    "text": "安装及升级 SDK",
+    "href": "/region:cn-beijing/docs/install-and-upgrade-sdk"
+  },
+  {
+    "text": "Base URL及鉴权",
+    "href": "/region:cn-beijing/docs/base-url-and-authentication"
+  },
+  {
+    "text": "对话(Chat) API",
+    "href": "/region:cn-beijing/docs/chat-api"
+  },
+  {
+    "text": "创建 Response",
+    "href": "/region:cn-beijing/docs/create-model-responses-api"
+  },
+  {
+    "text": "查询 Response 详情",
+    "href": "/region:cn-beijing/docs/list-model-responses-api"
+  },
+  {
+    "text": "查询 Response 输入项列表",
+    "href": "/region:cn-beijing/docs/get-response-context-api"
+  },
+  {
+    "text": "删除 Response",
+    "href": "/region:cn-beijing/docs/delete-model-responses-api"
+  },
+  {
+    "text": "创建 Message",
+    "href": "/region:cn-beijing/docs/messages-api"
+  },
+  {
+    "text": "统计 Messages 请求 token 数",
+    "href": "/region:cn-beijing/docs/messages-count-tokens-api"
+  },
+  {
+    "text": "System One API（beta）",
+    "href": "/region:cn-beijing/docs/system-one-api"
+  },
+  {
+    "text": "上传文件",
+    "href": "/region:cn-beijing/docs/upload-files-api"
+  },
+  {
+    "text": "查询文件详情",
+    "href": "/region:cn-beijing/docs/search-files-api"
+  },
+  {
+    "text": "查询文件列表",
+    "href": "/region:cn-beijing/docs/list-files-api"
+  },
+  {
+    "text": "上一篇:删除文件",
+    "href": "/region:cn-beijing/docs/delete-files-api"
+  },
+  {
+    "text": "创建视频生成任务",
+    "href": "/region:cn-beijing/docs/create-video-generation-task-api"
+  },
+  {
+    "text": "查询视频生成任务下一篇",
+    "href": "/region:cn-beijing/docs/get-video-generation-task-api"
+  },
+  {
+    "text": "查询视频生成任务列表",
+    "href": "/region:cn-beijing/docs/list-video-generation-tasks-api"
+  },
+  {
+    "text": "取消或删除视频生成任务",
+    "href": "/region:cn-beijing/docs/cancel-or-delete-video-generation-tasks-api"
+  },
+  {
+    "text": "图片生成 API",
+    "href": "/region:cn-beijing/docs/image-generation-api"
+  },
+  {
+    "text": "图片生成流式响应事件",
+    "href": "/region:cn-beijing/docs/image-generation-streaming-responses"
+  },
+  {
+    "text": "多模态向量化 API",
+    "href": "/region:cn-beijing/docs/multimodal-vectorization-api"
+  },
+  {
+    "text": "批量(Chat) API（待下线）",
+    "href": "/region:cn-beijing/docs/batch-chat-api"
+  },
+  {
+    "text": "分词 API",
+    "href": "/region:cn-beijing/docs/tokenization-api"
+  },
+  {
+    "text": "兼容 OpenAI SDK",
+    "href": "/region:cn-beijing/docs/compatible-with-openai-sdk"
+  },
+  {
+    "text": "向后兼容性",
+    "href": "/region:cn-beijing/docs/backward-compatibility"
+  },
+  {
+    "text": "错误码",
+    "href": "/region:cn-beijing/docs/error-codes"
+  },
+  {
+    "text": "SDK 常见使用示例",
+    "href": "/region:cn-beijing/docs/sdk-common-examples"
+  },
+  {
+    "text": "使用必读",
+    "href": "/docs/seedance-2-5#2.5_compatibility"
+  },
+  {
+    "text": "Seedance 2.5 与 Seedance 2.0 系列模型开通、使用与退订说明",
+    "href": "/docs/seedance-model-activation-usage-and-refund"
+  },
+  {
+    "text": "输出视频格式",
+    "href": "/docs/video-generation-tutorial#9fe4cce0"
+  },
+  {
+    "text": "Base URL 及鉴权",
+    "href": "/docs/base-url-and-authentication"
+  },
+  {
+    "text": "查询 Model ID",
+    "href": "/docs/model-list"
+  },
+  {
+    "text": "获取 Endpoint ID",
+    "href": "/docs/online-inference-standard"
+  },
+  {
+    "text": "教程",
+    "href": "/docs/seedance-2-0#5c67c9a1"
+  },
+  {
+    "text": "Seedance 提示词指南",
+    "href": "/docs/seedance-2-0-prompt-guide"
+  },
+  {
+    "text": "教程",
+    "href": "/docs/seedance-portrait-asset-guide#trust-model-output"
+  },
+  {
+    "text": "任务类型与判定条件",
+    "href": "/docs/seedance-2-5#2.5_task_type_intro"
+  },
+  {
+    "text": "阅读文档",
+    "href": "/docs/video-generation-tutorial#5acd28c8"
+  },
+  {
+    "text": "Seedance 2.5 样片模式",
+    "href": "/docs/seedance-2-5#2.5_draft_mode"
+  },
+  {
+    "text": "异步报错",
+    "href": "/docs/seedance-2-5#2.5_async_error"
+  },
+  {
+    "text": "InvalidParameter.TaskTypeMismatch",
+    "href": "/docs/error-codes"
+  },
+  {
+    "text": "提示词写法",
+    "href": "/docs/seedance-2-5#2.5_param_constraints"
+  },
+  {
+    "text": "10bit 位深与 H.265/HEVC 编码视频播放兼容性说明",
+    "href": "/docs/seedance-2-0#4k_player"
+  },
+  {
+    "text": "图片裁剪规则",
+    "href": "/docs/video-generation-tutorial#f76aafc8"
+  },
+  {
+    "text": "查询视频生成任务 API",
+    "href": "/docs/get-video-generation-task-api"
+  },
+  {
+    "text": "教程",
+    "href": "/docs/video-generation-tutorial#141cf7fa"
+  },
+  {
+    "text": "模型列表",
+    "href": "/docs/model-list#7571da3f"
+  },
+  {
+    "text": "阅读教程",
+    "href": "/docs/seedance-2-0#c40ed3ef"
+  }
+]

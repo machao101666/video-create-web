@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-30",
+  "upstream_business_requests": 0,
+  "python_unittest": {
+    "passed": 24,
+    "failed": 0,
+    "all_action_subcases": 193
+  },
+  "bun_test": {
+    "passed": 24,
+    "failed": 0,
+    "assertions": 485
+  },
+  "source_comparison": {
+    "baseline_official_actions": 117,
+    "current_official_forms": 193,
+    "transport_shapes": 120,
+    "source_documents": 276,
+    "current_form_fields": 1186
+  },
+  "browser": {
+    "url": "http://127.0.0.1:5011",
+    "mode": "隔离 Flask 服务；CONFIG 使用 offline-placeholder；requests.request 固定响应；Session.request 禁止网络",
+    "passed": [
+      "Q4 图生视频输入、创建、自动轮询和终态停止",
+      "Kling 4.0 Flash 模型分组及五个相关操作",
+      "Seedance draft_task 内容转 JSON、提交、切换一级 Tab 保留草稿",
+      "日志只按一级、只按二级、两级组合筛选",
+      "历史日志响应字段树切换",
+      "字段 URL 一键复制后粘贴结果完整（含逗号、查询串）",
+      "响应区 video/img 节点数量为 0",
+      "浏览器错误日志为 0"
+    ]
+  },
+  "main_service": {
+    "url": "http://127.0.0.1:5000",
+    "page_http": 200,
+    "catalog_http": 200
+  },
+  "catalog_sha256": "b772e35000970e013d1b809f7088777d43a64446bd6d4aac176e4d74013e9933"
+}

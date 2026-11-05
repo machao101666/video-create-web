@@ -1,0 +1,110 @@
+[
+  {
+    "text": "/docs/llms.txt",
+    "href": "/docs/llms.txt"
+  },
+  {
+    "text": "View docs",
+    "href": "/docs/guides/text-generation"
+  },
+  {
+    "text": "Developer Guides",
+    "href": "/docs/guides/models-intro"
+  },
+  {
+    "text": "API Overview",
+    "href": "/docs/api-reference/api-overview"
+  },
+  {
+    "text": "M Plan",
+    "href": "/docs/m-plan/intro"
+  },
+  {
+    "text": "Pricing",
+    "href": "/docs/pricing/overview"
+  },
+  {
+    "text": "Release Notes",
+    "href": "/docs/release-notes/models"
+  },
+  {
+    "text": "Rate Limits",
+    "href": "/docs/guides/rate-limits"
+  },
+  {
+    "text": "Error Code Reference",
+    "href": "/docs/api-reference/errorcode"
+  },
+  {
+    "text": "Anthropic SDK (Recommended)",
+    "href": "/docs/api-reference/text-anthropic-api"
+  },
+  {
+    "text": "OpenAI SDK",
+    "href": "/docs/api-reference/text-openai-api"
+  },
+  {
+    "text": "AI SDK",
+    "href": "/docs/api-reference/text-ai-sdk"
+  },
+  {
+    "text": "POSTCreate Video Generation Task",
+    "href": "/docs/api-reference/video-generation-v2-create"
+  },
+  {
+    "text": "Query Task",
+    "href": "/docs/api-reference/video-generation-v2-query"
+  },
+  {
+    "text": "GETList Tasks",
+    "href": "/docs/api-reference/video-generation-v2-list"
+  },
+  {
+    "text": "DELCancel or Delete Task",
+    "href": "/docs/api-reference/video-generation-v2-delete"
+  },
+  {
+    "text": "POSTCreate H3-Context-IR Task",
+    "href": "/docs/api-reference/video-generation-v2-h3-context-ir"
+  },
+  {
+    "text": "POSTCreate Video Regeneration Task",
+    "href": "/docs/api-reference/video-generation-v2-regeneration"
+  },
+  {
+    "text": "Pay-as-you-go API",
+    "href": "https://platform.minimax.io/docs/pricing/overview#models/video"
+  },
+  {
+    "text": "Estimate Input Tokens",
+    "href": "/docs/api-reference/responses-input-tokens"
+  },
+  {
+    "text": "MiniMax Music 3.0",
+    "href": "https://platform.minimax.io/docs/guides/music-generation"
+  },
+  {
+    "text": "Model Introduction",
+    "href": "https://platform.minimax.io/docs/guides/models-intro"
+  },
+  {
+    "text": "Pricing",
+    "href": "https://platform.minimax.io/docs/pricing/overview"
+  },
+  {
+    "text": "Text Generation",
+    "href": "https://platform.minimax.io/docs/guides/text-generation"
+  },
+  {
+    "text": "M3 for AI Coding Tools",
+    "href": "https://platform.minimax.io/docs/token-plan/openclaw"
+  },
+  {
+    "text": "Text to Speech",
+    "href": "https://platform.minimax.io/docs/guides/speech-t2a-websocket"
+  },
+  {
+    "text": "Video Generation",
+    "href": "https://platform.minimax.io/docs/guides/video-generation"
+  }
+]

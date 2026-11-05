@@ -1,0 +1,580 @@
+{
+  "url": "https://klingai.com/document-api/api/ecommerce-replication/drama-subtitle",
+  "title": {
+    "en": "Drama Subtitle",
+    "zh": "字幕译制"
+  },
+  "endpoints": [
+    {
+      "id": "create-drama-subtitle",
+      "method": "POST",
+      "path": "/solutions/drama_subtitle",
+      "title": {
+        "en": "Create Task",
+        "zh": "创建任务"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "type": "string",
+          "required": true,
+          "default": "application/json",
+          "description": {
+            "en": "Data exchange format",
+            "zh": "数据交换格式"
+          }
+        },
+        {
+          "name": "Authorization",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Authentication information, refer to API Authentication",
+            "zh": "鉴权信息，参考接口鉴权"
+          }
+        }
+      ],
+      "requestBody": [
+        {
+          "name": "contents",
+          "type": "array",
+          "required": true,
+          "description": {
+            "en": "The collection of input materials. The first version requires exactly one source video, and optionally accepts glossary entries.",
+            "zh": "输入的素材合集。首版必须且只能传一个源视频素材，可选传入术语表。"
+          },
+          "notes": [
+            {
+              "en": "- The reference format is as follows; see below for parameter descriptions:\n```json\n\"contents\": [\n  {\n    \"type\": \"source_video\",\n    \"url\": \"https://your-cdn.com/drama_ep01.mp4\"\n  },\n  {\n    \"type\": \"glossary\",\n    \"source\": \"宋棠\",\n    \"target\": \"Song Tang\"\n  }\n]\n```",
+              "zh": "- 参考格式如下，参数说明详见下文：\n```json\n\"contents\": [\n  {\n    \"type\": \"source_video\",\n    \"url\": \"https://your-cdn.com/drama_ep01.mp4\"\n  },\n  {\n    \"type\": \"glossary\",\n    \"source\": \"宋棠\",\n    \"target\": \"Song Tang\"\n  }\n]\n```"
+            }
+          ],
+          "children": [
+            {
+              "name": "type",
+              "type": "string",
+              "required": true,
+              "description": {
+                "en": "Material type. Supported: source video, glossary.",
+                "zh": "素材类型。支持：源视频素材、术语表。"
+              },
+              "enum": [
+                "source_video",
+                "glossary"
+              ],
+              "notes": [
+                {
+                  "en": "- Enum values: `source_video`, `glossary`. Among them:\n  - `source_video`: source video identifier.\n  - `glossary`: glossary identifier.",
+                  "zh": "- 枚举值：`source_video`、`glossary`。其中：\n  - `source_video`：源视频素材标识。\n  - `glossary`：术语表标识。"
+                }
+              ],
+              "enumDescriptions": [
+                {
+                  "value": "source_video",
+                  "description": {
+                    "en": "Source video.",
+                    "zh": "源视频素材。"
+                  },
+                  "notes": [
+                    {
+                      "en": "- Defined in JSON format, as follows:\n```json\n{\n  \"type\": \"source_video\", // Source video identifier; required\n  \"url\": \"string\" // Material content. Only url is supported for now (base64 is not supported); must be an HTTP/HTTPS address accessible from the server; required\n}\n```",
+                      "zh": "- 通过 JSON 的格式定义，具体如下：\n```json\n{\n  \"type\": \"source_video\", // 源视频素材标识；必填\n  \"url\": \"string\" // 素材内容，支持通过 url 方式提供，暂不支持 base64；必须为服务端可访问的 HTTP/HTTPS 地址；必填\n}\n```"
+                    },
+                    {
+                      "en": "- The video file size must not exceed 500MB.",
+                      "zh": "- 视频文件大小不能超过 500MB。"
+                    },
+                    {
+                      "en": "- The video duration must not exceed 300 seconds (5 minutes).",
+                      "zh": "- 视频时长不能超过 300 秒（5 分钟）。"
+                    },
+                    {
+                      "en": "- The video must contain at least one video track and one audio track.",
+                      "zh": "- 必须至少包含一条视频轨和一条音频轨。"
+                    },
+                    {
+                      "en": "- .mp4 (H.264 + AAC) is recommended; any format that FFmpeg can decode will be attempted.",
+                      "zh": "- 推荐 .mp4（H.264 + AAC）；FFmpeg 能解码的格式均会尝试处理。"
+                    },
+                    {
+                      "en": "- There is no hard limit on resolution or frame rate; 240p–4K and no more than 60 FPS are recommended.",
+                      "zh": "- 分辨率、帧率无硬限制，建议 240p～4K、不超过 60 FPS。"
+                    },
+                    {
+                      "en": "- At most 1 source video is supported.",
+                      "zh": "- 最多支持 1 条源视频。"
+                    }
+                  ]
+                },
+                {
+                  "value": "glossary",
+                  "description": {
+                    "en": "Glossary, used to pin the translation of proper nouns such as person names, place names and organization names.",
+                    "zh": "术语表，用于固定人名、地名、组织名等专名翻译。"
+                  },
+                  "notes": [
+                    {
+                      "en": "- Defined in JSON format, where `source` is the original Chinese term and `target` is the expected English translation:\n```json\n{\n  \"type\": \"glossary\", // Glossary identifier; optional\n  \"source\": \"苏芷\", // The original Chinese term; required\n  \"target\": \"Su Zhi\" // The expected English translation; required\n}\n```",
+                      "zh": "- 通过 JSON 的格式定义，`source` 为中文原词，`target` 为期望英文译法：\n```json\n{\n  \"type\": \"glossary\", // 术语表标识；选填\n  \"source\": \"苏芷\", // 中文原词；必填\n  \"target\": \"Su Zhi\" // 期望英文译法；必填\n}\n```"
+                    },
+                    {
+                      "en": "- At most 200 entries. After trimming leading and trailing spaces, neither side can be empty, and each entry can be at most 100 characters.",
+                      "zh": "- 最多 200 项；去除首尾空格后不能为空，单项最长 100 个字符。"
+                    },
+                    {
+                      "en": "- The glossary only constrains the translation result. Proper nouns that are not provided are translated automatically, and person names use Hanyu Pinyin by default.",
+                      "zh": "- 只约束翻译结果；未传入的专名由系统自动翻译，人名默认使用汉语拼音。"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "settings",
+          "type": "object",
+          "required": false,
+          "description": {
+            "en": "Parameters related to the output subtitle configuration.",
+            "zh": "输出字幕配置相关参数。"
+          },
+          "children": [
+            {
+              "name": "target_cps",
+              "type": "int",
+              "required": false,
+              "default": "17",
+              "description": {
+                "en": "Target reading speed (characters per second, CPS), which controls how much the English subtitles are condensed.",
+                "zh": "目标阅读速度（字符/秒，CPS），控制英文字幕的压缩程度。"
+              },
+              "notes": [
+                {
+                  "en": "- Value range: an integer between 10 and 20.",
+                  "zh": "- 取值范围：10～20 的整数。"
+                },
+                {
+                  "en": "- A smaller value produces more concise and easier-to-read subtitles; a larger value keeps more of the original lines.",
+                  "zh": "- 值越小字幕越精简、越易读；值越大保留的台词信息越多。"
+                }
+              ]
+            },
+            {
+              "name": "target_language",
+              "type": "string",
+              "required": false,
+              "default": "en",
+              "description": {
+                "en": "Target language.",
+                "zh": "目标语言。"
+              },
+              "notes": [
+                {
+                  "en": "- Fixed value in the first version: en (English).",
+                  "zh": "- 首版固定值：en（英文）。"
+                }
+              ]
+            },
+            {
+              "name": "margin_v",
+              "type": "int",
+              "required": false,
+              "default": {
+                "en": "Auto",
+                "zh": "自动"
+              },
+              "description": {
+                "en": "The distance in pixels between the subtitles and the bottom of the frame.",
+                "zh": "字幕距画面底部的像素距离。"
+              },
+              "notes": [
+                {
+                  "en": "- When omitted or set to null, the value is chosen automatically: 340 for portrait videos, 80 for landscape videos.",
+                  "zh": "- 省略或传 null 时自动选择：竖屏 340，横屏 80。"
+                },
+                {
+                  "en": "- Value range: an integer between 1 and 4096.",
+                  "zh": "- 取值范围：1～4096 的整数。"
+                },
+                {
+                  "en": "- Useful for avoiding the position of hard subtitles already burned into the source video.",
+                  "zh": "- 原片自带硬字幕时可用于避开原字幕位置。"
+                }
+              ]
+            },
+            {
+              "name": "font_size",
+              "type": "int",
+              "required": false,
+              "default": {
+                "en": "Auto",
+                "zh": "自动"
+              },
+              "description": {
+                "en": "Subtitle font size; a positive integer.",
+                "zh": "字幕字号，正整数。"
+              },
+              "notes": [
+                {
+                  "en": "- When omitted or set to null, the value is chosen automatically: 60 for portrait videos, 56 for landscape videos.",
+                  "zh": "- 省略或传 null 时自动选择：竖屏 60，横屏 56。"
+                },
+                {
+                  "en": "- Value range: an integer between 1 and 512.",
+                  "zh": "- 取值范围：1～512 的整数。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "options",
+          "type": "object",
+          "required": false,
+          "description": {
+            "en": "General configuration, such as the callback URL and the custom task ID.",
+            "zh": "通用配置，如回调地址、自定义任务 ID 等。"
+          },
+          "notes": [
+            {
+              "en": "```json\n\"options\": {\n  \"callback_url\": \"https://example.com/cb\", // The callback notification URL for the result of this task. If configured, the server actively sends a notification once the task reaches a final state (succeeded / failed)\n  \"external_task_id\": \"string\" // Custom task ID, can be used for queries; uniqueness must be guaranteed within the account\n}\n```",
+              "zh": "```json\n\"options\": {\n  \"callback_url\": \"https://example.com/cb\", // 本次任务结果回调通知地址。如果配置，任务到达终态（succeeded / failed）后服务端主动通知\n  \"external_task_id\": \"string\" // 自定义任务 ID，可用于查询，需在账号范围内保证唯一性\n}\n```"
+            }
+          ],
+          "children": [
+            {
+              "name": "callback_url",
+              "type": "string",
+              "required": false,
+              "description": {
+                "en": "The callback notification URL for the result of this task. If configured, the server actively sends a notification once the task reaches a final state (succeeded / failed); intermediate states do not trigger callbacks.",
+                "zh": "本次任务结果回调通知地址。如果配置，任务到达终态（succeeded / failed）后服务端主动通知，处理中的中间状态不触发回调。"
+              },
+              "notes": [
+                {
+                  "en": "- For the schema of the notification message, see [Callback Protocol](/document-api/api/get-started/callbacks).",
+                  "zh": "- 具体通知的消息 schema 见 [Callback 协议](/document-api/api/get-started/callbacks)。"
+                }
+              ]
+            },
+            {
+              "name": "external_task_id",
+              "type": "string",
+              "required": false,
+              "description": {
+                "en": "Custom task ID.",
+                "zh": "自定义任务 ID。"
+              },
+              "notes": [
+                {
+                  "en": "- A user-defined task ID; passing it will not overwrite the system-generated task ID, but it can be used to query the task.",
+                  "zh": "- 传入不会覆盖系统生成的任务 ID，但支持通过该 ID 进行任务查询。"
+                },
+                {
+                  "en": "- Please note that uniqueness must be guaranteed within a single user account.",
+                  "zh": "- 请注意，单用户下需要保证唯一性。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "responseExample": {
+        "zh": "{\n  \"code\": 0, // 错误码；具体定义见错误码\n  \"message\": \"string\", // 错误信息\n  \"request_id\": \"string\", // 请求 ID，系统生成，用于跟踪请求、排查问题\n  \"data\": {\n    \"id\": \"string\", // 系统生成的任务 ID\n    \"status\": \"string\", // 任务状态，枚举值：submitted（已提交）、processing（处理中）、succeeded（成功）、failed（失败）\n    \"create_time\": 1781080778802, // 任务创建时间，Unix 时间戳，单位 ms\n    \"update_time\": 1781080794151, // 任务更新时间，Unix 时间戳，单位 ms\n    \"external_id\": \"string\" // 该任务的自定义任务 ID（如有）\n  }\n}",
+        "en": "{\n  \"code\": 0, // Error code; see Error Codes for the specific definitions\n  \"message\": \"string\", // Error message\n  \"request_id\": \"string\", // Request ID, generated by the system, used to track requests and troubleshoot issues\n  \"data\": {\n    \"id\": \"string\", // The task ID generated by the system\n    \"status\": \"string\", // Task status, enum values: submitted, processing, succeeded, failed\n    \"create_time\": 1781080778802, // Task creation time, Unix timestamp, in ms\n    \"update_time\": 1781080794151, // Task update time, Unix timestamp, in ms\n    \"external_id\": \"string\" // The custom task ID of this task (if any)\n  }\n}"
+      },
+      "codeExamples": [
+        {
+          "language": "cURL",
+          "code": {
+            "zh": "curl --location --request POST 'https://api-beijing.klingai.com/solutions/drama_subtitle' \\\n--header \"Authorization: Bearer ${KLING_API_KEY}\" \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n  \"contents\": [\n    {\n      \"type\": \"source_video\",\n      \"url\": \"https://your-cdn.com/drama_ep01.mp4\"\n    },\n    {\n      \"type\": \"glossary\",\n      \"source\": \"宋棠\",\n      \"target\": \"Song Tang\"\n    },\n    {\n      \"type\": \"glossary\",\n      \"source\": \"顾氏集团\",\n      \"target\": \"Gu Group\"\n    }\n  ],\n  \"settings\": {\n    \"target_cps\": 17\n  },\n  \"options\": {\n    \"callback_url\": \"https://example.com/callback\",\n    \"external_task_id\": \"my_task_123\"\n  }\n}'",
+            "en": "curl --location --request POST 'https://api-singapore.klingai.com/solutions/drama_subtitle' \\\n--header \"Authorization: Bearer ${KLING_API_KEY}\" \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n  \"contents\": [\n    {\n      \"type\": \"source_video\",\n      \"url\": \"https://your-cdn.com/drama_ep01.mp4\"\n    },\n    {\n      \"type\": \"glossary\",\n      \"source\": \"宋棠\",\n      \"target\": \"Song Tang\"\n    },\n    {\n      \"type\": \"glossary\",\n      \"source\": \"顾氏集团\",\n      \"target\": \"Gu Group\"\n    }\n  ],\n  \"settings\": {\n    \"target_cps\": 17\n  },\n  \"options\": {\n    \"callback_url\": \"https://example.com/callback\",\n    \"external_task_id\": \"my_task_123\"\n  }\n}'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "query-drama-subtitle-by-id",
+      "method": "GET",
+      "path": "/solutions",
+      "title": {
+        "en": "Query Task (by Specified Task ID)",
+        "zh": "查询任务（指定任务ID）"
+      },
+      "notices": [
+        {
+          "en": "Task query is a platform-level general API, applicable to all Kling solution APIs.",
+          "zh": "任务查询为平台级通用接口，适用于所有可灵解决方案API。"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "type": "string",
+          "required": true,
+          "default": "application/json",
+          "description": {
+            "en": "Data exchange format",
+            "zh": "数据交换格式"
+          }
+        },
+        {
+          "name": "Authorization",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Authentication information, refer to API Authentication",
+            "zh": "鉴权信息，参考接口鉴权"
+          }
+        }
+      ],
+      "queryParams": [
+        {
+          "name": "task_ids",
+          "type": "string",
+          "required": false,
+          "description": {
+            "en": "The system-defined task ID to be queried.",
+            "zh": "需要查询的系统定义的任务 ID。"
+          },
+          "notes": [
+            {
+              "en": "- A request query parameter; append the value after the `?` in the request URL.",
+              "zh": "- 请求查询参数，将值拼接在请求 URL 的 `?` 之后。"
+            },
+            {
+              "en": "- You must choose one and only one of the two ID types, task_ids and external_task_ids; they cannot be used at the same time.",
+              "zh": "- task_ids 与 external_task_ids 两种 ID 至少且只能选择一种，不可同时使用。"
+            },
+            {
+              "en": "- Batch query is supported, with up to 20 tasks queried at the same time.",
+              "zh": "- 支持批量查询，最多可同时查询 20 个任务。"
+            }
+          ]
+        },
+        {
+          "name": "external_task_ids",
+          "type": "string",
+          "required": false,
+          "description": {
+            "en": "The custom task ID to be queried.",
+            "zh": "需要查询的自定义任务 ID。"
+          },
+          "notes": [
+            {
+              "en": "- A request query parameter; append the value after the `?` in the request URL.",
+              "zh": "- 请求查询参数，将值拼接在请求 URL 的 `?` 之后。"
+            },
+            {
+              "en": "- You must choose one and only one of the two ID types, task_ids and external_task_ids; they cannot be used at the same time.",
+              "zh": "- task_ids 与 external_task_ids 两种 ID 至少且只能选择一种，不可同时使用。"
+            },
+            {
+              "en": "- Batch query is supported, with up to 20 tasks queried at the same time.",
+              "zh": "- 支持批量查询，最多可同时查询 20 个任务。"
+            }
+          ]
+        }
+      ],
+      "responseExample": {
+        "zh": "{\n  \"code\": 0, // 错误码；具体定义见错误码\n  \"message\": \"string\", // 错误信息\n  \"request_id\": \"string\", // 请求 ID，系统生成，用于跟踪请求、排查问题\n  \"data\": [ // 任务列表\n    {\n      \"id\": \"string\", // 被查询的任务 ID\n      \"status\": \"string\", // 任务状态，枚举值：submitted（已提交）、processing（处理中）、succeeded（成功）、failed（失败）\n      \"message\": \"string\", // 任务状态信息，当任务失败时展示失败原因\n      \"create_time\": 1787625163493, // 任务创建时间，Unix 时间戳，单位 ms\n      \"update_time\": 1787626307663, // 任务更新时间，Unix 时间戳，单位 ms\n      \"external_id\": \"string\", // 该任务的自定义任务 ID（如有）\n      \"outputs\": [ // 生成产物列表\n        {\n          \"type\": \"subbed_video\", // 生成结果为「英文硬字幕成片」时返回\n          \"url\": \"string\", // 生成结果的 URL，防盗链格式（请注意，为保障信息安全，生成的视频/文件会在 30 天后被清理，请及时转存）\n          \"duration\": \"string\" // 视频时长，单位秒\n        },\n        {\n          \"type\": \"srt\", // 生成结果为「SRT 字幕文件」时返回\n          \"url\": \"string\" // 生成结果的 URL，防盗链格式\n        },\n        {\n          \"type\": \"ass\", // 生成结果为「ASS 字幕文件」时返回\n          \"url\": \"string\" // 生成结果的 URL，防盗链格式\n        }\n      ],\n      \"billing\": [ // 任务消耗信息\n        {\n          \"charge_type\": \"unit\", // 消耗账户类型：资源包\n          \"amount\": \"string\", // 扣减数额；unit 时代表积分扣减量；十进制\n          \"package_type\": \"string\" // 消耗资源包类型，仅 charge_type=unit 时存在；固定枚举值：video\n        },\n        {\n          \"charge_type\": \"cash\", // 消耗账户类型：余额\n          \"amount\": \"string\", // 扣减数额；cash 时代表额度扣减折扣价；十进制\n          \"cash_type\": \"balance\", // 额度类型，仅 charge_type=cash 时存在；枚举值：balance（正式额度）、test_balance（测试金）\n          \"list_price\": \"string\", // 额度扣减刊例价，仅 charge_type=cash 时存在\n          \"currency\": \"CNY\" // 货币类型，仅 charge_type=cash 时存在；枚举值：CNY（人民币）、USD（美元）\n        }\n      ]\n    }\n  ]\n}",
+        "en": "{\n  \"code\": 0, // Error code; see Error Codes for the specific definitions\n  \"message\": \"string\", // Error message\n  \"request_id\": \"string\", // Request ID, generated by the system, used to track requests and troubleshoot issues\n  \"data\": [ // Task list\n    {\n      \"id\": \"string\", // The task ID being queried\n      \"status\": \"string\", // Task status, enum values: submitted, processing, succeeded, failed\n      \"message\": \"string\", // Task status information; when the task fails, the failure reason is shown\n      \"create_time\": 1787625163493, // Task creation time, Unix timestamp, in ms\n      \"update_time\": 1787626307663, // Task update time, Unix timestamp, in ms\n      \"external_id\": \"string\", // The custom task ID of this task (if any)\n      \"outputs\": [ // The list of generated outputs\n        {\n          \"type\": \"subbed_video\", // Returned when the output is the English hard-subtitled video\n          \"url\": \"string\", // The URL of the generated result, in anti-leech format (please note that to ensure information security, generated videos/files will be cleared after 30 days, please transfer and save them in time)\n          \"duration\": \"string\" // Video duration, in seconds\n        },\n        {\n          \"type\": \"srt\", // Returned when the output is the SRT subtitle file\n          \"url\": \"string\" // The URL of the generated result, in anti-leech format\n        },\n        {\n          \"type\": \"ass\", // Returned when the output is the ASS subtitle file\n          \"url\": \"string\" // The URL of the generated result, in anti-leech format\n        }\n      ],\n      \"billing\": [ // Task consumption information\n        {\n          \"charge_type\": \"unit\", // The type of account consumed: resource package\n          \"amount\": \"string\", // The deducted amount; for unit it represents the number of credits deducted; decimal\n          \"package_type\": \"string\" // The type of resource package consumed, only exists when charge_type=unit; fixed enum value: video\n        },\n        {\n          \"charge_type\": \"cash\", // The type of account consumed: balance\n          \"amount\": \"string\", // The deducted amount; for cash it represents the discounted price of the quota deduction; decimal\n          \"cash_type\": \"balance\", // Quota type, only exists when charge_type=cash. Enum values: balance (formal quota), test_balance (test credit)\n          \"list_price\": \"string\", // The list price of the quota deduction, only exists when charge_type=cash\n          \"currency\": \"USD\" // Currency type, only exists when charge_type=cash. Enum values: CNY (Chinese Yuan), USD (US Dollar)\n        }\n      ]\n    }\n  ]\n}"
+      },
+      "codeExamples": [
+        {
+          "language": "cURL",
+          "code": {
+            "zh": "curl -X GET \"https://api-beijing.klingai.com/solutions?task_ids=id1,id2\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer ${KLING_API_KEY}\"",
+            "en": "curl -X GET \"https://api-singapore.klingai.com/solutions?task_ids=id1,id2\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer ${KLING_API_KEY}\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "query-drama-subtitle-cursor",
+      "method": "POST",
+      "path": "/solutions",
+      "title": {
+        "en": "Query Task (by Cursor)",
+        "zh": "查询任务（游标）"
+      },
+      "notices": [
+        {
+          "en": "Task query is a platform-level general API, applicable to all Kling solution APIs.",
+          "zh": "任务查询为平台级通用接口，适用于所有可灵解决方案API。"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "type": "string",
+          "required": true,
+          "default": "application/json",
+          "description": {
+            "en": "Data exchange format",
+            "zh": "数据交换格式"
+          }
+        },
+        {
+          "name": "Authorization",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Authentication information, refer to API Authentication",
+            "zh": "鉴权信息，参考接口鉴权"
+          }
+        }
+      ],
+      "requestBody": [
+        {
+          "name": "start_time",
+          "type": "long",
+          "required": false,
+          "default": {
+            "en": "end_time - 30 days",
+            "zh": "end_time - 30天"
+          },
+          "description": {
+            "en": "The start time for filtering tasks by creation time.",
+            "zh": "任务创建筛选的开始时间。"
+          },
+          "notes": [
+            {
+              "en": "- Unix timestamp in milliseconds.",
+              "zh": "- Unix 时间戳、单位 ms。"
+            },
+            {
+              "en": "- Defaults to end_time - 30 days.",
+              "zh": "- 默认值为 end_time - 30 天。"
+            },
+            {
+              "en": "- Must be earlier than end_time.",
+              "zh": "- 开始时间需早于结束时间。"
+            }
+          ]
+        },
+        {
+          "name": "end_time",
+          "type": "long",
+          "required": false,
+          "default": {
+            "en": "Current time",
+            "zh": "当前时间"
+          },
+          "description": {
+            "en": "The end time for filtering tasks by creation time.",
+            "zh": "任务创建筛选的结束时间。"
+          },
+          "notes": [
+            {
+              "en": "- Defaults to the current time.",
+              "zh": "- 默认值为当前时间。"
+            },
+            {
+              "en": "- Unix timestamp in milliseconds.",
+              "zh": "- Unix 时间戳、单位 ms。"
+            },
+            {
+              "en": "- Must be later than start_time.",
+              "zh": "- 结束时间需晚于开始时间。"
+            }
+          ]
+        },
+        {
+          "name": "cursor",
+          "type": "string",
+          "required": false,
+          "description": {
+            "en": "The pagination cursor, indicating the starting point for the query.",
+            "zh": "续页游标，即查询起点。"
+          },
+          "notes": [
+            {
+              "en": "- Set this parameter to the next_cursor value returned by the previous query.",
+              "zh": "- 参数值来自上次查询时返回的 next_cursor 参数。"
+            },
+            {
+              "en": "- When this parameter is provided, the query uses the cursor first, and start_time and end_time are ignored.",
+              "zh": "- 当前参数不为空时，优先基于当前参数值查询，此时开始时间和结束时间参数将失效。"
+            }
+          ]
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "required": false,
+          "default": "500",
+          "description": {
+            "en": "The number of tasks to query.",
+            "zh": "查询任务数量。"
+          },
+          "notes": [
+            {
+              "en": "- If 0 or a negative value is provided, it is treated as 1.",
+              "zh": "- 传入 0 或负数时，按 1 处理。"
+            },
+            {
+              "en": "- The maximum value is 500. If fewer than 500 results are available, all matching results are returned.",
+              "zh": "- 最大值 500；当查询结果数量不足 500 时展示所有查询结果。"
+            }
+          ]
+        },
+        {
+          "name": "filters",
+          "type": "array",
+          "required": false,
+          "description": {
+            "en": "Filter conditions for the task query, such as task status.",
+            "zh": "查询任务筛选条件，如：任务状态。"
+          },
+          "notes": [
+            {
+              "en": "- Specify filter conditions using key and values. For example, to query tasks with a status of succeeded:\n- The reference format is as follows; see below for parameter descriptions:\n```json\n\"filters\": [\n  {\n    \"key\": \"status\",\n    \"values\": [\"succeeded\"]\n  }\n]\n```",
+              "zh": "- 通过 key & value 的方式设置查询条件，如：查询状态为 succeeded 的任务。\n- 参考格式如下，参数说明详见下文：\n```json\n\"filters\": [\n  {\n    \"key\": \"status\",\n    \"values\": [\"succeeded\"]\n  }\n]\n```"
+            }
+          ],
+          "children": [
+            {
+              "name": "key",
+              "type": "string",
+              "required": false,
+              "description": {
+                "en": "The filter dimension; currently filtering by conditions such as task status is supported.",
+                "zh": "筛选维度，目前支持按任务状态等条件筛选。"
+              },
+              "enum": [
+                "status"
+              ],
+              "notes": [
+                {
+                  "en": "- Enum values: `status`. Among them:\n  - `status`: task status",
+                  "zh": "- 枚举值：`status`。其中：\n  - `status`：任务状态"
+                }
+              ],
+              "enumDescriptions": [
+                {
+                  "value": "status",
+                  "description": {
+                    "en": "Filter by task status.",
+                    "zh": "按任务状态筛选。"
+                  },
+                  "notes": [
+                    {
+                      "en": "- Defined in JSON format, as follows:\n```json\n{\n  \"key\": \"status\", // The filter dimension; filter by task status, fixed parameter value: status; required\n  \"values\": [\"succeeded\"] // The conditions corresponding to the filter dimension, enum values: submitted, processing, succeeded, failed, meaning respectively: submitted, generating, generated successfully, generation failed; required\n}\n```",
+                      "zh": "- 通过 JSON 的格式定义，具体如下：\n```json\n{\n  \"key\": \"status\", // 筛选维度，按任务状态筛选，固定参数值：status；必填\n  \"values\": [\"succeeded\"] // 筛选维度对应条件，枚举值：submitted、processing、succeeded、failed，依次为：已提交、生成中、生成成功、生成失败；必填\n}\n```"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "responseExample": {
+        "zh": "{\n  \"code\": 0,\n  \"message\": \"string\",\n  \"request_id\": \"string\",\n  \"data\": {\n    \"result\": [ \"... 结构与「查询任务（指定任务ID）」响应体一致 ...\" ], // 任务列表，结构与查询任务（指定任务ID）响应体一致\n    \"count\": 1, // 查询结果数量\n    \"next_cursor\": \"string\", // 游标信息，可用于继续查询后续\n    \"has_more\": true // 基于游标信息，是否还有未查询到的数据\n  }\n}",
+        "en": "{\n  \"code\": 0,\n  \"message\": \"string\",\n  \"request_id\": \"string\",\n  \"data\": {\n    \"result\": [ \"... the structure is the same as the response body of Query Task (by Specified Task ID) ...\" ], // The list of tasks. The structure is the same as the response body of Query Task (by Specified Task ID).\n    \"count\": 1, // The number of query results\n    \"next_cursor\": \"string\", // The pagination cursor for querying subsequent data\n    \"has_more\": true // Indicates whether more data is available based on the cursor\n  }\n}"
+      }
+    }
+  ]
+}

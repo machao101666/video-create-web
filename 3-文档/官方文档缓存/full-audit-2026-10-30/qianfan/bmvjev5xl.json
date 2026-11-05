@@ -1,0 +1,34 @@
+{
+  "id": "bmvjev5xl",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/bmvjev5xl",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "591b3eeec8bb2ba38e180f9821d15e2b3d52755130ca08eb9461608ce8916b87",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/assets?Action=CreateVisualValidateSession\n拉起端上 H5 活体认证页，用于真人人像素材入库前的肖像授权与活体认证。认证通过后自动创建一个真人素材组（\nGroupType=LivenessFace\n）。\n真人认证具体使用流程如下：\n如需使用虚拟人像，则无需调用本接口，具体流程如下：",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "Name",
+        "type": "string",
+        "required": true,
+        "description": "真人素材组名称",
+        "children": []
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "required": false,
+        "description": "组描述",
+        "children": []
+      },
+      {
+        "name": "ProjectName",
+        "type": "string",
+        "required": false,
+        "description": "项目名称，默认\ndefault",
+        "children": []
+      }
+    ]
+  },
+  "chars": 1311
+}

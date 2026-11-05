@@ -1,0 +1,34 @@
+{
+  "id": "Rmmt4i8bz",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Rmmt4i8bz",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "1d6644861965be01990d81bde30401a7d713f0efcfee8b4295127506649400a5",
+  "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-elements?model={model}&pageNum={pageNum}&pageSize={pageSize}\n查询自定义主体列表，返回分页的主体任务数据。",
+  "parameters": {
+    "Query 参数": [
+      {
+        "name": "model",
+        "type": "string",
+        "required": true,
+        "description": "用于查询列表主体的模型名称，固定值：\nCustom-Elements\n。",
+        "children": []
+      },
+      {
+        "name": "pageNum",
+        "type": "integer",
+        "required": false,
+        "description": "页码，取值范围：[1, 1000]，默认值：1。",
+        "children": []
+      },
+      {
+        "name": "pageSize",
+        "type": "integer",
+        "required": false,
+        "description": "每页数据量，取值范围：[1, 500]，默认值：30。",
+        "children": []
+      }
+    ]
+  },
+  "chars": 3175
+}

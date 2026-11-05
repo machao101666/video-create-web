@@ -1,0 +1,20 @@
+{
+  "id": "mmryrtwae",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/mmryrtwae",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "2924d4ead279e478ad33cabe9306d93ad7c2e987baf49202defc7bfe3e37a851",
+  "endpoint": "DELETE\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets-group\n删除素材资产组合。根据素材资产组合的\nId\n删除指定的素材资产组合，删除后的素材资产组合将不支持查询和使用。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "Id",
+        "type": "string",
+        "required": true,
+        "description": "需要删除的 Asset Group（素材资产组合）的 Id，即创建素材资产组合接口返回的\nid\n。",
+        "children": []
+      }
+    ]
+  },
+  "chars": 1050
+}

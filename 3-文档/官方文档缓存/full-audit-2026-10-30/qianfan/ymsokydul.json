@@ -1,0 +1,123 @@
+{
+  "id": "ymsokydul",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/ymsokydul",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "f84592fd313e5700a6f4570d99765650aea6f2d26c98697589b75b599e6d54e3",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/m-series/video_regeneration\n本接口以成功生成的 768P 视频为源，创建目标分辨率为 2K 的视频再生成任务，在保持原有画面内容的基础上提升清晰度。\n本接口调用成功后，请使用返回的\ntask_id\n调用查询视频生成任务接口轮询任务状态，待任务状态变为\nsucceeded\n后从响应中获取视频访问地址。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "model",
+        "type": "string",
+        "required": true,
+        "description": "任务使用的模型名称。\n当前支持：\nqianfan-video-v4\n。",
+        "children": []
+      },
+      {
+        "name": "source_task_id",
+        "type": "string",
+        "required": true,
+        "description": "768P 源视频生成任务的\ntask_id\n，接口以该任务的产物为源进行再生成。\n源任务须满足以下条件：\n属于当前账号。\n任务状态为\nsucceeded\n。\n创建于最近 7 天内，且仍可通过查询任务接口查询到。",
+        "children": []
+      },
+      {
+        "name": "content",
+        "type": "array",
+        "required": true,
+        "description": "输入内容项列表，必须原样提交生成 768P 源视频时实际送入模型的全部输入。\ntext\n须使用当时实际送入模型的最终提示词，不可使用提示词优化前的原始提示词。\n参考图片、视频和音频须与生成源视频时完全一致，任何输入不一致都可能导致再生成结果不符合预期。\n须包含且仅包含一个\nrole\n取值为\nbase_video\n的源视频内容项。",
+        "children": [
+          {
+            "name": "items",
+            "type": "object {6}",
+            "required": false,
+            "description": "",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "required": true,
+                "description": "内容项的类型。\ntext\n：文本提示词。\nimage_url\n：图片输入。\nvideo_url\n：视频输入。\naudio_url\n：音频输入。",
+                "children": []
+              },
+              {
+                "name": "role",
+                "type": "string",
+                "required": false,
+                "description": "内容项的位置或用途，媒体类内容项条件必填。\nbase_video\n：视频再生成的源视频，须显式设置，且一次请求中有且仅有一个。\nfirst_frame\n：首帧图片，用于图生视频。仅传入一张图片且未设置该字段时，默认按\nfirst_frame\n处理。\nlast_frame\n：尾帧图片，用于图生视频首尾帧模式，须与\nfirst_frame\n成对使用。\nreference_image\n：参考图片，用于多模态参考生视频。\nreference_video\n：参考视频，用于多模态参考生视频。\nreference_audio\n：参考音频，用于多模态参考生视频。",
+                "children": []
+              },
+              {
+                "name": "text",
+                "type": "string",
+                "required": false,
+                "description": "文本提示词，\ntype\n取值为\ntext\n时必填。",
+                "children": []
+              },
+              {
+                "name": "image_url",
+                "type": "object {1}",
+                "required": false,
+                "description": "图片输入对象，\ntype\n取值为\nimage_url\n时必填。\n格式：JPG、JPEG、PNG、WEBP、HEIC、HEIF。\n大小：单个文件不超过 30 MB。\n尺寸：宽和高均为 256~5760 px，宽高比（宽/高）为 0.4~2.5。\n数量：首帧最多 1 张，尾帧最多 1 张，参考图片最多 9 张。",
+                "children": [
+                  {
+                    "name": "url",
+                    "type": "string",
+                    "required": true,
+                    "description": "图片的公网可访问 URL。",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "name": "video_url",
+                "type": "object {1}",
+                "required": false,
+                "description": "视频输入对象，\ntype\n取值为\nvideo_url\n时必填。\n格式：MP4、MOV，视频编码支持 H.264/AVC、H.265/HEVC，音频编码支持 AAC、MP3。\n大小：单个文件不超过 50 MB。\n时长：单个文件 2~15 秒，多个文件总时长不超过 15 秒。\n尺寸：宽和高均为 256~5760 px，宽高比（宽/高）为 0.4~2.5。\n帧率：23.976~60 fps。\n数量：最多 3 个。\n当\nrole\n取值为\nbase_video\n时，源视频还须符合 768P 输出规格：包含音轨，帧率为 24 fps，宽和高均可被 32 整除，画面面积不超过 1032192 像素（768 x 1344），总帧数为 107~362 帧且以 17 帧为步长递增（约 4~15 秒）。本接口不支持任意视频的通用再生成。",
+                "children": [
+                  {
+                    "name": "url",
+                    "type": "string",
+                    "required": true,
+                    "description": "视频的公网可访问 URL。",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "name": "audio_url",
+                "type": "object {1}",
+                "required": false,
+                "description": "音频输入对象，\ntype\n取值为\naudio_url\n时必填。\n格式：WAV、MP3。\n大小：单个文件不超过 15 MB。\n时长：单个文件 2~15 秒，多个文件总时长不超过 15 秒。\n数量：最多 3 个。",
+                "children": [
+                  {
+                    "name": "url",
+                    "type": "string",
+                    "required": true,
+                    "description": "音频的公网可访问 URL。",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "resolution",
+        "type": "string",
+        "required": true,
+        "description": "视频再生成的目标分辨率。\n当前仅支持\n2K\n。",
+        "children": []
+      },
+      {
+        "name": "aigc_watermark",
+        "type": "boolean",
+        "required": false,
+        "description": "是否在生成视频中添加 AIGC 标识水印。\ntrue\n：添加。\nfalse\n：不添加，默认值。",
+        "children": []
+      }
+    ]
+  },
+  "chars": 3889
+}

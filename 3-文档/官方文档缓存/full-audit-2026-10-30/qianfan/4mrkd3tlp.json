@@ -1,0 +1,117 @@
+{
+  "id": "4mrkd3tlp",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/4mrkd3tlp",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "600484de050b2324c70d5d8913edbd61a1f71241e012b81c05ebd83af2ddac77",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n根据输入的一张首帧图像和文本提示词生成视频，支持多镜头分镜，返回\ntask_id\n用于后续查询结果。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "model",
+        "type": "string",
+        "required": true,
+        "description": "模型ID。\n固定值：\nk3.0-turbo\n。\n注：模型 ID 区分大小写，请严格按上述写法填写。",
+        "children": []
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": true,
+        "description": "任务类型。\n固定值：\nimg2video\n。",
+        "children": []
+      },
+      {
+        "name": "model_parameters",
+        "type": "object {3}",
+        "required": true,
+        "description": "",
+        "children": [
+          {
+            "name": "contents",
+            "type": "array",
+            "required": true,
+            "description": "参考素材合集，如提示词、图片等。\n同一个素材的相关字段请放在同一个目录结构中。\n参考格式如下，参数说明详见下文：\nPlain Text\n复制\n\"contents\": [\n{ \"type\": \"prompt\", \"text\": \"string\" },\n{ \"type\": \"first_frame\", \"url\": \"https://your-cdn.com/start-frame.jpg\" }\n]",
+            "children": [
+              {
+                "name": "items",
+                "type": "object {3}",
+                "required": false,
+                "description": "",
+                "children": [
+                  {
+                    "name": "type",
+                    "type": "string",
+                    "required": true,
+                    "description": "素材类型，支持：提示词、首帧图。\nprompt\n：提示词素材标识。\nfirst_frame\n：首帧图素材标识。",
+                    "children": []
+                  },
+                  {
+                    "name": "text",
+                    "type": "string",
+                    "required": false,
+                    "description": "文本提示词，可包含正向描述和负向描述。当\ntype\n为\nprompt\n时填写。\n内容不超过 2500 个字符。\n可将提示词模板化来满足不同的视频生成需求。\n多镜头视频通过在本字段内嵌固定格式实现，格式为“镜头n,m,words; 镜头n,m,words;”，用半角符号分隔，其中：\nn\n：分镜序号；最多支持 6 个分镜，最少支持 1 个分镜。\nm\n：分镜时长；每个分镜时长不小于 1，所有分镜时长之和等于当前所生成视频总时长。\nwords\n：分镜提示词；最大长度 512。",
+                    "children": []
+                  },
+                  {
+                    "name": "url",
+                    "type": "string",
+                    "required": false,
+                    "description": "首帧图素材内容，支持通过 url 或 base64 的方式提供。当\ntype\n为\nfirst_frame\n时必填。\n图片格式支持\n.jpg\n/\n.jpeg\n/\n.png\n。\n图片文件大小不能超过 50MB。\n图片宽高尺寸不小于 300px，图片宽高比要在 1:2.5 ~ 2.5:1 之间。\n支持仅首帧，暂不支持首帧+尾帧和仅尾帧。",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "settings",
+            "type": "object {2}",
+            "required": false,
+            "description": "输出配置相关参数，如清晰度、时长等。",
+            "children": [
+              {
+                "name": "resolution",
+                "type": "string",
+                "required": false,
+                "description": "生成视频的清晰度。\n720p\n：输出清晰度为 720P 的视频。\n1080p\n：输出清晰度为 1080P 的视频。",
+                "children": []
+              },
+              {
+                "name": "duration",
+                "type": "integer",
+                "required": false,
+                "description": "生成视频时长，单位为秒（s），默认值：5。\n枚举值：3，4，5，6，7，8，9，10，11，12，13，14，15。",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "options",
+            "type": "object {1}",
+            "required": false,
+            "description": "通用配置，如回调地址、是否含水印等。",
+            "children": [
+              {
+                "name": "watermark_info",
+                "type": "object {1}",
+                "required": false,
+                "description": "是否同时生成含水印的结果。\n通过\nenabled\n参数定义，格式：\n\"watermark_info\": { \"enabled\": boolean }\n。\ntrue\n为生成，\nfalse\n为不生成。\n暂不支持自定义水印。",
+                "children": [
+                  {
+                    "name": "enabled",
+                    "type": "boolean",
+                    "required": false,
+                    "description": "是否生成含水印的结果。",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "chars": 3553
+}

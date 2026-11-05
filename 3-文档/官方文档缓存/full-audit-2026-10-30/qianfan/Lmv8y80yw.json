@@ -1,0 +1,20 @@
+{
+  "id": "Lmv8y80yw",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Lmv8y80yw",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "eedce7f34a6b3f81ab53ce3c66b1396ee1e0952e578ec1a0e7b5969d48b15697",
+  "endpoint": "DELETE\nhttps://qianfan.baidubce.com/v2/mm/m-series/tasks/{taskID}/cancel\n根据 task_id 删除或取消视频生成任务。该端点会根据任务的当前状态自动进行取消或删除，具体如下：\n任务状态\n操作\n描述\nqueued\ncancelled\n取消任务；处理尚未开始，无需收费\nsucceeded\ndeleted\n删除任务记录\nfailed\ndeleted\n删除任务记录\nrunning\n—\n不允许，返回错误（处理中不能取消）\ncancelled\n—\n不允许，返回错误",
+  "parameters": {
+    "URL 参数": [
+      {
+        "name": "taskID",
+        "type": "string",
+        "required": true,
+        "description": "创建任务返回的\ntask_id",
+        "children": []
+      }
+    ]
+  },
+  "chars": 1078
+}

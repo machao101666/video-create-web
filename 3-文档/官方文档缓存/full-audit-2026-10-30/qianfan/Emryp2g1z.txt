@@ -1,0 +1,277 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/Emryp2g1z
+
+GET
+https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets
+查询创建/传入的素材资产状态，确认素材是否已完成预处理并可用于生成任务。根据素材资产的
+id
+获取素材资产的详细信息、处理状态和错误信息。
+权限说明
+调用本文API，需使用API Key鉴权方式。使用API Key鉴权调用API流程，具体调用流程，请查看
+认证鉴权
+。
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Query 参数
+id
+string
+Asset（素材资产）的 Id，即创建素材资产接口返回的
+id
+。
+必选
+请求结构
+复制
+GET
+/
+beta
+/
+aigc
+/
+generations
+/
+qianfan
+-
+assets
+?
+id
+=
+<
+素材资产
+Id
+> HTTP/1.1
+HOST: qianfan.baidubce.com
+Authorization: Bearer <
+API
+Key
+>
+示例代码
+curl
+复制
+curl
+-X
+GET
+"https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets?id=6a5de0100b6a0aca73b11737"
+\
+-H
+"Authorization: Bearer bce-v3/ALTAK-*************eb1c5e9ddc8cf3edf18ef6d03f1517ec9408"
+返回响应
+Headers 参数
+除公共头域外，无其它特殊头域
+返回参数
+code
+integer
+错误码，
+0
+表示操作成功
+可选
+message
+string
+请求结果信息，成功时为
+success
+可选
+request_id
+string
+本次请求的 ID
+可选
+result
+object {10}
+查询结果对象
+可选
+显示子属性
+隐藏子属性
+Id
+string
+Asset（素材资产）的 Id。
+可选
+URL
+string
+Asset（素材资产）的公共可访问地址。有效期为 12 小时，请及时保存。
+可选
+Name
+string
+Asset（素材资产）的名称，上限为 64 个字符。
+可选
+Error
+object {2}
+错误信息，素材资产处理失败时返回，详见注意事项中的错误码表。
+可选
+显示子属性
+隐藏子属性
+Code
+string
+错误码，详见注意事项中的错误码表。
+可选
+Message
+string
+错误信息。
+可选
+Status
+string
+素材资产状态。可选值：
+Active
+：素材资产已处理完毕，可以使用
+Processing
+：素材资产正在预处理，无法使用
+Failed
+：素材资产处理失败
+可选
+GroupId
+string
+Asset（素材资产）所属的 Asset Group（素材资产组合）的 Id。
+可选
+AssetType
+string
+Asset（素材资产）的类型。可选值：
+Image
+：图像
+Video
+：视频
+Audio
+：音频
+可选
+CreateTime
+string
+创建时间（UTC 时间，格式如
+2026-07-20T08:45:04Z
+）。
+可选
+UpdateTime
+string
+更新时间（UTC 时间，格式如
+2026-07-20T08:45:07Z
+）。
+可选
+Moderation
+object {1}
+审核信息
+可选
+显示子属性
+隐藏子属性
+Strategy
+string
+详细审核信息
+可选
+响应示例
+复制
+{
+"code"
+:
+0
+,
+"message"
+:
+"success"
+,
+"request_id"
+:
+"as-z2qn19gf1v"
+,
+"result"
+: {
+"Id"
+:
+"6a5de0100b6a0aca73b11737"
+,
+"Name"
+:
+"qf-test-asset-0720-01"
+,
+"URL"
+:
+"https://bj.bcebos.com/qianfan-assets/2100088896/072016450313065372.jpg?xxx"
+,
+"AssetType"
+:
+"Image"
+,
+"GroupId"
+:
+"6a5de0060b6a0aca73b11735"
+,
+"Status"
+:
+"Active"
+,
+"Error"
+: {
+"Code"
+:
+""
+,
+"Message"
+:
+""
+},
+"CreateTime"
+:
+"2026-07-20T08:45:04Z"
+,
+"UpdateTime"
+:
+"2026-07-20T08:45:07Z"
+}
+}
+错误码
+素材资产处理失败时（
+Status
+为
+Failed
+），
+Error.Code
+返回以下错误码：
+Code
+错误原因
+FaceMismatch
+真人脸一致性校验失败，素材中的人脸与参考/授权人脸不一致。
+TranscodingFailed
+媒体转码或处理失败。
+ContentRestricted
+内容安全审核未通过。
+DownloadFailed
+无法下载客户提供的素材 URL。
+TypeMismatch
+上传素材类型与声明类型不一致，例如声明视频但实际是图片。
+FormatUnsupported
+素材格式不支持。
+FormatUndetectable
+无法识别素材格式，可能文件损坏或格式异常。
+AudioTrackRequired
+要求必须包含音轨，但素材中未检测到音轨。
+AudioTrackForbidden
+要求不能包含音轨，但素材中检测到音轨。
+DurationTooShort
+素材时长低于业务要求。
+DurationTooLong
+素材时长超过业务限制。
+WidthTooSmall / HeightTooSmall
+素材宽度或高度低于要求。
+WidthTooLarge / HeightTooLarge
+素材宽度或高度超过限制。
+AspectRatioTooSmall / AspectRatioTooLarge
+素材宽高比不符合要求。
+FileSizeTooLarge
+素材文件大小超过限制。
+PixelCountTooSmall / PixelCountTooLarge
+素材总像素数不符合要求。
+FpsTooLow / FpsTooHigh
+视频帧率不符合要求。
+InputTextSensitiveContentDetected
+文本内容安全审核未通过。
+InputImageSensitiveContentDetected
+图片内容安全审核未通过。
+InputVideoSensitiveContentDetected
+视频内容安全审核未通过。
+InputAudioSensitiveContentDetected
+音频内容安全审核未通过。
+InputTextSensitiveContentDetected.PolicyViolation
+文本涉及版权/政策限制。
+InputImageSensitiveContentDetected.PolicyViolation
+图片涉及版权/政策限制。
+InputVideoSensitiveContentDetected.PolicyViolation
+视频涉及版权/政策限制。
+InputAudioSensitiveContentDetected.PolicyViolation
+音频涉及版权/政策限制。
+ModerationServiceErrorUploadFailed
+审核服务暂不可用或审核上传失败，建议重新上传。
+InternalError
+素材处理过程中出现内部异常。

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>视频生成模型调用台</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>视频生成模型调用台</h1>
+  </header>
+
+  <nav class="tabs" id="providerTabs" aria-label="来源"></nav>
+  <nav class="section-tabs" id="sectionTabs" aria-label="模型系列"></nav>
+
+  <main>
+    <div id="sectionDocs" class="section-docs"></div>
+    <nav id="featureTabs" class="feature-tabs" aria-label="接口功能"></nav>
+    <section id="panels"></section>
+
+    <section class="response-panel">
+      <div class="resp-head">
+        <h2>响应回显</h2>
+        <div class="poll-controls">
+          <label><input type="checkbox" id="autoPoll" checked> 创建后自动轮询</label>
+          <label>间隔 <input type="number" id="pollInterval" value="5" min="1" style="width:56px"> 秒</label>
+          <label>最长 <input type="number" id="pollMax" value="600" min="10" style="width:70px"> 秒</label>
+          <button id="stopPoll" disabled>停止轮询</button>
+        </div>
+        <div class="resp-actions">
+          <button id="clearResp">清空</button>
+          <button id="refreshLogs">刷新日志列表</button>
+        </div>
+      </div>
+      <div id="pollStatus" class="poll-status"></div>
+      <div class="resp-body">
+        <div class="resp-col">
+          <h3>最近响应</h3>
+          <pre id="respOut">尚无调用。填写参数并点击“调用”后，请求与响应全文会显示在这里，同时写入 log/ 目录。</pre>
+        </div>
+        <div class="resp-col">
+          <h3>日志文件（log/）</h3>
+          <div class="log-filters">
+            <label>一级来源 <select id="logSource" aria-label="日志一级来源"></select></label>
+            <label>二级系列 <select id="logSection" aria-label="日志二级系列"></select></label>
+          </div>
+          <ul id="logList" class="log-list"></ul>
+          <pre id="logDetail"></pre>
+        </div>
+      </div>
+      <section id="responseFields" class="response-fields" aria-labelledby="responseFieldsTitle">
+        <div class="response-fields-head">
+          <div class="response-fields-heading">
+            <h3 id="responseFieldsTitle">返回字段</h3>
+            <select data-role="source" aria-label="返回字段来源">
+              <option value="latest">最近响应</option>
+              <option value="log">日志响应</option>
+            </select>
+          </div>
+          <div class="response-fields-actions">
+            <button type="button" data-role="expand" disabled>全部展开</button>
+            <button type="button" data-role="collapse" disabled>全部收起</button>
+            <button type="button" data-role="copy-all" disabled>复制完整响应</button>
+          </div>
+        </div>
+        <div class="response-fields-context">
+          <span data-role="context">尚无响应</span>
+          <span data-role="status" role="status" aria-live="polite"></span>
+        </div>
+        <div data-role="empty" class="response-fields-empty">调用接口或选择日志后，在这里查看返回字段并复制内容。</div>
+        <div data-role="table-wrap" class="response-fields-scroll" hidden>
+          <table class="response-fields-table" aria-label="返回字段及内容">
+            <thead><tr><th scope="col">字段 / 路径</th><th scope="col">类型</th><th scope="col">内容</th><th scope="col">操作</th></tr></thead>
+            <tbody data-role="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='schema.js') }}"></script>
+  <script src="{{ url_for('static', filename='navigation.js') }}"></script>
+  <script src="{{ url_for('static', filename='response-fields.js') }}"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "id": "Rmrxgdu60",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Rmrxgdu60",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "9ab6f538faae61383fd84acd8ea5b71fc5bdc4c461ab10f19ef0db819b0f1d4d",
+  "endpoint": "DELETE\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries\n本接口根据\ntask_id\n对指定的视频生成任务执行取消（排队中的任务）或删除（已结束的任务）操作，删除后的任务将不支持查询。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "task_id",
+        "type": "string",
+        "required": true,
+        "description": "需要取消或者删除的视频生成任务的 ID，即创建视频生成任务接口返回的\nid",
+        "children": []
+      }
+    ]
+  },
+  "chars": 1370
+}

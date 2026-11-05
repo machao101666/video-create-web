@@ -1,0 +1,45 @@
+# 本地凭证：config.json 是无密钥模板，真实配置放这里。
+config.local.json
+.popo.json
+.uuap_home/
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.key
+
+# 运行日志与历史排查数据可能包含请求头、签名 URL、用户素材或旧凭证。
+2-排查与日志/*
+!2-排查与日志/README.md
+
+# 本地/临时素材与浏览器验收产物。
+4-素材/*
+!4-素材/README.md
+7-临时/*
+!7-临时/README.md
+tmp/*
+
+# 大型或不可复现的二进制产物，不进入源码仓库。
+**/*.mp4
+**/*.mov
+**/*.avi
+**/*.mkv
+**/*.zip
+**/*.tar
+**/*.gz
+**/*.7z
+
+# 历史综合测试归档包含真实请求/响应与媒体文件。
+3-文档/官方文档缓存/qianfan-fire-comprehensive-test-artifacts/
+
+# Python / JavaScript / OS 生成文件。
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+node_modules/
+.DS_Store
+*.log
+*.pid
+

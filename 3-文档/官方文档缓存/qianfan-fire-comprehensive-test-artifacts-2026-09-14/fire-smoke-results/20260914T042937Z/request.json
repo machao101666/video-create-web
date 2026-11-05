@@ -1,0 +1,22 @@
+{
+  "model": "S2.0-Mini",
+  "content": [
+    {
+      "type": "text",
+      "text": "基于首帧中的雪山峡谷生成写实电影感视频。镜头缓慢向前推进，薄云自然飘过群峰，阳光和阴影轻微变化；保持山体结构稳定，不要添加人物、动物、文字、标志或建筑。"
+    },
+    {
+      "type": "image_url",
+      "image_url": {
+        "url": "https://picsum.photos/id/29/1280/720"
+      },
+      "role": "first_frame"
+    }
+  ],
+  "return_last_frame": true,
+  "generate_audio": false,
+  "ratio": "16:9",
+  "duration": 4,
+  "resolution": "480p",
+  "watermark": false
+}

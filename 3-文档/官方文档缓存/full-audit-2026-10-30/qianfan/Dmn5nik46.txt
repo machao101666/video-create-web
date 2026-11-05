@@ -1,0 +1,432 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/Dmn5nik46
+
+POST
+https://qianfan.baidubce.com/beta/video/generations/qianfan-video
+根据输入的一张首帧图像和文本提示词生成视频，支持尾帧控制、多镜头分镜、动态笔刷及指定音色等高级运镜与生成能力，返回
+task_id
+用于后续查询结果。
+权限说明
+调用本文API，需使用API Key鉴权方式。使用API Key鉴权调用API流程，具体调用流程，请查看
+认证鉴权
+。
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Body 参数
+model
+string
+模型ID。
+支持模型:
+K2.5-Turbo
+,
+K2.6
+,
+K3.0
+。
+必选
+type
+string
+任务类型。
+固定值：
+img2video
+。
+必选
+model_parameters
+object {13}
+模型参数配置。
+必选
+显示子属性
+隐藏子属性
+image
+string
+首帧参考图像。
+数据格式：支持 HTTP URL 或 Base64 编码字符串。
+格式约束：
+● Base64 编码
+不可包含
+头部前缀（如
+data:image/png;base64,
+）。
+● 文件格式支持
+.jpg
+/
+.jpeg
+/
+.png
+。
+● 文件大小 ≤ 10MB。
+● 分辨率 ≥ 300x300px。
+● 宽高比范围：1:2.5 ~ 2.5:1。
+注：
+image
+参数与
+image_tail
+参数至少二选一，二者不能同时为空
+必选
+prompt
+string
+正向提示词，用于描述视频内容。
+长度限制：最大 2500 字符。
+注：当
+multi_shot
+参数为
+false
+或当
+shot_type
+参数为
+intelligence
+时，当前参数必填
+必选
+image_tail
+string
+尾帧参考图像（用于首尾帧控制）。
+格式同
+image
+参数。
+注：
+image_tail
+参数与
+dynamic_masks
+参数不能同时使用。
+可选
+multi_shot
+boolean
+是否生成多镜头视频。默认值：
+false
+。
+当值为
+true
+时，
+prompt
+参数无效。
+当值为
+false
+时，
+shot_type
+及
+multi_prompt
+参数无效。
+可选
+shot_type
+string
+分镜方式。
+customize
+：自定义配置
+intelligence
+：智能生成
+注：当
+multi_shot
+为
+true
+时，此参数必填。
+可选
+negative_prompt
+string
+负向提示词，用于描述不希望出现的画面内容。
+长度限制：最大 2500 字符。
+可选
+multi_prompt
+array
+各分镜提示词信息。当
+multi_shot
+为
+true
+且
+shot_type
+为
+customize
+时，此参数不得为空。
+● 最小支持 1 个分镜，最多支持 6 个分镜。
+● 所有分镜的时长之和必须等于当前任务的总时长。
+● 每个分镜的时长不小于 1 秒，且不大于总时长。
+● 每个分镜相关内容的最大长度不超过512字符。
+可选
+显示子属性
+隐藏子属性
+items
+object {3}
+显示子属性
+隐藏子属性
+index
+integer
+分镜序号
+必选
+prompt
+string
+该分镜的提示词内容。最大长度不超过 512 个字符。
+必选
+duration
+string
+该分镜的时长，单位为秒（s）。
+必选
+element_list
+array
+参考主体列表。最多支持 3 个参考主体。
+包含视频定制主体（角色主体）和图片定制主体（多图主体），基于主体库中的 ID 配置。
+可选
+显示子属性
+隐藏子属性
+items
+object {1}
+显示子属性
+隐藏子属性
+element_id
+integer
+参考主体 ID。
+必选
+voice_list
+array
+指定音色列表。
+一次视频生成任务最多包含 2 个音色 ID。
+计费说明：若列表非空且
+prompt
+中引用了对应音色，将按指定音色计费。
+可选
+显示子属性
+隐藏子属性
+items
+object {1}
+显示子属性
+隐藏子属性
+voice_id
+string
+音色 ID。
+需使用系统预置音色 ID或音色定制接口返回的 ID。
+注：不支持对口型API的
+voice_id
+。
+必选
+sound
+string
+音频生成开关。
+默认值：
+off
+枚举值：
+●
+on
+：开启音频生成。
+●
+off
+：关闭音频生成。
+仅
+K2.6
+及后续版本模型支持。
+可选
+mode
+string
+视频生成模式，控制生成质量与耗时的平衡。
+枚举值：
+●
+std
+：标准模式，兼顾生成速度与质量，生成720P视频。
+●
+pro
+：专业模式，优先保证视频细节与质量，生成1080P视频。
+注：具体模型支持情况请参考
+能力地图
+。
+可选
+duration
+string
+视频时长（秒）。
+枚举值：3，4，5，6，7，8，9，10，11，12，13，14，15。
+注：具体模型支持情况请参考
+能力地图
+。
+可选
+请求结构
+复制
+POST
+/
+beta
+/
+video
+/
+generations
+/
+qianfan
+-
+video
+HTTP
+/
+1.1
+HOST
+: qianfan.baidubce.com
+Authorization
+: Bearer
+<
+API
+Key
+>
+Content
+-
+Type
+: application
+/
+json
+{
+"model"
+:
+"K2.6"
+,
+"type"
+:
+"img2video"
+,
+"model_parameters"
+: {
+"image"
+:
+"https://your-cdn.com/start-frame.jpg"
+,
+"prompt"
+:
+"一个女孩坐在火车上，望着窗外，神情忧郁，头随着火车轻轻摇晃。"
+,
+"mode"
+:
+"pro"
+,
+"duration"
+:
+"10"
+}
+}
+示例代码
+基础调用
+复制
+curl
+-X
+POST
+"https://qianfan.baidubce.com/beta/video/generations/qianfan-video"
+\
+-H
+"Authorization: Bearer bce-v3/ALTAK-******/****"
+\
+-H
+"Content-Type: application/json"
+\
+-d
+'{
+"model": "K2.6",
+"type": "img2video",
+"model_parameters": {
+"image": "https://your-cdn.com/start-frame.jpg",
+"prompt": "一个女孩坐在火车上，望着窗外，神情忧郁，头随着火车轻轻摇晃。",
+"mode": "pro",
+"duration": "10"
+}
+}'
+返回响应
+Headers 参数
+除公共头域外，无其它特殊头域
+返回参数
+code
+integer
+错误码。
+必选
+message
+string
+错误信息。
+必选
+request_id
+string
+请求ID。
+必选
+data
+object {5}
+返回数据体，包含任务相关信息。
+必选
+显示子属性
+隐藏子属性
+task_id
+string
+任务ID。
+必选
+task_status
+string
+任务状态。
+submitted
+：已提交
+processing
+：处理中
+succeed
+：成功
+failed
+：失败
+必选
+created_at
+integer
+任务创建时间，Unix 时间戳（毫秒）。
+必选
+updated_at
+integer
+任务更新时间，Unix 时间戳（毫秒）。
+必选
+task_info
+object
+任务详细信息。
+必选
+显示子属性
+隐藏子属性
+成功响应
+复制
+{
+"code"
+:
+0
+,
+"message"
+:
+""
+,
+"request_id"
+:
+"as-i1kccxq9vi"
+,
+"data"
+: {
+"task_id"
+:
+"6a54adf4b8a1abbf0e85f6e8"
+,
+"task_status"
+:
+"submitted"
+,
+"created_at"
+:
+1783934452000
+,
+"updated_at"
+:
+1783934452000
+,
+"task_info"
+: {}
+}
+}
+错误码
+如果调用失败并返回报错信息，请参见错误码进行解决。
+公共错误码：
+查看公共错误码
+视频模型通用错误码
+HTTP状态码
+错误码
+错误信息
+错误描述
+500
+internal_error
+video_generation_internal_error
+video generation service internal error
+400
+invalid_request_error
+invalid_lipsync_argument
+429
+rate_limit_exceeded
+video_generation_concurrency_exceeded
+Rate limit reached for Concurrency
+403
+unsafe_request
+video_generation_prompt_unsafe
+the content of prompt field is unsafe

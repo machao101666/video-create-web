@@ -1,0 +1,20 @@
+{
+  "id": "qmv7tkg0h",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/qmv7tkg0h",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "3cd78a4170aa3400d292d4b35574fc46bfdfa4d33e682aa1c4bcfa9fac87e7d4",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets-group/real-person-verify\n拉起端上 H5 活体认证页，用于真人人像素材入库前的肖像授权与活体认证。认证通过后自动创建一个真人素材组（GroupType=LivenessFace）。具体使用流程如下：\n如需使用虚拟人像，则无需调用本接口，具体流程如下：",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "Name",
+        "type": "string",
+        "required": true,
+        "description": "真人素材组名称",
+        "children": []
+      }
+    ]
+  },
+  "chars": 1702
+}

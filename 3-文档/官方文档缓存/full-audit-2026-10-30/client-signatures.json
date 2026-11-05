@@ -1,0 +1,1314 @@
+{
+  "1-接口调用/千帆-老链路/qianfan_v_client.py": [
+    {
+      "name": "create_task",
+      "args": [
+        "model",
+        "task_type",
+        "model_parameters",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "query_task",
+      "args": [
+        "task_id",
+        "model"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_text2video",
+      "args": [
+        "model",
+        "prompt",
+        "duration",
+        "resolution",
+        "aspect_ratio",
+        "audio",
+        "bgm",
+        "seed",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_img2video",
+      "args": [
+        "model",
+        "images",
+        "prompt",
+        "duration",
+        "resolution",
+        "audio",
+        "bgm",
+        "seed",
+        "voice_id",
+        "is_rec",
+        "watermark",
+        "wm_position",
+        "wm_url",
+        "meta_data",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_reference2video",
+      "args": [
+        "model",
+        "images",
+        "videos",
+        "sounds",
+        "prompt",
+        "duration",
+        "resolution",
+        "aspect_ratio",
+        "bgm",
+        "movement_amplitude",
+        "seed",
+        "audio",
+        "watermark",
+        "wm_position",
+        "wm_url",
+        "meta_data",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_start_end2video",
+      "args": [
+        "model",
+        "images",
+        "prompt",
+        "duration",
+        "resolution",
+        "audio",
+        "bgm",
+        "seed",
+        "is_rec",
+        "extra"
+      ],
+      "kwargs": null
+    }
+  ],
+  "1-接口调用/千帆-老链路/qianfan_client.py": [
+    {
+      "name": "text_node",
+      "args": [
+        "text"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "image_node",
+      "args": [
+        "url",
+        "role"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "video_node",
+      "args": [
+        "url",
+        "role"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "audio_node",
+      "args": [
+        "url",
+        "role"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_fire_task",
+      "args": [
+        "model",
+        "content",
+        "return_last_frame",
+        "generate_audio",
+        "tools",
+        "resolution",
+        "ratio",
+        "duration",
+        "watermark"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_fire2_task",
+      "args": [
+        "model",
+        "content",
+        "return_last_frame",
+        "execution_expires_after",
+        "resolution",
+        "ratio",
+        "duration",
+        "watermark",
+        "generate_audio",
+        "omni_reference_task_type",
+        "output_format",
+        "tools"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_task",
+      "args": [
+        "model",
+        "content",
+        "duration",
+        "ratio",
+        "resolution",
+        "generate_audio",
+        "callback_url",
+        "return_last_frame",
+        "seed",
+        "watermark",
+        "service_tier",
+        "execution_expires_after",
+        "priority",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "query_task",
+      "args": [
+        "task_id"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "list_tasks",
+      "args": [
+        "model",
+        "page_num",
+        "page_size",
+        "filter_status",
+        "filter_task_ids"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "list_fire2_tasks",
+      "args": [
+        "page_num",
+        "page_size",
+        "filter_status",
+        "filter_task_ids",
+        "filter_model",
+        "model",
+        "filter_service_tier"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "delete_task",
+      "args": [
+        "task_id"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_asset_group",
+      "args": [
+        "name",
+        "description",
+        "group_type"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "get_asset_group",
+      "args": [
+        "group_id"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "list_asset_groups",
+      "args": [
+        "group_ids",
+        "group_type",
+        "name",
+        "page_number",
+        "page_size"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "update_asset_group",
+      "args": [
+        "group_id",
+        "name",
+        "description"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "delete_asset_group",
+      "args": [
+        "group_id"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_asset",
+      "args": [
+        "group_id",
+        "url",
+        "asset_type",
+        "name"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "get_asset",
+      "args": [
+        "asset_id"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "list_assets",
+      "args": [
+        "group_ids",
+        "group_type",
+        "name",
+        "statuses",
+        "page_number",
+        "page_size"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "update_asset",
+      "args": [
+        "asset_id",
+        "name"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "delete_asset",
+      "args": [
+        "asset_id"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_visual_validate_session",
+      "args": [
+        "name"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "get_visual_validate_result",
+      "args": [
+        "byted_token"
+      ],
+      "kwargs": null
+    }
+  ],
+  "1-接口调用/千帆-老链路/qianfan_k_client.py": [
+    {
+      "name": "create_task",
+      "args": [
+        "model",
+        "task_type",
+        "model_parameters",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "query_task",
+      "args": [
+        "task_id",
+        "model"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_text2video",
+      "args": [
+        "model",
+        "prompt",
+        "negative_prompt",
+        "mode",
+        "aspect_ratio",
+        "duration",
+        "sound",
+        "multi_shot",
+        "shot_type",
+        "multi_prompt",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_img2video",
+      "args": [
+        "model",
+        "image",
+        "image_tail",
+        "prompt",
+        "negative_prompt",
+        "mode",
+        "sound",
+        "duration",
+        "multi_shot",
+        "shot_type",
+        "multi_prompt",
+        "element_list",
+        "dynamic_masks",
+        "voice_list",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_omni",
+      "args": [
+        "model",
+        "prompt",
+        "mode",
+        "aspect_ratio",
+        "duration",
+        "sound",
+        "multi_shot",
+        "shot_type",
+        "multi_prompt",
+        "image_list",
+        "video_list",
+        "element_list",
+        "watermark_info",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_motion_control",
+      "args": [
+        "model",
+        "image_url",
+        "video_url",
+        "prompt",
+        "mode",
+        "character_orientation",
+        "keep_original_sound",
+        "element_list",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_face_identify",
+      "args": [
+        "video_id",
+        "video_url",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_lipsync",
+      "args": [
+        "session_id",
+        "face_choose",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_element",
+      "args": [
+        "element_name",
+        "element_frontal_image",
+        "element_refer_list",
+        "element_description",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "list_elements",
+      "args": [
+        "model",
+        "page_num",
+        "page_size",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "list_preset_elements",
+      "args": [
+        "page_num",
+        "page_size"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_voice",
+      "args": [
+        "voice_name",
+        "voice_url",
+        "video_id",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "query_voice_task",
+      "args": [
+        "task_id",
+        "model"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "list_voice_tasks",
+      "args": [
+        "model",
+        "page_num",
+        "page_size"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "query_preset_voice_task",
+      "args": [
+        "model",
+        "page_num",
+        "page_size"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "delete_voice_task",
+      "args": [
+        "voice_id"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_k30_text2video",
+      "args": [
+        "prompt",
+        "options",
+        "settings",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_k30_img2video",
+      "args": [
+        "contents",
+        "settings",
+        "options",
+        "extra"
+      ],
+      "kwargs": null
+    }
+  ],
+  "1-接口调用/千帆-新链路/qianfanv4max_client.py": [
+    {
+      "name": "create_task",
+      "args": [
+        "model",
+        "content",
+        "resolution",
+        "duration",
+        "ratio",
+        "aigc_watermark",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "query_task",
+      "args": [
+        "task_id"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "list_tasks",
+      "args": [
+        "page_num",
+        "page_size",
+        "status",
+        "task_ids",
+        "model",
+        "task_type"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "delete_task",
+      "args": [
+        "task_id"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_prompt_optimize",
+      "args": [
+        "model",
+        "content",
+        "resolution",
+        "duration",
+        "ratio",
+        "aigc_watermark",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_regeneration",
+      "args": [
+        "model",
+        "source_task_id",
+        "content",
+        "resolution",
+        "aigc_watermark",
+        "extra"
+      ],
+      "kwargs": null
+    }
+  ],
+  "1-接口调用/千帆-新链路/qianfanv3_client.py": [
+    {
+      "name": "text_node",
+      "args": [
+        "text"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "image_node",
+      "args": [
+        "url",
+        "role"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "video_node",
+      "args": [
+        "url",
+        "role"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "audio_node",
+      "args": [
+        "url",
+        "role"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "call_action",
+      "args": [
+        "action",
+        "body"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_task",
+      "args": [
+        "model",
+        "content",
+        "ratio",
+        "resolution",
+        "duration",
+        "frames",
+        "generate_audio",
+        "return_last_frame",
+        "watermark",
+        "output_format",
+        "omni_reference_task_type",
+        "execution_expires_after",
+        "priority",
+        "callback_url",
+        "tools",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "query_task",
+      "args": [
+        "task_id"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "list_tasks",
+      "args": [
+        "page_num",
+        "page_size",
+        "status",
+        "task_ids",
+        "model"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "delete_task",
+      "args": [
+        "task_id"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_asset_group",
+      "args": [
+        "name",
+        "description",
+        "group_type",
+        "project_name"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "get_asset_group",
+      "args": [
+        "group_id",
+        "project_name"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "list_asset_groups",
+      "args": [
+        "group_ids",
+        "group_type",
+        "name",
+        "page_number",
+        "page_size",
+        "sort_by",
+        "sort_order",
+        "project_name"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "update_asset_group",
+      "args": [
+        "group_id",
+        "name",
+        "description",
+        "project_name"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "delete_asset_group",
+      "args": [
+        "group_id",
+        "project_name"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_asset",
+      "args": [
+        "group_id",
+        "url",
+        "asset_type",
+        "name",
+        "project_name"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "get_asset",
+      "args": [
+        "asset_id",
+        "project_name"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "list_assets",
+      "args": [
+        "group_ids",
+        "statuses",
+        "name",
+        "page_number",
+        "page_size",
+        "sort_by",
+        "sort_order",
+        "project_name"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "update_asset",
+      "args": [
+        "asset_id",
+        "name",
+        "project_name"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "delete_asset",
+      "args": [
+        "asset_id",
+        "project_name"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_visual_validate_session",
+      "args": [
+        "name",
+        "description",
+        "project_name"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "get_visual_validate_result",
+      "args": [
+        "group_id",
+        "project_name"
+      ],
+      "kwargs": null
+    }
+  ],
+  "1-接口调用/原厂直连/可灵-kling/kling_client.py": [
+    {
+      "name": "create_video",
+      "args": [
+        "kind",
+        "model",
+        "body"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_text2video",
+      "args": [
+        "prompt",
+        "model",
+        "settings",
+        "options"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_image2video",
+      "args": [
+        "contents",
+        "model",
+        "settings",
+        "options"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_motion_control",
+      "args": [
+        "contents",
+        "model",
+        "settings",
+        "options"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_omni_video",
+      "args": [
+        "contents",
+        "model",
+        "settings",
+        "options"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "v40_text2video",
+      "args": [
+        "prompt",
+        "resolution",
+        "aspect_ratio",
+        "duration",
+        "callback_url",
+        "external_task_id",
+        "watermark"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "v40_image2video",
+      "args": [
+        "contents",
+        "resolution",
+        "duration",
+        "callback_url",
+        "external_task_id",
+        "watermark"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "v40_omni_video",
+      "args": [
+        "contents",
+        "resolution",
+        "aspect_ratio",
+        "duration",
+        "callback_url",
+        "external_task_id",
+        "watermark"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "query_tasks",
+      "args": [
+        "task_ids",
+        "external_task_ids"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "list_tasks",
+      "args": [
+        "start_time",
+        "end_time",
+        "cursor",
+        "limit",
+        "status",
+        "product_type"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_avatar",
+      "args": [
+        "body"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "get_avatar",
+      "args": [
+        "task_id"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "list_avatar",
+      "args": [],
+      "kwargs": null
+    },
+    {
+      "name": "create_audio",
+      "args": [
+        "body"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "get_audio",
+      "args": [
+        "task_id"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "list_audio",
+      "args": [],
+      "kwargs": null
+    },
+    {
+      "name": "create_element",
+      "args": [
+        "element_name",
+        "element_description",
+        "reference_type",
+        "element_image_list",
+        "element_video_list",
+        "element_voice_id",
+        "tag_list",
+        "callback_url",
+        "external_task_id",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "get_element",
+      "args": [
+        "task_id",
+        "external_task_id"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "list_elements",
+      "args": [
+        "page_num",
+        "page_size"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "list_preset_elements",
+      "args": [
+        "page_num",
+        "page_size"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "delete_element",
+      "args": [
+        "element_id"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_voice",
+      "args": [
+        "voice_name",
+        "voice_url",
+        "video_id",
+        "callback_url",
+        "external_task_id",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "get_voice",
+      "args": [
+        "task_id",
+        "external_task_id"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "list_voices",
+      "args": [
+        "page_num",
+        "page_size"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "list_preset_voices",
+      "args": [
+        "page_num",
+        "page_size"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "delete_voice",
+      "args": [
+        "voice_id"
+      ],
+      "kwargs": null
+    }
+  ],
+  "1-接口调用/原厂直连/minimax/minimax_client.py": [
+    {
+      "name": "create_task",
+      "args": [
+        "model",
+        "content",
+        "resolution",
+        "duration",
+        "ratio",
+        "extra",
+        "callback_url"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "query_task",
+      "args": [
+        "task_id"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "list_tasks",
+      "args": [
+        "page_num",
+        "page_size",
+        "status",
+        "task_ids",
+        "model",
+        "task_type"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "delete_task",
+      "args": [
+        "task_id"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_h3_context_ir",
+      "args": [
+        "model",
+        "content",
+        "duration",
+        "ratio",
+        "callback_url",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_regeneration",
+      "args": [
+        "model",
+        "source_task_id",
+        "resolution",
+        "content",
+        "callback_url",
+        "aigc_watermark"
+      ],
+      "kwargs": null
+    }
+  ],
+  "1-接口调用/原厂直连/seedance/seedance_client.py": [
+    {
+      "name": "build_text_with_flags",
+      "args": [
+        "prompt",
+        "resolution",
+        "ratio",
+        "duration",
+        "fps",
+        "watermark",
+        "seed",
+        "camera_fixed"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "normalize_asset_uri",
+      "args": [
+        "u"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "image_node",
+      "args": [
+        "url",
+        "role"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "video_node",
+      "args": [
+        "url",
+        "role"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "audio_node",
+      "args": [
+        "url",
+        "role"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_task",
+      "args": [
+        "model",
+        "prompt",
+        "content",
+        "resolution",
+        "ratio",
+        "duration",
+        "frames",
+        "fps",
+        "generate_audio",
+        "watermark",
+        "seed",
+        "camera_fixed",
+        "return_last_frame",
+        "output_format",
+        "omni_reference_task_type",
+        "draft",
+        "service_tier",
+        "safety_identifier",
+        "callback_url",
+        "first_frame_url",
+        "last_frame_url",
+        "reference_images",
+        "reference_videos",
+        "reference_audios",
+        "use_text_flags",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "query_task",
+      "args": [
+        "task_id"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "list_tasks",
+      "args": [
+        "page_num",
+        "page_size",
+        "status",
+        "model",
+        "service_tier",
+        "filter_task_ids"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "delete_task",
+      "args": [
+        "task_id"
+      ],
+      "kwargs": null
+    }
+  ],
+  "1-接口调用/原厂直连/vidu/vidu_client.py": [
+    {
+      "name": "create_q4_img2video",
+      "args": [
+        "model",
+        "images",
+        "prompt",
+        "is_rec",
+        "duration",
+        "resolution",
+        "audio",
+        "seed",
+        "payload",
+        "watermark",
+        "wm_position",
+        "wm_url",
+        "meta_data",
+        "callback_url"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_q4_reference2video",
+      "args": [
+        "model",
+        "prompt",
+        "images",
+        "sounds",
+        "audio",
+        "duration",
+        "aspect_ratio",
+        "resolution",
+        "seed",
+        "payload",
+        "watermark",
+        "wm_position",
+        "wm_url",
+        "meta_data",
+        "callback_url"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_text2video",
+      "args": [
+        "model",
+        "prompt",
+        "duration",
+        "resolution",
+        "aspect_ratio",
+        "style",
+        "seed",
+        "audio",
+        "bgm",
+        "movement_amplitude",
+        "off_peak",
+        "watermark",
+        "callback_url",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_img2video",
+      "args": [
+        "model",
+        "images",
+        "prompt",
+        "duration",
+        "resolution",
+        "seed",
+        "audio",
+        "bgm",
+        "movement_amplitude",
+        "voice_id",
+        "is_rec",
+        "off_peak",
+        "watermark",
+        "callback_url",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "create_start_end2video",
+      "args": [
+        "model",
+        "images",
+        "prompt",
+        "duration",
+        "resolution",
+        "seed",
+        "audio",
+        "bgm",
+        "movement_amplitude",
+        "is_rec",
+        "off_peak",
+        "watermark",
+        "callback_url",
+        "extra"
+      ],
+      "kwargs": null
+    },
+    {
+      "name": "query_task",
+      "args": [
+        "task_id"
+      ],
+      "kwargs": null
+    }
+  ]
+}

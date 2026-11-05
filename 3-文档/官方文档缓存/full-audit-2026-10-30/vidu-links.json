@@ -1,0 +1,162 @@
+[
+  {
+    "text": "产品介绍",
+    "href": "/docs/overview/introduction"
+  },
+  {
+    "text": "模型地图",
+    "href": "/docs/overview/model-map"
+  },
+  {
+    "text": "产品价格",
+    "href": "/docs/overview/pricing"
+  },
+  {
+    "text": "功能清单",
+    "href": "/docs/overview/function-list"
+  },
+  {
+    "text": "常见问题",
+    "href": "/docs/overview/faq"
+  },
+  {
+    "text": "场景示例中心",
+    "href": "/docs/overview/templates"
+  },
+  {
+    "text": "Vidu主体示例中心",
+    "href": "/docs/overview/subjects-library"
+  },
+  {
+    "text": "更新公告",
+    "href": "/docs/api-reference/updates"
+  },
+  {
+    "text": "图生视频",
+    "href": "/docs/api-reference/video-models/vidu-q4-preview/image-to-video"
+  },
+  {
+    "text": "Vidu Q3",
+    "href": "/docs/api-reference/video-models/vidu-q3/text-to-video"
+  },
+  {
+    "text": "Vidu Q2",
+    "href": "/docs/api-reference/video-models/vidu-q2/text-to-video"
+  },
+  {
+    "text": "Vidu Q1",
+    "href": "/docs/api-reference/video-models/vidu-q1/text-to-video"
+  },
+  {
+    "text": "Vidu S2 数字人HOT",
+    "href": "/docs/api-reference/vidu-S2"
+  },
+  {
+    "text": "图片生成",
+    "href": "/docs/api-reference/image-generation"
+  },
+  {
+    "text": "音频生成",
+    "href": "/docs/api-reference/audio-generation/timing-to-audio"
+  },
+  {
+    "text": "声音复刻",
+    "href": "/docs/api-reference/audio-generation/voice-clone"
+  },
+  {
+    "text": "文生音频",
+    "href": "/docs/api-reference/audio-generation/text-to-audio"
+  },
+  {
+    "text": "语音合成",
+    "href": "/docs/api-reference/audio-generation/text-to-speech"
+  },
+  {
+    "text": "特效",
+    "href": "/docs/api-reference/solutions/effects/scene-template"
+  },
+  {
+    "text": "泛互",
+    "href": "/docs/api-reference/solutions/entertainment/one-click-ai-mv"
+  },
+  {
+    "text": "漫剧",
+    "href": "/docs/api-reference/solutions/narrated-drama/one-click-narrated-drama"
+  },
+  {
+    "text": "广告",
+    "href": "/docs/api-reference/solutions/advertising/one-click-ad-film"
+  },
+  {
+    "text": "通用",
+    "href": "/docs/api-reference/solutions/general/one-click-trending-replicate"
+  },
+  {
+    "text": "查询任务详情",
+    "href": "/docs/api-reference/task-management/task-detail"
+  },
+  {
+    "text": "查询任务列表",
+    "href": "/docs/api-reference/task-management/task-list"
+  },
+  {
+    "text": "取消任务",
+    "href": "/docs/api-reference/task-management/cancel-task"
+  },
+  {
+    "text": "查询账户余额",
+    "href": "/docs/api-reference/task-management/account-balance"
+  },
+  {
+    "text": "创建与管理主体库",
+    "href": "/docs/api-reference/task-management/subjects"
+  },
+  {
+    "text": "回调签名算法",
+    "href": "/docs/api-reference/other-documentation/callback-signature"
+  },
+  {
+    "text": "错误码清单",
+    "href": "/docs/api-reference/other-documentation/error-codes"
+  },
+  {
+    "text": "MCP服务",
+    "href": "/docs/api-reference/other-documentation/mcp/mcp-guide"
+  },
+  {
+    "text": "用户协议",
+    "href": "/docs/terms-and-policies/user-policy"
+  },
+  {
+    "text": "隐私协议",
+    "href": "/docs/terms-and-policies/privacy-policy"
+  },
+  {
+    "text": "充值协议",
+    "href": "/docs/terms-and-policies/top-up-policy"
+  },
+  {
+    "text": "个人信息收集清单",
+    "href": "/docs/terms-and-policies/personal-information-collection-list"
+  },
+  {
+    "text": "第三方共享信息清单和第三方SDK目录",
+    "href": "/docs/terms-and-policies/third-party-sharing-list"
+  },
+  {
+    "text": "开放平台隐私政策",
+    "href": "/docs/terms-and-policies/open-platform-privacy-policy"
+  },
+  {
+    "text": "隐私政策摘要",
+    "href": "/docs/terms-and-policies/privacy-policy-summary"
+  },
+  {
+    "text": "参考生视频",
+    "href": "/docs/api-reference/video-models/vidu-q4-preview/reference-to-video"
+  },
+  {
+    "text": "回调签名算法",
+    "href": "https://platform.vidu.cn/docs/callback-signature"
+  }
+]

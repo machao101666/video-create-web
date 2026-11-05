@@ -1,0 +1,21 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/Rmvad8134
+
+积分单价说明
+qianfan-Video 采用按积分计费模式，
+1 积分 = 1 元
+，不同配置消耗积分数不同，详见积分抵扣表。
+积分抵扣表
+计费构成=输出价格（qianfan-video-v4-max目前仅支持 T2V、I2V，仅输出视频计费，输入素材（图片）暂不计费。）
+输出价格：根据分辨率和时长收费，详见下表：
+模型
+分辨率
+计费规则
+消耗积分（元）/秒
+qianfan-video-v4-max
+480p
+按秒计费
+0.33
+qianfan-video-v4-max
+768p
+按秒计费
+0.50

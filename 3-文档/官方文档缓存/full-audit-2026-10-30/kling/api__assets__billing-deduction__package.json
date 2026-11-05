@@ -1,0 +1,180 @@
+{
+  "url": "https://klingai.com/document-api/api/assets/billing-deduction/package",
+  "title": {
+    "zh": "资源包抵扣明细",
+    "en": "Unit Deduction Detail"
+  },
+  "endpoints": [
+    {
+      "id": "query-package-deduction-details",
+      "method": "POST",
+      "path": "/account/billing/package",
+      "title": {
+        "zh": "导出资源包抵扣明细",
+        "en": "Unit Deduction Detail"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "type": "string",
+          "required": true,
+          "default": "application/json",
+          "description": {
+            "zh": "数据交换格式",
+            "en": "Data exchange format"
+          }
+        },
+        {
+          "name": "Authorization",
+          "type": "string",
+          "required": true,
+          "description": {
+            "zh": "鉴权信息，参考接口鉴权",
+            "en": "Authentication info. See API Authentication."
+          }
+        }
+      ],
+      "requestBody": [
+        {
+          "name": "start_time",
+          "type": "long",
+          "required": false,
+          "description": {
+            "zh": "任务创建时间筛选的开始时间。",
+            "en": "Start time for task creation filtering."
+          },
+          "notes": [
+            {
+              "zh": "- Unix时间戳、单位ms。\n- 开始时间需早于结束时间。\n- 当前参数与cursor参数互斥：\n  - 首轮查询时当前参数必填，即cursor参数为空时必填。\n  - cursor参数不为空时，当前参数无效。",
+              "en": "- Unix timestamp, in milliseconds.\n- The start time must be earlier than the end time.\n- The current parameter is mutually exclusive with the cursor parameter:\n  - Required when cursor is empty.\n  - When the cursor parameter is not empty, the current parameter is invalid."
+            }
+          ]
+        },
+        {
+          "name": "end_time",
+          "type": "long",
+          "required": false,
+          "description": {
+            "zh": "任务创建时间筛选的结束时间。",
+            "en": "End time for task creation filtering."
+          },
+          "notes": [
+            {
+              "zh": "- Unix时间戳、单位ms。\n- 结束时间需晚于开始时间。\n- 当前参数与cursor参数互斥：\n  - 首轮查询时当前参数必填，即cursor参数为空时必填。\n  - cursor参数不为空时，当前参数无效。",
+              "en": "- Unix timestamp, in milliseconds.\n- The end time must be later than the start time.\n- The current parameter is mutually exclusive with the cursor parameter:\n  - Required when cursor is empty.\n  - When the cursor parameter is not empty, the current parameter is invalid."
+            }
+          ]
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "required": false,
+          "default": "500",
+          "description": {
+            "zh": "查询任务数量。",
+            "en": "Query the number of tasks."
+          },
+          "notes": [
+            {
+              "zh": "- 最大值500；当筛选结果数量不足500时候，展示所有结果\n- 当前参数与cursor参数互斥：\n  - cursor参数不为空时，当前参数无效。",
+              "en": "- Maximum: 500. If the number of filtered results is less than 500, exact numbers will be displayed.\n- The current parameter is mutually exclusive with the cursor parameter:\n  - When the cursor parameter is not empty, the current parameter is invalid."
+            }
+          ]
+        },
+        {
+          "name": "filters",
+          "type": "array",
+          "required": false,
+          "description": {
+            "zh": "查询任务筛选维度，如：API Key名称、资源包类型、资源包名称、资源包ID。",
+            "en": "Query task filtering dimensions, such as API Key Name, Resource Package Type, Resource Package Name, Resource Package ID."
+          },
+          "notes": [
+            {
+              "zh": "- 可通过设置多个同类型查询条件实现多选，筛选结果取并集；设置多个不同维度筛选条件时，筛选结果取交集。\n- 通过key&value的方式设置查询条件，参考格式如下，参数说明详见下文：",
+              "en": "- Same-type filters use OR logic (union); different-type filters use AND logic (intersection).\n- Set query conditions through key&value, with the following reference format and detailed parameter descriptions in the following text:"
+            },
+            {
+              "zh": "```JSON\n\"filters\": [\n  {\n    \"key\": \"api_key_name\",\n    \"values\": [\n      \"string\"\n    ]\n  },\n  {\n    \"key\": \"product_type\",\n    \"values\": [\n      \"string\"\n    ]\n  },\n  {\n    \"key\": \"package_name\",\n    \"values\": [\n      \"string\"\n    ]\n  },\n  {\n    \"key\": \"package_id\",\n    \"values\": [\n      \"string\"\n    ]\n  }\n]\n```",
+              "en": "```JSON\n\"filters\": [\n  {\n    \"key\": \"api_key_name\",\n    \"values\": [\n      \"string\"\n    ]\n  },\n  {\n    \"key\": \"product_type\",\n    \"values\": [\n      \"string\"\n    ]\n  },\n  {\n    \"key\": \"package_name\",\n    \"values\": [\n      \"string\"\n    ]\n  },\n  {\n    \"key\": \"package_id\",\n    \"values\": [\n      \"string\"\n    ]\n  }\n]\n```"
+            },
+            {
+              "zh": "- 当前参数与cursor参数互斥：\n  - cursor参数不为空时，当前参数无效。",
+              "en": "- The current parameter is mutually exclusive with the cursor parameter:\n  - When the cursor parameter is not empty, the current parameter is invalid."
+            }
+          ],
+          "children": [
+            {
+              "name": "key",
+              "type": "string",
+              "required": true,
+              "description": {
+                "zh": "查询任务筛选维度，支持：API Key名称、资源包类型、资源包名称、资源包ID。",
+                "en": "Query task filtering dimensions, supporting: API Key Name, Resource Package Type, Resource Package Name, Resource Package ID."
+              },
+              "enum": [
+                "api_key_name",
+                "product_type",
+                "package_name",
+                "package_id"
+              ],
+              "notes": [
+                {
+                  "zh": "- 枚举值说明：\n  - api_key_name：按API Key名称查询，values填写要筛选的API Key名称。\n  - product_type：按资源包类型查询，values填写要筛选的资源包类型，枚举值：video、image、try-on，依次对应视频资源包、图片资源包、虚拟试穿资源包。\n  - package_name：按资源包名称查询，values填写要筛选的资源包名称。\n  - package_id：按资源包ID查询，values填写要筛选的资源包ID。\n- 设置多个不同维度筛选条件时，筛选结果取交集。\n- package_name 参数与 package_id 参数互斥，不可同时设置为筛选条件。",
+                  "en": "- Enum value details:\n  - api_key_name: Search by API Key name. Set values to the API Key names to be filtered.\n  - product_type: Search by resource package type. Set values to the resource package types to be filtered. Enum values: video, image, try-on, corresponding to video, image, and virtual try-on resource packages in sequence.\n  - package_name: Search by resource package name. Set values to the resource package names to be filtered.\n  - package_id: Search by resource package ID. Set values to the resource package IDs to be filtered.\n- When setting multiple filtering criteria for different dimensions, the intersection of the filtering results is taken.\n- The package_name parameter and package_id parameter are mutually exclusive and cannot be set as filtering conditions at the same time."
+                }
+              ]
+            },
+            {
+              "name": "values",
+              "type": "array",
+              "required": true,
+              "description": {
+                "zh": "要筛选的查询条件。",
+                "en": "Query criteria to be filtered."
+              },
+              "notes": [
+                {
+                  "zh": "- 可通过设置多个values参数的值实现选择多个查询条件，筛选结果取并集。",
+                  "en": "- You can specify multiple values for the values parameter to apply multiple query conditions, and the filtered results will return the union of all matches."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "cursor",
+          "type": "string",
+          "required": false,
+          "description": {
+            "zh": "续页游标，即查询起点。",
+            "en": "Cursor for fetching additional results."
+          },
+          "notes": [
+            {
+              "zh": "参数值来自上次查询时返回的next_cursor参数。",
+              "en": "The value comes from the next_cursor field of the previous response."
+            },
+            {
+              "zh": "当前参数不为空时，会优先基于当前参数值查询，此时其他参数无效，包括时间范围（start_time&end_time）、筛选条件（filters）、最大查询量（limit）。",
+              "en": "When cursor is provided, it overrides all other parameters (start_time, end_time, filters, limit)."
+            }
+          ]
+        }
+      ],
+      "responseExample": {
+        "zh": "{\n  \"code\": 0, //错误码；具体定义见错误码\n  \"message\": \"string\", //错误信息\n  \"request_id\": \"string\", //请求ID，系统生成，用于跟踪请求、排查问题\n  \"data\": {\n    \"result\": {\n      \"detail\": [\n        {\n          \"package_id\": \"string\", // 资源包ID\n          \"product_type\": \"video\", // 资源包类型，枚举值：video、image、try-on；依次对应视频资源包、图片资源包、虚拟试穿资源包\n          \"task_id\": \"string\", // 系统生成的任务ID\n          \"api_key_name\": \"string\", // API Key名称\n          \"product_function\": \"string\", // 任务相关功能，如：Image to Video\n          \"model_name\": \"string\", // 任务所用模型版本，与创建任务时所选模型版本一致\n          \"resolution\": \"string\", // 生成结果的分辨率，枚举值：720p、1080p、4k（较早版本API通过mode参数定义分辨率，与当前参数对应关系为：720p=std、1080p=pro）\n          \"input_duration\": \"8.03\", // 输入视频总时长，包括feature_video、base_video、视频角色主体视频时长加总\n          \"duration\": \"5.04\", // 生成视频的时长（当前参数仅生效于生成视频任务相关明细）\n          \"refer_video_input\": true, // 生成视频时是否有参考视频，布尔值：true, false（当前参数仅生效于生成视频任务相关明细；如使用模型为Kling 4.0、Kling 4.0 Flash，当输入包含feature_video、base_video和视频角色主体任意一种时，该参数为true）\n          \"video_sound\": \"native\", // 生成的视频是否包含声音，枚举值：native、original、off；依次对应随画面生成声音、保留参考视频原声、无声音（当前参数仅生效于生成视频任务相关明细）\n          \"voice_control\": false, // 生成的视频是否有指定音色，布尔值：true, false；依次对应有指定音色、未指定音色（当前参数仅生效于生成视频任务相关明细）\n          \"deduction_time\": \"1779549455861\", // 积分抵扣时间，Unix时间戳、单位ms时间\n          \"unit_before_deduction\": 13037.3, // 积分抵扣前余额\n          \"deduction_amount\": 5.0, // 积分抵扣量\n          \"unit_after_deduction\": 13032.3 // 积分抵扣后余额\n        }\n      ],\n      \"count\": 20 // 本次查询的结果的数量\n    },\n    \"next_cursor\": \"string\", // 游标信息，可用继续查询后续\n    \"has_more\": true // 基于游标信息，是否还有未查询到的数据，boolean值\n  }\n}",
+        "en": "{\n  \"code\": 0, // Error code. See Error Codes for details.\n  \"message\": \"string\", // Error message\n  \"request_id\": \"769a8903-3804-4e70-a0a3-aa021402292c\", // System-generated request ID for tracking and troubleshooting\n  \"data\": {\n    \"result\": {\n      \"detail\": [\n        {\n          \"package_id\": \"string\", // Resource package ID\n          \"product_type\": \"video\", // Resource package type. Enum values: video, image, try-on; video resource package, image resource package, and virtual try-on resource package respectively\n          \"task_id\": \"string\", // System-generated task ID\n          \"api_key_name\": \"string\", // API Key Name\n          \"product_function\": \"string\", // Task function, e.g. Image to Video\n          \"model_name\": \"string\", // Model version used for the task\n          \"resolution\": \"string\", // Resolution of generated results. Enum values: 720p, 1080p, 4k (Legacy: mode parameter mapped as 720p=std, 1080p=pro)\n          \"input_duration\": \"8.03\", // Total duration of all input videos, including feature_video, base_video, and Video Character Elements\n          \"duration\": \"5.04\", // Video duration in seconds (only applicable to video generation tasks)\n          \"refer_video_input\": true, // Whether a reference video was used. Boolean: true, false (only applicable to video generation tasks). For Kling 4.0 and Kling 4.0 Flash, this field is true whenever the input includes a feature_video, a base_video, or a Video Character Element\n          \"video_sound\": \"native\", // Whether the generated video contains sound. Enum values: native, original, off. native = audio generated to match visuals; original = retains reference video's original audio; off = no audio (only applicable to video generation tasks)\n          \"voice_control\": false, // Whether a designated voice was used. Boolean: true, false (only applicable to video generation tasks)\n          \"deduction_time\": \"1779549455861\", // Units deduction time, Unix timestamp, unit ms time\n          \"unit_before_deduction\": 13037.3, // Units before deduction\n          \"deduction_amount\": 5.0, // Points deduction amount\n          \"unit_after_deduction\": 13032.3 // Units after deduction\n        }\n      ],\n      \"count\": 20 // Number of results in this response\n    },\n    \"next_cursor\": \"string\", // Cursor for fetching additional results.\n    \"has_more\": true // Whether more results are available. Boolean.\n  }\n}"
+      },
+      "codeExamples": [
+        {
+          "language": "Bash",
+          "code": {
+            "zh": "curl --location --request POST 'https://api-beijing.klingai.com/account/billing/package' \\\n--header \"Authorization: Bearer ${KLING_API_KEY}\" \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n  \"start_time\": 1751284003293,\n  \"end_time\": 1782219793736,\n  \"cursor\": \"\",\n  \"limit\": 50,\n  \"filters\": [\n    {\n      \"key\": \"product_type\",\n      \"values\": []\n    },\n    {\n      \"key\": \"api_key_name\",\n      \"values\": []\n    },\n    {\n      \"key\": \"package_name\",\n      \"values\": []\n    },\n    {\n      \"key\": \"package_id\",\n      \"values\": []\n    }\n  ]\n}'",
+            "en": "curl --location --request POST 'https://api-beijing.klingai.com/account/billing/package' \\\n--header \"Authorization: Bearer ${KLING_API_KEY}\" \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n  \"start_time\": 1751284003293,\n  \"end_time\": 1782219793736,\n  \"cursor\": \"\",\n  \"limit\": 50,\n  \"filters\": [\n    {\n      \"key\": \"product_type\",\n      \"values\": []\n    },\n    {\n      \"key\": \"api_key_name\",\n      \"values\": []\n    },\n    {\n      \"key\": \"package_name\",\n      \"values\": []\n    },\n    {\n      \"key\": \"package_id\",\n      \"values\": []\n    }\n  ]\n}'"
+          }
+        }
+      ]
+    }
+  ]
+}

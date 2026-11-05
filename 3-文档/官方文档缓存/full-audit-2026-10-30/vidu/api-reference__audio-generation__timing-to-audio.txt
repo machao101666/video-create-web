@@ -1,0 +1,380 @@
+https://platform.vidu.cn/docs/api-reference/audio-generation/timing-to-audio
+
+模型
+解决方案
+产品价格
+技术文档
+体验台
+支持
+生态伙伴计划
+白皮书下载
+帮助中心
+关于
+公司介绍
+新闻动态
+开始接入
+当前页面
+搜索文档
+搜索文档标题、目录、正文标题、表格和全文内容。
+搜索文档
+⌘K / Ctrl K
+概览
+平台介绍
+模型地图
+产品定价
+功能清单
+常见问题
+场景示例中心
+Vidu主体示例中心
+接口文档
+更新公告
+Vidu Q-视频模型
+Vidu Q4 Preview
+Vidu Q3
+Vidu Q2
+Vidu Q1
+Vidu S2 数字人
+HOT
+图片生成
+音频生成
+可控文生音效
+声音复刻
+文生音频
+语音合成
+一键解决方案
+特效
+泛互
+漫剧
+广告
+通用
+任务管理接口
+查询任务详情
+查询任务列表
+取消任务
+查询账户余额
+创建与管理主体库
+其他说明
+回调签名算法
+错误码清单
+MCP服务
+条款和协议
+用户协议
+隐私协议
+充值协议
+个人信息收集清单
+第三方共享信息清单和第三方SDK目录
+开放平台隐私政策
+隐私政策摘要
+音频生成
+可控文生音效
+复制页面
+复制页面
+当前页面
+当前页面
+目录
+POST
+创建任务
+GET
+查询生成物
+创建任务
+POST
+/ent/v2/timing2audio
+可控文生音效，支持通过输入提示词，生成一段可控时序的音效（
+不支持输出背景音乐 BGM
+）。用户可以基于时间轴，灵活控制多个事件音效的触发时长。
+查询生成物
+GET
+/ent/v2/tasks/{id}/creations
+请求头
+Authorization
+string
+*
+将
+{your api key}
+替换为您的 token
+示例值:
+Token {your api key}
+Body 参数
+model
+string
+*
+模型名称可选值：audio1.0
+duration
+number
+音频时长默认 10，可选范围：2～10 秒内
+timing_prompts
+string
+*
+可控音效参数。描述多个音效事件及各自时间区间，支持多个事件重叠。- 单个事件最大提示词字符数：1500 字符- from、to 必须在 \[0, duration\] 区间内
+请求头
+Authorization
+string
+*
+将 {your api key} 替换为您的 token
+示例值:
+Token {your api key}
+路径参数
+id
+string
+*
+路径参数，任务的唯一标识（ID）。
+示例值:
+{your_id}
+Body 参数
+id
+string
+*
+任务id，由创建任务接口创建成功返回
+返回结果
+seed
+integer
+随机种子随机种子，若不传或传0则自动生成随机数，传固定值生成确定性结果
+callback_url
+string
+Callback 协议需要您在创建任务时主动设置 callback_url，请求方法为 POST，当视频生成任务有状态变化时，Vidu 将向此地址发送包含任务最新状态的回调请求。回调请求内容结构与查询任务API的返回体一致回调返回的"status"包括以下状态：- processing 任务处理中- success 任务完成（如发送失败，回调三次）- failed 任务失败（如发送失败，回调三次）Vidu采用回调签名算法进行认证，详情见：回调签名算法
+返回结果
+200
+OK
+application/json
+返回参数
+展开全部
+id
+string
+任务ID
+state
+string
+处理状态
+可选值：
+created 创建成功
+queueing 任务排队中
+processing 任务处理中
+success 任务成功
+failed 任务失败
+err_code
+string
+错误码，具体见错误码表
+credits
+integer
+该任务消耗的积分数量，单位：积分
+payload
+string
+200
+OK
+application/json
+返回参数
+task_id
+string
+Vidu 生成的任务ID
+state
+string
+处理状态 可选值：
+-
+created
+创建成功
+-
+queueing
+任务排队中
+-
+processing
+任务处理中
+-
+success
+任务成功
+-
+failed
+任务失败
+model
+string
+本次调用的模型名称
+duration
+integer
+本次任务调用时传入的透传参数
+bgm
+boolean
+本次任务调用是否使用bgm
+off_peak
+boolean
+本次任务调用是否使用错峰模式
+creations
+array
+生成物结果
+id
+string
+生成物id，用来标识不同的生成物
+url
+string
+生成物URL， 24小时有效期
+cover_url
+string
+生成物封面，24小时有效期
+watermarked_url
+string
+带水印的生成物url，24小时有效期
+本次调用的视频时长参数
+timing_prompts
+array
+本次调用中定义的多个音频事件参数
+seed
+integer
+本次调用的随机种子参数
+credits
+integer
+本次调用使用的积分数
+created_at
+string
+任务创建时间
+cURL
+请求示例
+curl
+--request
+POST
+\
+--url
+'https://api.vidu.cn/ent/v2/timing2audio'
+\
+--header
+'Authorization: Token {your api key}'
+\
+--header
+'Content-Type: application/json'
+\
+--data
+'{
+"model": "string",
+"duration": 0,
+"timing_prompts": "string",
+"seed": 0,
+"callback_url": "string"
+}'
+200
+返回示例
+{
+"task_id"
+:
+"your_task_id_here"
+,
+"state"
+:
+"created"
+,
+"model"
+:
+"audio1.0"
+,
+"duration"
+:
+10
+,
+"timing_prompts"
+: [
+{
+"from"
+:
+0.0
+,
+"to"
+:
+3.0
+,
+"prompt"
+:
+"清晨的鸟叫声"
+},
+{
+"from"
+:
+3.0
+,
+"to"
+:
+6.0
+,
+"prompt"
+:
+"远处传来火车驶过的声音"
+},
+{
+"from"
+:
+5.0
+,
+"to"
+:
+9.5
+,
+"prompt"
+:
+"海浪轻轻拍打沙滩"
+}
+],
+"seed"
+:
+random_number
+,
+"credits"
+:
+credits_number
+,
+"created_at"
+:
+"2025-01-01T10:00:00.000Z"
+}
+cURL
+请求示例
+curl
+--request
+GET
+\
+--url
+'https://api.vidu.cn/ent/v2/tasks/{your_id}/creations'
+\
+--header
+'Authorization: Token {your api key}'
+\
+--header
+'Content-Type: application/json'
+200
+返回示例
+{
+"id"
+:
+"your_task_id"
+,
+"state"
+:
+"success"
+,
+"err_code"
+:
+""
+,
+"credits"
+:
+4
+,
+"payload"
+:
+""
+,
+"creations"
+: [
+{
+"id"
+:
+"your_creations_id"
+,
+"url"
+:
+"your_generated_results_url"
+,
+"cover_url"
+:
+"your_generated_results_cover_url"
+,
+"watermarked_url"
+:
+"your_generated_results_watermarked_url"
+}
+]
+}
+可控文生音效 | Vidu API

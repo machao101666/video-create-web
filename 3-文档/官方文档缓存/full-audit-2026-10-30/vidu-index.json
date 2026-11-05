@@ -1,0 +1,353 @@
+[
+  {
+    "id": "api-reference__video-models__vidu-q4-preview__image-to-video",
+    "url": "https://platform.vidu.cn/docs/api-reference/video-models/vidu-q4-preview/image-to-video",
+    "title": "Vidu Q4 Preview",
+    "status": 200,
+    "sha256": "a1cd66cb9e675ff78bf1cec9586a2181fdd7949ad2ff83e2c3277ed3e93c4a71",
+    "chars": 4656
+  },
+  {
+    "id": "overview__introduction",
+    "url": "https://platform.vidu.cn/docs/overview/introduction",
+    "title": "平台介绍",
+    "status": 200,
+    "sha256": "50e037f44607212149b4bd15c5bc129a96d4934602b9fffd9e22b4ae935a9149",
+    "chars": 1830
+  },
+  {
+    "id": "overview__model-map",
+    "url": "https://platform.vidu.cn/docs/overview/model-map",
+    "title": "模型地图",
+    "status": 200,
+    "sha256": "7220632e09ddbcedcff2a525ab9acd63c29815753e37ce368ae043179b084366",
+    "chars": 3488
+  },
+  {
+    "id": "overview__function-list",
+    "url": "https://platform.vidu.cn/docs/overview/function-list",
+    "status": 200,
+    "sha256": "84fe8315b6715f6790e54e461494ca77c0fd1dea4a839c523ead3dbc28e7808f",
+    "chars": 380808
+  },
+  {
+    "id": "api-reference__updates",
+    "url": "https://platform.vidu.cn/docs/api-reference/updates",
+    "title": "更新公告",
+    "status": 200,
+    "sha256": "752363d7eeff33757282fc52d51364ada0ad9b13104d829519bb3a9722088749",
+    "chars": 3045
+  },
+  {
+    "id": "api-reference__video-models__vidu-q3__text-to-video",
+    "url": "https://platform.vidu.cn/docs/api-reference/video-models/vidu-q3/text-to-video",
+    "title": "Vidu Q3",
+    "status": 200,
+    "sha256": "67f7255aabc942bce42f7adfe0399905a1f231dfa324d0c098564b3c1f9ae3f2",
+    "chars": 9584
+  },
+  {
+    "id": "api-reference__video-models__vidu-q2__text-to-video",
+    "url": "https://platform.vidu.cn/docs/api-reference/video-models/vidu-q2/text-to-video",
+    "title": "Vidu Q2",
+    "status": 200,
+    "sha256": "2cfd34c52b2f06808c68af5c7307d9972069139138f93986ea0a8d383a9cd63f",
+    "chars": 5015
+  },
+  {
+    "id": "api-reference__video-models__vidu-q1__text-to-video",
+    "url": "https://platform.vidu.cn/docs/api-reference/video-models/vidu-q1/text-to-video",
+    "title": "Vidu Q1",
+    "status": 200,
+    "sha256": "d713e34134ea3ec48dd429a5ddd659cea521556ef19b28612de125ac47277666",
+    "chars": 5080
+  },
+  {
+    "id": "api-reference__vidu-S2",
+    "url": "https://platform.vidu.cn/docs/api-reference/vidu-S2",
+    "title": "Vidu S2 数字人",
+    "status": 200,
+    "sha256": "5dc9ee96187c517de82f0ff98a5267ef33dbc824a5623b7f3b7f7209548e201c",
+    "chars": 1088
+  },
+  {
+    "id": "api-reference__image-generation",
+    "url": "https://platform.vidu.cn/docs/api-reference/image-generation",
+    "title": "图片生成",
+    "status": 200,
+    "sha256": "6ea9a127a55278e9ddbeebc7efb95a8d93cac3739fd4c7b12f22865d7cd06097",
+    "chars": 4054
+  },
+  {
+    "id": "api-reference__audio-generation__timing-to-audio",
+    "url": "https://platform.vidu.cn/docs/api-reference/audio-generation/timing-to-audio",
+    "title": "可控文生音效",
+    "status": 200,
+    "sha256": "a781258ebb9156d4673212c48a4c3d9349cd0da441781098275e78a563054508",
+    "chars": 3332
+  },
+  {
+    "id": "api-reference__audio-generation__voice-clone",
+    "url": "https://platform.vidu.cn/docs/api-reference/audio-generation/voice-clone",
+    "title": "声音复刻",
+    "status": 200,
+    "sha256": "9035c52f64b6ece208b6e266b125b888451f6f70176d03b538672a4f28faf3a6",
+    "chars": 3504
+  },
+  {
+    "id": "api-reference__audio-generation__text-to-audio",
+    "url": "https://platform.vidu.cn/docs/api-reference/audio-generation/text-to-audio",
+    "title": "文生音频",
+    "status": 200,
+    "sha256": "94a97b8d5131c54d94c96a57584cb729cf7fb2371c8fc5a80035ee12be44f8c9",
+    "chars": 3082
+  },
+  {
+    "id": "api-reference__audio-generation__text-to-speech",
+    "url": "https://platform.vidu.cn/docs/api-reference/audio-generation/text-to-speech",
+    "title": "语音合成",
+    "status": 200,
+    "sha256": "a4f45d27d82edfc78dc6866c26d48e716ec1170b4bb14d0dfe6bde0b1f6dc42f",
+    "chars": 3673
+  },
+  {
+    "id": "api-reference__solutions__effects__scene-template",
+    "url": "https://platform.vidu.cn/docs/api-reference/solutions/effects/scene-template",
+    "title": "特效",
+    "status": 200,
+    "sha256": "6316214fef6f5c95d15630befd2073e0698bc45761ec43e15c73e51b98c63bce",
+    "chars": 5034
+  },
+  {
+    "id": "api-reference__solutions__entertainment__one-click-ai-mv",
+    "url": "https://platform.vidu.cn/docs/api-reference/solutions/entertainment/one-click-ai-mv",
+    "title": "泛互",
+    "status": 200,
+    "sha256": "f63bebeed2faa7554f4c7aaae0c105226c711fff7248105a6d4f2a873c804829",
+    "chars": 7335
+  },
+  {
+    "id": "api-reference__solutions__narrated-drama__one-click-narrated-drama",
+    "url": "https://platform.vidu.cn/docs/api-reference/solutions/narrated-drama/one-click-narrated-drama",
+    "title": "漫剧",
+    "status": 200,
+    "sha256": "fbd6cf8055abf76870cc0883fe34345f7e234ffd62d8bfb8144444c7241bd484",
+    "chars": 5923
+  },
+  {
+    "id": "api-reference__solutions__advertising__one-click-ad-film",
+    "url": "https://platform.vidu.cn/docs/api-reference/solutions/advertising/one-click-ad-film",
+    "title": "广告",
+    "status": 200,
+    "sha256": "b2d1184ec363ca66fe8c786ebd53fa2179c6b8144f8a2e7c9c9b7c3319ac5c44",
+    "chars": 9400
+  },
+  {
+    "id": "api-reference__solutions__general__one-click-trending-replicate",
+    "url": "https://platform.vidu.cn/docs/api-reference/solutions/general/one-click-trending-replicate",
+    "title": "通用",
+    "status": 200,
+    "sha256": "5f32a4695ae0b76531f05ae6ed6a46eff7a216bd13f42205015b79840a0d36d3",
+    "chars": 3903
+  },
+  {
+    "id": "api-reference__task-management__task-detail",
+    "url": "https://platform.vidu.cn/docs/api-reference/task-management/task-detail",
+    "title": "查询任务详情",
+    "status": 200,
+    "sha256": "073aba78cb40b1d135f89cb5d28bbbaf33f8062babe7d6fd58daa4d67fda179d",
+    "chars": 1531
+  },
+  {
+    "id": "api-reference__task-management__task-list",
+    "url": "https://platform.vidu.cn/docs/api-reference/task-management/task-list",
+    "title": "查询任务列表",
+    "status": 200,
+    "sha256": "da3eff677d0dd3dfcb94705a3ce32d25059b1dc55157c3544105f47117db917a",
+    "chars": 2788
+  },
+  {
+    "id": "api-reference__task-management__cancel-task",
+    "url": "https://platform.vidu.cn/docs/api-reference/task-management/cancel-task",
+    "title": "取消任务",
+    "status": 200,
+    "sha256": "d9c8584bd53cc69c426d0ed9a646c17a09fdeeb9b671edb45b611e57a6c0fce6",
+    "chars": 1204
+  },
+  {
+    "id": "api-reference__task-management__account-balance",
+    "url": "https://platform.vidu.cn/docs/api-reference/task-management/account-balance",
+    "title": "查询账户余额",
+    "status": 200,
+    "sha256": "3d6331d942cb50f5c14266f3eeba09a1664e493d2beb3a965bbd1139ff4c138c",
+    "chars": 2034
+  },
+  {
+    "id": "api-reference__task-management__subjects",
+    "url": "https://platform.vidu.cn/docs/api-reference/task-management/subjects",
+    "title": "创建与管理主体库",
+    "status": 200,
+    "sha256": "1311cf1a155f914848ab230cc5702b843abc46485b305547489766b32256fafe",
+    "chars": 5894
+  },
+  {
+    "id": "api-reference__other-documentation__callback-signature",
+    "url": "https://platform.vidu.cn/docs/api-reference/other-documentation/callback-signature",
+    "title": "回调签名算法",
+    "status": 200,
+    "sha256": "8ba49310855501a02979d1241b42c3f65268f009b34d07651a3b8941d3579c1c",
+    "chars": 6787
+  },
+  {
+    "id": "api-reference__other-documentation__error-codes",
+    "url": "https://platform.vidu.cn/docs/api-reference/other-documentation/error-codes",
+    "title": "错误码清单",
+    "status": 200,
+    "sha256": "f324afd3a4f21088db8624b3c8064c1eebd15e3129ed5f5c220e7544d40d52ce",
+    "chars": 2495
+  },
+  {
+    "id": "api-reference__other-documentation__mcp__mcp-guide",
+    "url": "https://platform.vidu.cn/docs/api-reference/other-documentation/mcp/mcp-guide",
+    "title": "MCP服务",
+    "status": 200,
+    "sha256": "732a636d52da983f763d27fb9bad8cab64a0763706bf9a68e04b04f75b1a75d5",
+    "chars": 1191
+  },
+  {
+    "id": "api-reference__video-models__vidu-q4-preview__reference-to-video",
+    "url": "https://platform.vidu.cn/docs/api-reference/video-models/vidu-q4-preview/reference-to-video",
+    "title": "Vidu Q4 Preview",
+    "status": 200,
+    "sha256": "d4272c5111ee3a022516f3ce876a8f038ebce3a929cfd97ea8018e16a34aa72d",
+    "chars": 5194
+  },
+  {
+    "id": "api-reference__video-models__vidu-q3__image-to-video",
+    "url": "https://platform.vidu.cn/docs/api-reference/video-models/vidu-q3/image-to-video",
+    "title": "Vidu Q3",
+    "status": 200,
+    "sha256": "2baa14738cd2f7429095b2ac348d005019b1b5da974184d6c67cd586449ee68c",
+    "chars": 14344
+  },
+  {
+    "id": "api-reference__video-models__vidu-q3__start-end-to-video",
+    "url": "https://platform.vidu.cn/docs/api-reference/video-models/vidu-q3/start-end-to-video",
+    "title": "Vidu Q3",
+    "status": 200,
+    "sha256": "e037a32283685cd234a05c93d5c45dcc15dbb8da8a9b0c46ac3daff18641a26d",
+    "chars": 14941
+  },
+  {
+    "id": "api-reference__video-models__vidu-q3__reference-to-video",
+    "url": "https://platform.vidu.cn/docs/api-reference/video-models/vidu-q3/reference-to-video",
+    "title": "Vidu Q3",
+    "status": 200,
+    "sha256": "40b7177ae137f4aa6d5325dfa27e5d24fe480694d622c55c4050d4d33e7f1e5a",
+    "chars": 27056
+  },
+  {
+    "id": "api-reference__video-models__vidu-q3__reference-to-video-subject",
+    "url": "https://platform.vidu.cn/docs/api-reference/video-models/vidu-q3/reference-to-video-subject",
+    "title": "Vidu Q3",
+    "status": 200,
+    "sha256": "dfed9f2080954ee8a69e1cef1c81ffa6371e049f6e9c55e71cd07a5fd66f0792",
+    "chars": 16041
+  },
+  {
+    "id": "api-reference__video-models__vidu-q2__image-to-video",
+    "url": "https://platform.vidu.cn/docs/api-reference/video-models/vidu-q2/image-to-video",
+    "title": "Vidu Q2",
+    "status": 200,
+    "sha256": "17cdd5b2a946c7022cfcee30a0ca4154486088ab5d5849b7a943ece01137cf50",
+    "chars": 10049
+  },
+  {
+    "id": "api-reference__video-models__vidu-q2__start-end-to-video",
+    "url": "https://platform.vidu.cn/docs/api-reference/video-models/vidu-q2/start-end-to-video",
+    "title": "Vidu Q2",
+    "status": 200,
+    "sha256": "3f298437f35ec0b025bed3b8484437cb2fa4db83ed4203fceb87588651fcc752",
+    "chars": 15302
+  },
+  {
+    "id": "api-reference__video-models__vidu-q2__reference-to-video",
+    "url": "https://platform.vidu.cn/docs/api-reference/video-models/vidu-q2/reference-to-video",
+    "title": "Vidu Q2",
+    "status": 200,
+    "sha256": "3bf486002b5d9a42aaf4dc54108cfb58b2b33e0854421f7d93fe9c8135b3a0d2",
+    "chars": 17684
+  },
+  {
+    "id": "api-reference__video-models__vidu-q1__image-to-video",
+    "url": "https://platform.vidu.cn/docs/api-reference/video-models/vidu-q1/image-to-video",
+    "title": "Vidu Q1",
+    "status": 200,
+    "sha256": "e7d34e387040d834e2fc690ca7ce65f18ee1f41b25d56c8948b201db072ef961",
+    "chars": 10070
+  },
+  {
+    "id": "api-reference__video-models__vidu-q1__start-end-to-video",
+    "url": "https://platform.vidu.cn/docs/api-reference/video-models/vidu-q1/start-end-to-video",
+    "title": "Vidu Q1",
+    "status": 200,
+    "sha256": "a147b9cc7ee1794c94a764bcb788d37fb93b266795e7b8857dede06ef9250674",
+    "chars": 10503
+  },
+  {
+    "id": "api-reference__video-models__vidu-q1__reference-to-video",
+    "url": "https://platform.vidu.cn/docs/api-reference/video-models/vidu-q1/reference-to-video",
+    "title": "Vidu Q1",
+    "status": 200,
+    "sha256": "bdaabff0f2894b7018ab3222caf22aa6b2c90cfa9ccfb28b0aa649dcfdbea16b",
+    "chars": 9041
+  },
+  {
+    "id": "api-reference__solutions__effects__template-story",
+    "url": "https://platform.vidu.cn/docs/api-reference/solutions/effects/template-story",
+    "title": "特效",
+    "status": 200,
+    "sha256": "c75f218ad7c690423ba57ae721ab670dbc841e4823275f468ebd6a4c9e716af7",
+    "chars": 3280
+  },
+  {
+    "id": "api-reference__solutions__general__one-click-general-film",
+    "url": "https://platform.vidu.cn/docs/api-reference/solutions/general/one-click-general-film",
+    "title": "通用",
+    "status": 200,
+    "sha256": "2ebdddb23e071502086a9e89938adfad0c59df454d992a4c17b24d0548d75d01",
+    "chars": 5657
+  },
+  {
+    "id": "api-reference__solutions__general__lip-sync",
+    "url": "https://platform.vidu.cn/docs/api-reference/solutions/general/lip-sync",
+    "title": "通用",
+    "status": 200,
+    "sha256": "d2590123135516b25fee8448b25356c2b80861c90cceafeed0b5ce3caa05db52",
+    "chars": 3835
+  },
+  {
+    "id": "api-reference__other-documentation__mcp__mcp-stdio",
+    "url": "https://platform.vidu.cn/docs/api-reference/other-documentation/mcp/mcp-stdio",
+    "title": "MCP服务",
+    "status": 200,
+    "sha256": "79d1e34d06001aff24304f9ee825f8d2abe18d6c676ac014254a44eee7272308",
+    "chars": 2120
+  },
+  {
+    "id": "api-reference__other-documentation__mcp__mcp-streamable-http",
+    "url": "https://platform.vidu.cn/docs/api-reference/other-documentation/mcp/mcp-streamable-http",
+    "title": "MCP服务",
+    "status": 200,
+    "sha256": "e318208910b60eaed2733298ce586865e8414b58ec5f7826d620c3e351e58b4b",
+    "chars": 2432
+  },
+  {
+    "id": "api-reference__other-documentation__mcp__mcp-faq",
+    "url": "https://platform.vidu.cn/docs/api-reference/other-documentation/mcp/mcp-faq",
+    "title": "MCP服务",
+    "status": 200,
+    "sha256": "502f3e0aed57534e7ff8a8ce7a223d086ec670429ee83cb44ba234da3bfbed2c",
+    "chars": 1079
+  }
+]

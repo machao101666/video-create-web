@@ -1,0 +1,18 @@
+{
+  "kind": "negative",
+  "http_status": 200,
+  "response": {
+    "code": 0,
+    "message": "",
+    "request_id": "as-hwa2ppp9hj",
+    "data": {
+      "task_id": "6aa793ac36d05f09fb37bb7b",
+      "task_status": "submitted",
+      "created_at": 1789367212000,
+      "updated_at": 1789367212000,
+      "task_info": {}
+    }
+  },
+  "rejected": false,
+  "unexpected_task_id": "6aa793ac36d05f09fb37bb7b"
+}

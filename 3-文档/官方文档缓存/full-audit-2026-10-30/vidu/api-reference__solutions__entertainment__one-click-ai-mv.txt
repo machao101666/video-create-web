@@ -1,0 +1,619 @@
+https://platform.vidu.cn/docs/api-reference/solutions/entertainment/one-click-ai-mv
+
+模型
+解决方案
+产品价格
+技术文档
+体验台
+支持
+生态伙伴计划
+白皮书下载
+帮助中心
+关于
+公司介绍
+新闻动态
+开始接入
+当前页面
+搜索文档
+搜索文档标题、目录、正文标题、表格和全文内容。
+搜索文档
+⌘K / Ctrl K
+概览
+平台介绍
+模型地图
+产品定价
+功能清单
+常见问题
+场景示例中心
+Vidu主体示例中心
+接口文档
+更新公告
+Vidu Q-视频模型
+Vidu Q4 Preview
+Vidu Q3
+Vidu Q2
+Vidu Q1
+Vidu S2 数字人
+HOT
+图片生成
+音频生成
+可控文生音效
+声音复刻
+文生音频
+语音合成
+一键解决方案
+特效
+泛互
+漫剧
+广告
+通用
+任务管理接口
+查询任务详情
+查询任务列表
+取消任务
+查询账户余额
+创建与管理主体库
+其他说明
+回调签名算法
+错误码清单
+MCP服务
+条款和协议
+用户协议
+隐私协议
+充值协议
+个人信息收集清单
+第三方共享信息清单和第三方SDK目录
+开放平台隐私政策
+隐私政策摘要
+一键生成AI-MV | Vidu API
+一键解决方案
+泛互
+一键生成AI-MV
+复制页面
+复制页面
+当前页面
+当前页面
+目录
+POST
+创建任务 1.0
+GET
+查询生成物 1.0
+POST
+创建任务 2.0
+GET
+查询生成物 2.0
+创建任务 1.0
+POST
+/ent/v2/one-click/mv
+查询生成物 1.0
+GET
+/ent/v2/tasks/{id}/creations
+创建任务 2.0
+POST
+/ent/v2/one-click/premium_mv
+查询生成物 2.0
+GET
+/ent/v2/tasks/{id}/creations
+请求头
+Authorization
+string
+*
+将 {your api key} 替换为您的 token
+示例值:
+Token {your api key}
+Body 参数
+images
+string
+*
+用户生成mv时的模特图片或风格图片
+注1：支持传入图片 Base64 编码或图片URL（确保可访问）；
+注2：支持输入 1~7 张图；
+注3：图片支持 png、jpeg、jpg、webp格式；
+注4：图片比例需要小于 1:4 或者 4:1 ；
+注5：图片大小不超过 50 MB；
+注6：请注意，base64 decode之后的字节长度需要小于10M，且编码必须包含适当的内容类型字符串，base64,{base64_encode}normal
+示例值:
+data:image/png
+audio_url
+string
+*
+需要生成mv的音频
+注1：支持传入 Base64 编码或音频URL（确保可访问）；
+注2：支持输入 1 个音频；
+注3：支持 mp3、wav、aac、m4a格式；
+注4：一次输出合成完的视频+分镜列表，上传音频最少10秒，最多300秒；
+注6：base64 decode之后的字节长度需要小于20M，且编码必须包含适当的内容类型字符串，base64,{base64_encode}normal
+示例值:
+data:image/png
+lip_sync
+boolean
+true：需要对口型
+false：不需要对口型
+默认false
+开启之后，每秒增加4积分
+注1：不支持非真人；
+注2：不支持视频中非正面的片段；
+注3: 只guan支持中景，视频开头正面对镜头的场景
+注4: 不支持超过三分钟的任务，不会多扣积分
+注5:当开启对口型，推荐720p和1080p，不支持540p
+lip_ref_url
+string
+url，唱歌的人脸，需要正面对镜头，近景
+图像文件要求： - 内容：需包含一张清晰的人物正脸，且为视频中出现的人物 - 文件大小：文件≤10MB - 图像大小：长宽比小于等于2，最大边长小于等4096 - 格式：jpeg、jpg、png、bmp、webp
+使用该参数，对口型成功率会大幅度上升
+示例值:
+https://prod-ss-images.s3.cn-northwest-1.amazonaws.com.cn/vidu-maas/template/image2video.png
+style
+string
+直接输入风格文本：弥散风格、二次元风格等等
+quality
+string
+high/standard
+high
+→  MIX 链路。
+standard
+→  Q2 参考生链路。（默认）
+prompt
+string
+用户提示词
+生成mv视频的文本描述。
+注1：字符长度不能超过 3000 个字符
+aspect_ratio
+string
+输出比例，默认16:9
+可选值 1:1，16:9，9:16，4:3，3:4
+示例值:
+16:9
+resolution
+string
+清晰度，默认720p
+可选值：540p、720p、1080p
+add_subtitle
+boolean
+是否需要字幕，默认为 false
+true：需要字幕
+false：不需要字幕
+subtitle_color
+string
+默认 #FFFFFF，白色
+HEX格式字色
+language
+string
+音频语言类型，默认为自动
+可选 en、zh
+srt_url
+string
+字幕文件url
+callback_url
+string
+Callback 协议
+需要您在创建任务时主动设置 callback_url，请求方法为 POST，当视频生成任务有状态变化时，Vidu 将向此地址发送包含任务最新状态的回调请求。回调请求内容结构与查询任务API的返回体一致
+回调返回的"status"包括以下状态：
+processing 任务处理中
+success 任务完成（如发送失败，回调三次）
+failed 任务失败（如发送失败，回调三次）
+Vidu采用回调签名算法进行认证，详情见：
+回调签名算法
+返回结果
+请求头
+Authorization
+string
+*
+将 {your api key} 替换为您的 token
+示例值:
+Token {your api key}
+路径参数
+id
+string
+*
+路径参数，任务的唯一标识（ID）。
+示例值:
+{your_id}
+Body 参数
+id
+string
+*
+任务id，由创建任务接口创建成功返回
+返回结果
+请求体：
+涉及对口型,
+lip_ref_urls
+为必传。
+⚠
+lip_ref_urls
+必传,最多 2 张,顺序 = 歌曲中谁先开口。
+请求头
+Authorization
+string
+*
+将 {your api key} 替换为您的 token
+示例值:
+Token {your api key}
+Body 参数
+premium_mv_mode
+string
+*
+任务类型
+示例值:
+sing （全程对口型）sing_perform（对口型和演绎出穿插）perform(演绎) dance(跳舞)
+lip_ref_urls
+string
+对口型人物参考图
+必填说明
+：当premium_mv_mode取sing /sing_perform时为必传当premium_mv_mode取值为perform&dance时，无需传入该参数，传入视为无效。
+示例值:
+最多 2 张,按歌曲开口先后排序;正面近景人脸;jpeg/jpg/png/bmp/webp
+images
+string
+参考图
+必填说明
+：当premium_mv_mode取sing /sing_perform时为可选当premium_mv_mode取值为perform&dance时，为必传
+示例值:
+6张;URL 或 base64;png/jpeg/jpg/webp;比例 1:44:1;≤50MB
+audio_url
+string
+*
+音频，音频必须包含歌词，不支持上传纯音乐
+示例值:
+URL 或 base64;mp3/wav/aac/m4a;10~300 秒
+language
+string
+暂无说明
+示例值:
+音频语言类型，默认为自动可选 en、zh、ja、ko、vi、th、id、ms、tl、hi、ar、fr、de、es、pt、ru、it、nl、sv、da、fi、no、el、pl、cs、hu、ro、bg、hr、sk、ar
+style
+string
+如"弥散风格""二次元风格"
+示例值:
+风格文本
+prompt
+string
+提示词
+示例值:
+≤3000 字符
+aspect_ratio
+string
+输出比例,默认 16:9
+示例值:
+1:1 / 16:9 / 9:16 / 4:3 / 3:4
+resolution
+string
+清晰度,默认 720p
+示例值:
+720p /1080p
+add_subtitle
+boolean
+是否烧字幕,默认 false
+示例值:
+true / false
+subtitle_color
+string
+字幕颜色,默认白色
+示例值:
+HEX，如#FFFFFF
+callback_url
+string
+状态变化回调
+示例值:
+URL
+返回结果
+请求头
+Authorization
+string
+*
+将 {your api key} 替换为您的 token
+示例值:
+Token {your api key}
+路径参数
+id
+string
+*
+路径参数，任务的唯一标识（ID）。
+示例值:
+{your_id}
+Body 参数
+id
+string
+*
+任务id，由创建任务接口创建成功返回
+返回结果
+cURL
+请求示例
+curl
+--request
+POST
+\
+--url
+'https://api.vidu.cn/ent/v2/one-click/mv'
+\
+--header
+'Authorization: Token {your api key}'
+\
+--header
+'Content-Type: application/json'
+\
+--data
+'{
+"images": "data:image/png",
+"audio_url": "data:image/png",
+"lip_sync": true,
+"lip_ref_url": "https://prod-ss-images.s3.cn-northwest-1.amazonaws.com.cn/vidu-maas/template/image2video.png",
+"style": "string",
+"quality": "string",
+"prompt": "",
+"aspect_ratio": "16:9",
+"resolution": "string",
+"add_subtitle": true,
+"subtitle_color": "string",
+"language": "string",
+"srt_url": "string",
+"callback_url": "string"
+}'
+200
+返回示例
+{
+"id"
+:
+"your_id_here"
+}
+cURL
+请求示例
+curl
+--request
+GET
+\
+--url
+'https://api.vidu.cn/ent/v2/tasks/{your_id}/creations'
+\
+--header
+'Authorization: Token {your api key}'
+\
+--header
+'Content-Type: application/json'
+200
+返回示例
+{
+"id"
+:
+"your_task_id"
+,
+"state"
+:
+"success"
+,
+"err_code"
+:
+""
+,
+"credits"
+:
+4
+,
+"payload"
+:
+""
+,
+"creations"
+: [
+{
+"id"
+:
+"your_creations_id"
+,
+"url"
+:
+"your_generated_results_url"
+,
+"cover_url"
+:
+"your_generated_results_cover_url"
+,
+"watermarked_url"
+:
+"your_generated_results_watermarked_url"
+}
+]
+}
+cURL
+请求示例
+curl
+--request
+POST
+\
+--url
+'https://api.vidu.cn/ent/v2/one-click/premium_mv'
+\
+--header
+'Authorization: Token {your api key}'
+\
+--header
+'Content-Type: application/json'
+\
+--data
+'{
+"premium_mv_mode": "sing （全程对口型）sing_perform（对口型和演绎出穿插）perform(演绎) dance(跳舞)",
+"lip_ref_urls": "最多 2 张,按歌曲开口先后排序;正面近景人脸;jpeg/jpg/png/bmp/webp",
+"images": "6张;URL 或 base64;png/jpeg/jpg/webp;比例 1:44:1;≤50MB",
+"audio_url": "URL 或 base64;mp3/wav/aac/m4a;10~300 秒",
+"language": "音频语言类型，默认为自动可选 en、zh、ja、ko、vi、th、id、ms、tl、hi、ar、fr、de、es、pt、ru、it、nl、sv、da、fi、no、el、pl、cs、hu、ro、bg、hr、sk、ar",
+"style": "风格文本",
+"prompt": "≤3000 字符",
+"aspect_ratio": "1:1 / 16:9 / 9:16 / 4:3 / 3:4",
+"resolution": "720p /1080p",
+"add_subtitle": "true / false",
+"subtitle_color": "HEX，如#FFFFFF",
+"callback_url": "URL"
+}'
+200
+返回示例
+{
+"id"
+:
+"your_id_here"
+}
+cURL
+请求示例
+curl
+--request
+GET
+\
+--url
+'https://api.vidu.cn/ent/v2/tasks/{your_id}/creations'
+\
+--header
+'Authorization: Token {your api key}'
+\
+--header
+'Content-Type: application/json'
+200
+返回示例
+{
+"id"
+:
+"your_task_id"
+,
+"state"
+:
+"success"
+,
+"err_code"
+:
+""
+,
+"credits"
+:
+4
+,
+"payload"
+:
+""
+,
+"creations"
+: [
+{
+"id"
+:
+"your_creations_id"
+,
+"url"
+:
+"your_generated_results_url"
+,
+"cover_url"
+:
+"your_generated_results_cover_url"
+,
+"watermarked_url"
+:
+"your_generated_results_watermarked_url"
+}
+]
+}
+200
+OK
+application/json
+返回参数
+id
+string
+本次任务vidu生成的任务id
+200
+OK
+application/json
+返回参数
+id
+string
+本次任务vidu生成的任务id
+200
+OK
+application/json
+返回参数
+展开全部
+id
+string
+任务ID
+state
+string
+处理状态
+可选值：
+created 创建成功
+queueing 任务排队中
+processing 任务处理中
+success 任务成功
+failed 任务失败
+err_code
+string
+错误码，具体见错误码表
+credits
+integer
+该任务消耗的积分数量，单位：积分
+payload
+string
+本次任务调用时传入的透传参数
+bgm
+boolean
+本次任务调用是否使用bgm
+off_peak
+boolean
+本次任务调用是否使用错峰模式
+creations
+array
+生成物结果
+id
+string
+生成物id，用来标识不同的生成物
+url
+string
+生成物URL， 24小时有效期
+cover_url
+string
+生成物封面，24小时有效期
+watermarked_url
+string
+带水印的生成物url，24小时有效期
+200
+OK
+application/json
+返回参数
+展开全部
+id
+string
+任务ID
+state
+string
+处理状态
+可选值：
+created 创建成功
+queueing 任务排队中
+processing 任务处理中
+success 任务成功
+failed 任务失败
+err_code
+string
+错误码，具体见错误码表
+credits
+integer
+该任务消耗的积分数量，单位：积分
+payload
+string
+本次任务调用时传入的透传参数
+bgm
+boolean
+本次任务调用是否使用bgm
+off_peak
+boolean
+本次任务调用是否使用错峰模式
+creations
+array
+生成物结果
+id
+string
+生成物id，用来标识不同的生成物
+url
+string
+生成物URL， 24小时有效期
+cover_url
+string
+生成物封面，24小时有效期
+watermarked_url
+string
+带水印的生成物url，24小时有效期

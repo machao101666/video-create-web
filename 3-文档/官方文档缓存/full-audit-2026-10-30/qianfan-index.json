@@ -1,0 +1,5092 @@
+[
+  {
+    "id": "mmmt2nl4z",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/mmmt2nl4z",
+    "title": "能力地图",
+    "status": 200,
+    "sha256": "6935bc168247a81e5e00f70be6ed729a6a17f55926df63074e96a80f8aeb475e",
+    "endpoint": "",
+    "parameters": {},
+    "chars": 274,
+    "path": "Qianfan-Image/能力地图.md"
+  },
+  {
+    "id": "mmmt5xhbv",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/mmmt5xhbv",
+    "title": "图像生成模型价格",
+    "status": 200,
+    "sha256": "249100546d17f10ab153825f4a7c329afcd152d7d5f2b8631cca4b6ab3b2ca35",
+    "endpoint": "",
+    "parameters": {},
+    "chars": 231,
+    "path": "Qianfan-Image/图像生成模型价格.md"
+  },
+  {
+    "id": "gmmt3c9n6",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/gmmt3c9n6",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "ad9205708284dc4c8b788559186d02b855d5174f55703132c9f1072ad971c238",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/image/qianfan-image-v1\n创建图像生成任务，提交异步图像生成请求，返回任务ID及初始任务状态。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "指定的图像生成模型。\n固定值：\nv3-base\n。",
+          "children": []
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "description": "任务类型。\ngenerations\n：支持文生图+图生图，模型范围：v3-base",
+          "children": []
+        },
+        {
+          "name": "model_parameters",
+          "type": "object {7}",
+          "required": true,
+          "description": "",
+          "children": [
+            {
+              "name": "prompt",
+              "type": "string",
+              "required": true,
+              "description": "文本提示词，用于描述预期生成的图像内容。可同时包含正向与负向描述。\n长度限制：不超过 2500 个字符。\n支持通过\n<<<>>>\n格式引用某个图片（例：\n<<<image_1>>>\n）。",
+              "children": []
+            },
+            {
+              "name": "negative_prompt",
+              "type": "string",
+              "required": false,
+              "description": "负向文本提示词\n不能超过2500个字符。\n建议将负向提示词用否定描述的方式写入正向提示词中。",
+              "children": []
+            },
+            {
+              "name": "image",
+              "type": "string",
+              "required": false,
+              "description": "参考图片，支持传入图片Base64编码或图片URL（确保可访问）。\n请注意，若您使用Base64的方式，在提交数据时，请不要在Base64编码字符串前添加任何前缀（例如\ndata:image/png;base64,\n），正确的参数格式应直接是Base64编码后的字符串。\n格式支持：\n.jpg\n/\n.jpeg\n/\n.png\n尺寸要求：图片文件大小不能超过\n10MB\n，图片宽高尺寸不小于\n300px\n，图片宽高比介于\n1:2.5\n~\n2.5:1\n之间。",
+              "children": []
+            },
+            {
+              "name": "element_list",
+              "type": "array",
+              "required": false,
+              "description": "主体参考列表。基于主体库中的主体ID配置。\n参考主体数量和参考图片数量之和不得超过10。",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "",
+                  "children": [
+                    {
+                      "name": "element_id",
+                      "type": "integer",
+                      "required": false,
+                      "description": "主体ID。",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "resolution",
+              "type": "string",
+              "required": false,
+              "description": "生成图片的清晰度。\n枚举值：\n1k\n：标清质量（默认）。\n2k\n：高清质量。",
+              "children": []
+            },
+            {
+              "name": "n",
+              "type": "integer",
+              "required": false,
+              "description": "单次请求生成的图片数量。\n取值范围：\n1\n~\n9\n。",
+              "children": []
+            },
+            {
+              "name": "aspect_ratio",
+              "type": "string",
+              "required": false,
+              "description": "目标图像的宽高比例。\n支持：\n16:9\n,\n9:16\n,\n1:1\n,\n4:3\n,\n3:4\n,\n3:2\n,\n2:3\n,\n21:9\n。\n注：参考原图宽高比生成新图时，当前参数无效。",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "chars": 3013,
+    "path": "Qianfan-Image/创建图像生成任务.md"
+  },
+  {
+    "id": "8mmt3c9jr",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/8mmt3c9jr",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "c2adb290b0b5228a3f50cc4eadf5d6527fe6ee140c97d5401f15f785956ce3f9",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/image/qianfan-image-v1\n创建图像生成任务，提交异步图像生成请求，返回任务ID及初始任务状态。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "指定的图像生成模型。\n固定值：\no1-base\n、\nv3o\n。",
+          "children": []
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "description": "任务类型。\nomni\n：支持所有功能，模型范围：o1-base、v3o",
+          "children": []
+        },
+        {
+          "name": "model_parameters",
+          "type": "object {8}",
+          "required": true,
+          "description": "",
+          "children": [
+            {
+              "name": "prompt",
+              "type": "string",
+              "required": true,
+              "description": "文本提示词，用于描述预期生成的图像内容。可同时包含正向与负向描述。\n长度限制：不超过 2500 个字符。\n支持通过\n<<<>>>\n格式引用某个图片（例：\n<<<image_1>>>\n）。",
+              "children": []
+            },
+            {
+              "name": "image_list",
+              "type": "array",
+              "required": false,
+              "description": "参考图列表。\n支持\n.jpg\n,\n.jpeg\n,\n.png\n。\n尺寸限制：单张图片大小 ≤ 10MB，单边分辨率 ≥ 300px，宽高比介于 1:2.5 至 2.5:1 之间。\n参考主体数量和参考图片数量之和不得超过10。",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "",
+                  "children": [
+                    {
+                      "name": "image",
+                      "type": "string",
+                      "required": true,
+                      "description": "参考图片的访问 URL 或完整的 Base64 编码数据。",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "element_list",
+              "type": "array",
+              "required": false,
+              "description": "主体参考列表。基于主体库中的主体ID配置。\n参考主体数量和参考图片数量之和不得超过10。",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "",
+                  "children": [
+                    {
+                      "name": "element_id",
+                      "type": "integer",
+                      "required": true,
+                      "description": "主体ID。",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "resolution",
+              "type": "string",
+              "required": false,
+              "description": "生成图片的清晰度。\n枚举值：\n1k\n：标清质量（默认）。\n2k\n：高清质量。",
+              "children": []
+            },
+            {
+              "name": "result_type",
+              "type": "string",
+              "required": false,
+              "description": "生成结果单图/组图切换开关。\n枚举值：\nsingle\n：单图（默认）。\nseries\n：多图。",
+              "children": []
+            },
+            {
+              "name": "series_amount",
+              "type": "integer",
+              "required": false,
+              "description": "生成图像个数。\n取值范围：\n2\n~\n9\n当result_type值为\nsingle\n时，当前参数无效。",
+              "children": []
+            },
+            {
+              "name": "n",
+              "type": "integer",
+              "required": false,
+              "description": "单次请求生成的图片数量。\n取值范围：\n1\n~\n9\n。",
+              "children": []
+            },
+            {
+              "name": "aspect_ratio",
+              "type": "string",
+              "required": false,
+              "description": "目标图像的宽高比例。\n支持：\n16:9\n,\n9:16\n,\n1:1\n,\n4:3\n,\n3:4\n,\n3:2\n,\n2:3\n,\n21:9\n,\nauto\n（由模型基于 Prompt 智能推断）。\n注：参考原图宽高比生成新图时，当前参数无效。",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "chars": 3142,
+    "path": "Qianfan-Image/创建图像omni生成任务.md"
+  },
+  {
+    "id": "Tmmt3c9m0",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Tmmt3c9m0",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "a3952482c31ce1c6d12a878ea1a79f07f792b51a74896f18dfc4bb0d397b305f",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/image/qianfan-image-v1\n创建智能补全主体图任务，提交异步图像生成请求，返回任务ID及初始任务状态。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "指定的图像生成模型。\n固定值：\nmulti-shot\n。",
+          "children": []
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "description": "任务类型。\nmulti-shot\n：支持智能补全主体图，模型范围：multi-shot",
+          "children": []
+        },
+        {
+          "name": "model_parameters",
+          "type": "object {1}",
+          "required": true,
+          "description": "",
+          "children": [
+            {
+              "name": "element_frontal_image",
+              "type": "string",
+              "required": false,
+              "description": "主体正面参考图，支持传入图片Base64编码或图片URL（确保可访问）。\n图片格式支持：\n.jpg\n/\n.jpeg\n/\n.png\n尺寸要求：图片文件大小不能超过\n10MB\n，图片宽高尺寸不小于\n300px\n，图片宽高比要在\n1:2.5\n~\n2.5:1\n之间。",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "chars": 2287,
+    "path": "Qianfan-Image/创建智能补全主体图任务.md"
+  },
+  {
+    "id": "gmmt3c9im",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/gmmt3c9im",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "084288d958d957feab6250eecf8bfe0abea5240ea5151f1acd599fb2fc0a2394",
+    "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/image/qianfan-image-v1\n查询图像生成任务状态，根据\ntask_id\n获取图像生成任务的当前状态及相关详情信息。",
+    "parameters": {
+      "Query 参数": [
+        {
+          "name": "task_id",
+          "type": "string",
+          "required": true,
+          "description": "图像生成任务的\ntask_id\n，用于查询对应任务的状态及结果。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 2375,
+    "path": "Qianfan-Image/查询图像生成任务状态.md"
+  },
+  {
+    "id": "ymn5s3qil",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/ymn5s3qil",
+    "title": "能力地图",
+    "status": 200,
+    "sha256": "67de7f346de506299d0b05a7162255d887fd8054ddd3f30d54ef7133f6944ac8",
+    "endpoint": "",
+    "parameters": {},
+    "chars": 955,
+    "path": "Qianfan-Video/V1协议/K系列/能力地图.md"
+  },
+  {
+    "id": "kmn5hwnwl",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/kmn5hwnwl",
+    "title": "视频生成模型价格",
+    "status": 200,
+    "sha256": "9671529ac43a268e0602bf19ea7cbeb2f0f1d38c92002cead64669a48c0daa16",
+    "endpoint": "",
+    "parameters": {},
+    "chars": 923,
+    "path": "Qianfan-Video/V1协议/K系列/视频生成模型价格.md"
+  },
+  {
+    "id": "Amn5nik2z",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Amn5nik2z",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "b7a837b108fdcc3504a3168a1379e7b09c086076d2114bc7716fa9f296a2270a",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n根据输入的文本提示词生成视频，返回\ntask_id\n用于后续查询结果。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "模型ID。\n支持模型:\nK2.5-Turbo\n,\nK2.6\n,\nK3.0\n。",
+          "children": []
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "description": "任务类型。\n固定值:\ntext2video\n。",
+          "children": []
+        },
+        {
+          "name": "model_parameters",
+          "type": "object {9}",
+          "required": true,
+          "description": "",
+          "children": [
+            {
+              "name": "multi_shot",
+              "type": "boolean",
+              "required": false,
+              "description": "是否生成多镜头视频，默认值：\nfalse\n。\n当前参数为\ntrue\n时，\nprompt\n参数无效。\n当前参数为\nfalse\n时，\nshot_type\n参数及\nmulti_prompt\n参数无效。",
+              "children": []
+            },
+            {
+              "name": "shot_type",
+              "type": "string",
+              "required": false,
+              "description": "分镜方式\ncustomize\n：自定义配置\nintelligence\n：智能生成\n当\nmulti_shot\n参数为\ntrue\n时，当前参数必填。",
+              "children": []
+            },
+            {
+              "name": "prompt",
+              "type": "string",
+              "required": true,
+              "description": "正向提示词，用于描述希望生成的视频内容。\n字符⻓度不能超过 2500 个字符。",
+              "children": []
+            },
+            {
+              "name": "negative_prompt",
+              "type": "string",
+              "required": false,
+              "description": "反向提示词，用于描述不希望生成的视频内容。\n字符⻓度不能超过 2500 个字符。",
+              "children": []
+            },
+            {
+              "name": "multi_prompt",
+              "type": "array",
+              "required": false,
+              "description": "各分镜提示词，可包含正向描述和负向描述\n最多支持6个分镜，最小支持1个分镜\n每个分镜相关内容的最大长度不超过512字符\n每个分镜的时长大于1秒小于当前任务的总时长\n所有分镜的时长之和等于当前任务的总时长\n注：当\nmulti-shot\n参数为\ntrue\n且\nshot-type\n参数为\ncustomize\n时，当前参数不得为空",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "object {3}",
+                  "required": false,
+                  "description": "",
+                  "children": [
+                    {
+                      "name": "index",
+                      "type": "integer",
+                      "required": true,
+                      "description": "分镜序号",
+                      "children": []
+                    },
+                    {
+                      "name": "prompt",
+                      "type": "string",
+                      "required": true,
+                      "description": "该分镜的提示词内容。最大长度不超过 512 个字符。",
+                      "children": []
+                    },
+                    {
+                      "name": "duration",
+                      "type": "string",
+                      "required": true,
+                      "description": "该分镜的时长，单位为秒（s）。",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "sound",
+              "type": "string",
+              "required": false,
+              "description": "是否生成音效。默认值：\noff\n。\non\n：同步生成与画面内容匹配的音效/环境声。\noff\n：仅生成视频画面，不包含音频。\n注：本参数仅在\nK2.6\n及后续版本模型中生效。",
+              "children": []
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "required": false,
+              "description": "视频生成模式。默认值：\nstd\n。\nstd\n（标准模式）：适合日常使用，性价比高，生成720P视频。\npro\n（专业模式）：适合对画质有较高要求的场景，生成视频质量更佳，生成1080P视频。\n注：不同模型版本支持的模式范围有所差异，请参见\n能力地图\n。",
+              "children": []
+            },
+            {
+              "name": "aspect_ratio",
+              "type": "string",
+              "required": false,
+              "description": "画面比例。\n指定生成视频的宽高比。\n支持：16:9（横屏）、9:16（竖屏）、1:1（方形）。",
+              "children": []
+            },
+            {
+              "name": "duration",
+              "type": "string",
+              "required": false,
+              "description": "视频时长。\n指定生成视频的时长，单位为秒（s）。\n枚举值：3，4，5，6，7，8，9，10，11，12，13，14，15。\n注：不同模型版本支持的模式范围有所差异，请参见\n能力地图\n。",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "chars": 3295,
+    "path": "Qianfan-Video/V1协议/K系列/创建视频生成任务-文生视频.md"
+  },
+  {
+    "id": "Dmn5nik46",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Dmn5nik46",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "adcde45be4cc850de008b74f02f07f633cd6520bb935ef4b9cebc143e0cee165",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n根据输入的一张首帧图像和文本提示词生成视频，支持尾帧控制、多镜头分镜、动态笔刷及指定音色等高级运镜与生成能力，返回\ntask_id\n用于后续查询结果。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "模型ID。\n支持模型:\nK2.5-Turbo\n,\nK2.6\n,\nK3.0\n。",
+          "children": []
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "description": "任务类型。\n固定值：\nimg2video\n。",
+          "children": []
+        },
+        {
+          "name": "model_parameters",
+          "type": "object {13}",
+          "required": true,
+          "description": "模型参数配置。",
+          "children": [
+            {
+              "name": "image",
+              "type": "string",
+              "required": true,
+              "description": "首帧参考图像。\n数据格式：支持 HTTP URL 或 Base64 编码字符串。\n格式约束：\n● Base64 编码\n不可包含\n头部前缀（如\ndata:image/png;base64,\n）。\n● 文件格式支持\n.jpg\n/\n.jpeg\n/\n.png\n。\n● 文件大小 ≤ 10MB。\n● 分辨率 ≥ 300x300px。\n● 宽高比范围：1:2.5 ~ 2.5:1。\n注：\nimage\n参数与\nimage_tail\n参数至少二选一，二者不能同时为空",
+              "children": []
+            },
+            {
+              "name": "prompt",
+              "type": "string",
+              "required": true,
+              "description": "正向提示词，用于描述视频内容。\n长度限制：最大 2500 字符。\n注：当\nmulti_shot\n参数为\nfalse\n或当\nshot_type\n参数为\nintelligence\n时，当前参数必填",
+              "children": []
+            },
+            {
+              "name": "image_tail",
+              "type": "string",
+              "required": false,
+              "description": "尾帧参考图像（用于首尾帧控制）。\n格式同\nimage\n参数。\n注：\nimage_tail\n参数与\ndynamic_masks\n参数不能同时使用。",
+              "children": []
+            },
+            {
+              "name": "multi_shot",
+              "type": "boolean",
+              "required": false,
+              "description": "是否生成多镜头视频。默认值：\nfalse\n。\n当值为\ntrue\n时，\nprompt\n参数无效。\n当值为\nfalse\n时，\nshot_type\n及\nmulti_prompt\n参数无效。",
+              "children": []
+            },
+            {
+              "name": "shot_type",
+              "type": "string",
+              "required": false,
+              "description": "分镜方式。\ncustomize\n：自定义配置\nintelligence\n：智能生成\n注：当\nmulti_shot\n为\ntrue\n时，此参数必填。",
+              "children": []
+            },
+            {
+              "name": "negative_prompt",
+              "type": "string",
+              "required": false,
+              "description": "负向提示词，用于描述不希望出现的画面内容。\n长度限制：最大 2500 字符。",
+              "children": []
+            },
+            {
+              "name": "multi_prompt",
+              "type": "array",
+              "required": false,
+              "description": "各分镜提示词信息。当\nmulti_shot\n为\ntrue\n且\nshot_type\n为\ncustomize\n时，此参数不得为空。\n● 最小支持 1 个分镜，最多支持 6 个分镜。\n● 所有分镜的时长之和必须等于当前任务的总时长。\n● 每个分镜的时长不小于 1 秒，且不大于总时长。\n● 每个分镜相关内容的最大长度不超过512字符。",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "object {3}",
+                  "required": false,
+                  "description": "",
+                  "children": [
+                    {
+                      "name": "index",
+                      "type": "integer",
+                      "required": true,
+                      "description": "分镜序号",
+                      "children": []
+                    },
+                    {
+                      "name": "prompt",
+                      "type": "string",
+                      "required": true,
+                      "description": "该分镜的提示词内容。最大长度不超过 512 个字符。",
+                      "children": []
+                    },
+                    {
+                      "name": "duration",
+                      "type": "string",
+                      "required": true,
+                      "description": "该分镜的时长，单位为秒（s）。",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "element_list",
+              "type": "array",
+              "required": false,
+              "description": "参考主体列表。最多支持 3 个参考主体。\n包含视频定制主体（角色主体）和图片定制主体（多图主体），基于主体库中的 ID 配置。",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "",
+                  "children": [
+                    {
+                      "name": "element_id",
+                      "type": "integer",
+                      "required": true,
+                      "description": "参考主体 ID。",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "voice_list",
+              "type": "array",
+              "required": false,
+              "description": "指定音色列表。\n一次视频生成任务最多包含 2 个音色 ID。\n计费说明：若列表非空且\nprompt\n中引用了对应音色，将按指定音色计费。",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "",
+                  "children": [
+                    {
+                      "name": "voice_id",
+                      "type": "string",
+                      "required": true,
+                      "description": "音色 ID。\n需使用系统预置音色 ID或音色定制接口返回的 ID。\n注：不支持对口型API的\nvoice_id\n。",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "sound",
+              "type": "string",
+              "required": false,
+              "description": "音频生成开关。\n默认值：\noff\n枚举值：\n●\non\n：开启音频生成。\n●\noff\n：关闭音频生成。\n仅\nK2.6\n及后续版本模型支持。",
+              "children": []
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "required": false,
+              "description": "视频生成模式，控制生成质量与耗时的平衡。\n枚举值：\n●\nstd\n：标准模式，兼顾生成速度与质量，生成720P视频。\n●\npro\n：专业模式，优先保证视频细节与质量，生成1080P视频。\n注：具体模型支持情况请参考\n能力地图\n。",
+              "children": []
+            },
+            {
+              "name": "duration",
+              "type": "string",
+              "required": false,
+              "description": "视频时长（秒）。\n枚举值：3，4，5，6，7，8，9，10，11，12，13，14，15。\n注：具体模型支持情况请参考\n能力地图\n。",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "chars": 3897,
+    "path": "Qianfan-Video/V1协议/K系列/创建视频生成任务-图生视频.md"
+  },
+  {
+    "id": "Nmn5nik6g",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Nmn5nik6g",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "acc61a8ed76fcd51cdcf5dcbab3dbac1eb20e9a2d6ce98700929652e846a9787",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n本接口基于多模态输入创建视频生成或编辑任务，返回\ntask_id\n用于后续查询结果。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "模型ID。\n支持模型:\nKO1\n、\nK3O\n。\n注：具体模型支持情况请参考\n能力地图\n。",
+          "children": []
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "description": "任务类型。\n固定值:\nomni-video",
+          "children": []
+        },
+        {
+          "name": "model_parameters",
+          "type": "object {12}",
+          "required": true,
+          "description": "模型参数配置",
+          "children": [
+            {
+              "name": "multi_shot",
+              "type": "boolean",
+              "required": false,
+              "description": "是否生成多镜头视频。默认值：\nfalse\n。\n● 当前参数为\ntrue\n时，\nprompt\n参数无效。\n● 当前参数为\nfalse\n时，\nshot_type\n参数及\nmulti_prompt\n参数无效。",
+              "children": []
+            },
+            {
+              "name": "shot_type",
+              "type": "string",
+              "required": false,
+              "description": "分镜方式。\n枚举值：\ncustomize\n（自定义分镜）、\nintelligence\n（智能分镜）。\n注：当\nmulti_shot\n参数为\ntrue\n时，当前参数必填。",
+              "children": []
+            },
+            {
+              "name": "prompt",
+              "type": "string",
+              "required": true,
+              "description": "文本提示词。包含正向描述与负向描述。\n长度限制：最大 2500 字符。\nOmni模型可通过\nPrompt\n与主体、图片、视频等内容实现多种能力\n通过<<<>>>的格式来指定某个主体、图片、视频，如：<<<element_1>>>、<<<image_1>>>、<<<video_1>>>\n可将提示词模板化以生成多镜头视频，模板格式为：\n镜头n,m,words;镜头n,m,words;\n（使用半角符号分隔），其中：\nn：分镜序号，最多支持 6 个分镜，最少支持 1 个分镜；\nm：分镜时长，每个分镜时长不小于 1 秒，所有分镜时长之和等于视频总时长；\nwords：分镜提示词，最大长度 512 字符。\n注：当\nmulti_shot\n参数为\nfalse\n，或\nmulti_shot\n参数为\ntrue\n且\nshot_type\n参数为\nintelligence\n时，当前参数不得为空。",
+              "children": []
+            },
+            {
+              "name": "multi_prompt",
+              "type": "array",
+              "required": false,
+              "description": "各分镜信息，如提示词、时长等。\n● 最多支持 6 个分镜，最小支持 1 个分镜。\n● 每个分镜相关内容的最大长度不超过 512字符。\n● 每个分镜的时长不大于当前任务的总时长，不小于 1秒。\n● 所有分镜的时长之和等于当前任务的总时长。\n注：当\nmulti_shot\n参数为\ntrue\n且\nshot_type\n参数为\ncustomize\n时，当前参数不得为空。",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "object {3}",
+                  "required": false,
+                  "description": "",
+                  "children": [
+                    {
+                      "name": "index",
+                      "type": "integer",
+                      "required": true,
+                      "description": "分镜序号",
+                      "children": []
+                    },
+                    {
+                      "name": "prompt",
+                      "type": "string",
+                      "required": true,
+                      "description": "该分镜的提示词内容。最大长度不超过 512 个字符。",
+                      "children": []
+                    },
+                    {
+                      "name": "duration",
+                      "type": "string",
+                      "required": true,
+                      "description": "该分镜的时长，单位为秒（s）。",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "image_list",
+              "type": "array",
+              "required": false,
+              "description": "参考图列表。包括主体、场景、风格等参考图片，也可作为首帧或尾帧生成视频。\n● 暂时不支持仅尾帧，即有尾帧图时必须有首帧图。\n● 使用首帧或首尾帧生成视频时，不能使用视频编辑功能。\n● 图片格式支持\n.jpg\n/\n.jpeg\n/\n.png\n。文件大小 ≤ 10MB，尺寸 ≥ 300px，比例在 1:2.5 ~ 2.5:1 之间。\n● 有参考视频时，图片和主体数量之和不得超过 4；无参考视频时不得超过 7。\n● 使用\nkling-video-o1\n模型时，数组中图片数量超过 2 张时，不支持设置首尾帧。",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "object {2}",
+                  "required": false,
+                  "description": "",
+                  "children": [
+                    {
+                      "name": "type",
+                      "type": "string",
+                      "required": false,
+                      "description": "定义图片是否为首尾帧：\nfirst_frame\n为首帧，\nend_frame\n为尾帧。",
+                      "children": []
+                    },
+                    {
+                      "name": "image_url",
+                      "type": "string",
+                      "required": true,
+                      "description": "参考图片 URL 或 Base64 编码（公网可访问）",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "element_list",
+              "type": "array",
+              "required": false,
+              "description": "参考主体列表。基于主体库中主体的 ID 配置。\n主体分为视频定制主体（简称：视频角色主体）和图片定制主体（简称：多图主体），适用范围不同，具体如下：\n● 无参考视频：\n仅有视频角色主体：数量 ≤ 3；\n仅有多图主体：参考图片 + 多图主体数量 ≤ 7；\n同时有视频角色主体和多图主体：视频角色主体数量 ≤ 3，参考图片 + 多图主体数量 ≤ 4；\n● 有参考视频：\n仅有多图主体：参考图片 + 多图主体数量 ≤ 4；\n不支持使用视频角色主体；\n● 特殊模型限制：\nkling-v3-omni\n模型：使用首帧或尾帧生成视频时，最多支持 3 个主体；\nkling-video-o1\n模型：使用首尾帧生成视频时，不支持主体。",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "",
+                  "children": [
+                    {
+                      "name": "element_id",
+                      "type": "integer",
+                      "required": true,
+                      "description": "参考主体 ID。",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "video_list",
+              "type": "array",
+              "required": false,
+              "description": "参考视频，通过 URL 方式获取。\n通过\nrefer_type\n参数区分参考视频类型：\nfeature\n：特征参考视频，\nbase\n：待编辑视频\n● 参考视频为待编辑视频（\nbase\n）时，不能定义视频首尾帧。\n● 有参考视频时，外层\nsound\n参数值只能为\noff\n。\n● 视频格式仅支持 MP4/MOV，大小不超过 200MB。\n● 时长不少于 3 秒，宽高尺寸介于 720px(含) 和 2160px(含) 之间，帧率 24fps~60fps（输出为 24fps）。\n● 至多仅支持上传 1 段视频。",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "object {3}",
+                  "required": false,
+                  "description": "",
+                  "children": [
+                    {
+                      "name": "video_url",
+                      "type": "string",
+                      "required": true,
+                      "description": "参考视频 URL",
+                      "children": []
+                    },
+                    {
+                      "name": "refer_type",
+                      "type": "string",
+                      "required": false,
+                      "description": "feature\n为特征参考视频，\nbase\n为待编辑视频（默认）。",
+                      "children": []
+                    },
+                    {
+                      "name": "keep_original_sound",
+                      "type": "string",
+                      "required": false,
+                      "description": "是否保留视频原声（对特征参考视频也生效）。\nyes\n：保留，\nno\n：不保留。",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "sound",
+              "type": "string",
+              "required": false,
+              "description": "生成视频时是否同时生成声音。\n枚举值：\non\n，\noff\n，默认\noff\n。",
+              "children": []
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "required": false,
+              "description": "视频生成模式。默认值：\npro\n。\nstd\n（标准模式）：适合日常使用，性价比高，生成720P视频。\npro\n（专业模式）：适合对画质有较高要求的场景，生成视频质量更佳，生成1080P视频。\n4k\n（4K模式）：高表现（同pro），生成视频质量更佳，输出视频分辨率为4K。",
+              "children": []
+            },
+            {
+              "name": "aspect_ratio",
+              "type": "string",
+              "required": false,
+              "description": "画面比例。\n指定生成视频的宽高比。\n支持：16:9（横屏）、9:16（竖屏）、1:1（方形）。\n未使用首帧参考或视频编辑功能时，当前参数必填",
+              "children": []
+            },
+            {
+              "name": "duration",
+              "type": "string",
+              "required": false,
+              "description": "视频时长。\n指定生成视频的时长，单位为秒（s）。默认5秒。\n枚举值：3，4，5，6，7，8，9，10，11，12，13，14，15。\n使用视频编辑功能时，输出结果与传入视频时长相同，此时当前参数无效，按输入视频时长向下取整计量计费。\n注：具体模型支持情况请参考\n能力地图\n。",
+              "children": []
+            },
+            {
+              "name": "watermark_info",
+              "type": "object {1}",
+              "required": false,
+              "description": "是否同时生成含水印的结果。\n通过\nenabled\n参数定义，具体格式为：\n\"watermark_info\":{ \"enabled\": boolean }\n。\ntrue\n为生成，\nfalse\n为不生成。\n注：暂不支持自定义水印。",
+              "children": [
+                {
+                  "name": "enabled",
+                  "type": "boolean",
+                  "required": false,
+                  "description": "是否生成含水印结果。\ntrue\n：生成；\nfalse\n：不生成。",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "chars": 5049,
+    "path": "Qianfan-Video/V1协议/K系列/创建视频生成任务-OMNI.md"
+  },
+  {
+    "id": "Jmn5ntzzi",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Jmn5ntzzi",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "c429f972b07b5995f67e02ce42c9c3c20cd38522bc0e0198d8e73b92b519b782",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n本接口通过动作控制模式生成视频，返回\ntask_id\n用于后续查询结果。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "模型名称。可选值: K2.6, K3.0",
+          "children": []
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "description": "任务类型。固定值为：\nmotion-control\n。",
+          "children": []
+        },
+        {
+          "name": "model_parameters",
+          "type": "object {7}",
+          "required": true,
+          "description": "模型参数配置。",
+          "children": [
+            {
+              "name": "prompt",
+              "type": "string",
+              "required": false,
+              "description": "文本提示词，包含正向描述和负向描述，可通过提示词为画面增加元素、实现运镜效果等。不能超过2500个字符。",
+              "children": []
+            },
+            {
+              "name": "image_url",
+              "type": "string",
+              "required": true,
+              "description": "参考图像，生成视频中的人物、背景等元素均以参考图为准。\n格式约束：\n格式支持：\n.jpg\n、\n.jpeg\n、\n.png\n大小不超过\n10MB\n，宽和高均需介于\n300px\n～\n65536px\n之间，宽高比例介于\n1:2.5\n～\n2.5:1\n之间\n支持传入图片 URL（需确保公网可访问）或图片 Base64 编码，Base64 编码不可包含头部前缀（如\ndata:image/png;base64,\n）。\n画面主体要求：\n支持真实或风格化角色（包含人物、类人动物、部分纯动物、具类人肢体比例的角色）。\n需露出清晰的头部及上半身/全身，避免严重遮挡。避免倒立、平卧等极端身体朝向。\n人物在画面中的占比不可过低。为保证生成效果，图中人物比例应尽量与目标驱动动作的比例保持一致（例如：避免用全身动作驱动半身人物图）。",
+              "children": []
+            },
+            {
+              "name": "video_url",
+              "type": "string",
+              "required": true,
+              "description": "动作参考视频链接。模型将提取该视频中的动作并应用于生成的主体。\n格式约束：\n仅支持 .mp4 或 .mov，文件不超过 100MB。\n长宽边长均须介于 340px ～ 3850px 之间。\n内容要求：\n主体需露出清晰且无遮挡的头部及上半身/全身。\n推荐单人平稳动作（若为多人，仅提取画面占比最大者的动作）。建议使用真人动作。\n无切镜、无运镜，角色需始终保持在画面内。\n时长限制：\n由人物朝向（character_orientation）决定。若与视频人物朝向一致，最长 30秒；若与图片人物朝向一致，最长 10秒。\n视频不可短于 3秒。若动作过快或难度过高，模型可能仅截取部分有效连续动作进行生成（保底生成 3秒）。\n注：因截断导致的生成时长不足，已消耗的积分不予退还。",
+              "children": []
+            },
+            {
+              "name": "element_list",
+              "type": "array",
+              "required": false,
+              "description": "主体参考列表，基于主体库中主体的 ID 配置。\n引用主体时，生成的视频暂时只能参考视频中的人物朝向，暂时仅支持引入1个主体。",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "",
+                  "children": [
+                    {
+                      "name": "element_id",
+                      "type": "integer",
+                      "required": true,
+                      "description": "主体库中主体的 ID",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "keep_original_sound",
+              "type": "string",
+              "required": false,
+              "description": "是否保留视频原声。\nyes\n：表示保留视频原声\nno\n：表示不保留视频原声",
+              "children": []
+            },
+            {
+              "name": "character_orientation",
+              "type": "string",
+              "required": true,
+              "description": "生成视频中人物的朝向，可选择与图片一致或与视频一致。\nimage\n：表示与图片中人物朝向一致，此时参考视频时长不得超过 10 秒\nvideo\n：表示与视频中人物朝向一致，此时参考视频时长不得超过 30 秒。",
+              "children": []
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "required": true,
+              "description": "生成视频的模式。\nstd\n：标准模式，性价比高\npro\n：专家模式（高品质），生成视频质量更佳。\n注：不同模型版本、视频模式支持范围不同，详见文档\n能力地图\n。",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "chars": 3701,
+    "path": "Qianfan-Video/V1协议/K系列/创建视频生成任务-动作控制.md"
+  },
+  {
+    "id": "7mrj7mlpf",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/7mrj7mlpf",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "2e8c86bd46d1add237d746ac32d7f91cf614199f5e19696c8197daa2c35fc7c2",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n本接口用于发起视频人脸识别分析，作为对口型服务的前置首要步骤。任务创建成功后，将返回 session_id，用于后续调用\n创建视频生成任务-对口型\n接口。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "模型名称。\n固定值：\nK-Identify-Face\n。",
+          "children": []
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "description": "任务类型。\n固定值：\nlip-sync\n（人脸识别）。\n支持模型范围：K-Identify-Face。",
+          "children": []
+        },
+        {
+          "name": "model_parameters",
+          "type": "object {2}",
+          "required": true,
+          "description": "人脸识别模型专用参数。",
+          "children": [
+            {
+              "name": "video_id",
+              "type": "string",
+              "required": false,
+              "description": "通过 K 系列模型生成的视频的 ID。\n用于指定视频、判断视频是否可用于对口型服务。\n与\nvideo_url\n参数二选一填写，不能同时为空，也不能同时有值。\n仅支持使用 30 天内生成的时长不超过 60 秒的视频。",
+              "children": []
+            },
+            {
+              "name": "video_url",
+              "type": "string",
+              "required": false,
+              "description": "所上传视频的获取 URL。\n用于指定视频，并判断视频是否可用于对口型服务。\n与\nvideo_id\n参数二选一填写，不能同时为空，也不能同时有值。\n视频文件支持\n.mp4\n/\n.mov\n，文件大小不超过 100MB，视频时长不超过 60s 且不短于 2s，仅支持 720p 和 1080p、长宽的边长均位于 512px~2160px 之间，上述校验不通过会返回错误码等信息。\n系统会校验视频内容，如有问题会返回错误码等信息。",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "chars": 3658,
+    "path": "Qianfan-Video/V1协议/K系列/创建视频生成任务-人脸识别.md"
+  },
+  {
+    "id": "dmrj7mlo2",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/dmrj7mlo2",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "a0d79c2147be17b7e5b75ec19e8899ba39c6e3705ef2a3689f3501bf9bdda684",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n创建对口型视频生成任务，基于\n创建视频生成任务-人脸识别\n返回的 session_id 和 face_id，指定音频与人脸完成对口型视频生成。\n本接口为异步接口，创建成功后返回 task_id，需调用\n查询视频生成任务状态\n接口获取最终结果。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "模型名称。\n固定值：\nK-Advanced-Lip-Sync\n。",
+          "children": []
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "description": "任务类型。\n固定值：\nadvanced-lipsync\n。\n支持模型范围：K-Advanced-Lip-Sync。",
+          "children": []
+        },
+        {
+          "name": "model_parameters",
+          "type": "object {2}",
+          "required": true,
+          "description": "对口型模型专用参数。",
+          "children": [
+            {
+              "name": "session_id",
+              "type": "string",
+              "required": true,
+              "description": "会话 ID，基于对口型人脸识别接口生成。",
+              "children": []
+            },
+            {
+              "name": "face_choose",
+              "type": "array",
+              "required": true,
+              "description": "指定人脸对口型。\n包括人脸 ID、口型参考等内容。\n暂时仅支持指定单人对口型。",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "object {7}",
+                  "required": false,
+                  "description": "",
+                  "children": [
+                    {
+                      "name": "face_id",
+                      "type": "string",
+                      "required": true,
+                      "description": "人脸 ID。\n由人脸识别接口返回。",
+                      "children": []
+                    },
+                    {
+                      "name": "sound_file",
+                      "type": "string",
+                      "required": false,
+                      "description": "音频文件。\n默认值：空。\n支持传入音频 Base64 编码或音频 URL（确保可访问）。\n格式支持：\n.mp3\n/\n.wav\n/\n.m4a\n，文件大小不超过 5MB，格式不匹配或文件过大会返回错误码等信息。\n仅支持使用时长不短于 2 秒且不长于 60 秒的音频。\n注：系统会校验音频内容，如有问题会返回错误码等信息。",
+                      "children": []
+                    },
+                    {
+                      "name": "sound_start_time",
+                      "type": "integer",
+                      "required": true,
+                      "description": "音频裁剪起点时间。\n以原始音频开始时间为准，开始时间为 0 分 0 秒，单位 ms。\n起点之前的音频会被裁剪，裁剪后音频不得短于 2 秒。",
+                      "children": []
+                    },
+                    {
+                      "name": "sound_end_time",
+                      "type": "integer",
+                      "required": true,
+                      "description": "音频裁剪终点时间。\n以原始音频开始时间为准，开始时间为 0 分 0 秒，单位 ms。\n终点之后的音频会被裁剪，裁剪后音频不得短于 2 秒；终点时间不得晚于原始音频总时长。",
+                      "children": []
+                    },
+                    {
+                      "name": "sound_insert_time",
+                      "type": "integer",
+                      "required": true,
+                      "description": "裁剪后音频插入时间。\n以视频开始时间为准，视频开始时间为 0 分 0 秒，单位 ms。\n插入音频的时间范围与该人脸可对口型时间区间至少重合 2 秒时长；插入音频的开始时间不得早于视频开始时间，结束时间不得晚于视频结束时间。",
+                      "children": []
+                    },
+                    {
+                      "name": "sound_volume",
+                      "type": "number",
+                      "required": false,
+                      "description": "音频音量大小；值越大，音量越大。\n默认值：\n1\n。\n取值范围：\n[0, 2]\n。",
+                      "children": []
+                    },
+                    {
+                      "name": "original_audio_volume",
+                      "type": "number",
+                      "required": false,
+                      "description": "原始视频音量大小；值越大，音量越大。\n默认值：\n1\n。\n取值范围：\n[0, 2]\n。\n原视频无声时，当前参数无效果。",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "chars": 3943,
+    "path": "Qianfan-Video/V1协议/K系列/创建视频生成任务-对口型.md"
+  },
+  {
+    "id": "Cmn5nik5c",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Cmn5nik5c",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "85afc97949d1fc67d80aa6287dc44d2de14481b28dea95344ef1660e70935af0",
+    "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n根据\ntask_id\n和\nmodel\n获取视频生成结果信息。",
+    "parameters": {
+      "Query 参数": [
+        {
+          "name": "task_id",
+          "type": "string",
+          "required": true,
+          "description": "此次视频生成的任务ID。",
+          "children": []
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "required": false,
+          "description": "创建当前任务的模型名称。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 2731,
+    "path": "Qianfan-Video/V1协议/K系列/查询视频生成任务状态.md"
+  },
+  {
+    "id": "Fmn5nik7k",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Fmn5nik7k",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "bbec00da6a5f2d26a29dfe3e765db7ff71561182456ca6ca7c48a474f4af3c65",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n本接口用于创建一个主体生成任务，同步返回主体创建信息。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "模型名称。\n固定值：\nCustom-Elements",
+          "children": []
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "description": "任务类型。\n固定值：\nomni-video",
+          "children": []
+        },
+        {
+          "name": "model_parameters",
+          "type": "object {4}",
+          "required": true,
+          "description": "模型参数配置。",
+          "children": [
+            {
+              "name": "element_name",
+              "type": "string",
+              "required": true,
+              "description": "主体名称。\n长度限制：最大 20 字符。",
+              "children": []
+            },
+            {
+              "name": "element_description",
+              "type": "string",
+              "required": true,
+              "description": "主体描述。\n长度限制：最大 20 字符。",
+              "children": []
+            },
+            {
+              "name": "element_frontal_image",
+              "type": "string",
+              "required": true,
+              "description": "主体正面参考图像，作为主体特征识别的核心参考。\n数据格式：支持 HTTP URL 或 Base64 编码字符串。\n文件约束：\n● 格式：\n.jpg\n/\n.jpeg\n/\n.png\n● 大小：≤ 10MB\n● 分辨率：宽或高 ≥ 300px\n● 宽高比范围：\n1:2.5\n~\n2.5:1\n。",
+              "children": []
+            },
+            {
+              "name": "element_refer_list",
+              "type": "array",
+              "required": true,
+              "description": "主体补充参考图列表，通过多角度图像辅助定义主体外观。\n数量限制：1～3 张。",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "",
+                  "children": [
+                    {
+                      "name": "image_url",
+                      "type": "string",
+                      "required": false,
+                      "description": "参考图 URL 或 Base64 字符串。",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "chars": 3415,
+    "path": "Qianfan-Video/V1协议/K系列/创建主体.md"
+  },
+  {
+    "id": "Tmn5nik8n",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Tmn5nik8n",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "fa674f2ac742912e239166411958a8dbb3a90809c07f06907d03d773804e1226",
+    "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n本接口用于查询自定义或预置主体的任务详情。",
+    "parameters": {
+      "Query 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "查询主体类型。\n自定义主体列表：\nCustom-Elements\n预置主体列表：\nPresets-Elements",
+          "children": []
+        },
+        {
+          "name": "pageNum",
+          "type": "integer",
+          "required": true,
+          "description": "页码，默认值可填1，取值范围：[1,1000]",
+          "children": []
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "description": "每页数据量，默认值30，取值范围：[1,500]",
+          "children": []
+        }
+      ]
+    },
+    "chars": 2355,
+    "path": "Qianfan-Video/V1协议/K系列/查询主体列表.md"
+  },
+  {
+    "id": "cmnd2don9",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/cmnd2don9",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "1699029e8ca1dcd337ef979649dc2ae6d92419328af4c8d6cfe948b35113d7e4",
+    "endpoint": "根据输入的音视频文件链接或历史作品ID提取并定制专属音色，返回 task_id 用于后续查询结果\nPOST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "模型名称。\n固定值：\nCustom-Voices\n。",
+          "children": []
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "description": "任务类型。\n固定值：\ncustom-voices\n。",
+          "children": []
+        },
+        {
+          "name": "model_parameters",
+          "type": "object {3}",
+          "required": true,
+          "description": "模型参数配置。",
+          "children": [
+            {
+              "name": "voice_name",
+              "type": "string",
+              "required": true,
+              "description": "音色名称。\n文本内容最大长度 20 个字符。\n创建后不再使用的音色可通过 API 删除。",
+              "children": []
+            },
+            {
+              "name": "voice_url",
+              "type": "string",
+              "required": false,
+              "description": "音色数据文件获取链接。\n支持\n.mp3\n/\n.wav\n/\n.mp4\n/\n.mov\n格式的音视频文件。\n音频中人声需干净无杂音，有且只能有一种人声。\n时长不短于 5 秒且不长于 30 秒。",
+              "children": []
+            },
+            {
+              "name": "video_id",
+              "type": "string",
+              "required": false,
+              "description": "历史作品 ID，可通过引用历史作品提供音频素材。\n仅满足以下条件的视频可以用于定制音色：\n使用 K2.6 版本模型生成且开启\nsound\n参数值为\non\n的视频。\n通过数字人 API 生成的视频。\n通过对口型 API 生成的视频。\n注：人声需干净无杂音，单一声音，时长 5s~30s。",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "chars": 2420,
+    "path": "Qianfan-Video/V1协议/K系列/创建自定义音色任务.md"
+  },
+  {
+    "id": "Gmnd2doof",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Gmnd2doof",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "c1c984f4c1fb33631ca32ad8db13ac44dbc4fe463d37d21b6893de22d23f5abc",
+    "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video?task_id={task_id}&model={model}\n根据\ntask_id\n和\nmodel\n获取自定义音色生成结果信息。",
+    "parameters": {
+      "Query 参数": [
+        {
+          "name": "task_id",
+          "type": "string",
+          "required": true,
+          "description": "此次自定义音色生成的任务ID。",
+          "children": []
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "required": false,
+          "description": "创建当前任务的模型名称。\n固定值：\nCustom-Voice\n。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 2369,
+    "path": "Qianfan-Video/V1协议/K系列/查询自定义音色生成任务状态.md"
+  },
+  {
+    "id": "Rmnsozdyp",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Rmnsozdyp",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "684d1663c48ee280c73d25651631a320d7e9e58e4e64f71a7a1b285a17b4ebe3",
+    "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/list?model={model}&pageNum={pageNum}&pageSize={pageSize}\n查询自定义音色列表，返回分页的自定义音色任务数据。",
+    "parameters": {
+      "Query 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "用于查询列表自定义音色的模型名称，固定值：\nCustom-Voice\n。",
+          "children": []
+        },
+        {
+          "name": "pageNum",
+          "type": "integer",
+          "required": false,
+          "description": "页码，取值范围：[1, 1000]，默认值：1。",
+          "children": []
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "description": "每页数据量，取值范围：[1, 1000]，默认值：30。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 2956,
+    "path": "Qianfan-Video/V1协议/K系列/查询自定义音色生成任务列表状态.md"
+  },
+  {
+    "id": "Imnd2dopl",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Imnd2dopl",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "383df02f5dee057cf958f4ee2444fa6c9ba021d196d2b123f9bbb4ba4f91c87b",
+    "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video?model={model}&pageNum={pageNum}&pageSize={pageSize}\n查询预置音色生成任务状态，返回预置元素数据，包含音色名称、描述等信息。",
+    "parameters": {
+      "Query 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "模型名称。\n固定值：\nPresets-Voices\n。",
+          "children": []
+        },
+        {
+          "name": "pageNum",
+          "type": "string",
+          "required": false,
+          "description": "页码，取值范围：[1, 1000]，默认值：1。",
+          "children": []
+        },
+        {
+          "name": "pageSize",
+          "type": "string",
+          "required": false,
+          "description": "每页数据量，取值范围：[1, 1000]，默认值：30。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 2573,
+    "path": "Qianfan-Video/V1协议/K系列/查询预置音色生成任务状态.md"
+  },
+  {
+    "id": "tmnsozdzy",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/tmnsozdzy",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "2cb56fe182d31509b3dff9a8273020a5434b4363a28759032672d4a684a1e3d0",
+    "endpoint": "DELETE\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n本接口用于删除指定自定义音色，返回任务状态信息。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "voice_id",
+          "type": "string",
+          "required": true,
+          "description": "要删除的自定义音色ID，仅支持删除自定义音色。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 1163,
+    "path": "Qianfan-Video/V1协议/K系列/删除自定义音色任务.md"
+  },
+  {
+    "id": "imrkd3tkb",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/imrkd3tkb",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "896650c479bccaaf9001ab7fa22dce740959113de7898a66e202e33a8403d5c6",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n根据输入的文本提示词生成视频，支持多镜头分镜，返回\ntask_id\n用于后续查询结果。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "模型ID。\n固定值：\nk3.0-turbo\n。\n注：模型 ID 区分大小写，请严格按上述写法填写。",
+          "children": []
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "description": "任务类型。\n固定值:\ntext2video\n。",
+          "children": []
+        },
+        {
+          "name": "model_parameters",
+          "type": "object {3}",
+          "required": true,
+          "description": "",
+          "children": [
+            {
+              "name": "prompt",
+              "type": "string",
+              "required": true,
+              "description": "文本提示词，可包含正向描述和负向描述。\n内容长度不能超过 3072 个字符，建议内容长度不超过 2500 个字符。\n可将提示词模板化来满足不同的视频生成需求。\n多镜头视频通过在本字段内嵌固定格式实现，格式为“镜头n,m,words; 镜头n,m,words;”，用半角符号分隔，其中：\nn\n：分镜序号；最多支持 6 个分镜，最少支持 1 个分镜。\nm\n：分镜时长；每个分镜时长不小于 1，所有分镜时长之和等于当前所生成视频总时长。\nwords\n：分镜提示词；最大长度 512。",
+              "children": []
+            },
+            {
+              "name": "settings",
+              "type": "object {3}",
+              "required": false,
+              "description": "输出配置相关参数，如清晰度、时长等。",
+              "children": [
+                {
+                  "name": "resolution",
+                  "type": "string",
+                  "required": false,
+                  "description": "生成视频的清晰度。\n720p\n：输出清晰度为 720P 的视频。\n1080p\n：输出清晰度为 1080P 的视频。",
+                  "children": []
+                },
+                {
+                  "name": "aspect_ratio",
+                  "type": "string",
+                  "required": false,
+                  "description": "生成视频的画面纵横比（宽:高）。\n支持：16:9、9:16、1:1。默认值：16:9。",
+                  "children": []
+                },
+                {
+                  "name": "duration",
+                  "type": "integer",
+                  "required": false,
+                  "description": "生成视频时长，单位为秒（s），默认值：5。\n枚举值：3，4，5，6，7，8，9，10，11，12，13，14，15。",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "options",
+              "type": "object {1}",
+              "required": false,
+              "description": "通用配置，如回调地址、是否含水印等。",
+              "children": [
+                {
+                  "name": "watermark_info",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "是否同时生成含水印的结果。\n通过\nenabled\n参数定义，格式：\n\"watermark_info\": { \"enabled\": boolean }\n。\ntrue\n为生成，\nfalse\n为不生成。\n暂不支持自定义水印。",
+                  "children": [
+                    {
+                      "name": "enabled",
+                      "type": "boolean",
+                      "required": false,
+                      "description": "是否生成含水印的结果。",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "chars": 2935,
+    "path": "Qianfan-Video/V1协议/K系列/K3.0-Turbo模型/创建视频生成任务-文生视频.md"
+  },
+  {
+    "id": "4mrkd3tlp",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/4mrkd3tlp",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "600484de050b2324c70d5d8913edbd61a1f71241e012b81c05ebd83af2ddac77",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n根据输入的一张首帧图像和文本提示词生成视频，支持多镜头分镜，返回\ntask_id\n用于后续查询结果。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "模型ID。\n固定值：\nk3.0-turbo\n。\n注：模型 ID 区分大小写，请严格按上述写法填写。",
+          "children": []
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "description": "任务类型。\n固定值：\nimg2video\n。",
+          "children": []
+        },
+        {
+          "name": "model_parameters",
+          "type": "object {3}",
+          "required": true,
+          "description": "",
+          "children": [
+            {
+              "name": "contents",
+              "type": "array",
+              "required": true,
+              "description": "参考素材合集，如提示词、图片等。\n同一个素材的相关字段请放在同一个目录结构中。\n参考格式如下，参数说明详见下文：\nPlain Text\n复制\n\"contents\": [\n{ \"type\": \"prompt\", \"text\": \"string\" },\n{ \"type\": \"first_frame\", \"url\": \"https://your-cdn.com/start-frame.jpg\" }\n]",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "object {3}",
+                  "required": false,
+                  "description": "",
+                  "children": [
+                    {
+                      "name": "type",
+                      "type": "string",
+                      "required": true,
+                      "description": "素材类型，支持：提示词、首帧图。\nprompt\n：提示词素材标识。\nfirst_frame\n：首帧图素材标识。",
+                      "children": []
+                    },
+                    {
+                      "name": "text",
+                      "type": "string",
+                      "required": false,
+                      "description": "文本提示词，可包含正向描述和负向描述。当\ntype\n为\nprompt\n时填写。\n内容不超过 2500 个字符。\n可将提示词模板化来满足不同的视频生成需求。\n多镜头视频通过在本字段内嵌固定格式实现，格式为“镜头n,m,words; 镜头n,m,words;”，用半角符号分隔，其中：\nn\n：分镜序号；最多支持 6 个分镜，最少支持 1 个分镜。\nm\n：分镜时长；每个分镜时长不小于 1，所有分镜时长之和等于当前所生成视频总时长。\nwords\n：分镜提示词；最大长度 512。",
+                      "children": []
+                    },
+                    {
+                      "name": "url",
+                      "type": "string",
+                      "required": false,
+                      "description": "首帧图素材内容，支持通过 url 或 base64 的方式提供。当\ntype\n为\nfirst_frame\n时必填。\n图片格式支持\n.jpg\n/\n.jpeg\n/\n.png\n。\n图片文件大小不能超过 50MB。\n图片宽高尺寸不小于 300px，图片宽高比要在 1:2.5 ~ 2.5:1 之间。\n支持仅首帧，暂不支持首帧+尾帧和仅尾帧。",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "settings",
+              "type": "object {2}",
+              "required": false,
+              "description": "输出配置相关参数，如清晰度、时长等。",
+              "children": [
+                {
+                  "name": "resolution",
+                  "type": "string",
+                  "required": false,
+                  "description": "生成视频的清晰度。\n720p\n：输出清晰度为 720P 的视频。\n1080p\n：输出清晰度为 1080P 的视频。",
+                  "children": []
+                },
+                {
+                  "name": "duration",
+                  "type": "integer",
+                  "required": false,
+                  "description": "生成视频时长，单位为秒（s），默认值：5。\n枚举值：3，4，5，6，7，8，9，10，11，12，13，14，15。",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "options",
+              "type": "object {1}",
+              "required": false,
+              "description": "通用配置，如回调地址、是否含水印等。",
+              "children": [
+                {
+                  "name": "watermark_info",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "是否同时生成含水印的结果。\n通过\nenabled\n参数定义，格式：\n\"watermark_info\": { \"enabled\": boolean }\n。\ntrue\n为生成，\nfalse\n为不生成。\n暂不支持自定义水印。",
+                  "children": [
+                    {
+                      "name": "enabled",
+                      "type": "boolean",
+                      "required": false,
+                      "description": "是否生成含水印的结果。",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "chars": 3553,
+    "path": "Qianfan-Video/V1协议/K系列/K3.0-Turbo模型/创建视频生成任务-图生视频.md"
+  },
+  {
+    "id": "Vmv4z33e7",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Vmv4z33e7",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "dcb7332294de1e1164fb6be56cacc4325a8d4b9d67e9a890b2484b7ebe7bfd69",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n本接口支持通过定义主体并结合提示词，精准生成包含特定人物、语音及动作的主体一致性视频，接口返回\ntask_id\n用于后续查询结果。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "模型名称。\nVQ2\n：最新模型\nVQ1\n：画面清晰，平滑转场，运镜稳定\nV2.0\n：生成速度快\nVQ2-Pro\n：新模型，效果好，细节丰富，目前仅支持非主体调用",
+          "children": []
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "description": "任务类型，固定值：\nreference2video\n。",
+          "children": []
+        },
+        {
+          "name": "model_parameters",
+          "type": "object {10}",
+          "required": true,
+          "description": "",
+          "children": [
+            {
+              "name": "subjects",
+              "type": "array",
+              "required": true,
+              "description": "图片主体信息，用于定义视频中的特定角色或主体。支持 1-3 个主体，所有主体图片总和需在 1-7 张之间。\nsubjects\n与\nimages\n为互斥参数，仅能选择其中一种方式传参。\n当\naudio\n为\ntrue\n时，必须使用\nsubjects\n参数。\n当\naudio\n为\nfalse\n时，可选择\nsubjects\n（生成无声视频）或\nimages\n。",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "object {3}",
+                  "required": false,
+                  "description": "",
+                  "children": [
+                    {
+                      "name": "id",
+                      "type": "string",
+                      "required": true,
+                      "description": "主体ID。后续在\nprompt\n中可以通过\n@主体id\n的方式引用该主体，保持角色一致性。",
+                      "children": []
+                    },
+                    {
+                      "name": "images",
+                      "type": "array",
+                      "required": true,
+                      "description": "主体参考图，该特定主体的参考图片 URL 列表。每个主体最多支持 3 张图片。",
+                      "children": [
+                        {
+                          "name": "items",
+                          "type": "string",
+                          "required": false,
+                          "description": "",
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "name": "voice_id",
+                      "type": "string",
+                      "required": true,
+                      "description": "音色ID，决定视频中该主体的声音音色。\n参数为空时：系统自动推荐音色。\n指定音色：请参考\n新音色列表\n枚举值。\n声音复刻：支持使用\n声音复刻API\n生成的\nvoice_id\n。",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "images",
+              "type": "array",
+              "required": false,
+              "description": "通用参考图像，当不使用主体定义\nsubjects\n时，通过此参数传入 1-7 张参考图。\nsubjects\n和\nimages\n参数二选一。如\nsubjects\n参数有值，此参数必须为空。\n支持\npng\n,\njpeg\n,\njpg\n,\nwebp\n格式。\n支持 URL (需公网可访问) 或 Base64，Base64 解码后 < 10MB， 符合格式：\ndata:image/png;base64,{base64_encode}\n图片像素不能小于 128*128，比例需在 1:4 到 4:1 之间，大小不超过 50MB。",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "string",
+                  "required": false,
+                  "description": "",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "prompt",
+              "type": "string",
+              "required": true,
+              "description": "提示词，用于描述生成的视频内容。\n字符长度不能超过 1500 个字符。",
+              "children": []
+            },
+            {
+              "name": "bgm",
+              "type": "boolean",
+              "required": false,
+              "description": "是否为生成的视频添加背景音乐，默认值：\nfalse\n。\ntrue\n：开启。系统将从预设 BGM 库中自动挑选并适配适合视频时长的音乐。\nfalse\n：关闭。不添加背景音乐。\n生效限制：\n当\naudio\n参数为\ntrue\n时，\nbgm\n参数不生效。\n当使用\nVQ2\n系列模型且视频时长 (duration) 设置为 9秒 或 10秒 时，\nbgm\n参数不生效。",
+              "children": []
+            },
+            {
+              "name": "duration",
+              "type": "integer",
+              "required": false,
+              "description": "视频时长（秒）。\nVQ2\n：默认设置为 5 秒，支持自定义设置 1 至 10 秒 的任意整数时长。\nVQ1\n：默认设置为 5 秒，仅支持 5 秒 固定时长。\nV2.0\n：默认设置为 4 秒，仅支持 4 秒 固定时长。",
+              "children": []
+            },
+            {
+              "name": "audio",
+              "type": "boolean",
+              "required": false,
+              "description": "音视频开关，默认值：\nfalse\n。\ntrue\n：启用音视频。必须传入\nsubjects\n参数，此时\nbgm\n参数失效。\nfalse\n：仅生成视频画面。\nsubjects\n与\nimages\n参数可选其一，且\nbgm\n参数生效。",
+              "children": []
+            },
+            {
+              "name": "aspect_ratio",
+              "type": "string",
+              "required": false,
+              "description": "画面比例，默认值：16:9\n通用可选值：16:9, 9:16, 1:1\nVQ2\n模型仅支持 4:3, 3:4。",
+              "children": []
+            },
+            {
+              "name": "resolution",
+              "type": "string",
+              "required": false,
+              "description": "分辨率，默认值取决于模型与时长。\nVQ2 (1-10s)\n：默认 720p。可选：540p, 720p, 1080p。\nVQ1 (5s)\n：默认 1080p。可选：1080p。\nV2.0 (4s)\n：默认 360p。可选：360p, 720p。",
+              "children": []
+            },
+            {
+              "name": "movement_amplitude",
+              "type": "string",
+              "required": false,
+              "description": "运动幅度，默认值：\nauto\n可选值：\nauto\n,\nsmall\n,\nmedium\n,\nlarge\n。\n使用\nVQ2\n模型时该参数不生效。",
+              "children": []
+            },
+            {
+              "name": "seed",
+              "type": "integer",
+              "required": false,
+              "description": "随机种子。\n当未传入种子或传入值为0时，系统将自动生成随机数作为种子，确保每次生成结果具有随机性。\n用户可传入非零整数值作为固定种子，以实现结果的可复现性。",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "chars": 5718,
+    "path": "Qianfan-Video/V1协议/V系列/创建视频生成任务-主体调用参考生视频.md"
+  },
+  {
+    "id": "fmv4z33fl",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/fmv4z33fl",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "1f60475c8220cfef1db5b89fe2f8ee8760caed90f076173f70f52f4c742d8c58",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n本接口支持通过传入图片、参考视频，结合文本提示词，生成具备全局主体一致性的定制化视频，接口返回\ntask_id\n用于后续查询结果。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "用于生成视频的模型。\n可选值：VQ1、V2.0、VQ2、VQ2-Pro、VQ4\n·\nVQ4\n：Vidu 最新参考生模型，支持 1~15 张参考图、0~3 个参考音频，支持音画同出\n·\nVQ2-Pro\n：新模型，效果好，细节丰富\n·\nVQ2\n：新模型，效果好\n·\nV2.0\n：生成速度快\n·\nVQ1\n：画面清晰，平滑转场，运镜稳定",
+          "children": []
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "description": "任务类型，固定值：\nreference2video\n。",
+          "children": []
+        },
+        {
+          "name": "model_parameters",
+          "type": "object {14}",
+          "required": true,
+          "description": "",
+          "children": [
+            {
+              "name": "images",
+              "type": "array",
+              "required": false,
+              "description": "该主体对应的图片url，每个主体最多支持3张图片。",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "string",
+                  "required": false,
+                  "description": "",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "videos",
+              "type": "array",
+              "required": false,
+              "description": "模型将以此参数中传入的视频作为参考，生成具备主体一致的视频。仅\nVQ2-Pro\n模型支持此参数。\n最多支持 1 个 8s 视频或 2 个 5s 视频。\n支持\nmp4\n、\navi\n、\nmov\n格式；分辨率需 ≥ 128*128；长宽比需介于 1:4 至 4:1 之间。\n视频源文件 ≤ 100M；Base64 解码后数据 ≤ 20M。\nBase64 字符串须包含对应的 Content-Type 前缀，示例：\ndata:video/mp4;base64,{base64_encode}\nVQ4 不支持该参数",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "string",
+                  "required": false,
+                  "description": "",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "sounds",
+              "type": "array",
+              "required": false,
+              "description": "参考音频，模型以传入音频作为参考生成视频。（仅 VQ4 支持）\n· 数量：0~3 个\n· 单个音频时长 3~12s\n· 格式：mp3\n· 单个音频文件不超过 50MB，请求体不超过 20MB",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "string",
+                  "required": false,
+                  "description": "",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "prompt",
+              "type": "string",
+              "required": true,
+              "description": "提示词，用于描述生成的视频内容。\n字符长度不能超过 1500 个字符。",
+              "children": []
+            },
+            {
+              "name": "bgm",
+              "type": "boolean",
+              "required": false,
+              "description": "是否为生成的视频添加背景音乐，默认值：\nfalse\n。\ntrue\n：开启。系统将从预设 BGM 库中自动挑选并适配适合视频时长的音乐。\nfalse\n：关闭。不添加背景音乐。\n注：当使用\nVQ2\n系列模型且视频时长 (duration) 设置为 9秒 或 10秒 时，\nbgm\n参数不生效。\nVQ4\n不支持该参数",
+              "children": []
+            },
+            {
+              "name": "duration",
+              "type": "integer",
+              "required": false,
+              "description": "视频时长（秒）。\nVQ4\n：默认 5 秒，可选：3 - 16 的任意整数。\nVQ2-Pro\n：默认设置为 5 秒，支持自定义设置 0 至 10 秒 的任意整数时长。（0秒为自动判断时长）\nVQ2\n：默认设置为 5 秒，支持自定义设置 1 至 10 秒 的任意整数时长。\nVQ1\n：默认设置为 5 秒，仅支持 5 秒 固定时长。\nV2.0\n：默认设置为 4 秒，仅支持 4 秒 固定时长。",
+              "children": []
+            },
+            {
+              "name": "audio",
+              "type": "boolean",
+              "required": false,
+              "description": "是否使用音画同步直出能力，默认 true。（仅 VQ4 支持）\n· true：输出带声音的视频（含台词与音效）\n· false：输出静音视频",
+              "children": []
+            },
+            {
+              "name": "aspect_ratio",
+              "type": "string",
+              "required": false,
+              "description": "画面比例，默认值：16:9\n通用可选值：16:9, 9:16, 1:1\nVQ2\n模型仅支持 4:3, 3:4\nVQ4\n：默认 16:9，可选 1:1、9:16、16:9、3:4、4:3。",
+              "children": []
+            },
+            {
+              "name": "resolution",
+              "type": "string",
+              "required": false,
+              "description": "分辨率，默认值取决于模型与时长。\nVQ2-Pro\n：默认 720p。可选：540p, 720p, 1080p。\nVQ2 (1-10s)\n：默认 720p。可选：540p, 720p, 1080p。\nVQ1 (5s)\n：默认 1080p。可选：1080p。\nV2.0 (4s)\n：默认 360p。可选：360p, 720p。\nVQ4\n：默认 720p，可选：540p、720p、1080p、2K、4K。",
+              "children": []
+            },
+            {
+              "name": "movement_amplitude",
+              "type": "string",
+              "required": false,
+              "description": "运动幅度，默认值：\nauto\n可选值：\nauto\n,\nsmall\n,\nmedium\n,\nlarge\n。\n使用\nVQ2\n和\nVQ4\n模型时该参数不生效。",
+              "children": []
+            },
+            {
+              "name": "seed",
+              "type": "integer",
+              "required": false,
+              "description": "随机种子。\n当未传入种子或传入值为0时，系统将自动生成随机数作为种子，确保每次生成结果具有随机性。\n用户可传入非零整数值作为固定种子，以实现结果的可复现性。",
+              "children": []
+            },
+            {
+              "name": "wm_position",
+              "type": "integer",
+              "required": false,
+              "description": "水印位置，默认 3。\n· 1：左上角\n· 2：右上角\n· 3：右下角\n· 4：左下角",
+              "children": []
+            },
+            {
+              "name": "wm_url",
+              "type": "string",
+              "required": false,
+              "description": "水印内容（图片 URL），不传时使用默认水印。",
+              "children": []
+            },
+            {
+              "name": "meta_data",
+              "type": "string",
+              "required": false,
+              "description": "元数据标识，JSON 格式字符串，透传字段；为空时默认使用系统生成的元数据标识。",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "chars": 6122,
+    "path": "Qianfan-Video/V1协议/V系列/创建视频生成任务-非主体调用参考生视频.md"
+  },
+  {
+    "id": "nmo74mg17",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/nmo74mg17",
+    "title": "视频生成模型价格",
+    "status": 200,
+    "sha256": "ba93050aae4fb12b6ea71d73bcd75bf2b9845a70723f0293f97d336d351bb2a3",
+    "endpoint": "",
+    "parameters": {},
+    "chars": 3197,
+    "path": "Qianfan-Video/V1协议/V系列/视频生成模型价格.md"
+  },
+  {
+    "id": "Bmn5nsodj",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Bmn5nsodj",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "20219d73622bde96ae7e009542fb07af936902207b3c95a5c3fef9e18510053e",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n创建文生视频任务，通过输入纯文本提示词生成视频，返回\ntask_id\n用于后续查询结果。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "description": "任务类型，固定值：\ntext2video",
+          "children": []
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "模型名称。可选值:\nVQ3-Pro\n：支持音画同步及分镜生成，画质效果最佳。\nVQ3-Turbo\n：支持音画同步及分镜生成，生成速度更快。\nVQ2\n：最新模型，生成速度快，综合效果优秀。",
+          "children": []
+        },
+        {
+          "name": "model_parameters",
+          "type": "object {7}",
+          "required": true,
+          "description": "模型参数配置。",
+          "children": [
+            {
+              "name": "prompt",
+              "type": "string",
+              "required": true,
+              "description": "文本提示词，生成视频的文本描述，字符长度不能超过 1500 个字符",
+              "children": []
+            },
+            {
+              "name": "duration",
+              "type": "integer",
+              "required": false,
+              "description": "视频时长（单位：秒）。\nVQ3 系列：默认值 5s，可选范围：1 - 16 的任意整数\nVQ2：默认值 5s，可选范围：1 - 10 的任意整数；",
+              "children": []
+            },
+            {
+              "name": "seed",
+              "type": "integer",
+              "required": false,
+              "description": "随机种子。\n当未传入种子或传入值为0时，系统将自动生成随机数作为种子，确保每次生成结果具有随机性。\n用户可传入非零整数值作为固定种子，以实现结果的可复现性。",
+              "children": []
+            },
+            {
+              "name": "aspect_ratio",
+              "type": "string",
+              "required": false,
+              "description": "视频比例，默认值 16:9。\n可选值: 16:9、9:16、1:1。\n注：3:4 和 4:3 仅支持 VQ2和VQ3系列模型。",
+              "children": []
+            },
+            {
+              "name": "resolution",
+              "type": "string",
+              "required": false,
+              "description": "分辨率参数，默认值依据模型和视频时长而定：\nVQ3-Pro\n、\nVQ3-Turbo\n：默认 720p，可选：540p、720p、1080p\nVQ2\n（1-8秒）：默认为 720p，可选：540p、720p、1080p",
+              "children": []
+            },
+            {
+              "name": "bgm",
+              "type": "boolean",
+              "required": false,
+              "description": "是否为生成的视频添加背景音乐，默认值：\nfalse\n。\ntrue\n：开启。系统将从预设 BGM 库中自动挑选并适配适合视频时长的音乐。\nfalse\n：关闭。不添加背景音乐。\n生效限制：\n该参数在\nVQ3\n模型中不生效。\n在\nVQ2\n系列模型且视频时长 (duration) 设置为 9秒 或 10秒 时，\nbgm\n参数不生效。",
+              "children": []
+            },
+            {
+              "name": "audio",
+              "type": "boolean",
+              "required": false,
+              "description": "是否使用音视频直出能力，默认为\ntrue\nfalse\n：静音视频\ntrue\n：音画同步视频\n注：仅\nVQ3\n系列模型支持该参数。",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "chars": 3121,
+    "path": "Qianfan-Video/V1协议/V系列/创建视频生成任务-文生视频.md"
+  },
+  {
+    "id": "fmn5nsoey",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/fmn5nsoey",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "79698ed0edf98441db28471a79368199fa0be3d84cdbb631d1eed747ffe1aa61",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n根据输入的一张首帧图像和文本提示词生成视频，返回\ntask_id\n用于后续查询结果。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "用于生成视频的模型。可选值如下：\n·\nVQ4\n：最新模型，支持音画同出、自动切镜。\n·\nVQ3-Pro\n：支持音画同步及分镜生成，画质效果最佳。\n·\nVQ3-Turbo\n：支持音画同步及分镜生成，生成速度更快。\n·\nVQ2-Turbo\n：生成速度快，综合效果优秀。\n·\nVQ2-Pro\n：画面细节丰富，生成质量高。",
+          "children": []
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "description": "任务类型，固定值：\nimg2video\n。",
+          "children": []
+        },
+        {
+          "name": "model_parameters",
+          "type": "object {13}",
+          "required": true,
+          "description": "模型参数配置。",
+          "children": [
+            {
+              "name": "images",
+              "type": "array",
+              "required": true,
+              "description": "首帧图像。\n支持图片 URL（需公网可访问）或 Base64 编码。\n数量限制：仅支持输入 1 张图片。\n支持格式：png、jpeg、jpg、webp。\n比例限制：图片宽高比需介于 1:4 至 4:1 之间。\n图片文件不可超过 50 MB；Base64 解码后的字节长度需小于 10 MB。使用 Base64 时必须包含完整的内容类型前缀，例如：\ndata:image/png;base64,{base64_encode}\n。",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "string",
+                  "required": false,
+                  "description": "",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "prompt",
+              "type": "string",
+              "required": false,
+              "description": "文本提示词，生成视频的文本描述。\n字符长度不能超过\n2000\n个字符；\n若使用\nis_rec\n推荐提示词参数，模型将忽略此参数所输入的提示词。",
+              "children": []
+            },
+            {
+              "name": "audio",
+              "type": "boolean",
+              "required": false,
+              "description": "是否使用音视频直出能力，默认为\nfalse\nfalse\n：静音视频\ntrue\n：音画同步视频\n该参数为\ntrue\n时，\nvoice_id\n参数生效；\n当\nmodel\n为\nVQ3\n和\nVQ4\n系列时，该参数默认值为\ntrue\n。",
+              "children": []
+            },
+            {
+              "name": "bgm",
+              "type": "boolean",
+              "required": false,
+              "description": "是否为生成的视频添加背景音乐，默认值：\nfalse\n。\ntrue\n：开启。系统将从预设 BGM 库中自动挑选并适配适合视频时长的音乐。\nfalse\n：关闭。不添加背景音乐。\n生效限制：\n当\naudio\n参数为\ntrue\n时，\nbgm\n参数不生效。\n当使用\nVQ3\n系列模型，以及\nVQ2\n系列模型且视频时长 (duration) 设置为 9秒 或 10秒 时，\nbgm\n参数不生效。\nVQ4\n不支持该参数。",
+              "children": []
+            },
+            {
+              "name": "voice_id",
+              "type": "string",
+              "required": false,
+              "description": "音色 ID，用来决定视频中的声音音色，为空时系统会自动推荐。\n可选枚举值参考列表：\n新音色列表\n注：在\nVQ3-Pro\n、\nVQ3-Turbo\nVQ4\n模型中不生效。",
+              "children": []
+            },
+            {
+              "name": "duration",
+              "type": "integer",
+              "required": false,
+              "description": "视频时长（秒）。\nVQ4\n：默认为 5，可选范围：3 - 16 的任意整数\nVQ3-Pro\n、\nVQ3-Turbo\n：默认为 5，可选范围：1 - 16 的任意整数\nVQ2-Pro\n：默认为 5，可选范围：1 - 10 的任意整数\nVQ2-Turbo\n：默认为 5，可选：1 - 10 的任意整数",
+              "children": []
+            },
+            {
+              "name": "is_rec",
+              "type": "boolean",
+              "required": false,
+              "description": "是否使用系统推荐提示词。默认值：\nfalse\n。\ntrue\n：由系统自动生成 1 条提示词并作为视频生成依据。\nfalse\n：根据用户传入的\nprompt\n参数生成视频。\n计费说明：开启该功能后，每个任务将额外消耗 10 积分。",
+              "children": []
+            },
+            {
+              "name": "resolution",
+              "type": "string",
+              "required": false,
+              "description": "分辨率参数，默认值依据模型和视频时长而定：\nVQ4\n：默认为 720p，可选：540p、720p、1080p、2K、4K\nVQ3-Pro\n、\nVQ3-Turbo\n：默认 720p，可选：540p、720p、1080p\nVQ2-Pro\n：默认为 720p，可选：540p、720p、1080p\nVQ2-Turbo\n：默认为 720p，可选：540p、720p、1080p",
+              "children": []
+            },
+            {
+              "name": "seed",
+              "type": "integer",
+              "required": false,
+              "description": "随机种子。\n当未传入种子或传入值为0时，系统将自动生成随机数作为种子，确保每次生成结果具有随机性。\n用户可传入非零整数值作为固定种子，以实现结果的可复现性。",
+              "children": []
+            },
+            {
+              "name": "watermark",
+              "type": "boolean",
+              "required": false,
+              "description": "是否添加水印。\n· true：添加水印。\n· false：不添加水印。\n注：目前水印内容固定为“内容由 AI 生成”，默认不加。",
+              "children": []
+            },
+            {
+              "name": "wm_position",
+              "type": "integer",
+              "required": false,
+              "description": "水印位置，表示水印出现在视频中的位置，可选项为：\n·\n1\n：左上角\n·\n2\n：右上角\n·\n3\n：右下角（默认）\n·\n4\n：左下角",
+              "children": []
+            },
+            {
+              "name": "wm_url",
+              "type": "string",
+              "required": false,
+              "description": "水印内容，此处为图片 URL，不传时使用默认水印：内容由 AI 生成。",
+              "children": []
+            },
+            {
+              "name": "meta_data",
+              "type": "string",
+              "required": false,
+              "description": "元数据标识，JSON 格式字符串，透传字段；该参数为空时，默认使用 vidu 生成的元数据标识。",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "chars": 4121,
+    "path": "Qianfan-Video/V1协议/V系列/创建视频生成任务-图生视频.md"
+  },
+  {
+    "id": "gmn5nsoga",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/gmn5nsoga",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "d51b41f3265ba828c7538374afc913f3f454ef8c8401f0a525c614ee82eaceeb",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n本接口根据首帧图和尾帧图生成过渡自然的视频，返回\ntask id\n用于后续查询结果。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "模型名称。\nVQ3-Pro\n：支持音画同步及分镜生成，画质效果最佳。\nVQ3-Turbo\n：支持音画同步及分镜生成，生成速度更快。\nVQ2-Turbo\n：最新模型，生成速度快，综合效果优秀。\nVQ2-Pro\n：最新模型，画面细节丰富，生成质量高。",
+          "children": []
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "description": "任务类型，固定值：\nstart-end2video\n。",
+          "children": []
+        },
+        {
+          "name": "model_parameters",
+          "type": "object {8}",
+          "required": true,
+          "description": "模型参数配置。",
+          "children": [
+            {
+              "name": "images",
+              "type": "array",
+              "required": true,
+              "description": "首尾帧图像列表必须包含 2 张图片：第一张为首帧，第二张为尾帧。\n该参数支持图片 URL（需公网可访问）或 Base64 编码字符串。\n格式支持：兼容主流的图像格式，包括\npng\n、\njpeg\n、\njpg\n及\nwebp\n。\n尺寸比例：首帧图的分辨率/尾帧图的分辨率要在0.8～1.25之间，宽高比需控制在 1:4 至 4:1 的区间内，超出此范围可能导致画面裁剪或处理异常。\n文件大小：原始图片文件不得超过 50 MB。\nBase64 编码要求：解码后的字节流长度必须限制在 10 MB 以内。格式示例：\ndata:image/png;base64,{base64_encode}",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "string",
+                  "required": false,
+                  "description": "",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "prompt",
+              "type": "string",
+              "required": true,
+              "description": "提示词，用于描述生成的视频内容。\n字符长度不能超过 1500 个字符。",
+              "children": []
+            },
+            {
+              "name": "duration",
+              "type": "integer",
+              "required": false,
+              "description": "视频时长（秒）。\nVQ3-Pro\n、\nVQ3-Turbo\n：默认设置为 5 秒，支持自定义设置 1 至 16 秒 的任意整数时长。\nVQ2-Pro\n：默认设置为 5 秒，支持自定义设置 1 至 8 秒 的任意整数时长。\nVQ2-Turbo\n：默认设置为 5 秒，支持自定义设置 1 至 8 秒 的任意整数时长。",
+              "children": []
+            },
+            {
+              "name": "is_rec",
+              "type": "boolean",
+              "required": false,
+              "description": "是否使用推荐提示词。\ntrue\n：启用优化。系统将自动生成 1 组推荐提示词，直接用于视频生成。\nfalse\n：禁用优化。系统将严格按照用户输入的 Prompt 内容进行视频生成。\n计费提示：启用该功能后，每个生成任务将额外消耗 10 积分。",
+              "children": []
+            },
+            {
+              "name": "resolution",
+              "type": "string",
+              "required": false,
+              "description": "分辨率，用于指定生成视频的清晰度。\nVQ3-Pro\n、\nVQ3-Turbo\n：默认分辨率为 720p。支持选择 540p、720p 或 1080p。\nVQ2-Pro\n：默认分辨率为 720p。支持选择 540p、720p 或 1080p。\nVQ2-Turbo\n：默认分辨率为 720p。支持选择 540p、720p 或 1080p。",
+              "children": []
+            },
+            {
+              "name": "seed",
+              "type": "integer",
+              "required": false,
+              "description": "随机种子。\n当未传入种子或传入值为0时，系统将自动生成随机数作为种子，确保每次生成结果具有随机性。\n用户可传入非零整数值作为固定种子，以实现结果的可复现性。",
+              "children": []
+            },
+            {
+              "name": "bgm",
+              "type": "boolean",
+              "required": false,
+              "description": "是否为生成的视频添加背景音乐。默认值：\nfalse\n。\n功能说明：传\ntrue\n时系统将从预设库中自动匹配并适配视频时长；不传或传\nfalse\n则不添加。系统将根据视频时长自动适配。\n注：\nVQ3-Pro\n、\nVQ3-Turbo\n模型不生效。",
+              "children": []
+            },
+            {
+              "name": "audio",
+              "type": "boolean",
+              "required": false,
+              "description": "是否使用音视频直出能力，默认为\ntrue\nfalse\n：静音视频\ntrue\n：音画同步视频\n注：仅\nVQ3-Pro\n、\nVQ3-Turbo\n模型支持。",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "chars": 3772,
+    "path": "Qianfan-Video/V1协议/V系列/创建视频生成任务-首尾帧生视频.md"
+  },
+  {
+    "id": "1mn5nsohk",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/1mn5nsohk",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "3c7a22bc741d94ec6cab13a076d6e802c345384065a396e2a0130ea88791e86f",
+    "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n通过\ntask id\n查询生成视频的任务状态。",
+    "parameters": {
+      "Query 参数": [
+        {
+          "name": "task_id",
+          "type": "string",
+          "required": true,
+          "description": "创建视频接口生成的任务ID。",
+          "children": []
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "required": false,
+          "description": "创建当前任务的模型。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 2114,
+    "path": "Qianfan-Video/V1协议/V系列/查询视频生成任务状态.md"
+  },
+  {
+    "id": "amrysjm7y",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/amrysjm7y",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "d856173a31a00a8383dfb1b3b264c01ee439f8060002e242eb2435356f13fa94",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries\n创建视频生成任务，根据输入的文本提示词、图片、音频或视频生成视频，返回\ntask_id\n用于后续查询结果。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "模型名称\n枚举值：\nS2.0\n、\nS2.0-Fast\n、\nS2.0-Mini",
+          "children": []
+        },
+        {
+          "name": "content",
+          "type": "array",
+          "required": true,
+          "description": "输入给模型，生成视频的信息，支持文本、图片、音频、视频。支持以下几种组合：\n文本\n文本（可选）+ 图片\n文本（可选）+ 视频\n文本（可选）+ 图片 + 音频\n文本（可选）+ 图片 + 视频\n文本（可选）+ 视频 + 音频\n文本（可选）+ 图片 + 视频 + 音频",
+          "children": [
+            {
+              "name": "items",
+              "type": "object {6}",
+              "required": false,
+              "description": "",
+              "children": [
+                {
+                  "name": "role",
+                  "type": "string",
+                  "required": false,
+                  "description": "首帧：需要传入 1 个\nimage_url\n对象，字段\nrole\n为\nfirst_frame\n或不填\n首尾帧：需要传入 2 个\nimage_url\n对象，且字段\nrole\n必填\nfirst_frame\n、\nlast_frame\n多图生视频：必填，每张参考图对应的字段\nrole\n均为：\nreference_image\n视频：\nreference_video\n音频：\nreference_audio",
+                  "children": []
+                },
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "description": "输入给模型的文本提示词，描述期望生成的视频正向提示词，用于描述希望生成的视频内容，字符长度不能超过 2500 个字符。",
+                  "children": []
+                },
+                {
+                  "name": "type",
+                  "type": "string",
+                  "required": false,
+                  "description": "内容类型。可选值:\ntext\n、\nimage_url\n、\nvideo_url\n、\naudio_url",
+                  "children": []
+                },
+                {
+                  "name": "audio_url",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "输入给模型的音频对象",
+                  "children": [
+                    {
+                      "name": "url",
+                      "type": "string",
+                      "required": false,
+                      "description": "数据格式：支持 HTTP URL 或 Base64 编码字符串。\n格式约束：\ndata:audio/<音频格式>;base64,<Base64编码>\n，注意\n<音频格式>\n需小写，如\ndata:audio/wav;base64,{base64_audio}\n格式：\nwav\n、\nmp3\n时长：单个音频时长\n[2, 15]s\n，最多传入\n3\n段参考音频，所有音频总时长\n< 15s\n。\n大小：单个音频不\n< 15MB\n，总文件\n< 64MB",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "image_url",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "输入给模型的图片对象",
+                  "children": [
+                    {
+                      "name": "url",
+                      "type": "string",
+                      "required": false,
+                      "description": "数据格式：支持 HTTP URL 或 Base64 编码字符串。\n格式约束：\ndata:image/<图片格式>;base64,<Base64编码>\n，注意\n<图片格式>\n需小写，如\ndata:image/png;base64,{base64_image}\n。\n图片格式：\njpeg\n、\npng\n、\nwebp\n、\nbmp\n、\ntiff\n、\ngif\n、\nheic\n、\nheif\n。\n宽高比（宽/高）：\n[0.4, 2.5]\n宽高长度（px）：\n[300, 6000]\n大小：单张\n< 30MB\n，总共不超\n64MB\n。\n图片数量：\n图生视频-首帧：\n1\n张\n图生视频-首尾帧：\n2\n张\n多图生视频：\n1~9\n张",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "video_url",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "输入给模型的视频对象",
+                  "children": [
+                    {
+                      "name": "url",
+                      "type": "string",
+                      "required": false,
+                      "description": "数据格式：支持 HTTP URL，视频编码\nH.264/AVC\n、\nH.265/HEVC\n和音频编码\nAAC\n、\nMP3\n的\nmov\n与\nMP4\n。\n分辨率：\n480p\n、\n720p\n、\n1080p\n、\n4k\n时长：单个视频时长\n[2, 15]s\n，最多传入\n3\n个参考视频，所有视频总时长\n< 15s\n。\n尺寸：\n宽高比（宽/高）：\n[0.4, 2.5]\n宽高长度（px）：\n[300, 6000]\n总像素数：\n[640×640=409600, 3326×2494=8295044]\n，即宽和高的乘积符合\n[409600, 8295044]\n的区间要求。\n大小：单个视频不超过\n200MB\n。\n帧率（FPS）：\n[24, 60]",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "return_last_frame",
+          "type": "boolean",
+          "required": false,
+          "description": "false\n：不返回生成视频的尾帧图像\ntrue\n：返回生成视频的尾帧图像，可用于连贯视频生产工作流",
+          "children": []
+        },
+        {
+          "name": "generate_audio",
+          "type": "boolean",
+          "required": false,
+          "description": "true\n：模型输出的视频包含同步音频。\nfalse\n：模型输出的视频为无声视频。",
+          "children": []
+        },
+        {
+          "name": "tools",
+          "type": "object {1}",
+          "required": false,
+          "description": "",
+          "children": [
+            {
+              "name": "type",
+              "type": "string",
+              "required": false,
+              "description": "type 参数：\nweb_search\n，联网搜索工具可选",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "description": "都支持\n480p\n720p\n仅部分支持\n1080p\n4k",
+          "children": []
+        },
+        {
+          "name": "ratio",
+          "type": "string",
+          "required": false,
+          "description": "枚举值：\n16:9\n、\n4:3\n、\n1:1\n、\n3:4\n、\n9:16\n、\n21:9",
+          "children": []
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "required": false,
+          "description": "枚举值：\n4-15秒",
+          "children": []
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "required": false,
+          "description": "false\n：生成视频不含水印。\ntrue\n：生成视频右下角会展示 AI 生成水印",
+          "children": []
+        }
+      ]
+    },
+    "chars": 4322,
+    "path": "Qianfan-Video/V1协议/Fire系列/Fire系列/创建视频生成任务.md"
+  },
+  {
+    "id": "Xmrysjm9f",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Xmrysjm9f",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "1e25c7086d20aa281de6ae19f7a400cabebc28ef668b756e40758a25fd7d97fa",
+    "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries\n本接口根据创建任务时返回的\ntask_id\n获取视频生成任务的状态和结果信息，任务成功后返回生成视频的 URL 。",
+    "parameters": {
+      "Query 参数": [
+        {
+          "name": "task_id",
+          "type": "string",
+          "required": true,
+          "description": "需要查询的视频生成任务的 ID，即创建视频生成任务接口返回的\nid",
+          "children": []
+        }
+      ]
+    },
+    "chars": 2351,
+    "path": "Qianfan-Video/V1协议/Fire系列/Fire系列/查询视频生成任务.md"
+  },
+  {
+    "id": "4mrxfogv2",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/4mrxfogv2",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "64a100aeb2a1c398f256a14a8fc04c1346130ba12597d723216f0d83adac6907",
+    "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries/list\n查询视频生成任务列表。根据\nmodel\n等条件分页获取视频生成任务信息，支持按任务状态、任务 ID 筛选。",
+    "parameters": {
+      "Query 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": false,
+          "description": "任务使用的模型名称，根据\nmodel\n获取视频生成结果信息\n枚举值：\nS2.0\n、\nS2.0-Fast\n、\nS2.0-Mini",
+          "children": []
+        },
+        {
+          "name": "page_num",
+          "type": "integer",
+          "required": false,
+          "description": "返回结果页码\n默认值：\n1",
+          "children": []
+        },
+        {
+          "name": "page_size",
+          "type": "integer",
+          "required": false,
+          "description": "每页结果数量\n默认值：\n20",
+          "children": []
+        },
+        {
+          "name": "filter.status",
+          "type": "string",
+          "required": false,
+          "description": "查询任务状态。可选值：\nqueued\n：排队中的任务\nrunning\n：运行中任务\ncancelled\n：取消的任务\nsucceeded\n：成功的任务\nfailed\n：失败的任务",
+          "children": []
+        },
+        {
+          "name": "filter.task_ids",
+          "type": "string",
+          "required": false,
+          "description": "查询特定任务，传入需要查询的视频生成任务的 ID。需通过重复参数名的方式传递，示例：filter.task_ids=id1&filter.task_ids=id2。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 3548,
+    "path": "Qianfan-Video/V1协议/Fire系列/Fire系列/查询视频任务列表.md"
+  },
+  {
+    "id": "Rmrxgdu60",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Rmrxgdu60",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "9ab6f538faae61383fd84acd8ea5b71fc5bdc4c461ab10f19ef0db819b0f1d4d",
+    "endpoint": "DELETE\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries\n本接口根据\ntask_id\n对指定的视频生成任务执行取消（排队中的任务）或删除（已结束的任务）操作，删除后的任务将不支持查询。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "task_id",
+          "type": "string",
+          "required": true,
+          "description": "需要取消或者删除的视频生成任务的 ID，即创建视频生成任务接口返回的\nid",
+          "children": []
+        }
+      ]
+    },
+    "chars": 1370,
+    "path": "Qianfan-Video/V1协议/Fire系列/Fire系列/取消或删除视频生成任务.md"
+  },
+  {
+    "id": "lmruo1sif",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/lmruo1sif",
+    "title": "视频生成模型价格",
+    "status": 200,
+    "sha256": "85e33f445341fde0de5c695ad09b02a536b5a7125f199522a7e7b235a4ab276e",
+    "endpoint": "",
+    "parameters": {},
+    "chars": 1201,
+    "path": "Qianfan-Video/V1协议/Fire系列/Fire系列/视频生成模型价格.md"
+  },
+  {
+    "id": "Tmt1h8gii",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Tmt1h8gii",
+    "title": "视频生成模型价格",
+    "status": 200,
+    "sha256": "3d6cda8b845ad5bc46f614b9406ef9b96d9f168f9f8b61ab60741ce63dc76115",
+    "endpoint": "",
+    "parameters": {},
+    "chars": 357,
+    "path": "Qianfan-Video/V1协议/Fire系列/Fire2系列/视频生成模型价格.md"
+  },
+  {
+    "id": "Umszsytbn",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Umszsytbn",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "ee7785dcb763c6728225d1161f1b5bbb3c677b1a568c0a9b6db4bbfb9abc8876",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries\n本接口用于创建视频生成任务，输入支持文本、图片、音频、视频及样片任务 ID 的多种组合。\n本接口为异步接口，仅返回任务 ID，需调用查询视频生成任务接口获取任务状态和生成结果。任务 ID 仅保存 7 天，超时后将自动清除。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "模型 ID（Model ID）。\nS2.5",
+          "children": []
+        },
+        {
+          "name": "content",
+          "type": "array",
+          "required": true,
+          "description": "输入给模型，生成视频的信息，支持文本、图片、音频、视频、样片任务 ID。支持以下几种组合：\n文本\n文本（可选）+ 图片\n文本（可选）+ 视频\n文本（可选）+ 图片 + 音频\n文本（可选）+ 图片 + 视频\n文本（可选）+ 视频 + 音频\n文本（可选）+ 图片 + 视频 + 音频\n样片任务 ID：样片指使用模型成功生成的样片视频，模型可基于样片生成高质量正式视频。",
+          "children": [
+            {
+              "name": "items",
+              "type": "object {6}",
+              "required": false,
+              "description": "",
+              "children": [
+                {
+                  "name": "type",
+                  "type": "string",
+                  "required": true,
+                  "description": "内容项的类型。\ntext\n：文本提示词。\nimage_url\n：图片输入。\nvideo_url\n：视频输入。\naudio_url\n：音频输入。",
+                  "children": []
+                },
+                {
+                  "name": "role",
+                  "type": "string",
+                  "required": false,
+                  "description": "内容项的用途，媒体类内容项使用。\nfirst_frame\n：首帧图片，用于图生视频-首帧/首尾帧场景。\nlast_frame\n：尾帧图片，用于图生视频-首尾帧场景。\nreference_image\n：参考图片，用于多模态参考生视频。\nreference_video\n：参考视频，用于多模态参考生视频、视频编辑或视频延长。\nreference_audio\n：参考音频，用于多模态参考生视频。",
+                  "children": []
+                },
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "description": "文本提示词，\ntype\n取值为\ntext\n时必填。开启音频生成时，建议将对话部分置于双引号内以优化音频生成效果。",
+                  "children": []
+                },
+                {
+                  "name": "image_url",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "图片输入对象，\ntype\n取值为\nimage_url\n时必填。",
+                  "children": [
+                    {
+                      "name": "url",
+                      "type": "string",
+                      "required": true,
+                      "description": "图片的公网可访问 URL。",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "video_url",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "视频输入对象，\ntype\n取值为\nvideo_url\n时必填。\n视频编辑任务：传入的待编辑视频时长需在 4~30 秒内，否则将触发报错。\n推荐在视频编辑、视频延长场景使用 MOV 格式作为输入。",
+                  "children": [
+                    {
+                      "name": "url",
+                      "type": "string",
+                      "required": true,
+                      "description": "视频的公网可访问 URL。",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "audio_url",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "音频输入对象，\ntype\n取值为\naudio_url\n时必填。",
+                  "children": [
+                    {
+                      "name": "url",
+                      "type": "string",
+                      "required": true,
+                      "description": "音频的公网可访问 URL。",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "return_last_frame",
+          "type": "boolean",
+          "required": false,
+          "description": "是否返回生成视频的尾帧图像。\ntrue\n：返回生成视频的尾帧图像。\nfalse\n：不返回生成视频的尾帧图像。",
+          "children": []
+        },
+        {
+          "name": "execution_expires_after",
+          "type": "integer",
+          "required": false,
+          "description": "任务超时阈值。指定任务提交后的过期时间（单位：秒），从\ncreated_at\n时间戳开始计算。默认值\n172800\n秒，即 48 小时。取值范围：3600~259200。\n建议根据业务场景设置合适的超时时间。超过该时间后任务会被自动终止，并标记为\nexpired\n状态。",
+          "children": []
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "description": "生成视频的分辨率。\n480p\n：480p 分辨率。\n720p\n：720p 分辨率。\n1080p\n：1080p 分辨率。",
+          "children": []
+        },
+        {
+          "name": "ratio",
+          "type": "string",
+          "required": false,
+          "description": "生成视频的宽高比，默认值\nadaptive\n。\n不同场景的取值要求如下：\n文生视频：支持在可选宽高比中自行设置，或由模型根据提示词在可选宽高比中自动选择，支持\nadaptive\n或指定宽高比。\n首帧或首尾帧生视频：自动保持输出视频和首帧图片的宽高比一致，默认且仅支持\nadaptive\n。\n全模态生视频——视频编辑/视频延长：自动保持输出视频和待编辑/待延长视频的宽高比一致，不支持另行设置，默认且仅支持\nadaptive\n。\n全模态生视频——参考生视频：支持在可选宽高比中自行设置，或由模型根据提示词在可选宽高比中自动选择，支持\nadaptive\n或指定宽高比。",
+          "children": []
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "required": false,
+          "description": "生成视频的时长，单位：秒。\nduration\n和\nframes\n二选一即可，\nframes\n的优先级高于\nduration\n。如果您希望生成整数秒的视频，建议指定\nduration\n。\n视频编辑任务：自动保持输出视频和输入视频的时长基本一致（输出时长可能略短于输入视频，误差约 0.4 秒），仅支持配置\nduration\n为\n-1\n，不支持指定具体输出时长。传入的待编辑视频时长需在 4~30 秒内，否则将触发报错。\n其他任务类型：模型在有效取值范围内自主选择合适的视频长度（整数秒）。默认值\n-1\n；取值范围 4~30；或设置为\n-1\n（智能选择）。",
+          "children": []
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "required": false,
+          "description": "生成视频是否包含水印。\nfalse\n：不含水印。\ntrue\n：含有水印。",
+          "children": []
+        },
+        {
+          "name": "generate_audio",
+          "type": "boolean",
+          "required": false,
+          "description": "控制生成的视频是否包含与画面同步的声音。默认值\ntrue\n。\ntrue\n：模型输出的视频包含同步音频，模型会基于文本提示词与视觉内容自动生成匹配的人声、音效及背景音乐。建议将对话部分置于双引号内以优化音频生成效果，例如：男人叫住女人说：\"你记住，以后不可以用手指指月亮。\"\nfalse\n：模型输出的视频为无声视频。",
+          "children": []
+        },
+        {
+          "name": "omni_reference_task_type",
+          "type": "string",
+          "required": false,
+          "description": "全模态参考生视频任务包括参考生视频、视频编辑和视频延长 3 类子任务。不同任务类型对参数有特殊限制，为减少任务创建后异步报错的情况，可通过本参数指定子任务类型，以提前校验对应限制。\nauto\n：默认值，由模型根据输入素材和提示词自动判定任务类型，再校验参数取值。如果参数与实际任务类型不兼容，任务将触发异步报错。\nreference\n：参考生视频任务，即基于参考图片、参考视频或参考音频生成新视频。设置\nreference\n时，\nratio\n或\nduration\n无特殊限制。\nedit\n：视频编辑任务，即对原视频的画面或音频进行编辑操作。设置\nedit\n时，\ncontent\n中必须至少包含一个\nreference_video\n，且视频时长必须为 4~30 秒；\nratio\n必须为\nadaptive\n；\nduration\n必须为\n-1\n。\nextend\n：视频延长任务，即对原视频向前或向后延长。设置\nextend\n时，\ncontent\n中必须至少包含一个\nreference_video\n；\nratio\n必须为\nadaptive\n。",
+          "children": []
+        },
+        {
+          "name": "output_format",
+          "type": "string",
+          "required": false,
+          "description": "输出视频的格式。\nmp4\n：通用格式，兼容性最好，采用标准色彩精度，可在网页、移动端、各类播放器及分发平台直接播放。\nmov\n：面向专业场景的高色彩精度格式，更好地保持画面色彩与亮度一致性，适用于调色、抠像、合成等对色彩还原要求高的专业后期加工。推荐在视频编辑、视频延长场景使用\nmov\n格式作为输入和输出。",
+          "children": []
+        },
+        {
+          "name": "tools",
+          "type": "object {2}",
+          "required": false,
+          "description": "配置模型要调用的工具。",
+          "children": [
+            {
+              "name": "type",
+              "type": "string",
+              "required": false,
+              "description": "工具类型",
+              "children": []
+            },
+            {
+              "name": "web_search",
+              "type": "string",
+              "required": false,
+              "description": "联网搜索工具。开启联网搜索后，模型会根据用户的提示词自主判断是否搜索互联网内容（如商品、天气等）。可提升生成视频的时效性，但也会增加一定的时延。",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "chars": 7692,
+    "path": "Qianfan-Video/V1协议/Fire系列/Fire2系列/创建视频生成任务.md"
+  },
+  {
+    "id": "Imsztp5i9",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Imsztp5i9",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "4bc950cfca6c0fa29e5764b41a06d7267725163d2f3cb8fe94729582d6897005",
+    "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries\n本接口根据任务 ID 查询单个视频生成任务的状态、产物和用量信息。\n任务记录仅保留最近 7 天，超出该时间范围的任务无法查询。",
+    "parameters": {
+      "Query 参数": [
+        {
+          "name": "task_id",
+          "type": "string",
+          "required": true,
+          "description": "需要查询的视频生成任务的 ID，由创建视频生成任务接口返回。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 2724,
+    "path": "Qianfan-Video/V1协议/Fire系列/Fire2系列/查询视频生成任务.md"
+  },
+  {
+    "id": "rmszuyolo",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/rmszuyolo",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "df9a674b055af3d6adfbf041417a2a5503602e49b2d4a1d1d76558add13205da",
+    "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries/list\n本接口分页查询视频生成任务列表，支持按任务状态、任务 ID、推理接入点 ID 和服务等级筛选。\n任务记录仅保留最近 7 天；已取消的任务仅能查询到 24 小时内取消的记录。",
+    "parameters": {
+      "Query 参数": [
+        {
+          "name": "page_num",
+          "type": "integer",
+          "required": false,
+          "description": "页码，取值范围：1~500。",
+          "children": []
+        },
+        {
+          "name": "page_size",
+          "type": "integer",
+          "required": false,
+          "description": "每页数据量，取值范围：1~500。",
+          "children": []
+        },
+        {
+          "name": "filter.status",
+          "type": "string",
+          "required": false,
+          "description": "过滤参数，查询某个任务状态。\nqueued\n：排队中的任务。\nrunning\n：运行中任务。\ncancelled\n：取消的任务，只能查询到 24 小时内取消的任务。取消任务超出 24 小时，会被删除。\nsucceeded\n：成功的任务。\nfailed\n：失败的任务。",
+          "children": []
+        },
+        {
+          "name": "filter.task_ids",
+          "type": "string",
+          "required": false,
+          "description": "视频生成任务 ID，精确搜索。\n支持同时搜索多个任务 ID。多个任务 ID 之间通过\n&\n连接。",
+          "children": []
+        },
+        {
+          "name": "filter.model",
+          "type": "string",
+          "required": false,
+          "description": "与返回参数不同，为任务使用的推理接入点 ID，精确搜索。",
+          "children": []
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "required": false,
+          "description": "按模型 ID 过滤，如\nS2.5\n。\n说明：该参数在实测 cURL 中确认可用（无\nfilter.\n前缀），与\nfilter.model\n的关系待确认。",
+          "children": []
+        },
+        {
+          "name": "filter.service_tier",
+          "type": "string",
+          "required": false,
+          "description": "处理任务使用的服务等级。\ndefault\n：在线推理模式。\nflex\n：离线推理模式。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 3896,
+    "path": "Qianfan-Video/V1协议/Fire系列/Fire2系列/查询视频生成任务列表.md"
+  },
+  {
+    "id": "Tmszv9pdk",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Tmszv9pdk",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "5357a507871c61fef2589cf6609b5c1874b4dd27a0ccdbd11723ee75a4cc6492",
+    "endpoint": "DELETE\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries\n本接口对指定的视频生成任务执行取消或删除操作，实际执行的操作由任务当前状态自动决定。\n只支持排队中（\nqueued\n）状态的任务被取消，取消状态保留 24 小时后自动删除。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "task_id",
+          "type": "string",
+          "required": true,
+          "description": "需要取消或者删除的视频生成任务 ID。\n任务状态不同，调用 DELETE 接口，执行的操作有所不同，具体说明如下：\nqueued\n：支持 DELETE 操作，任务取消排队，任务状态被变更为\ncancelled\n。\nrunning\n：不支持 DELETE 操作。\nsucceeded\n：支持 DELETE 操作，删除视频生成任务记录，后续将不支持查询。\nfailed\n：支持 DELETE 操作，删除视频生成任务记录，后续将不支持查询。\ncancelled\n：不支持 DELETE 操作。\nexpired\n：支持 DELETE 操作，删除视频生成任务记录，后续将不支持查询。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 1648,
+    "path": "Qianfan-Video/V1协议/Fire系列/Fire2系列/删除或取消视频生成任务.md"
+  },
+  {
+    "id": "ymryo7mgg",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/ymryo7mgg",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "7cf58e7bbc8fae6bd043aac21236ce8dcf898479e9cc7eac53d378d8f8c362fa",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets\n在指定的素材资产表内创建/传入素材资产。通过公共可访问的 URL 上传图片、视频或音频素材，并归属到指定的素材资产组合，返回素材资产的\nid\n用于后续使用。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "GroupId",
+          "type": "string",
+          "required": true,
+          "description": "素材资产所属的素材资产组合的 Id",
+          "children": []
+        },
+        {
+          "name": "URL",
+          "type": "string",
+          "required": true,
+          "description": "上传素材资产的公共可访问地址URL",
+          "children": []
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "required": false,
+          "description": "素材资产名称，上限 64 个字符",
+          "children": []
+        },
+        {
+          "name": "AssetType",
+          "type": "string",
+          "required": true,
+          "description": "素材资产的类型\n图片\n：\n格式：\njpeg\n、\npng\n、\nwebp\n、\nbmp\n、\ntiff\n、\ngif\n、\nheic\n、\nheif\n宽高比（宽/高）：\n(0.4, 2.5)\n宽高长度（px）：\n(300, 6000)\n大小：单张图片\n< 30MB\n视频\n：\n格式：\nmp4\n、\nmov\n分辨率：\n480p\n、\n720p\n、\n1080p\n时长：单个视频时长\n[2, 15]s\n宽高比（宽/高）：\n[0.4, 2.5]\n宽高长度（px）：\n[300, 6000]\n总像素数：宽×高 ∈\n[409600, 2086876]\n大小：单个视频不超过\n50MB\n帧率（FPS）：\n[24, 60]\n音频\n：\n格式：\nwav\n、\nmp3\n时长：单个音频时长\n[2, 15]s\n大小：单个音频不超过\n15MB",
+          "children": []
+        }
+      ]
+    },
+    "chars": 1714,
+    "path": "Qianfan-Video/V1协议/Fire系列/Fire和Fire2系列管控API/创建素材资产.md"
+  },
+  {
+    "id": "1mryofjn5",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/1mryofjn5",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "01ba1e45a148ee0c2d836f8a98bb6949f9dbb53ae98d6e71a17c4ab0d8449756",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets-group\n创建素材资产组合（素材资产表）。创建后返回素材资产组合的\nId\n，可在创建素材资产时通过\nGroupId\n指定素材归属的组合。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "Name",
+          "type": "string",
+          "required": true,
+          "description": "素材资产组合名，上限为 64 字符",
+          "children": []
+        },
+        {
+          "name": "Description",
+          "type": "string",
+          "required": false,
+          "description": "素材资产组合描述，上限为 300 字符",
+          "children": []
+        },
+        {
+          "name": "GroupType",
+          "type": "string",
+          "required": false,
+          "description": "Asset Group（素材资产组合）的类型。可选值：\nAIGC\n：虚拟人像（当前仅支持该类型）。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 1291,
+    "path": "Qianfan-Video/V1协议/Fire系列/Fire和Fire2系列管控API/创建素材资产组合.md"
+  },
+  {
+    "id": "Bmryomw71",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Bmryomw71",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "d9f0cfde1d0f7ff18090ef32533d3f4e80046128fa58c878abbe883c5c1116bc",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets-group/list\n查询符合筛选条件的素材资产组合列表。支持按素材资产组合 Id、类型、名称筛选，支持分页和排序。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "Filter",
+          "type": "object {3}",
+          "required": true,
+          "description": "搜索的过滤条件。",
+          "children": [
+            {
+              "name": "Name",
+              "type": "string",
+              "required": false,
+              "description": "Asset Group（素材资产组合）的名称，上限为 64 个字符。",
+              "children": []
+            },
+            {
+              "name": "GroupIds",
+              "type": "array",
+              "required": true,
+              "description": "Asset Group（素材资产组合）的 Id 列表。",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "string",
+                  "required": false,
+                  "description": "",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "GroupType",
+              "type": "string",
+              "required": true,
+              "description": "Asset Group（素材资产组合）的类型。可选值：\nAIGC\n：虚拟人像\nLivenessFace\n：真人素材",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "PageNumber",
+          "type": "integer",
+          "required": true,
+          "description": "搜索页码，列表分页",
+          "children": []
+        },
+        {
+          "name": "PageSize",
+          "type": "integer",
+          "required": true,
+          "description": "每页展示数量，上限为\n100",
+          "children": []
+        },
+        {
+          "name": "SortBy",
+          "type": "string",
+          "required": false,
+          "description": "排序字段。可选值：\nCreateTime\n：根据创建时间排序\nUpdateTime\n：根据更新时间排序",
+          "children": []
+        },
+        {
+          "name": "SortOrder",
+          "type": "string",
+          "required": false,
+          "description": "排序顺序。默认降序（\nDesc\n），可选升序（\nAsc\n）",
+          "children": []
+        }
+      ]
+    },
+    "chars": 2648,
+    "path": "Qianfan-Video/V1协议/Fire系列/Fire和Fire2系列管控API/查询素材资产组合列表.md"
+  },
+  {
+    "id": "wmryow5h2",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/wmryow5h2",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "945e362f72d956363fcc7b5afd035b0d4049ae17a59b17dad2db22ad07861c00",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets/list\n查询符合筛选条件的素材资产列表。支持按素材资产组合 Id、组合类型、素材状态、名称筛选，支持分页和排序。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "Filter",
+          "type": "object {4}",
+          "required": true,
+          "description": "搜索的过滤条件。",
+          "children": [
+            {
+              "name": "Name",
+              "type": "string",
+              "required": false,
+              "description": "素材资产的名称，上限为 64 个字符。",
+              "children": []
+            },
+            {
+              "name": "GroupIds",
+              "type": "array",
+              "required": false,
+              "description": "Asset（素材资产）所属的 Asset Group（素材资产组合）的 Id 列表。",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "string",
+                  "required": false,
+                  "description": "",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Statuses",
+              "type": "array",
+              "required": false,
+              "description": "素材资产状态。可选值：\nActive\n：素材资产已处理完毕，可以使用\nProcessing\n：素材资产正在预处理，无法使用\nFailed\n：素材资产处理失败",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "string",
+                  "required": false,
+                  "description": "",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "GroupType",
+              "type": "string",
+              "required": true,
+              "description": "Asset Group（素材资产组合）的类型。可选值：\nAIGC\n：虚拟人像\nLivenessFace\n：真人素材",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "PageNumber",
+          "type": "integer",
+          "required": true,
+          "description": "搜索页码，列表分页",
+          "children": []
+        },
+        {
+          "name": "PageSize",
+          "type": "integer",
+          "required": true,
+          "description": "每页展示数量，上限为\n100",
+          "children": []
+        },
+        {
+          "name": "SortBy",
+          "type": "string",
+          "required": false,
+          "description": "排序字段。可选值：\nCreateTime\n：根据创建时间排序\nUpdateTime\n：根据更新时间排序",
+          "children": []
+        },
+        {
+          "name": "SortOrder",
+          "type": "string",
+          "required": false,
+          "description": "排序顺序。默认降序（\nDesc\n），可选升序（\nAsc\n）",
+          "children": []
+        }
+      ]
+    },
+    "chars": 3066,
+    "path": "Qianfan-Video/V1协议/Fire系列/Fire和Fire2系列管控API/查询素材资产列表.md"
+  },
+  {
+    "id": "Emryp2g1z",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Emryp2g1z",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "4424e976fea4329feca6e1addf9b2b716979b8aad0c57e52d8631fe9140d2e4e",
+    "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets\n查询创建/传入的素材资产状态，确认素材是否已完成预处理并可用于生成任务。根据素材资产的\nid\n获取素材资产的详细信息、处理状态和错误信息。",
+    "parameters": {
+      "Query 参数": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Asset（素材资产）的 Id，即创建素材资产接口返回的\nid\n。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 3185,
+    "path": "Qianfan-Video/V1协议/Fire系列/Fire和Fire2系列管控API/查询素材资产信息.md"
+  },
+  {
+    "id": "Fmrypfiml",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Fmrypfiml",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "8f46fa058c9c02cc3a00a3fd23a0209d520f62c5dab6bc40c431540a27775cfe",
+    "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets-group\n获取单个素材资产组合信息。根据素材资产组合的\nid\n获取该组合的名称、描述、类型等详细信息。",
+    "parameters": {
+      "Query 参数": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Asset Group（素材资产组合）的 Id，即创建素材资产组合接口返回的\nId\n。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 1530,
+    "path": "Qianfan-Video/V1协议/Fire系列/Fire和Fire2系列管控API/查询素材资产组合信息.md"
+  },
+  {
+    "id": "wmryqbm92",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/wmryqbm92",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "3289e5ded536562920a553f0932347b10863d1d6f249681159b1ea7fab218f26",
+    "endpoint": "PUT\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets\n更新单个素材资产信息。根据素材资产的\nId\n更新该素材资产的名称。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "Id",
+          "type": "string",
+          "required": true,
+          "description": "需要更新的 Asset（素材资产）的 Id，即创建素材资产接口返回的\nid\n。",
+          "children": []
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "required": true,
+          "description": "需要更新的 Asset（素材资产）名称，上限为 64 个字符。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 1182,
+    "path": "Qianfan-Video/V1协议/Fire系列/Fire和Fire2系列管控API/更新素材资产信息.md"
+  },
+  {
+    "id": "Hmryqhw7m",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Hmryqhw7m",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "06b9858dda335823dfaca45ee604c2aaea77acc56e5fcac3cb8e5f9ae565ab50",
+    "endpoint": "PUT\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets-group\n更新单个素材资产组合信息。根据素材资产组合的\nId\n更新该组合的名称和描述。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "Id",
+          "type": "string",
+          "required": true,
+          "description": "要更新的素材资产组合 Id",
+          "children": []
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "required": false,
+          "description": "新名称，上限 64 字符",
+          "children": []
+        },
+        {
+          "name": "Description",
+          "type": "string",
+          "required": false,
+          "description": "新描述，上限 300 字符",
+          "children": []
+        }
+      ]
+    },
+    "chars": 1254,
+    "path": "Qianfan-Video/V1协议/Fire系列/Fire和Fire2系列管控API/更新素材资产组合信息.md"
+  },
+  {
+    "id": "4mryrkz24",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/4mryrkz24",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "4371b97ad43edd659116e8541bb9869b2137526c7f5e581a14678fef739a4f4f",
+    "endpoint": "DELETE\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets\n删除素材资产。根据素材资产的\nid\n删除指定的素材资产，删除后的素材资产将不支持查询和使用。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "Id",
+          "type": "string",
+          "required": true,
+          "description": "需要删除的素材资产 Id",
+          "children": []
+        }
+      ]
+    },
+    "chars": 985,
+    "path": "Qianfan-Video/V1协议/Fire系列/Fire和Fire2系列管控API/删除素材资产.md"
+  },
+  {
+    "id": "mmryrtwae",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/mmryrtwae",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "2924d4ead279e478ad33cabe9306d93ad7c2e987baf49202defc7bfe3e37a851",
+    "endpoint": "DELETE\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets-group\n删除素材资产组合。根据素材资产组合的\nId\n删除指定的素材资产组合，删除后的素材资产组合将不支持查询和使用。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "Id",
+          "type": "string",
+          "required": true,
+          "description": "需要删除的 Asset Group（素材资产组合）的 Id，即创建素材资产组合接口返回的\nid\n。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 1050,
+    "path": "Qianfan-Video/V1协议/Fire系列/Fire和Fire2系列管控API/删除素材资产组合.md"
+  },
+  {
+    "id": "xmv7u5oh2",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/xmv7u5oh2",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "5ad1ff926f09c5979a02040f3bf5352814672e2e097bc5c9f7f4fc5a216c7f96",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets-group/real-person-verify/result\n使用 BytedToken 查询真人认证结果。认证成功后返回真人素材组 ID，可用于后续上传真人素材。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "BytedToken",
+          "type": "string",
+          "required": true,
+          "description": "创建真人认证会话接口返回的凭证",
+          "children": []
+        }
+      ]
+    },
+    "chars": 2102,
+    "path": "Qianfan-Video/V1协议/Fire系列/Fire和Fire2系列管控API/查询真人认证结果.md"
+  },
+  {
+    "id": "qmv7tkg0h",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/qmv7tkg0h",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "3cd78a4170aa3400d292d4b35574fc46bfdfa4d33e682aa1c4bcfa9fac87e7d4",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets-group/real-person-verify\n拉起端上 H5 活体认证页，用于真人人像素材入库前的肖像授权与活体认证。认证通过后自动创建一个真人素材组（GroupType=LivenessFace）。具体使用流程如下：\n如需使用虚拟人像，则无需调用本接口，具体流程如下：",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "Name",
+          "type": "string",
+          "required": true,
+          "description": "真人素材组名称",
+          "children": []
+        }
+      ]
+    },
+    "chars": 1702,
+    "path": "Qianfan-Video/V1协议/Fire系列/Fire和Fire2系列管控API/创建真人认证会话.md"
+  },
+  {
+    "id": "Ymsoa1uer",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Ymsoa1uer",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "4eb52b1cecbaa98524c00159497b494f2470fac726392f8464c4ead53964cd33",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/m-series\n本接口用于创建异步视频生成任务，支持文生视频、图生视频和多模态参考生视频三类场景，输入内容可包含文本、图片、视频和音频。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "任务使用的模型名称。\n当前支持：\nqianfan-video-v4\n。",
+          "children": []
+        },
+        {
+          "name": "content",
+          "type": "array",
+          "required": true,
+          "description": "输入内容项列表，用于描述本次任务的文本、图片、视频和音频输入。\n支持以下输入组合：\n文生视频：仅包含\ntext\n内容项。\n图生视频：包含\nfirst_frame\n图片内容项，可搭配\nlast_frame\n，首帧与尾帧须成对使用。\n多模态参考生视频：包含\nreference_image\n、\nreference_video\n或\nreference_audio\n内容项。",
+          "children": [
+            {
+              "name": "items",
+              "type": "object {6}",
+              "required": false,
+              "description": "",
+              "children": [
+                {
+                  "name": "type",
+                  "type": "string",
+                  "required": true,
+                  "description": "内容项的类型。\ntext\n：文本提示词。\nimage_url\n：图片输入。\nvideo_url\n：视频输入。\naudio_url\n：音频输入。",
+                  "children": []
+                },
+                {
+                  "name": "role",
+                  "type": "string",
+                  "required": false,
+                  "description": "内容项的位置或用途，媒体类内容项条件必填。\nfirst_frame\n：首帧图片，用于图生视频。仅传入一张图片且未设置该字段时，默认按\nfirst_frame\n处理。\nlast_frame\n：尾帧图片，用于图生视频首尾帧模式，须与\nfirst_frame\n成对使用。\nreference_image\n：参考图片，用于多模态参考生视频。\nreference_video\n：参考视频，用于多模态参考生视频。\nreference_audio\n：参考音频，用于多模态参考生视频。",
+                  "children": []
+                },
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "description": "文本提示词，\ntype\n取值为\ntext\n时必填。",
+                  "children": []
+                },
+                {
+                  "name": "image_url",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "图片输入对象，\ntype\n取值为\nimage_url\n时必填。\n格式：JPG、JPEG、PNG、WEBP、HEIC、HEIF。\n大小：单个文件不超过 30 MB。\n尺寸：宽和高均为 256~5760 px，宽高比（宽/高）为 0.4~2.5。\n数量：首帧最多 1 张，尾帧最多 1 张，参考图片最多 9 张。",
+                  "children": [
+                    {
+                      "name": "url",
+                      "type": "string",
+                      "required": true,
+                      "description": "图片的公网可访问 URL。",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "video_url",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "视频输入对象，\ntype\n取值为\nvideo_url\n时必填。\n格式：MP4、MOV，视频编码支持 H.264/AVC、H.265/HEVC，音频编码支持 AAC、MP3。\n大小：单个文件不超过 50 MB。\n时长：单个文件 2~15 秒，多个文件总时长不超过 15 秒。\n尺寸：宽和高均为 256~5760 px，宽高比（宽/高）为 0.4~2.5。\n帧率：23.976~60 fps。\n数量：最多 3 个。",
+                  "children": [
+                    {
+                      "name": "url",
+                      "type": "string",
+                      "required": true,
+                      "description": "视频的公网可访问 URL。",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "audio_url",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "音频输入对象，\ntype\n取值为\naudio_url\n时必填。\n格式：WAV、MP3。\n大小：单个文件不超过 15 MB。\n时长：单个文件 2~15 秒，多个文件总时长不超过 15 秒。\n数量：最多 3 个。",
+                  "children": [
+                    {
+                      "name": "url",
+                      "type": "string",
+                      "required": true,
+                      "description": "音频的公网可访问 URL。",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": true,
+          "description": "生成视频的分辨率。\n768P\n：768P 分辨率。\n2K\n：2K 分辨率。",
+          "children": []
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "required": true,
+          "description": "生成视频的时长，单位：秒。\n取值范围：4~15 的整数。",
+          "children": []
+        },
+        {
+          "name": "ratio",
+          "type": "string",
+          "required": false,
+          "description": "生成视频的宽高比，默认值\nadaptive\n，表示由输入内容自适应选择最合适的宽高比，实际比例可在查询任务接口的\nratio\n字段中获取。\n不同场景的取值要求如下：\n文生视频：必填，且不可取\nadaptive\n，可取\n21:9\n、\n16:9\n、\n4:3\n、\n1:1\n、\n3:4\n、\n9:16\n。\n图生视频：宽高比由输入图片决定，取值恒为\nadaptive\n。传入其他合法值不会报错，但会被忽略。\n多模态参考生视频：可选，默认\nadaptive\n，也可指定上述任一具体比例。",
+          "children": []
+        },
+        {
+          "name": "aigc_watermark",
+          "type": "boolean",
+          "required": false,
+          "description": "是否在生成视频中添加 AIGC 标识水印。\ntrue\n：添加。\nfalse\n：不添加，默认值。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 3735,
+    "path": "Qianfan-Video/V1协议/V4系列/创建视频生成任务.md"
+  },
+  {
+    "id": "imsok8w1h",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/imsok8w1h",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "f9b6c35eba23ecac8fc576d054f45495a988ac0fac602b320c05c42a370e3c0b",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/m-series/h3_context_ir\n本接口用于创建提示词优化任务，将原始输入改写为结构化增强提示词，用于提升视频生成效果。生成的提示词可作为创建视频生成任务的\ntext\n内容项使用。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "任务使用的模型名称。\n当前支持：\nqianfan-video-v4\n。",
+          "children": []
+        },
+        {
+          "name": "content",
+          "type": "array",
+          "required": true,
+          "description": "输入内容项列表，用于描述本次任务的文本、图片、视频和音频输入。\n支持以下输入组合：\n文生视频：仅包含\ntext\n内容项。\n图生视频：包含\nfirst_frame\n图片内容项，可搭配\nlast_frame\n，首帧与尾帧须成对使用。\n多模态参考生视频：包含\nreference_image\n、\nreference_video\n或\nreference_audio\n内容项。",
+          "children": [
+            {
+              "name": "items",
+              "type": "object {6}",
+              "required": false,
+              "description": "",
+              "children": [
+                {
+                  "name": "type",
+                  "type": "string",
+                  "required": true,
+                  "description": "内容项的类型。\ntext\n：文本提示词。\nimage_url\n：图片输入。\nvideo_url\n：视频输入。\naudio_url\n：音频输入。",
+                  "children": []
+                },
+                {
+                  "name": "role",
+                  "type": "string",
+                  "required": false,
+                  "description": "内容项的位置或用途，媒体类内容项条件必填。\nfirst_frame\n：首帧图片，用于图生视频。仅传入一张图片且未设置该字段时，默认按\nfirst_frame\n处理。\nlast_frame\n：尾帧图片，用于图生视频首尾帧模式，须与\nfirst_frame\n成对使用。\nreference_image\n：参考图片，用于多模态参考生视频。\nreference_video\n：参考视频，用于多模态参考生视频。\nreference_audio\n：参考音频，用于多模态参考生视频。",
+                  "children": []
+                },
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "description": "文本提示词，\ntype\n取值为\ntext\n时必填。",
+                  "children": []
+                },
+                {
+                  "name": "image_url",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "图片输入对象，\ntype\n取值为\nimage_url\n时必填。\n格式：JPG、JPEG、PNG、WEBP、HEIC、HEIF。\n大小：单个文件不超过 30 MB。\n尺寸：宽和高均为 256~5760 px，宽高比（宽/高）为 0.4~2.5。\n数量：首帧最多 1 张，尾帧最多 1 张，参考图片最多 9 张。",
+                  "children": [
+                    {
+                      "name": "url",
+                      "type": "string",
+                      "required": true,
+                      "description": "图片的公网可访问 URL。",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "video_url",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "视频输入对象，\ntype\n取值为\nvideo_url\n时必填。\n格式：MP4、MOV，视频编码支持 H.264/AVC、H.265/HEVC，音频编码支持 AAC、MP3。\n大小：单个文件不超过 50 MB。\n时长：单个文件 2~15 秒，多个文件总时长不超过 15 秒。\n尺寸：宽和高均为 256~5760 px，宽高比（宽/高）为 0.4~2.5。\n帧率：23.976~60 fps。\n数量：最多 3 个。",
+                  "children": [
+                    {
+                      "name": "url",
+                      "type": "string",
+                      "required": true,
+                      "description": "视频的公网可访问 URL。",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "audio_url",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "音频输入对象，\ntype\n取值为\naudio_url\n时必填。\n格式：WAV、MP3。\n大小：单个文件不超过 15 MB。\n时长：单个文件 2~15 秒，多个文件总时长不超过 15 秒。\n数量：最多 3 个。",
+                  "children": [
+                    {
+                      "name": "url",
+                      "type": "string",
+                      "required": true,
+                      "description": "音频的公网可访问 URL。",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "description": "生成视频的分辨率。\n768P\n：768P 分辨率。\n2K\n：2K 分辨率。",
+          "children": []
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "required": true,
+          "description": "生成视频的时长，单位：秒。\n取值范围：4~15 的整数。",
+          "children": []
+        },
+        {
+          "name": "ratio",
+          "type": "string",
+          "required": false,
+          "description": "生成视频的宽高比，默认值\nadaptive\n，表示由输入内容自适应选择最合适的宽高比，实际比例可在查询任务接口的\nratio\n字段中获取。\n不同场景的取值要求如下：\n文生视频：必填，且不可取\nadaptive\n，可取\n21:9\n、\n16:9\n、\n4:3\n、\n1:1\n、\n3:4\n、\n9:16\n。\n图生视频：宽高比由输入图片决定，取值恒为\nadaptive\n。传入其他合法值不会报错，但会被忽略。\n多模态参考生视频：可选，默认\nadaptive\n，也可指定上述任一具体比例。",
+          "children": []
+        },
+        {
+          "name": "aigc_watermark",
+          "type": "boolean",
+          "required": false,
+          "description": "是否在生成视频中添加 AIGC 标识水印。\ntrue\n：添加。\nfalse\n：不添加，默认值。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 3567,
+    "path": "Qianfan-Video/V1协议/V4系列/创建提示词优化任务.md"
+  },
+  {
+    "id": "ymsokydul",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/ymsokydul",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "f84592fd313e5700a6f4570d99765650aea6f2d26c98697589b75b599e6d54e3",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/m-series/video_regeneration\n本接口以成功生成的 768P 视频为源，创建目标分辨率为 2K 的视频再生成任务，在保持原有画面内容的基础上提升清晰度。\n本接口调用成功后，请使用返回的\ntask_id\n调用查询视频生成任务接口轮询任务状态，待任务状态变为\nsucceeded\n后从响应中获取视频访问地址。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "任务使用的模型名称。\n当前支持：\nqianfan-video-v4\n。",
+          "children": []
+        },
+        {
+          "name": "source_task_id",
+          "type": "string",
+          "required": true,
+          "description": "768P 源视频生成任务的\ntask_id\n，接口以该任务的产物为源进行再生成。\n源任务须满足以下条件：\n属于当前账号。\n任务状态为\nsucceeded\n。\n创建于最近 7 天内，且仍可通过查询任务接口查询到。",
+          "children": []
+        },
+        {
+          "name": "content",
+          "type": "array",
+          "required": true,
+          "description": "输入内容项列表，必须原样提交生成 768P 源视频时实际送入模型的全部输入。\ntext\n须使用当时实际送入模型的最终提示词，不可使用提示词优化前的原始提示词。\n参考图片、视频和音频须与生成源视频时完全一致，任何输入不一致都可能导致再生成结果不符合预期。\n须包含且仅包含一个\nrole\n取值为\nbase_video\n的源视频内容项。",
+          "children": [
+            {
+              "name": "items",
+              "type": "object {6}",
+              "required": false,
+              "description": "",
+              "children": [
+                {
+                  "name": "type",
+                  "type": "string",
+                  "required": true,
+                  "description": "内容项的类型。\ntext\n：文本提示词。\nimage_url\n：图片输入。\nvideo_url\n：视频输入。\naudio_url\n：音频输入。",
+                  "children": []
+                },
+                {
+                  "name": "role",
+                  "type": "string",
+                  "required": false,
+                  "description": "内容项的位置或用途，媒体类内容项条件必填。\nbase_video\n：视频再生成的源视频，须显式设置，且一次请求中有且仅有一个。\nfirst_frame\n：首帧图片，用于图生视频。仅传入一张图片且未设置该字段时，默认按\nfirst_frame\n处理。\nlast_frame\n：尾帧图片，用于图生视频首尾帧模式，须与\nfirst_frame\n成对使用。\nreference_image\n：参考图片，用于多模态参考生视频。\nreference_video\n：参考视频，用于多模态参考生视频。\nreference_audio\n：参考音频，用于多模态参考生视频。",
+                  "children": []
+                },
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "description": "文本提示词，\ntype\n取值为\ntext\n时必填。",
+                  "children": []
+                },
+                {
+                  "name": "image_url",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "图片输入对象，\ntype\n取值为\nimage_url\n时必填。\n格式：JPG、JPEG、PNG、WEBP、HEIC、HEIF。\n大小：单个文件不超过 30 MB。\n尺寸：宽和高均为 256~5760 px，宽高比（宽/高）为 0.4~2.5。\n数量：首帧最多 1 张，尾帧最多 1 张，参考图片最多 9 张。",
+                  "children": [
+                    {
+                      "name": "url",
+                      "type": "string",
+                      "required": true,
+                      "description": "图片的公网可访问 URL。",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "video_url",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "视频输入对象，\ntype\n取值为\nvideo_url\n时必填。\n格式：MP4、MOV，视频编码支持 H.264/AVC、H.265/HEVC，音频编码支持 AAC、MP3。\n大小：单个文件不超过 50 MB。\n时长：单个文件 2~15 秒，多个文件总时长不超过 15 秒。\n尺寸：宽和高均为 256~5760 px，宽高比（宽/高）为 0.4~2.5。\n帧率：23.976~60 fps。\n数量：最多 3 个。\n当\nrole\n取值为\nbase_video\n时，源视频还须符合 768P 输出规格：包含音轨，帧率为 24 fps，宽和高均可被 32 整除，画面面积不超过 1032192 像素（768 x 1344），总帧数为 107~362 帧且以 17 帧为步长递增（约 4~15 秒）。本接口不支持任意视频的通用再生成。",
+                  "children": [
+                    {
+                      "name": "url",
+                      "type": "string",
+                      "required": true,
+                      "description": "视频的公网可访问 URL。",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "name": "audio_url",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "音频输入对象，\ntype\n取值为\naudio_url\n时必填。\n格式：WAV、MP3。\n大小：单个文件不超过 15 MB。\n时长：单个文件 2~15 秒，多个文件总时长不超过 15 秒。\n数量：最多 3 个。",
+                  "children": [
+                    {
+                      "name": "url",
+                      "type": "string",
+                      "required": true,
+                      "description": "音频的公网可访问 URL。",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": true,
+          "description": "视频再生成的目标分辨率。\n当前仅支持\n2K\n。",
+          "children": []
+        },
+        {
+          "name": "aigc_watermark",
+          "type": "boolean",
+          "required": false,
+          "description": "是否在生成视频中添加 AIGC 标识水印。\ntrue\n：添加。\nfalse\n：不添加，默认值。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 3889,
+    "path": "Qianfan-Video/V1协议/V4系列/创建视频再生成任务.md"
+  },
+  {
+    "id": "xmsofr421",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/xmsofr421",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "9ee2565b570dab22f7a9902ded2940c790abffc555afaf30848a2d95d4dbaa74",
+    "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/m-series?task_id={task_id}\n本接口根据任务 ID 查询单个异步任务的状态、产物和用量信息。\n创建视频生成任务、创建提示词优化任务和创建视频再生成任务均通过本接口查询，可由响应中的\ntask_type\n字段区分任务类型。\n任务记录仅保留最近 7 天，超出该时间范围的任务无法查询。",
+    "parameters": {
+      "Query 参数": [
+        {
+          "name": "task_id",
+          "type": "string",
+          "required": true,
+          "description": "需要查询的任务 ID，由创建任务接口返回。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 2763,
+    "path": "Qianfan-Video/V1协议/V4系列/查询视频生成任务.md"
+  },
+  {
+    "id": "Xmsoh761k",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Xmsoh761k",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "2ad52a647676ee6484e2b1a09d067533903ca8a2b9ccbe11af0b53a5f939fc88",
+    "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/m-series/list\n本接口用于分页查询任务列表，支持按任务状态、任务 ID、模型名称和任务类型组合筛选。\n创建视频生成任务、创建提示词优化任务和创建视频再生成任务均通过本接口查询，可由响应中的\ntask_type\n字段区分任务类型。\n任务记录仅保留最近 7 天，超出该时间范围的任务不会出现在查询结果中，也不计入\ntotal\n。",
+    "parameters": {
+      "Query 参数": [
+        {
+          "name": "page_num",
+          "type": "integer",
+          "required": false,
+          "description": "页码，从\n1\n开始。",
+          "children": []
+        },
+        {
+          "name": "page_size",
+          "type": "integer",
+          "required": false,
+          "description": "每页返回的任务数量。",
+          "children": []
+        }
+      ],
+      "Body 参数": [
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "description": "按任务状态过滤。\nqueued\n：排队中。\nrunning\n：运行中。\nsucceeded\n：已成功。\nfailed\n：已失败。\ncancelled\n：已取消。",
+          "children": []
+        },
+        {
+          "name": "task_ids",
+          "type": "array",
+          "required": false,
+          "description": "按任务 ID 过滤，支持传入多个任务 ID。",
+          "children": [
+            {
+              "name": "items",
+              "type": "string",
+              "required": false,
+              "description": "",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "required": false,
+          "description": "按模型名称过滤。",
+          "children": []
+        },
+        {
+          "name": "task_type",
+          "type": "string",
+          "required": false,
+          "description": "按任务类型过滤。\ngeneration\n：视频生成。\nh3_context_ir\n：提示词优化。\nregeneration\n：视频再生成。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 3804,
+    "path": "Qianfan-Video/V1协议/V4系列/查询视频生成任务列表.md"
+  },
+  {
+    "id": "gmsoh90e0",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/gmsoh90e0",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "d1845199f276b7555dbf387a575042fc31995f593cf117e413e7e1a56e4136bc",
+    "endpoint": "DELETE\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/m-series?task_id={task_id}\n本接口对指定的视频生成任务执行取消或删除操作。\n实际执行的操作由任务当前状态自动决定：排队中的任务被取消，已结束的任务其记录被删除。请以响应中的\ntask_status\n字段确认实际结果。",
+    "parameters": {
+      "Query 参数": [
+        {
+          "name": "task_id",
+          "type": "string",
+          "required": true,
+          "description": "需要操作的视频生成任务 ID。\n实际执行的操作由任务当前状态决定：\nqueued\n：取消任务，任务尚未开始处理，不产生费用。\nsucceeded\n、\nfailed\n：删除任务记录。\nrunning\n、\ncancelled\n：不可操作，接口返回错误。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 1187,
+    "path": "Qianfan-Video/V1协议/V4系列/删除或取消视频生成任务.md"
+  },
+  {
+    "id": "jmv84prp9",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/jmv84prp9",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "5f077618c8a5235e907e1240da0bd3040d559119fe6b4131ba2d5919b93e6868",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/m-series/tasks/create\n本接口用于创建异步视频生成任务，支持文生视频（t2va）与图生视频（i2va，首帧 / 首尾帧）两类场景。提交成功后返回\ntask_id\n，需通过查询接口轮询任务状态并获取生成视频。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "模型名称，可选值\nqianfan-video-v4-max",
+          "children": []
+        },
+        {
+          "name": "content",
+          "type": "array",
+          "required": true,
+          "description": "生成视频的输入信息，支持文本与图片组合",
+          "children": [
+            {
+              "name": "items",
+              "type": "object {4}",
+              "required": false,
+              "description": "",
+              "children": [
+                {
+                  "name": "type",
+                  "type": "string",
+                  "required": true,
+                  "description": "内容类型，可选\ntext\n（文本）、\nimage_url\n（图片）",
+                  "children": []
+                },
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "description": "文本提示词，\ncontent.type\n为\ntext\n时填写",
+                  "children": []
+                },
+                {
+                  "name": "role",
+                  "type": "string",
+                  "required": false,
+                  "description": "图片用途，\ncontent.type\n为\nimage_url\n时条件必填：\nfirst_frame\n首帧图片（仅一张图且不填\nrole\n时默认按\nfirst_frame\n处理）、\nlast_frame\n尾帧图片（需与\nfirst_frame\n成对）；\n仅支持文生视频与图生视频（首帧 / 尾帧），不支持多模态参考（参考图 / 参考视频 / 参考音频）",
+                  "children": []
+                },
+                {
+                  "name": "image_url",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "图片链接",
+                  "children": [
+                    {
+                      "name": "url",
+                      "type": "string",
+                      "required": false,
+                      "description": "图片地址，\ncontent.type\n为\nimage_url\n时填写，支持公网可访问的 URL。\n图片要求：格式 JPG / JPEG / PNG / WEBP / HEIC / HEIF；\n单文件 ≤ 30 MB；宽高范围 [256, 5760] px；\n长宽比（宽 / 高）[0.4, 2.5]；\n数量首帧 ≤ 1、尾帧 ≤ 1",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "description": "视频分辨率，可选\n480P\n、\n768P\n，默认\n768P\n（不支持\n2K\n）",
+          "children": []
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "required": true,
+          "description": "生成视频时长（秒），整数，可选 5~15（不支持 4 秒）",
+          "children": []
+        },
+        {
+          "name": "ratio",
+          "type": "string",
+          "required": false,
+          "description": "视频宽高比，默认\nadaptive\n，可选\nadaptive\n、\n21:9\n、\n16:9\n、\n4:3\n、\n1:1\n、\n3:4\n、\n9:16\n；\n文生视频（\ncontent\n仅含\ntext\n）时\nratio\n必填且不能为\nadaptive\n；\n图生视频（\ncontent\n含图片）时宽高比由输入图片决定，\nratio\n恒按\nadaptive\n处理，传其他值会被忽略",
+          "children": []
+        },
+        {
+          "name": "aigc_watermark",
+          "type": "boolean",
+          "required": false,
+          "description": "是否在生成视频中添加\nAIGC\n标识水印，默认\nfalse",
+          "children": []
+        }
+      ]
+    },
+    "chars": 2340,
+    "path": "Qianfan-Video/V2协议/创建视频生成任务.md"
+  },
+  {
+    "id": "Tmv85jcck",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Tmv85jcck",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "78c7b42b0df0f2acc2c1c417dfaface481841ea0cbf4c8e1a259b873c09eacd5",
+    "endpoint": "GET\nhttps://qianfan.baidubce.com/v2/mm/m-series/tasks/{taskID}\n根据\ntask_id\n查询视频生成任务的状态与结果，任务成功后返回生成视频的 URL。",
+    "parameters": {
+      "URL 参数": [
+        {
+          "name": "taskID",
+          "type": "string",
+          "required": true,
+          "description": "创建任务返回的 task_id",
+          "children": []
+        }
+      ]
+    },
+    "chars": 1762,
+    "path": "Qianfan-Video/V2协议/查询视频生成任务.md"
+  },
+  {
+    "id": "Dmv8y6nol",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Dmv8y6nol",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "6555306e9a59bcf4544317a02d936e036f03663bb21ca4a4a794858cbd2aad97",
+    "endpoint": "GET\nhttps://qianfan.baidubce.com/v2/mm/m-series/tasks/list\n分页查询视频生成任务列表，支持按状态、任务 ID、模型过滤。仅统计最近 7 天内的任务。",
+    "parameters": {
+      "Query 参数": [
+        {
+          "name": "page_num",
+          "type": "string",
+          "required": false,
+          "description": "页码，从\n1\n开始",
+          "children": []
+        },
+        {
+          "name": "page_size",
+          "type": "string",
+          "required": false,
+          "description": "每页返回数量",
+          "children": []
+        },
+        {
+          "name": "filter.status",
+          "type": "string",
+          "required": false,
+          "description": "按任务状态过滤：\nqueued\n、\nrunning\n、\nsucceeded\n、\nfailed\n、\ncancelled",
+          "children": []
+        },
+        {
+          "name": "filter.task_ids",
+          "type": "string",
+          "required": false,
+          "description": "按任务\nID\n过滤，可传多个",
+          "children": []
+        },
+        {
+          "name": "filter.model",
+          "type": "string",
+          "required": false,
+          "description": "按模型名称过滤，如\nqianfan-video-v4-max",
+          "children": []
+        }
+      ]
+    },
+    "chars": 1964,
+    "path": "Qianfan-Video/V2协议/V4系列/查询视频生成任务列表.md"
+  },
+  {
+    "id": "Lmv8y80yw",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Lmv8y80yw",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "eedce7f34a6b3f81ab53ce3c66b1396ee1e0952e578ec1a0e7b5969d48b15697",
+    "endpoint": "DELETE\nhttps://qianfan.baidubce.com/v2/mm/m-series/tasks/{taskID}/cancel\n根据 task_id 删除或取消视频生成任务。该端点会根据任务的当前状态自动进行取消或删除，具体如下：\n任务状态\n操作\n描述\nqueued\ncancelled\n取消任务；处理尚未开始，无需收费\nsucceeded\ndeleted\n删除任务记录\nfailed\ndeleted\n删除任务记录\nrunning\n—\n不允许，返回错误（处理中不能取消）\ncancelled\n—\n不允许，返回错误",
+    "parameters": {
+      "URL 参数": [
+        {
+          "name": "taskID",
+          "type": "string",
+          "required": true,
+          "description": "创建任务返回的\ntask_id",
+          "children": []
+        }
+      ]
+    },
+    "chars": 1078,
+    "path": "Qianfan-Video/V2协议/V4系列/取消视频生成任务.md"
+  },
+  {
+    "id": "Rmvad8134",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Rmvad8134",
+    "title": "视频生成模型价格",
+    "status": 200,
+    "sha256": "355a0d5af95ca9c4d8c148e712ff1a2221e000c46aac3b8850a6377ba5fcfe62",
+    "endpoint": "",
+    "parameters": {},
+    "chars": 253,
+    "path": "Qianfan-Video/V2协议/V4系列/视频生成模型价格.md"
+  },
+  {
+    "id": "xmvhvbxmw",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/xmvhvbxmw",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "ef57188aa9c48b3958664875b38fa71bb752714f757c149f13389f611dfee96a",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/generations/tasks\n根据文本、图片、音频、视频等输入创建视频生成任务，异步返回任务 ID，需通过查询接口获取结果。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "模型 ID，可选值：\n·\nS2.0\n·\nS2.0-Fast\n·\nS2.0-Mini\n·\nS2.5",
+          "children": []
+        },
+        {
+          "name": "content",
+          "type": "object {6}",
+          "required": true,
+          "description": "输入内容列表，支持文本、图片、视频、音频及其组合。\n支持以下组合：\n· 纯文本\n· 文本（可选）+ 图片\n· 文本（可选）+ 视频\n· 文本（可选）+ 音频（仅 S2.5 支持单独传入音频）\n· 文本（可选）+ 图片 + 音频\n· 文本（可选）+ 图片 + 视频\n· 文本（可选）+ 视频 + 音频\n· 文本（可选）+ 图片 + 视频 + 音频\n注：不支持直接上传含真人人脸的参考图/视频，真人肖像需通过真人认证素材（asset:// 引用）方式使用",
+          "children": [
+            {
+              "name": "type",
+              "type": "string",
+              "required": true,
+              "description": "内容类型，可选值：\n·\ntext\n：文本\n·\nimage_url\n：图片\n·\nvideo_url\n：视频\n·\naudio_url\n：音频",
+              "children": []
+            },
+            {
+              "name": "text",
+              "type": "string",
+              "required": false,
+              "description": "文本提示词，\ntype=text\n时必填；建议中文≤500 字、英文≤1000 词",
+              "children": []
+            },
+            {
+              "name": "role",
+              "type": "string",
+              "required": false,
+              "description": "素材用途，可选值：\n·\nfirst_frame\n：首帧\n·\nlast_frame\n：尾帧\n·\nreference_image\n：参考图\n·\nreference_video\n：参考视频\n·\nreference_audio\n：参考音频",
+              "children": []
+            },
+            {
+              "name": "image_url",
+              "type": "object {1}",
+              "required": false,
+              "description": "type=image_url\n时必填",
+              "children": [
+                {
+                  "name": "url",
+                  "type": "string",
+                  "required": false,
+                  "description": "图片来源，支持公网\nURL\n、\nBase64\n编码、素材\nID\n（asset://<素材ID>）",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "video_url",
+              "type": "object {1}",
+              "required": false,
+              "description": "type=video_url\n时必填",
+              "children": [
+                {
+                  "name": "url",
+                  "type": "string",
+                  "required": false,
+                  "description": "视频来源，支持公网\nURL\n、素材\nID\n（asset://<素材ID>）",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "audio_url",
+              "type": "object {1}",
+              "required": false,
+              "description": "type=audio_url\n时必填，单独传入音频仅 S2.5 支持",
+              "children": [
+                {
+                  "name": "url",
+                  "type": "string",
+                  "required": false,
+                  "description": "音频来源，支持公网\nURL\n、素材\nID\n（asset://<素材ID>）",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ratio",
+          "type": "string",
+          "required": false,
+          "description": "视频宽高比，默认\nadaptive\n。可选值：\n·\n16:9\n·\n4:3\n·\n1:1\n·\n3:4\n·\n9:16\n·\n21:9\n·\nadaptive\n：根据输入自动适配",
+          "children": []
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "description": "视频分辨率，默认\n720p\n。可选值：\n·\n480p\n·\n720p\n·\n1080p\n·\n4k\n注：S2.0 支持至\n4k\n；S2.5 支持至\n1080p\n；S2.0-Fast / S2.0-Mini 支持至\n720p",
+          "children": []
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "required": false,
+          "description": "生成视频时长（秒），与\nframes\n二选一，\nframes\n优先；S2.0 取值\n[4,15]\n、S2.5 取值\n[4,30]\n，或\n-1\n表示由模型智能选择时长",
+          "children": []
+        },
+        {
+          "name": "frames",
+          "type": "integer",
+          "required": false,
+          "description": "生成视频帧数，与\nduration\n二选一且优先级更高，用于生成小数秒视频",
+          "children": []
+        },
+        {
+          "name": "generate_audio",
+          "type": "boolean",
+          "required": false,
+          "description": "是否生成有声视频，默认\ntrue\n；\ntrue\n时模型自动生成与画面同步的人声、音效及背景音乐",
+          "children": []
+        },
+        {
+          "name": "return_last_frame",
+          "type": "boolean",
+          "required": false,
+          "description": "是否返回生成视频的尾帧图像，默认\nfalse\n；\ntrue\n时可通过查询接口获取尾帧图，用于生成连续视频",
+          "children": []
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "required": false,
+          "description": "是否添加水印，默认\nfalse\n；\ntrue\n时视频右下角展示「AI 生成」水印",
+          "children": []
+        },
+        {
+          "name": "output_format",
+          "type": "string",
+          "required": false,
+          "description": "输出视频格式，默认\nmp4\n。可选值：\n·\nmp4\n：通用格式\n·\nmov\n：专业色彩格式（仅 S2.5 支持，适用于调色、抠像等专业后期）",
+          "children": []
+        },
+        {
+          "name": "omni_reference_task_type",
+          "type": "string",
+          "required": false,
+          "description": "全模态参考任务类型引导，仅 S2.5 支持，用于提前校验子任务参数约束。默认\nauto\n。可选值：\n·\nauto\n：自动判定\n·\nreference\n：参考生视频\n·\nedit\n：视频编辑\n·\nextend\n：视频延长",
+          "children": []
+        },
+        {
+          "name": "execution_expires_after",
+          "type": "integer",
+          "required": false,
+          "description": "任务超时阈值（秒），从创建时间起算，默认\n172800\n（48 小时），取值范围\n[3600, 259200]\n；超时任务自动终止并标记为\nexpired",
+          "children": []
+        },
+        {
+          "name": "priority",
+          "type": "integer",
+          "required": false,
+          "description": "执行优先级，默认\n0\n，数值越大优先级越高；高优先级请求会插队到同优先级队列前执行",
+          "children": []
+        },
+        {
+          "name": "callback_url",
+          "type": "string",
+          "required": false,
+          "description": "回调地址，任务状态变化时以\nPOST\n推送结果，推送内容结构与查询接口返回体一致",
+          "children": []
+        },
+        {
+          "name": "tools",
+          "type": "object {1}",
+          "required": false,
+          "description": "工具配置，\ntools[].type=web_search\n时开启联网搜索",
+          "children": [
+            {
+              "name": "type",
+              "type": "string",
+              "required": false,
+              "description": "使用的工具",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "chars": 5311,
+    "path": "Qianfan-Video/V2协议/Fire系列/视频生成/创建视频生成任务.md"
+  },
+  {
+    "id": "mmvhwfh9d",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/mmvhwfh9d",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "bdcf19a8913431cb264bf825db86dd4d272a16ef88c98cb6c4a7c72172375b4a",
+    "endpoint": "GET\nhttps://qianfan.baidubce.com/v2/mm/fire/generations/tasks/{taskID}\n根据任务 ID 查询任务状态与结果，任务成功后返回生成视频的 URL。",
+    "parameters": {
+      "URL 参数": [
+        {
+          "name": "taskID",
+          "type": "string",
+          "required": true,
+          "description": "创建接口返回的任务 ID",
+          "children": []
+        }
+      ]
+    },
+    "chars": 2344,
+    "path": "Qianfan-Video/V2协议/Fire系列/视频生成/查询视频生成任务.md"
+  },
+  {
+    "id": "Vmvhyw5xc",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Vmvhyw5xc",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "af0f0e11f4d8a54f5ab2a725c945df18b8795c2b5bf9d7a8a08c6a8120ac44cb",
+    "endpoint": "GET\nhttps://qianfan.baidubce.com/v2/mm/fire/generations/tasks\n按条件分页查询视频生成任务列表。",
+    "parameters": {
+      "Query 参数": [
+        {
+          "name": "page_num",
+          "type": "integer",
+          "required": false,
+          "description": "返回结果页码，默认\n1",
+          "children": []
+        },
+        {
+          "name": "page_size",
+          "type": "integer",
+          "required": false,
+          "description": "每页结果数量，默认\n20",
+          "children": []
+        },
+        {
+          "name": "filter.status",
+          "type": "string",
+          "required": false,
+          "description": "按任务状态筛选，可选值：\n·\nqueued\n：排队中\n·\nrunning\n：运行中\n·\nsucceeded\n：成功\n·\nfailed\n：失败\n·\ncancelled\n：已取消",
+          "children": []
+        },
+        {
+          "name": "filter.task_ids",
+          "type": "string",
+          "required": false,
+          "description": "按任务 ID 精确筛选，支持多个，需通过重复参数名传递（如\nfilter.task_ids=id1&filter.task_ids=id2\n）",
+          "children": []
+        },
+        {
+          "name": "filter.model",
+          "type": "string",
+          "required": false,
+          "description": "按模型名称筛选",
+          "children": []
+        }
+      ]
+    },
+    "chars": 2951,
+    "path": "Qianfan-Video/V2协议/Fire系列/视频生成/查询视频生成任务列表.md"
+  },
+  {
+    "id": "9mvi4g8hu",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/9mvi4g8hu",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "e20c19aa40b0781f17348e409964bdb87eacd2c90edbe088f8b1ea4d363cfa8e",
+    "endpoint": "DELETE\nhttps://qianfan.baidubce.com/v2/mm/fire/generations/tasks/{taskID}\n对指定任务执行取消（排队中）或删除（已结束）操作，删除后不支持查询。",
+    "parameters": {
+      "URL 参数": [
+        {
+          "name": "taskID",
+          "type": "string",
+          "required": true,
+          "description": "要取消或删除的视频生成任务 ID",
+          "children": []
+        }
+      ]
+    },
+    "chars": 816,
+    "path": "Qianfan-Video/V2协议/Fire系列/视频生成/取消或删除视频生成任务.md"
+  },
+  {
+    "id": "9mvi4rexg",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/9mvi4rexg",
+    "title": "视频生成模型价格",
+    "status": 200,
+    "sha256": "219d2c4cac4a1f0762a02451606f43c35aa216994bebf0eb89e7ba4953905faf",
+    "endpoint": "",
+    "parameters": {},
+    "chars": 1411,
+    "path": "Qianfan-Video/V2协议/Fire系列/视频生成模型价格.md"
+  },
+  {
+    "id": "bmvizv1i3",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/bmvizv1i3",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "2a6563cab9bb93dfd9e65cadf44fc64d712ebd4828fbe68af345be2a6ddb0528",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/assets?Action=CreateAssetGroup\n建立一个虚拟人像素材组（\nGroupType=AIGC\n），用于归集后续上传的虚拟素材。真人素材组请通过「建立真人认证会话」创建。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "Name",
+          "type": "string",
+          "required": true,
+          "description": "素材组名称",
+          "children": []
+        },
+        {
+          "name": "Description",
+          "type": "string",
+          "required": false,
+          "description": "素材组描述",
+          "children": []
+        },
+        {
+          "name": "GroupType",
+          "type": "string",
+          "required": false,
+          "description": "素材组类型，省略或填写\nAIGC\n（虚拟组）",
+          "children": []
+        },
+        {
+          "name": "ProjectName",
+          "type": "string",
+          "required": false,
+          "description": "项目名称，默认\ndefault",
+          "children": []
+        }
+      ]
+    },
+    "chars": 1159,
+    "path": "Qianfan-Video/V2协议/Fire系列/素材/创建素材资产组合.md"
+  },
+  {
+    "id": "zmvj0dheb",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/zmvj0dheb",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "20f0cd0985b5d8ecb976c09e1d9c303d94798b6c6e9fbf38590a8d9c3dbb8d99",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/assets?Action=ListAssetGroups\n分页查询素材组列表，支持按组 ID、类型、名称筛选。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "PageNumber",
+          "type": "string",
+          "required": false,
+          "description": "页码，默认\n1",
+          "children": []
+        },
+        {
+          "name": "PageSize",
+          "type": "string",
+          "required": false,
+          "description": "每页数量，默认\n20\n，范围 1~100",
+          "children": []
+        },
+        {
+          "name": "Filter",
+          "type": "object {3}",
+          "required": false,
+          "description": "筛选条件",
+          "children": [
+            {
+              "name": "GroupIds",
+              "type": "string",
+              "required": false,
+              "description": "按素材组 ID 列表筛选",
+              "children": []
+            },
+            {
+              "name": "GroupType",
+              "type": "string",
+              "required": false,
+              "description": "按素材组类型筛选，可选值：\n·\nAIGC\n：虚拟素材组\n·\nLivenessFace\n：真人素材组",
+              "children": []
+            },
+            {
+              "name": "Name",
+              "type": "string",
+              "required": false,
+              "description": "按名称模糊筛选",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "SortBy",
+          "type": "string",
+          "required": false,
+          "description": "排序字段，可选值：\n·\nCreateTime\n（默认）\n·\nUpdateTime",
+          "children": []
+        },
+        {
+          "name": "SortOrder",
+          "type": "string",
+          "required": false,
+          "description": "排序方向，可选值：\n·\nDesc\n（默认）\n·\nAsc",
+          "children": []
+        },
+        {
+          "name": "ProjectName",
+          "type": "string",
+          "required": false,
+          "description": "项目名称，默认\ndefault",
+          "children": []
+        }
+      ]
+    },
+    "chars": 1916,
+    "path": "Qianfan-Video/V2协议/Fire系列/素材/查询素材资产组合列表.md"
+  },
+  {
+    "id": "Wmvj04893",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Wmvj04893",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "9c6576e7bb60dfcc2490a1f7416aa398ddc8e6154d1367b9570728faf237f98a",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/assets?Action=GetAssetGroup\n查询单个素材组的详情。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "Id",
+          "type": "string",
+          "required": true,
+          "description": "素材组 ID",
+          "children": []
+        },
+        {
+          "name": "ProjectName",
+          "type": "string",
+          "required": false,
+          "description": "项目名称，默认\ndefault",
+          "children": []
+        }
+      ]
+    },
+    "chars": 1256,
+    "path": "Qianfan-Video/V2协议/Fire系列/素材/查询素材资产组合信息.md"
+  },
+  {
+    "id": "Umvjchfvn",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Umvjchfvn",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "6752208a66ebaf868f1306612dd39f21fb8b948e1414c453ebbd3543a0599065",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/assets?Action=CreateAsset\n通过公网可访问的 URL 上传图片、视频或音频素材，归属到指定素材组。返回素材 ID，需再查询素材状态确认是否可用。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "GroupId",
+          "type": "string",
+          "required": true,
+          "description": "所属素材组 ID（虚拟组或已认证真人组）",
+          "children": []
+        },
+        {
+          "name": "URL",
+          "type": "string",
+          "required": true,
+          "description": "素材文件的公网可访问\nHTTP(S)\n地址",
+          "children": []
+        },
+        {
+          "name": "AssetType",
+          "type": "string",
+          "required": false,
+          "description": "素材类型，默认\nImage\n。可选值：\n·\nImage\n：图片\n·\nVideo\n：视频\n·\nAudio\n：音频",
+          "children": []
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "required": false,
+          "description": "素材显示名",
+          "children": []
+        },
+        {
+          "name": "ProjectName",
+          "type": "string",
+          "required": false,
+          "description": "项目名称，默认\ndefault",
+          "children": []
+        }
+      ]
+    },
+    "chars": 1359,
+    "path": "Qianfan-Video/V2协议/Fire系列/素材/创建素材资产.md"
+  },
+  {
+    "id": "4mvjc4485",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/4mvjc4485",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "59963a890b262158931614367f6e5592e1b74473e94add6ccc535e0e5e19390a",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/assets?Action=UpdateAssetGroup\n修改素材组的名称或描述，组 ID 不变。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "Id",
+          "type": "string",
+          "required": true,
+          "description": "素材组 ID",
+          "children": []
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "required": true,
+          "description": "新的素材组名称",
+          "children": []
+        },
+        {
+          "name": "Description",
+          "type": "string",
+          "required": false,
+          "description": "新的素材组描述",
+          "children": []
+        }
+      ]
+    },
+    "chars": 1025,
+    "path": "Qianfan-Video/V2协议/Fire系列/素材/更新素材资产组合信息.md"
+  },
+  {
+    "id": "4mvjccleg",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/4mvjccleg",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "ae78cc2bfe87bb387f2e1357b46ceac2934d9684f6007a9ac81af524799a72d9",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/assets?Action=DeleteAssetGroup\n删除指定素材组。删除可能涉及组内素材及关联资源，操作不可撤销，请谨慎调用。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "Id",
+          "type": "string",
+          "required": true,
+          "description": "素材组 ID",
+          "children": []
+        }
+      ]
+    },
+    "chars": 938,
+    "path": "Qianfan-Video/V2协议/Fire系列/素材/删除素材资产组合.md"
+  },
+  {
+    "id": "Qmvje2086",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Qmvje2086",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "467e05eea840f3b2d279043b54dd31f70d3b63da8e747e07ca5ce1510517f66c",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/assets?Action=GetAsset\n查询单个素材的处理状态与详情。建议每 5 秒轮询一次，状态变为 Active 或 Failed 后停止。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "Id",
+          "type": "string",
+          "required": true,
+          "description": "素材 ID",
+          "children": []
+        },
+        {
+          "name": "ProjectName",
+          "type": "string",
+          "required": false,
+          "description": "项目名称，默认\ndefault",
+          "children": []
+        }
+      ]
+    },
+    "chars": 1645,
+    "path": "Qianfan-Video/V2协议/Fire系列/素材/查询素材资产信息.md"
+  },
+  {
+    "id": "pmvjemxo3",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/pmvjemxo3",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "eb6080d7c5d0efce080d8d2dd4bebbb0a8d3a21e71a5b27a7018536f5268f450",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/assets?Action=UpdateAsset\n修改素材的名称，素材 ID 不变。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "Id",
+          "type": "string",
+          "required": true,
+          "description": "素材 ID",
+          "children": []
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "required": true,
+          "description": "新的素材名称",
+          "children": []
+        }
+      ]
+    },
+    "chars": 965,
+    "path": "Qianfan-Video/V2协议/Fire系列/素材/更新素材资产信息.md"
+  },
+  {
+    "id": "kmvjecobw",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/kmvjecobw",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "02bb234f9a2579d404086142ff3027e8720ea5032a01524b187601c0387a4ed5",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/assets?Action=ListAssets\n分页查询素材列表，支持按素材组、状态、名称筛选。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "PageNumber",
+          "type": "integer",
+          "required": false,
+          "description": "页码，默认\n1",
+          "children": []
+        },
+        {
+          "name": "PageSize",
+          "type": "string",
+          "required": false,
+          "description": "每页数量，默认\n20\n，范围 1~100",
+          "children": []
+        },
+        {
+          "name": "Filter",
+          "type": "object {3}",
+          "required": false,
+          "description": "筛选条件",
+          "children": [
+            {
+              "name": "GroupIds",
+              "type": "string",
+              "required": false,
+              "description": "按素材组 ID 筛选；不传时查询当前可见素材",
+              "children": []
+            },
+            {
+              "name": "Statuses",
+              "type": "string",
+              "required": false,
+              "description": "按状态筛选，可选值：\n·\nProcessing\n·\nActive\n·\nFailed",
+              "children": []
+            },
+            {
+              "name": "Name",
+              "type": "string",
+              "required": false,
+              "description": "按名称模糊筛选",
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "SortBy",
+          "type": "string",
+          "required": false,
+          "description": "排序字段，可选值：\n·\nCreateTime\n（默认）\n·\nUpdateTime",
+          "children": []
+        },
+        {
+          "name": "SortOrder",
+          "type": "string",
+          "required": false,
+          "description": "排序方向，可选值：\n·\nDesc\n（默认）\n·\nAsc",
+          "children": []
+        },
+        {
+          "name": "ProjectName",
+          "type": "string",
+          "required": false,
+          "description": "项目名称，默认\ndefault",
+          "children": []
+        }
+      ]
+    },
+    "chars": 2244,
+    "path": "Qianfan-Video/V2协议/Fire系列/素材/查询素材资产列表.md"
+  },
+  {
+    "id": "bmvjev5xl",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/bmvjev5xl",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "591b3eeec8bb2ba38e180f9821d15e2b3d52755130ca08eb9461608ce8916b87",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/assets?Action=CreateVisualValidateSession\n拉起端上 H5 活体认证页，用于真人人像素材入库前的肖像授权与活体认证。认证通过后自动创建一个真人素材组（\nGroupType=LivenessFace\n）。\n真人认证具体使用流程如下：\n如需使用虚拟人像，则无需调用本接口，具体流程如下：",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "Name",
+          "type": "string",
+          "required": true,
+          "description": "真人素材组名称",
+          "children": []
+        },
+        {
+          "name": "Description",
+          "type": "string",
+          "required": false,
+          "description": "组描述",
+          "children": []
+        },
+        {
+          "name": "ProjectName",
+          "type": "string",
+          "required": false,
+          "description": "项目名称，默认\ndefault",
+          "children": []
+        }
+      ]
+    },
+    "chars": 1311,
+    "path": "Qianfan-Video/V2协议/Fire系列/素材/建立真人认证会话.md"
+  },
+  {
+    "id": "gmvjepq8k",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/gmvjepq8k",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "1b2c9a5a7594223dd58cd5bf0b495d601e30191139205e92b7fc885921d5b80b",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/assets?Action=DeleteAsset\n删除指定素材。删除涉及关联资源，操作不可撤销，请谨慎调用。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "Id",
+          "type": "string",
+          "required": true,
+          "description": "素材 ID",
+          "children": []
+        }
+      ]
+    },
+    "chars": 891,
+    "path": "Qianfan-Video/V2协议/Fire系列/素材/删除素材资产.md"
+  },
+  {
+    "id": "Xmvjf2f0b",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Xmvjf2f0b",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "4a5d8ad45d1d8354c0e29148ea0152e688b0a01b12ad17fe387f192d6b2c97e8",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/assets?Action=GetVisualValidateResult\n使用建立会话返回的\nGroupId\n查询真人认证结果，通过返回的\nStatus\n判断认证进度；认证完成后该真人素材组即可用于上传真人素材。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "GroupId",
+          "type": "string",
+          "required": true,
+          "description": "建立真人认证会话返回的真人素材组 ID",
+          "children": []
+        },
+        {
+          "name": "ProjectName",
+          "type": "string",
+          "required": false,
+          "description": "项目名称，默认\ndefault",
+          "children": []
+        }
+      ]
+    },
+    "chars": 1692,
+    "path": "Qianfan-Video/V2协议/Fire系列/素材/查询真人认证结果.md"
+  },
+  {
+    "id": "emvjfck7p",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/emvjfck7p",
+    "title": "视频生成系列接口报错",
+    "status": 200,
+    "sha256": "727d06821b54416d41940902d6c7c16c9704315003d2bfb0038f1ffdf23fcc35",
+    "endpoint": "",
+    "parameters": {},
+    "chars": 1151,
+    "path": "Qianfan-Video/V2协议/Fire系列/报错/视频生成系列接口报错.md"
+  },
+  {
+    "id": "omvjfexum",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/omvjfexum",
+    "title": "素材系列接口报错",
+    "status": 200,
+    "sha256": "58d4b3a39623f86e1fdeec50598129577a4c2bec76dbe6309f70411a78f86258",
+    "endpoint": "",
+    "parameters": {},
+    "chars": 986,
+    "path": "Qianfan-Video/V2协议/Fire系列/报错/素材系列接口报错.md"
+  },
+  {
+    "id": "0mmt4i89h",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/0mmt4i89h",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "8a9543950b029638d4d73de96e56f274ba79ee34cd33585f5c3c79cc9490df6e",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-elements\n创建自定义主体，支持通过视频或图片设定主体及其细节。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "创建主体的模型名称，固定值：\nCustom-Elements\n。",
+          "children": []
+        },
+        {
+          "name": "model_parameters",
+          "type": "object {7}",
+          "required": true,
+          "description": "",
+          "children": [
+            {
+              "name": "element_name",
+              "type": "string",
+              "required": true,
+              "description": "主体名称，不超过20个字符。",
+              "children": []
+            },
+            {
+              "name": "element_description",
+              "type": "string",
+              "required": true,
+              "description": "主体描述，不超过100个字符。",
+              "children": []
+            },
+            {
+              "name": "reference_type",
+              "type": "string",
+              "required": true,
+              "description": "主体参考方式。\nvideo_refer\n：视频角色主体，参考\nelement_video_list\n定义主体外表。\nimage_refer\n：多图主体，参考\nelement_image_list\n定义主体外表。\n注：通过视频定制的主体和通过图片定制的主体的可用范围不同。",
+              "children": []
+            },
+            {
+              "name": "element_image_list",
+              "type": "object {2}",
+              "required": false,
+              "description": "主体参考图，可通过多张图片设定主体及其细节，包括正面参考图和其他角度或特写参考图。\n至少包括1张正面参考图，由\nfrontal_image\n参数定义。\n需包括1～3张其他参考图，需与正面参考图有差异，由\nimage_url\n参数定义。\n支持传入图片 Base64 编码或图片 URL（确保公网可访问）。\n图片格式支持\n.jpg\n/\n.jpeg\n/\n.png\n。\n图片文件大小不超过 10MB，图片宽高尺寸不小于 300px，图片宽高比要在 1:2.5 ~ 2.5:1 之间。\n当\nreference_type\n参数值为\nimage_refer\n时，当前参数必填。",
+              "children": [
+                {
+                  "name": "frontal_image",
+                  "type": "string",
+                  "required": true,
+                  "description": "正面参考图 URL 或 Base64 编码。",
+                  "children": []
+                },
+                {
+                  "name": "refer_images",
+                  "type": "array",
+                  "required": false,
+                  "description": "其他角度或特写的参考图列表。数量限制：1～3 张。图片内容需与正面参考图存在视觉差异。",
+                  "children": [
+                    {
+                      "name": "items",
+                      "type": "object {1}",
+                      "required": false,
+                      "description": "",
+                      "children": [
+                        {
+                          "name": "image_url",
+                          "type": "string",
+                          "required": false,
+                          "description": "参考图片 URL 或 Base64 编码。",
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "element_video_list",
+              "type": "object {1}",
+              "required": false,
+              "description": "主体参考视频配置。通过单段视频设定主体外貌及细节。\n当\nreference_type\n值为\nvideo_refer\n时，此参数必填。\n至多仅支持上传 1 段视频。\n格式规格：仅支持 MP4/MOV 格式。必须为 1080P 分辨率，时长限制 3s～8s，宽高比例限定为 16:9 或 9:16，文件大小 ≤ 200MB。\n当前仅支持定制写实风格的人形形象。若上传带有声视频且包含人声，将自动触发音色定制（定制入库并与当前主体绑定）。\n通过视频定制的主体，仅支持用于 Qianfan-Video K 系列的\nK30\n和\nK3.0\n模型。",
+              "children": [
+                {
+                  "name": "refer_videos",
+                  "type": "array",
+                  "required": false,
+                  "description": "参考视频列表，至多上传 1 段视频。",
+                  "children": [
+                    {
+                      "name": "items",
+                      "type": "object {1}",
+                      "required": false,
+                      "description": "",
+                      "children": [
+                        {
+                          "name": "video_url",
+                          "type": "string",
+                          "required": true,
+                          "description": "参考视频 URL，不得为空。",
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "element_voice_id",
+              "type": "string",
+              "required": false,
+              "description": "绑定音色的 ID。当前参数为空时，当前主体不绑定音色。仅视频定制的主体支持绑定音色。",
+              "children": []
+            },
+            {
+              "name": "tag_list",
+              "type": "array",
+              "required": false,
+              "description": "为主体配置的标签列表，一个主体可以配置多个标签。标签 ID 与名称对应关系：\nID\n名称\no_101\n热梗\no_102\n人物\no_103\n动物\no_104\n道具\no_105\n服饰\no_106\n场景\no_107\n特效\no_108\n其他",
+              "children": [
+                {
+                  "name": "items",
+                  "type": "object {1}",
+                  "required": false,
+                  "description": "",
+                  "children": [
+                    {
+                      "name": "tag_id",
+                      "type": "string",
+                      "required": false,
+                      "description": "标签 ID，如\no_101\n。",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "chars": 4257,
+    "path": "Qianfan-Element/创建主体（新）.md"
+  },
+  {
+    "id": "Immt4i8ar",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Immt4i8ar",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "ec7650497354b2331297db6631ef5869a8b0a154f9127257d2e6ca3364e20646",
+    "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-elements?task_id={task_id}&model={model}\n查询单个自定义主体信息，返回任务状态及主体详情数据。",
+    "parameters": {
+      "Query 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": false,
+          "description": "模型名称，用于指定查询单个主体所使用的模型。默认值：\nCustom-Elements",
+          "children": []
+        },
+        {
+          "name": "task_id",
+          "type": "string",
+          "required": true,
+          "description": "任务ID，图片生成的任务ID请求路径参数。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 3066,
+    "path": "Qianfan-Element/查询单个自定义主体（新）.md"
+  },
+  {
+    "id": "Rmmt4i8bz",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Rmmt4i8bz",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "1d6644861965be01990d81bde30401a7d713f0efcfee8b4295127506649400a5",
+    "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-elements?model={model}&pageNum={pageNum}&pageSize={pageSize}\n查询自定义主体列表，返回分页的主体任务数据。",
+    "parameters": {
+      "Query 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "用于查询列表主体的模型名称，固定值：\nCustom-Elements\n。",
+          "children": []
+        },
+        {
+          "name": "pageNum",
+          "type": "integer",
+          "required": false,
+          "description": "页码，取值范围：[1, 1000]，默认值：1。",
+          "children": []
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "description": "每页数据量，取值范围：[1, 500]，默认值：30。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 3175,
+    "path": "Qianfan-Element/查询自定义主体列表（新）.md"
+  },
+  {
+    "id": "vmmt4i8d5",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/vmmt4i8d5",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "c4dfb4732a575c60f79a651e23258e3da6332bfea3b4f27a30b7076025ceae73",
+    "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-elements?model={model}&pageNum={pageNum}&pageSize={pageSize}\n查询预置主体列表，返回指定模型下的主体信息及相关配置。",
+    "parameters": {
+      "Query 参数": [
+        {
+          "name": "model",
+          "type": "string",
+          "required": true,
+          "description": "查询预置主体列表，固定值：\nPresets-Elements\n。",
+          "children": []
+        },
+        {
+          "name": "pageNum",
+          "type": "integer",
+          "required": false,
+          "description": "页码，取值范围：[1, 1000]，默认值：1。",
+          "children": []
+        },
+        {
+          "name": "pageSize",
+          "type": "integer",
+          "required": false,
+          "description": "每页数据量，取值范围：[1, 500]，默认值：30。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 3154,
+    "path": "Qianfan-Element/查询预置主体列表（新）.md"
+  },
+  {
+    "id": "vmnsp5clo",
+    "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/vmnsp5clo",
+    "title": "百度智能云",
+    "status": 200,
+    "sha256": "8c3ae13ab297417d418401b6905311a124c7462d1c18c2f31fa02aa1356a5ed8",
+    "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-elements/delete-elements\n本接口用于删除指定自定义主体，返回任务状态信息。",
+    "parameters": {
+      "Body 参数": [
+        {
+          "name": "element_id",
+          "type": "string",
+          "required": true,
+          "description": "要删除的主体ID，仅支持删除自定义主体。",
+          "children": []
+        }
+      ]
+    },
+    "chars": 990,
+    "path": "Qianfan-Element/删除自定义主体.md"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "http_status": 200,
+  "response": {
+    "code": 0,
+    "message": "",
+    "request_id": "as-a7b8bghryp",
+    "data": {
+      "task_id": "6aa793a5f33764a7c5853922",
+      "task_status": "submitted",
+      "created_at": 1789367205000,
+      "updated_at": 1789367205000,
+      "task_info": {}
+    }
+  }
+}

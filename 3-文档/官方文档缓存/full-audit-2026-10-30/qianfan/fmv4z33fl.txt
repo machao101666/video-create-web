@@ -1,0 +1,524 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/fmv4z33fl
+
+POST
+https://qianfan.baidubce.com/beta/video/generations/qianfan-video
+本接口支持通过传入图片、参考视频，结合文本提示词，生成具备全局主体一致性的定制化视频，接口返回
+task_id
+用于后续查询结果。
+权限说明
+调用本文API，需使用API Key鉴权方式。使用API Key鉴权调用API流程，具体调用流程，请查看
+认证鉴权
+。
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Body 参数
+model
+string
+用于生成视频的模型。
+可选值：VQ1、V2.0、VQ2、VQ2-Pro、VQ4
+·
+VQ4
+：Vidu 最新参考生模型，支持 1~15 张参考图、0~3 个参考音频，支持音画同出
+·
+VQ2-Pro
+：新模型，效果好，细节丰富
+·
+VQ2
+：新模型，效果好
+·
+V2.0
+：生成速度快
+·
+VQ1
+：画面清晰，平滑转场，运镜稳定
+必选
+type
+string
+任务类型，固定值：
+reference2video
+。
+必选
+model_parameters
+object {14}
+必选
+显示子属性
+隐藏子属性
+images
+array
+该主体对应的图片url，每个主体最多支持3张图片。
+可选
+显示子属性
+隐藏子属性
+items
+string
+videos
+array
+模型将以此参数中传入的视频作为参考，生成具备主体一致的视频。仅
+VQ2-Pro
+模型支持此参数。
+最多支持 1 个 8s 视频或 2 个 5s 视频。
+支持
+mp4
+、
+avi
+、
+mov
+格式；分辨率需 ≥ 128*128；长宽比需介于 1:4 至 4:1 之间。
+视频源文件 ≤ 100M；Base64 解码后数据 ≤ 20M。
+Base64 字符串须包含对应的 Content-Type 前缀，示例：
+data:video/mp4;base64,{base64_encode}
+VQ4 不支持该参数
+可选
+显示子属性
+隐藏子属性
+items
+string
+sounds
+array
+参考音频，模型以传入音频作为参考生成视频。（仅 VQ4 支持）
+· 数量：0~3 个
+· 单个音频时长 3~12s
+· 格式：mp3
+· 单个音频文件不超过 50MB，请求体不超过 20MB
+可选
+显示子属性
+隐藏子属性
+items
+string
+prompt
+string
+提示词，用于描述生成的视频内容。
+字符长度不能超过 1500 个字符。
+必选
+bgm
+boolean
+是否为生成的视频添加背景音乐，默认值：
+false
+。
+true
+：开启。系统将从预设 BGM 库中自动挑选并适配适合视频时长的音乐。
+false
+：关闭。不添加背景音乐。
+注：当使用
+VQ2
+系列模型且视频时长 (duration) 设置为 9秒 或 10秒 时，
+bgm
+参数不生效。
+VQ4
+不支持该参数
+可选
+duration
+integer
+视频时长（秒）。
+VQ4
+：默认 5 秒，可选：3 - 16 的任意整数。
+VQ2-Pro
+：默认设置为 5 秒，支持自定义设置 0 至 10 秒 的任意整数时长。（0秒为自动判断时长）
+VQ2
+：默认设置为 5 秒，支持自定义设置 1 至 10 秒 的任意整数时长。
+VQ1
+：默认设置为 5 秒，仅支持 5 秒 固定时长。
+V2.0
+：默认设置为 4 秒，仅支持 4 秒 固定时长。
+可选
+audio
+boolean
+是否使用音画同步直出能力，默认 true。（仅 VQ4 支持）
+· true：输出带声音的视频（含台词与音效）
+· false：输出静音视频
+可选
+aspect_ratio
+string
+画面比例，默认值：16:9
+通用可选值：16:9, 9:16, 1:1
+VQ2
+模型仅支持 4:3, 3:4
+VQ4
+：默认 16:9，可选 1:1、9:16、16:9、3:4、4:3。
+可选
+resolution
+string
+分辨率，默认值取决于模型与时长。
+VQ2-Pro
+：默认 720p。可选：540p, 720p, 1080p。
+VQ2 (1-10s)
+：默认 720p。可选：540p, 720p, 1080p。
+VQ1 (5s)
+：默认 1080p。可选：1080p。
+V2.0 (4s)
+：默认 360p。可选：360p, 720p。
+VQ4
+：默认 720p，可选：540p、720p、1080p、2K、4K。
+可选
+movement_amplitude
+string
+运动幅度，默认值：
+auto
+可选值：
+auto
+,
+small
+,
+medium
+,
+large
+。
+使用
+VQ2
+和
+VQ4
+模型时该参数不生效。
+可选
+seed
+integer
+随机种子。
+当未传入种子或传入值为0时，系统将自动生成随机数作为种子，确保每次生成结果具有随机性。
+用户可传入非零整数值作为固定种子，以实现结果的可复现性。
+可选
+wm_position
+integer
+水印位置，默认 3。
+· 1：左上角
+· 2：右上角
+· 3：右下角
+· 4：左下角
+可选
+wm_url
+string
+水印内容（图片 URL），不传时使用默认水印。
+可选
+meta_data
+string
+元数据标识，JSON 格式字符串，透传字段；为空时默认使用系统生成的元数据标识。
+可选
+请求结构
+复制
+curl
+-
+X
+POST
+"https://qianfan.baidubce.com/beta/video/generations/qianfan-video"
+-
+H
+"Authorization: Bearer <API Key>"
+-
+H
+"Content-Type: application/json"
+-
+d
+'
+{
+"model"
+:
+"VQ4"
+,
+"type"
+:
+"reference2video"
+,
+"model_parameters"
+: {
+"images"
+: [
+"https://example.com/reference-1.png"
+,
+"https://example.com/reference-2.png"
+],
+"sounds"
+: [
+"https://example.com/reference-audio-1.mp3"
+],
+"prompt"
+:
+"参考图中的人物在草地上奔跑，阳光明媚，电影质感"
+,
+"duration"
+:
+5
+,
+"aspect_ratio"
+:
+"16:9"
+,
+"resolution"
+:
+"1080p"
+}
+}
+'
+示例代码
+请求示例
+复制
+curl
+-X
+POST
+"https://qianfan.baidubce.com/beta/video/generations/qianfan-video"
+\
+-H
+"Content-Type: application/json"
+\
+-H
+"Authorization: Bearer bce-v3/ALTAK-******OgxsPHN/e7cfca2c5428d001524eed0836c058a516f8e467"
+\
+-d
+'{
+"type": "reference2video",
+"model": "VQ2-Pro",
+"model_parameters": {
+"images": [
+"https://example.com/subject_image_1.jpg"
+],
+"videos": [
+"data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAAIZnJlZ..."
+],
+"prompt": "一只可爱的金毛犬在草地上奔跑，阳光明媚，电影级质感，平滑运镜",
+"bgm": true,
+"duration": 5,
+"aspect_ratio": "16:9",
+"resolution": "720p",
+"movement_amplitude": "auto",
+"seed": 0
+}
+}'
+返回响应
+Headers 参数
+除公共头域外，无其它特殊头域
+返回参数
+log_id
+string
+日志ID，用于问题排查。
+必选
+task_id
+string
+任务ID，用于后续查询生成结果。
+必选
+status
+string
+任务状态，标识当前任务所处阶段。
+created
+创建成功
+queueing
+任务排队中
+processing
+任务处理中
+success
+任务成功
+failed
+任务失败
+必选
+model
+string
+使用的模型名称。
+必选
+images
+array
+图像参考。
+可选
+显示子属性
+隐藏子属性
+items
+string
+prompt
+string
+输入的提示词内容。
+必选
+duration
+integer
+视频时长 (秒)。
+可选
+seed
+integer
+使用的随机种子。
+可选
+resolution
+string
+生成的视频分辨率。
+可选
+movement_amplitude
+string
+运动幅度。
+可选
+aspect_ratio
+string
+画面比例。
+可选
+bgm
+boolean
+背景音乐。
+可选
+watermark
+boolean
+本次任务是否使用水印。
+可选
+created_at
+string
+任务创建的时间，格式为时间戳字符串（毫秒级）。
+必选
+响应示例
+复制
+{
+"log_id"
+:
+"as-xxxxxxxxxx"
+,
+"task_id"
+:
+"697b217128a819d37fce4c4b"
+,
+"status"
+:
+"created"
+,
+"model"
+:
+"VQ4"
+,
+"images"
+: [
+"https://example.com/reference-1.png"
+,
+"https://example.com/reference-2.png"
+],
+"prompt"
+:
+"参考图中的人物在草地上奔跑，阳光明媚，电影质感"
+,
+"duration"
+:
+5
+,
+"seed"
+:
+12345
+,
+"resolution"
+:
+"1080p"
+,
+"aspect_ratio"
+:
+"16:9"
+,
+"bgm"
+:
+false
+,
+"watermark"
+:
+true
+,
+"created_at"
+:
+"1769677169000"
+}
+错误码
+如果调用失败并返回报错信息，请参见错误码进行解决。
+公共错误码：
+查看公共错误码
+本接口专有错误码如下：
+HTTP状态码
+错误码
+错误信息
+错误描述
+400
+BadRequest
+bad request
+不合法的请求。
+400
+FieldLacking
+field is missing or empty: {{.fields}}
+缺少字段，具体字段见错误信息。
+400
+FieldUnwanted
+unwanted field: {{.fields}}
+不需要传某些字段，具体字段见错误信息。
+400
+FieldItemCountOutOfRange
+field item count out of range: {{.fields}}
+字段数量超出限制（如数组长度超限）。
+400
+PageSizeOutOfRange
+page size out of range
+图像尺寸或格式有问题
+。
+1. 图片大小需小于 50M。
+2. 格式只支持 jpg/jpeg/png/webp。
+3. 图片长宽比需要小于 1:4 或者 4:1。
+4. 跳舞特效的图片长宽比需要在 1:1.2 至 1:2 之间。
+400
+ImageDownloadFailure
+image download failure
+下载用户图片URL失败，请检查链接的有效性。
+400
+OperationInProcess
+operation in process, please retry later
+请求在处理中，请勿重复提交。
+400
+TaskPromptPolicyViolation
+prompt policy violation
+Prompt 触发安审风控。
+400
+ImageFormatInvalid
+invalid image format
+图像格式不符合要求。
+400
+AuditSubmitIllegal
+submit is illegal
+输入内容（图片或文本）没有通过安全审核。
+400
+CreationPolicyViolation
+creation policy violation
+生成物触发风控。
+400
+ModelUnavailable
+model unavailable
+请求的模型不可用，调用任务失败，请检查模型类型并重试。
+400
+FieldInvalid
+invalid field: {{.fields}}
+传入参数未通过合法性校验。
+400
+ImageCheckBodyJointsFailed
+Image Check Body Joins Failed
+输入图人体检测失败，请重新上传。
+400
+ImageCheckFaceFailed
+Image Check Face Failed
+输入图人脸检测失败，请重新上传。
+400
+ImageObjectsUndetected
+Image BodyJoins or Face Too Much Occlusion
+输入图的人体或人脸有遮挡，请重新上传。
+404
+TaskNotFound
+task not found
+Task id 没找到。
+404
+CreationNotFound
+creation not found
+Creation id 没找到。
+500
+InternalServiceFailure
+internal service failure
+服务器内部错误，请稍后重试，或联系客服。
+视频模型通用错误码
+HTTP状态码
+错误码
+错误信息
+错误描述
+500
+internal_error
+video_genration_interal_error
+video generation service interal error
+400
+invalid_request_error
+invalid_lipsync_argument
+429
+rate_limit_exceeded
+video_genration_concurrency_exceeded
+Rate limit reached for Concurrency
+403
+unsafe_request
+video_genration_prompt_unsafe
+the content of prompt field is unsafe

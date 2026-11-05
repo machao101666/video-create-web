@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>千帆 Fire V3 调用台 · S2.0 / S2.5</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>千帆 Fire V3 调用台</h1>
+    <p class="sub">S2.0 / S2.0-Fast / S2.0-Mini / S2.5 · 视频生成 · 素材库 · 真人认证 —— 端点 <code>/api/v3/contents/generations/tasks</code>，全程落盘 log/ 并回显</p>
+  </header>
+
+  <nav class="tabs" id="providerTabs"></nav>
+
+  <main>
+    <section id="panels"></section>
+
+    <section class="response-panel">
+      <div class="resp-head">
+        <h2>响应回显</h2>
+        <div class="poll-controls">
+          <label><input type="checkbox" id="autoPoll" checked> 创建后自动轮询</label>
+          <label>间隔 <input type="number" id="pollInterval" value="5" min="1" style="width:56px"> 秒</label>
+          <label>最长 <input type="number" id="pollMax" value="600" min="10" style="width:70px"> 秒</label>
+          <button id="stopPoll" disabled>停止轮询</button>
+        </div>
+        <div class="resp-actions">
+          <button id="clearResp">清空</button>
+          <button id="refreshLogs">刷新日志列表</button>
+        </div>
+      </div>
+      <div id="pollStatus" class="poll-status"></div>
+      <div class="resp-body">
+        <div class="resp-col">
+          <h3>最近响应</h3>
+          <pre id="respOut">尚无调用。填写参数并点击“调用”后，请求与响应全文会显示在这里，同时写入 log/ 目录。</pre>
+        </div>
+        <div class="resp-col">
+          <h3>日志文件（log/）</h3>
+          <ul id="logList" class="log-list"></ul>
+          <pre id="logDetail"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='schema.js') }}"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

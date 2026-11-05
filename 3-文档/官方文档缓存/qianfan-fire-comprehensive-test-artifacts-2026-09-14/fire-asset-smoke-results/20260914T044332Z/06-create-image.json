@@ -1,0 +1,18 @@
+{
+  "request": {
+    "GroupId": "6aa77b76f33764a7c58537cc",
+    "URL": "https://picsum.photos/id/29/1280/720",
+    "Name": "codex-fire-image-20260914-044332",
+    "AssetType": "Image"
+  },
+  "http_status": 200,
+  "latency_s": 1.167,
+  "response": {
+    "code": 0,
+    "message": "",
+    "request_id": "as-8tmk8v1hkm",
+    "result": {
+      "id": "6aa77b7936d05f09fb37ba47"
+    }
+  }
+}

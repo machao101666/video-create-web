@@ -1,0 +1,542 @@
+[
+  {
+    "route": "api/assets/account-info",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-BcxxZVwD.js",
+    "file": "api-BcxxZVwD.js",
+    "bytes": 6228
+  },
+  {
+    "route": "api/assets/account-usage",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-DUgyQNoF.js",
+    "file": "api-DUgyQNoF.js",
+    "bytes": 6941
+  },
+  {
+    "route": "api/assets/billing-deduction/balance",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CGfOJtvg.js",
+    "file": "api-CGfOJtvg.js",
+    "bytes": 12923
+  },
+  {
+    "route": "api/assets/billing-deduction/package",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-B1H3Nhmf.js",
+    "file": "api-B1H3Nhmf.js",
+    "bytes": 15012
+  },
+  {
+    "route": "api/ecommerce-replication/apparel",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-BrGY7wvX.js",
+    "file": "api-BrGY7wvX.js",
+    "bytes": 38307
+  },
+  {
+    "route": "api/ecommerce-replication/drama-subtitle",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-1pxBnYgu.js",
+    "file": "api-1pxBnYgu.js",
+    "bytes": 29870
+  },
+  {
+    "route": "api/ecommerce-replication/goods-studio",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-C9p6vfei.js",
+    "file": "api-C9p6vfei.js",
+    "bytes": 29220
+  },
+  {
+    "route": "api/ecommerce-replication/video-commerce",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CM8y3eK8.js",
+    "file": "api-CM8y3eK8.js",
+    "bytes": 48907
+  },
+  {
+    "route": "api/ecommerce-replication/virtual-try-on",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CawJuKop.js",
+    "file": "api-CawJuKop.js",
+    "bytes": 32960
+  },
+  {
+    "route": "api/effects/video-effects",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CZ29sj5y.js",
+    "file": "api-CZ29sj5y.js",
+    "bytes": 29942
+  },
+  {
+    "route": "api/image/1-0/image-generation",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CKe_3Rx0.js",
+    "file": "api-CKe_3Rx0.js",
+    "bytes": 25824
+  },
+  {
+    "route": "api/image/1-5/image-generation",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-72Wbtjc4.js",
+    "file": "api-72Wbtjc4.js",
+    "bytes": 25824
+  },
+  {
+    "route": "api/image/2-0-new/image-generation",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-C0uloE3c.js",
+    "file": "api-C0uloE3c.js",
+    "bytes": 25831
+  },
+  {
+    "route": "api/image/2-0/image-generation",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-Ca0JnXfU.js",
+    "file": "api-Ca0JnXfU.js",
+    "bytes": 25824
+  },
+  {
+    "route": "api/image/2-0/multi-image-to-image",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-6hEIPe-t.js",
+    "file": "api-6hEIPe-t.js",
+    "bytes": 25308
+  },
+  {
+    "route": "api/image/2-1/image-generation",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-D-Pf1eU6.js",
+    "file": "api-D-Pf1eU6.js",
+    "bytes": 25613
+  },
+  {
+    "route": "api/image/2-1/multi-image-to-image",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-D4XKe2xC.js",
+    "file": "api-D4XKe2xC.js",
+    "bytes": 25308
+  },
+  {
+    "route": "api/image/3-0-omni/image-generation",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-DhRixOKq.js",
+    "file": "api-DhRixOKq.js",
+    "bytes": 25613
+  },
+  {
+    "route": "api/image/3-0-omni/image-omni",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CUCmNDnV.js",
+    "file": "api-CUCmNDnV.js",
+    "bytes": 27279
+  },
+  {
+    "route": "api/image/common/outpainting",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CKVy_DlR.js",
+    "file": "api-CKVy_DlR.js",
+    "bytes": 22971
+  },
+  {
+    "route": "api/image/common/subject-completion",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-B9yehCKb.js",
+    "file": "api-B9yehCKb.js",
+    "bytes": 16447
+  },
+  {
+    "route": "api/image/image-expansion",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-jvW5xD7b.js",
+    "file": "api-jvW5xD7b.js",
+    "bytes": 21511
+  },
+  {
+    "route": "api/image/image-generation",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-BjU4LqF7.js",
+    "file": "api-BjU4LqF7.js",
+    "bytes": 25824
+  },
+  {
+    "route": "api/image/image-omni",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-DouOiRI1.js",
+    "file": "api-DouOiRI1.js",
+    "bytes": 25561
+  },
+  {
+    "route": "api/image/o1/image-editing",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-SUuWWJh9.js",
+    "file": "api-SUuWWJh9.js",
+    "bytes": 25821
+  },
+  {
+    "route": "api/image/o1/image-generation",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-D2NkKXhp.js",
+    "file": "api-D2NkKXhp.js",
+    "bytes": 27279
+  },
+  {
+    "route": "api/image/reference-to-image",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-DUryKx2n.js",
+    "file": "api-DUryKx2n.js",
+    "bytes": 21482
+  },
+  {
+    "route": "api/image/virtual-try-on",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-iKLsQWm9.js",
+    "file": "api-iKLsQWm9.js",
+    "bytes": 21009
+  },
+  {
+    "route": "api/video/1-0/image-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-bEZQoiRU.js",
+    "file": "api-bEZQoiRU.js",
+    "bytes": 45883
+  },
+  {
+    "route": "api/video/1-0/text-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CeAD5Bvp.js",
+    "file": "api-CeAD5Bvp.js",
+    "bytes": 33548
+  },
+  {
+    "route": "api/video/1-0/video-extension",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-Bn_-VE-v.js",
+    "file": "api-Bn_-VE-v.js",
+    "bytes": 21574
+  },
+  {
+    "route": "api/video/1-5/image-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CbApBxVC.js",
+    "file": "api-CbApBxVC.js",
+    "bytes": 45883
+  },
+  {
+    "route": "api/video/1-5/video-extension",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-BsqKu_HH.js",
+    "file": "api-BsqKu_HH.js",
+    "bytes": 21574
+  },
+  {
+    "route": "api/video/1-6/image-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CC22MVtZ.js",
+    "file": "api-CC22MVtZ.js",
+    "bytes": 45883
+  },
+  {
+    "route": "api/video/1-6/multi-elements",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-C9ubFKd9.js",
+    "file": "api-C9ubFKd9.js",
+    "bytes": 50696
+  },
+  {
+    "route": "api/video/1-6/multi-image-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-DbldssU8.js",
+    "file": "api-DbldssU8.js",
+    "bytes": 22623
+  },
+  {
+    "route": "api/video/1-6/text-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-DCmdtMX-.js",
+    "file": "api-DCmdtMX-.js",
+    "bytes": 33548
+  },
+  {
+    "route": "api/video/1-6/video-extension",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-D2sKXekn.js",
+    "file": "api-D2sKXekn.js",
+    "bytes": 21574
+  },
+  {
+    "route": "api/video/2-0-master/image-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CL0t5r4k.js",
+    "file": "api-CL0t5r4k.js",
+    "bytes": 45883
+  },
+  {
+    "route": "api/video/2-0-master/text-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-zOXoNpb_.js",
+    "file": "api-zOXoNpb_.js",
+    "bytes": 33548
+  },
+  {
+    "route": "api/video/2-1-master/image-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CR339B-a.js",
+    "file": "api-CR339B-a.js",
+    "bytes": 45883
+  },
+  {
+    "route": "api/video/2-1-master/text-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-GFVGJR0r.js",
+    "file": "api-GFVGJR0r.js",
+    "bytes": 33548
+  },
+  {
+    "route": "api/video/2-1/image-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-_qO_Mzx2.js",
+    "file": "api-_qO_Mzx2.js",
+    "bytes": 45883
+  },
+  {
+    "route": "api/video/2-5-turbo/image-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CAL4t3RW.js",
+    "file": "api-CAL4t3RW.js",
+    "bytes": 11611
+  },
+  {
+    "route": "api/video/2-5-turbo/image-to-video/legacy",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-Cf_d-817.js",
+    "file": "api-Cf_d-817.js",
+    "bytes": 33601
+  },
+  {
+    "route": "api/video/2-5-turbo/text-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CMEw2PNN.js",
+    "file": "api-CMEw2PNN.js",
+    "bytes": 6979
+  },
+  {
+    "route": "api/video/2-5-turbo/text-to-video/legacy",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-B70QlHHa.js",
+    "file": "api-B70QlHHa.js",
+    "bytes": 26217
+  },
+  {
+    "route": "api/video/2-6/image-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CS5BTujI.js",
+    "file": "api-CS5BTujI.js",
+    "bytes": 15341
+  },
+  {
+    "route": "api/video/2-6/image-to-video/legacy",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CuYuJkAI.js",
+    "file": "api-CuYuJkAI.js",
+    "bytes": 33601
+  },
+  {
+    "route": "api/video/2-6/motion-control",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-nyrGs5vP.js",
+    "file": "api-nyrGs5vP.js",
+    "bytes": 20228
+  },
+  {
+    "route": "api/video/2-6/motion-control/legacy",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-DOyCxq6x.js",
+    "file": "api-DOyCxq6x.js",
+    "bytes": 29865
+  },
+  {
+    "route": "api/video/2-6/text-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-DKVHjUJH.js",
+    "file": "api-DKVHjUJH.js",
+    "bytes": 7905
+  },
+  {
+    "route": "api/video/2-6/text-to-video/legacy",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CWSsgT8g.js",
+    "file": "api-CWSsgT8g.js",
+    "bytes": 26217
+  },
+  {
+    "route": "api/video/3-0-omni/image-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CTEux18P.js",
+    "file": "api-CTEux18P.js",
+    "bytes": 17356
+  },
+  {
+    "route": "api/video/3-0-omni/image-to-video/legacy",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-7gLDZXIQ.js",
+    "file": "api-7gLDZXIQ.js",
+    "bytes": 33601
+  },
+  {
+    "route": "api/video/3-0-omni/motion-control",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CtnqLg-k.js",
+    "file": "api-CtnqLg-k.js",
+    "bytes": 22519
+  },
+  {
+    "route": "api/video/3-0-omni/motion-control/legacy",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-B2SaL88t.js",
+    "file": "api-B2SaL88t.js",
+    "bytes": 29865
+  },
+  {
+    "route": "api/video/3-0-omni/text-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-D5Kf67N_.js",
+    "file": "api-D5Kf67N_.js",
+    "bytes": 10316
+  },
+  {
+    "route": "api/video/3-0-omni/text-to-video/legacy",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-DUCNE9z7.js",
+    "file": "api-DUCNE9z7.js",
+    "bytes": 26217
+  },
+  {
+    "route": "api/video/3-0-omni/video-omni",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CQU2F_Dc.js",
+    "file": "api-CQU2F_Dc.js",
+    "bytes": 29126
+  },
+  {
+    "route": "api/video/3-0-omni/video-omni/legacy",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-D2TbXwR5.js",
+    "file": "api-D2TbXwR5.js",
+    "bytes": 43413
+  },
+  {
+    "route": "api/video/3-0-turbo/image-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-BITu-olf.js",
+    "file": "api-BITu-olf.js",
+    "bytes": 43558
+  },
+  {
+    "route": "api/video/3-0-turbo/text-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CDyKBJ2t.js",
+    "file": "api-CDyKBJ2t.js",
+    "bytes": 40110
+  },
+  {
+    "route": "api/video/4-0-flash/image-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-BUz5VlW1.js",
+    "file": "api-BUz5VlW1.js",
+    "bytes": 1779
+  },
+  {
+    "route": "api/video/4-0-flash/text-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-K0FxIVba.js",
+    "file": "api-K0FxIVba.js",
+    "bytes": 1012
+  },
+  {
+    "route": "api/video/4-0-flash/video-omni",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-DV6VZyDP.js",
+    "file": "api-DV6VZyDP.js",
+    "bytes": 2918
+  },
+  {
+    "route": "api/video/4-0/elements",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CiBguNjT.js",
+    "file": "api-CiBguNjT.js",
+    "bytes": 31646
+  },
+  {
+    "route": "api/video/4-0/image-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-BYcUOeq6.js",
+    "file": "api-BYcUOeq6.js",
+    "bytes": 3244
+  },
+  {
+    "route": "api/video/4-0/text-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-it7c6gvb.js",
+    "file": "api-it7c6gvb.js",
+    "bytes": 1885
+  },
+  {
+    "route": "api/video/4-0/video-omni",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CgBCRRHC.js",
+    "file": "api-CgBCRRHC.js",
+    "bytes": 6243
+  },
+  {
+    "route": "api/video/4-0/voice-customization",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-2wCqiajj.js",
+    "file": "api-2wCqiajj.js",
+    "bytes": 25087
+  },
+  {
+    "route": "api/video/audio-generation/text-to-audio",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-KuFtja_-.js",
+    "file": "api-KuFtja_-.js",
+    "bytes": 17809
+  },
+  {
+    "route": "api/video/audio-generation/video-to-audio",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-k9oLURaZ.js",
+    "file": "api-k9oLURaZ.js",
+    "bytes": 22613
+  },
+  {
+    "route": "api/video/avatar",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-DdJQdjG6.js",
+    "file": "api-DdJQdjG6.js",
+    "bytes": 21740
+  },
+  {
+    "route": "api/video/avatar/text-to-speech",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CD8Ps-ws.js",
+    "file": "api-CD8Ps-ws.js",
+    "bytes": 7794
+  },
+  {
+    "route": "api/video/extend-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-Cgkc33Fe.js",
+    "file": "api-Cgkc33Fe.js",
+    "bytes": 20872
+  },
+  {
+    "route": "api/video/image-recognition",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-N-VVtTkz.js",
+    "file": "api-N-VVtTkz.js",
+    "bytes": 9791
+  },
+  {
+    "route": "api/video/image-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CAOCbR1O.js",
+    "file": "api-CAOCbR1O.js",
+    "bytes": 45883
+  },
+  {
+    "route": "api/video/lip-sync",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-r3QUE4GE.js",
+    "file": "api-r3QUE4GE.js",
+    "bytes": 24093
+  },
+  {
+    "route": "api/video/lip-sync/face-detection",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-B3XYrAIP.js",
+    "file": "api-B3XYrAIP.js",
+    "bytes": 5895
+  },
+  {
+    "route": "api/video/motion-control/2-6",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-DN7szt-n.js",
+    "file": "api-DN7szt-n.js",
+    "bytes": 20228
+  },
+  {
+    "route": "api/video/motion-control/2-6/legacy",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-Dt437e-k.js",
+    "file": "api-Dt437e-k.js",
+    "bytes": 29865
+  },
+  {
+    "route": "api/video/motion-control",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-YupS4MqS.js",
+    "file": "api-YupS4MqS.js",
+    "bytes": 22519
+  },
+  {
+    "route": "api/video/motion-control/legacy",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-Zk2Pv5R9.js",
+    "file": "api-Zk2Pv5R9.js",
+    "bytes": 29865
+  },
+  {
+    "route": "api/video/multi-elements",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-DklEkNhy.js",
+    "file": "api-DklEkNhy.js",
+    "bytes": 50457
+  },
+  {
+    "route": "api/video/o1/video-omni",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-B2E3BT08.js",
+    "file": "api-B2E3BT08.js",
+    "bytes": 24309
+  },
+  {
+    "route": "api/video/o1/video-omni/legacy",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-D7j6DgZe.js",
+    "file": "api-D7j6DgZe.js",
+    "bytes": 43351
+  },
+  {
+    "route": "api/video/reference-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-Be9W180Y.js",
+    "file": "api-Be9W180Y.js",
+    "bytes": 22623
+  },
+  {
+    "route": "api/video/text-to-video",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-DvT-6iDv.js",
+    "file": "api-DvT-6iDv.js",
+    "bytes": 33548
+  },
+  {
+    "route": "api/video/video-omni",
+    "url": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/api-doc/assets/api-CHj5NTCb.js",
+    "file": "api-CHj5NTCb.js",
+    "bytes": 39562
+  }
+]

@@ -1,0 +1,17 @@
+[Unit]
+Description=MaaS Video Model Console
+After=network.target
+
+[Service]
+Type=simple
+User=maas
+Group=maas
+WorkingDirectory=/opt/maas
+EnvironmentFile=/etc/maas/maas.env
+ExecStart=/opt/maas/.venv/bin/gunicorn --chdir /opt/maas/5-应用/web-主调用台 app:app --bind 127.0.0.1:5000 --workers 2
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+

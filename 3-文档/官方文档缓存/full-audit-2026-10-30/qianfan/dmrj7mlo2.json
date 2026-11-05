@@ -1,0 +1,107 @@
+{
+  "id": "dmrj7mlo2",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/dmrj7mlo2",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "a0d79c2147be17b7e5b75ec19e8899ba39c6e3705ef2a3689f3501bf9bdda684",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n创建对口型视频生成任务，基于\n创建视频生成任务-人脸识别\n返回的 session_id 和 face_id，指定音频与人脸完成对口型视频生成。\n本接口为异步接口，创建成功后返回 task_id，需调用\n查询视频生成任务状态\n接口获取最终结果。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "model",
+        "type": "string",
+        "required": true,
+        "description": "模型名称。\n固定值：\nK-Advanced-Lip-Sync\n。",
+        "children": []
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": true,
+        "description": "任务类型。\n固定值：\nadvanced-lipsync\n。\n支持模型范围：K-Advanced-Lip-Sync。",
+        "children": []
+      },
+      {
+        "name": "model_parameters",
+        "type": "object {2}",
+        "required": true,
+        "description": "对口型模型专用参数。",
+        "children": [
+          {
+            "name": "session_id",
+            "type": "string",
+            "required": true,
+            "description": "会话 ID，基于对口型人脸识别接口生成。",
+            "children": []
+          },
+          {
+            "name": "face_choose",
+            "type": "array",
+            "required": true,
+            "description": "指定人脸对口型。\n包括人脸 ID、口型参考等内容。\n暂时仅支持指定单人对口型。",
+            "children": [
+              {
+                "name": "items",
+                "type": "object {7}",
+                "required": false,
+                "description": "",
+                "children": [
+                  {
+                    "name": "face_id",
+                    "type": "string",
+                    "required": true,
+                    "description": "人脸 ID。\n由人脸识别接口返回。",
+                    "children": []
+                  },
+                  {
+                    "name": "sound_file",
+                    "type": "string",
+                    "required": false,
+                    "description": "音频文件。\n默认值：空。\n支持传入音频 Base64 编码或音频 URL（确保可访问）。\n格式支持：\n.mp3\n/\n.wav\n/\n.m4a\n，文件大小不超过 5MB，格式不匹配或文件过大会返回错误码等信息。\n仅支持使用时长不短于 2 秒且不长于 60 秒的音频。\n注：系统会校验音频内容，如有问题会返回错误码等信息。",
+                    "children": []
+                  },
+                  {
+                    "name": "sound_start_time",
+                    "type": "integer",
+                    "required": true,
+                    "description": "音频裁剪起点时间。\n以原始音频开始时间为准，开始时间为 0 分 0 秒，单位 ms。\n起点之前的音频会被裁剪，裁剪后音频不得短于 2 秒。",
+                    "children": []
+                  },
+                  {
+                    "name": "sound_end_time",
+                    "type": "integer",
+                    "required": true,
+                    "description": "音频裁剪终点时间。\n以原始音频开始时间为准，开始时间为 0 分 0 秒，单位 ms。\n终点之后的音频会被裁剪，裁剪后音频不得短于 2 秒；终点时间不得晚于原始音频总时长。",
+                    "children": []
+                  },
+                  {
+                    "name": "sound_insert_time",
+                    "type": "integer",
+                    "required": true,
+                    "description": "裁剪后音频插入时间。\n以视频开始时间为准，视频开始时间为 0 分 0 秒，单位 ms。\n插入音频的时间范围与该人脸可对口型时间区间至少重合 2 秒时长；插入音频的开始时间不得早于视频开始时间，结束时间不得晚于视频结束时间。",
+                    "children": []
+                  },
+                  {
+                    "name": "sound_volume",
+                    "type": "number",
+                    "required": false,
+                    "description": "音频音量大小；值越大，音量越大。\n默认值：\n1\n。\n取值范围：\n[0, 2]\n。",
+                    "children": []
+                  },
+                  {
+                    "name": "original_audio_volume",
+                    "type": "number",
+                    "required": false,
+                    "description": "原始视频音量大小；值越大，音量越大。\n默认值：\n1\n。\n取值范围：\n[0, 2]\n。\n原视频无声时，当前参数无效果。",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "chars": 3943
+}

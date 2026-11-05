@@ -1,0 +1,10 @@
+{
+  "model": "S2.0-Mini",
+  "content": [],
+  "return_last_frame": false,
+  "generate_audio": false,
+  "ratio": "16:9",
+  "duration": 4,
+  "resolution": "480p",
+  "watermark": false
+}

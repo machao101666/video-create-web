@@ -1,0 +1,233 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/xmv7u5oh2
+
+POST
+https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets-group/real-person-verify/result
+使用 BytedToken 查询真人认证结果。认证成功后返回真人素材组 ID，可用于后续上传真人素材。
+调用本文API，需使用API Key鉴权方式。使用API Key鉴权调用API流程，具体调用流程，请查看
+认证鉴权
+。
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Body 参数
+BytedToken
+string
+创建真人认证会话接口返回的凭证
+必选
+请求结构
+复制
+POST
+/
+beta
+/
+aigc
+/
+generations
+/
+qianfan
+-
+assets
+-
+group
+/
+real
+-
+person
+-
+verify
+/
+result
+HTTP
+/
+1.1
+HOST
+: qianfan.baidubce.com
+Authorization
+: Bearer
+<
+API
+Key
+>
+Content
+-
+Type
+: application
+/
+json
+{
+"BytedToken"
+:
+"2026101414561095A226CE5E8BA45F7XXX"
+}
+示例代码
+请求示例
+复制
+curl
+-X
+POST
+"https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets-group/real-person-verify/result"
+-H
+"Authorization: Bearer <API Key>"
+-H
+"Content-Type: application/json"
+-d
+'{ "BytedToken": "2026101414561095A226CE5E8BA45F7XXX" }'
+返回响应
+Headers 参数
+除公共头域外，无其它特殊头域
+返回参数
+code
+integer
+错误码,0 表示成功
+可选
+message
+string
+提示信息
+可选
+request_id
+string
+本次请求 ID
+可选
+result
+object {2}
+返回结果对象
+可选
+显示子属性
+隐藏子属性
+ResponseMetadata
+object {1}
+响应元信息
+可选
+显示子属性
+隐藏子属性
+Error.Code
+string
+未完成时为
+NotFound.<BytedToken>
+,用于判定认证是否完成
+可选
+Result
+object {1}
+认证通过后返回的真人素材组 ID,与建立会话的 Id 一致
+可选
+显示子属性
+隐藏子属性
+GroupId
+string
+认证通过后返回的真人素材组 ID，与建立会话返回的 Id 一致
+认证成功：
+result.Result.GroupId
+非空
+认证尚未完成：
+result.ResponseMetadata.Error.Code
+=
+NotFound.<BytedToken>
+（并非失败，建议每 3~5 秒轮询一次并设总等待上限，不要立即重建会话）
+可选
+响应示例（成功）
+响应示例（未完成）
+JSON
+复制
+{
+"code"
+:
+0
+,
+"message"
+:
+"success"
+,
+"request_id"
+:
+"as-xxxx"
+,
+"result"
+: {
+"ResponseMetadata"
+: {
+"RequestId"
+:
+"xxxxxxxxxxxxx"
+,
+"Action"
+:
+"GetVisualValidateResult"
+,
+"Version"
+:
+"2024-01-01"
+,
+"Service"
+:
+"xxx"
+,
+"Region"
+:
+"cn-beijing"
+},
+"Result"
+: {
+"GroupId"
+:
+"xxxxxxxxxxxxx"
+}
+}
+}
+JSON
+复制
+{
+"code"
+:
+0
+,
+"message"
+:
+"success"
+,
+"request_id"
+:
+"as-rywy1adtxy"
+,
+"result"
+: {
+"ResponseMetadata"
+: {
+"RequestId"
+:
+"becbabf22d364428ace2e3e4777f4738"
+,
+"Action"
+:
+"GetVisualValidateResult"
+,
+"Version"
+:
+"2024-01-01"
+,
+"Service"
+:
+"ark"
+,
+"Region"
+:
+"cn-beijing"
+,
+"Error"
+: {
+"CodeN"
+:
+0
+,
+"Code"
+:
+"NotFound.2026101414561095A226CE5E8BA45F7B04"
+,
+"Message"
+:
+"The specified token Visual Face token is not found."
+}
+},
+"Result"
+: {}
+}
+}

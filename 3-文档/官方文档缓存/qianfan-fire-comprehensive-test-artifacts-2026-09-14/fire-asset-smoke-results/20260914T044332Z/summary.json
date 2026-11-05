@@ -1,0 +1,527 @@
+{
+  "overall": "failed",
+  "error": "deleted assets remained visible in list API for more than 2 minutes",
+  "remaining_group_id": null,
+  "remaining_asset_ids": {},
+  "cleanup_errors": [],
+  "steps": [
+    {
+      "step": "create-group",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 1.737
+    },
+    {
+      "step": "get-group",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.225
+    },
+    {
+      "step": "list-groups",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.422
+    },
+    {
+      "step": "update-group",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 1.157
+    },
+    {
+      "step": "verify-updated-group",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.218
+    },
+    {
+      "step": "create-image",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 1.167
+    },
+    {
+      "step": "create-video",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 6.11
+    },
+    {
+      "step": "create-audio",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 1.068
+    },
+    {
+      "step": "poll-image-1",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.302
+    },
+    {
+      "step": "poll-video-1",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.421
+    },
+    {
+      "step": "poll-audio-1",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.432
+    },
+    {
+      "step": "poll-video-2",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.231
+    },
+    {
+      "step": "poll-audio-2",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.359
+    },
+    {
+      "step": "list-assets",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.572
+    },
+    {
+      "step": "update-image",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 1.31
+    },
+    {
+      "step": "verify-updated-image-1",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.242
+    },
+    {
+      "step": "update-video",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.447
+    },
+    {
+      "step": "verify-updated-video-1",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.228
+    },
+    {
+      "step": "update-audio",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 1.712
+    },
+    {
+      "step": "verify-updated-audio-1",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.209
+    },
+    {
+      "step": "delete-image",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.165
+    },
+    {
+      "step": "delete-video",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.25
+    },
+    {
+      "step": "delete-audio",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.248
+    },
+    {
+      "step": "list-assets-after-delete-1",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.251
+    },
+    {
+      "step": "list-assets-after-delete-2",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.255
+    },
+    {
+      "step": "list-assets-after-delete-3",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.241
+    },
+    {
+      "step": "list-assets-after-delete-4",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.585
+    },
+    {
+      "step": "list-assets-after-delete-5",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.379
+    },
+    {
+      "step": "list-assets-after-delete-6",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.558
+    },
+    {
+      "step": "list-assets-after-delete-7",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.543
+    },
+    {
+      "step": "list-assets-after-delete-8",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.34
+    },
+    {
+      "step": "list-assets-after-delete-9",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.222
+    },
+    {
+      "step": "list-assets-after-delete-10",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.644
+    },
+    {
+      "step": "list-assets-after-delete-11",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.374
+    },
+    {
+      "step": "list-assets-after-delete-12",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.261
+    },
+    {
+      "step": "list-assets-after-delete-13",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.594
+    },
+    {
+      "step": "list-assets-after-delete-14",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.28
+    },
+    {
+      "step": "list-assets-after-delete-15",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.276
+    },
+    {
+      "step": "list-assets-after-delete-16",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.573
+    },
+    {
+      "step": "list-assets-after-delete-17",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.252
+    },
+    {
+      "step": "list-assets-after-delete-18",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.55
+    },
+    {
+      "step": "list-assets-after-delete-19",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.254
+    },
+    {
+      "step": "list-assets-after-delete-20",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.752
+    },
+    {
+      "step": "list-assets-after-delete-21",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.444
+    },
+    {
+      "step": "list-assets-after-delete-22",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.552
+    },
+    {
+      "step": "list-assets-after-delete-23",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.893
+    },
+    {
+      "step": "list-assets-after-delete-24",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.212
+    },
+    {
+      "step": "list-assets-after-delete-25",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.479
+    },
+    {
+      "step": "list-assets-after-delete-26",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.241
+    },
+    {
+      "step": "list-assets-after-delete-27",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.523
+    },
+    {
+      "step": "list-assets-after-delete-28",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.394
+    },
+    {
+      "step": "list-assets-after-delete-29",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.271
+    },
+    {
+      "step": "list-assets-after-delete-30",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.273
+    },
+    {
+      "step": "list-assets-after-delete-31",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.448
+    },
+    {
+      "step": "list-assets-after-delete-32",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.521
+    },
+    {
+      "step": "list-assets-after-delete-33",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.496
+    },
+    {
+      "step": "list-assets-after-delete-34",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.328
+    },
+    {
+      "step": "list-assets-after-delete-35",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.445
+    },
+    {
+      "step": "list-assets-after-delete-36",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 1.351
+    },
+    {
+      "step": "list-assets-after-delete-37",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.24
+    },
+    {
+      "step": "list-assets-after-delete-38",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.514
+    },
+    {
+      "step": "list-assets-after-delete-39",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.552
+    },
+    {
+      "step": "list-assets-after-delete-40",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.283
+    },
+    {
+      "step": "list-assets-after-delete-41",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.322
+    },
+    {
+      "step": "list-assets-after-delete-42",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.365
+    },
+    {
+      "step": "list-assets-after-delete-43",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.361
+    },
+    {
+      "step": "list-assets-after-delete-44",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.799
+    },
+    {
+      "step": "list-assets-after-delete-45",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.247
+    },
+    {
+      "step": "list-assets-after-delete-46",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.257
+    },
+    {
+      "step": "list-assets-after-delete-47",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.224
+    },
+    {
+      "step": "list-assets-after-delete-48",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.724
+    },
+    {
+      "step": "list-assets-after-delete-49",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.479
+    },
+    {
+      "step": "list-assets-after-delete-50",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.575
+    },
+    {
+      "step": "cleanup-delete-group",
+      "ok": true,
+      "http_status": 200,
+      "code": 0,
+      "latency_s": 0.462
+    }
+  ]
+}

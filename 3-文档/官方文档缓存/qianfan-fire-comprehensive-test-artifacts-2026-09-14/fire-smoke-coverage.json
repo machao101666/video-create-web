@@ -1,0 +1,122 @@
+{
+  "tested_at": "2026-09-14T14:56:00+08:00",
+  "scope": "Fire comprehensive capability smoke test plus Fire/Fire2 shared asset-management CRUD",
+  "definition_of_comprehensive": "Every documented top-level input combination and each model, ratio, resolution, duration boundary, output switch, task operation, and asset operation was exercised at least once; this is not a Cartesian product or exhaustive file-format/load/moderation certification.",
+  "overall": "core_generation_capabilities_available_with_api_contract_validation_timeout_and_consistency_defects",
+  "generation": {
+    "models_tested": ["S2.0", "S2.0-Fast", "S2.0-Mini"],
+    "input_combinations_tested": [
+      "text",
+      "text+image including first-frame and first-last-frame",
+      "text+multiple-reference-images",
+      "text+video",
+      "text+image+audio",
+      "text+image+video",
+      "text+video+audio",
+      "text+image+video+audio"
+    ],
+    "ratios_tested": ["16:9", "4:3", "1:1", "3:4", "9:16", "21:9"],
+    "resolutions_tested": ["480p", "720p", "1080p", "4k"],
+    "durations_tested_seconds": [4, 7, 15],
+    "switches_and_tools_tested": [
+      "return_last_frame true and false",
+      "generate_audio true and false",
+      "watermark true and false",
+      "web_search",
+      "execution_expires_after",
+      "cancel queued task"
+    ],
+    "media_verification": {
+      "successful_tasks": 13,
+      "downloaded_and_ffprobed_videos": 13,
+      "audio_expectation_matches": 13,
+      "last_frame_expectation_matches": 13,
+      "duration_expectation_matches": 13,
+      "visual_samples_checked": [
+        "watermark=true frame",
+        "first-last-frame middle frame",
+        "image-video-audio middle frame",
+        "4k scaled sample frame"
+      ]
+    },
+    "passed": [
+      "all three models produced playable video",
+      "all seven documented top-level content combinations produced playable video",
+      "first-last-frame and multi-reference-image generation",
+      "all six ratios accepted and produced video",
+      "all four resolution tiers accepted; 4k measured 3840x2160",
+      "duration lower boundary 4s, representative 7s, and upper boundary 15s",
+      "generate_audio=true produced AAC audio in all four tested cases",
+      "return_last_frame=true returned a downloadable JPEG payload",
+      "watermark=true visibly added the AI-generated mark",
+      "web_search succeeded when tools was sent as a list",
+      "queued task cancellation returned HTTP 200 and Canceled",
+      "all accepted test tasks were cleaned up"
+    ],
+    "failed_or_defective": [
+      "task list endpoint returned zero bytes and timed out at both 20 and 60 seconds",
+      "querying a deleted task returns HTTP 500 video_internal_error instead of a not-found response",
+      "create and query response fields/status values differ from documentation",
+      "created, Canceled and Terminated are live status values absent from documented enums",
+      "16:9 480p measured 864x496 and 9:16 measured 496x864, each about 2 percent from requested ratio",
+      "web_search documentation declares tools as an object but the live decoder requires a list",
+      "execution_expires_after=1 was replaced by 172800 and the task succeeded after about 798 seconds",
+      "requests violating the documented 2500-character limit, content type enum, and 300-pixel image minimum were accepted for asynchronous processing"
+    ],
+    "negative_validation": {
+      "synchronously_rejected": [
+        "missing model",
+        "unknown model",
+        "missing content",
+        "empty content",
+        "duration below 4",
+        "duration above 15",
+        "unknown ratio",
+        "unknown resolution"
+      ],
+      "unexpectedly_accepted_then_immediately_cancelled": [
+        "2501-character text prompt",
+        "unknown document content type",
+        "100x100 first-frame image"
+      ]
+    }
+  },
+  "asset_management": {
+    "asset_types_tested": ["Image", "Video", "Audio"],
+    "passed": [
+      "create, get, list, update and delete asset group",
+      "create Image, Video and Audio assets from public URLs",
+      "poll all asset preprocessing to Active",
+      "get, list and update all three asset types",
+      "delete all asset types when Id is supplied in JSON body",
+      "group deletion cascades to contained assets"
+    ],
+    "failed_or_defective": [
+      "documented DELETE qianfan-assets?id=... with no body returns HTTP 400 malformed_json",
+      "actual working asset deletion contract is JSON body {Id: ...}, contrary to documentation",
+      "asset list continues returning directly deleted Active assets for more than two minutes although detail lookup says resource not found",
+      "filtering the group list by a deleted GroupId returns HTTP 500 internal_error"
+    ],
+    "cleanup": "all temporary groups and assets were deleted; follow-up detail checks found no residual resources"
+  },
+  "remaining_non_smoke_scope": [
+    "Cartesian combinations of every parameter",
+    "every documented image/audio/video format and codec",
+    "maximum media counts, sizes and Base64 variants",
+    "prohibited-content blocking tests, intentionally excluded for safety",
+    "load, concurrency, quota and long-running reliability"
+  ],
+  "artifacts": {
+    "original_generation_run": "fire-smoke-results/20260914T042937Z",
+    "asset_full_crud_run": "fire-asset-smoke-results/20260914T044332Z",
+    "comprehensive_contract_run": "fire-comprehensive-results/20260914T062641Z",
+    "media_verification_run": "fire-media-verification-results/20260914T064236Z",
+    "reusable_scripts": [
+      "fire_smoke_test.py",
+      "fire_asset_smoke_test.py",
+      "fire_comprehensive_test.py",
+      "fire_media_verification.py"
+    ]
+  },
+  "credential_persistence": "Bearer key was not written to scripts, reports, result files, or archives"
+}

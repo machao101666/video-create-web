@@ -1,0 +1,304 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/Imsztp5i9
+
+GET
+https://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries
+本接口根据任务 ID 查询单个视频生成任务的状态、产物和用量信息。
+任务记录仅保留最近 7 天，超出该时间范围的任务无法查询。
+权限说明
+调用本 API，需使用 API Key 鉴权。具体流程请参见
+认证鉴权
+。
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Query 参数
+task_id
+string
+需要查询的视频生成任务的 ID，由创建视频生成任务接口返回。
+必选
+请求结构
+复制
+GET
+/
+beta
+/
+video
+/
+generations
+/
+qianfan
+-
+video
+/
+fireseries
+?
+task_id
+=
+{task_id}
+HTTP
+/
+1.1
+Host
+:
+qianfan.baidubce.com
+Authorization
+: Bearer
+<
+API_KEY
+>
+示例代码
+请求示例
+复制
+curl
+--get
+'https://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries'
+\
+--header
+'Authorization: Bearer <API_KEY>'
+\
+--data-urlencode
+'task_id=6a4c8e40a1c1173d2b9f01e7'
+返回响应
+Headers 参数
+除公共头域外，无其它特殊头域
+返回参数
+log_id
+string
+本次请求的日志 ID。
+可选
+id
+string
+生成任务 ID。
+可选
+status
+string
+任务状态。
+processing
+：任务运行中。
+success
+：任务成功。
+任务失败时可结合
+err_code
+字段获取错误码。
+可选
+err_code
+string
+错误码，任务失败时返回；任务未失败时为空字符串。
+可选
+usage
+object {3}
+本次请求的用量信息。
+可选
+显示子属性
+隐藏子属性
+duration
+string
+生成视频的时长（秒），字符串类型。
+可选
+resolution
+string
+生成视频的分辨率。
+可选
+total_tokens
+integer
+本次请求消耗的总 Token 数量。
+可选
+result
+object {11}
+视频生成任务的结果信息。
+可选
+显示子属性
+隐藏子属性
+model
+string
+任务使用的模型 ID。
+可选
+content
+object {2}
+视频生成任务的输出内容。
+可选
+显示子属性
+隐藏子属性
+video_url
+string
+生成视频的 URL。为保障信息安全，生成的视频会在 24 小时后被清理，请及时转存。
+S2.5
+生成的视频 URL 除 24 小时有效期外，还存在下载次数上限（100 次）。
+可选
+last_frame_url
+string
+视频的尾帧图像 URL。有效期为 24 小时，请及时转存。
+说明：创建视频生成任务时设置
+"return_last_frame": true
+时返回该参数，未设置时为空字符串。
+可选
+seed
+integer
+本次请求使用的种子整数值。
+可选
+resolution
+string
+生成视频的分辨率。
+可选
+ratio
+string
+生成视频的宽高比。
+可选
+duration
+integer
+生成视频的时长，单位：秒。
+可选
+framespersecond
+integer
+生成视频的帧率。
+可选
+execution_expires_after
+integer
+任务超时阈值，单位：秒。
+可选
+generate_audio
+boolean
+生成的视频是否包含音频。
+可选
+output_format
+string
+实际生成视频的封装容器格式（
+mp4
+或
+mov
+）。
+可选
+tools
+array
+本次请求模型实际使用的工具。未使用工具时返回 null。
+可选
+显示子属性
+隐藏子属性
+items
+object {1}
+显示子属性
+隐藏子属性
+type
+string
+使用的工具类型。
+可选
+created_at
+integer
+任务创建时间的 Unix 时间戳（毫秒）。
+可选
+updated_at
+integer
+任务当前状态更新时间的 Unix 时间戳（毫秒）。
+可选
+响应示例
+复制
+{
+"log_id"
+:
+"as-1db6b0dkz4"
+,
+"id"
+:
+"6a854a7320e153ebae376f85"
+,
+"status"
+:
+"success"
+,
+"err_code"
+:
+""
+,
+"usage"
+: {
+"duration"
+:
+"30"
+,
+"resolution"
+:
+"720p"
+,
+"total_tokens"
+:
+648900
+},
+"result"
+: {
+"model"
+:
+"S2.5"
+,
+"content"
+: {
+"video_url"
+:
+"https://example.invalid/videos/output.mp4?authorization=<SIGNATURE>"
+,
+"last_frame_url"
+:
+""
+},
+"seed"
+:
+10503
+,
+"resolution"
+:
+"720p"
+,
+"ratio"
+:
+"16:9"
+,
+"duration"
+:
+30
+,
+"framespersecond"
+:
+24
+,
+"execution_expires_after"
+:
+172800
+,
+"generate_audio"
+:
+true
+,
+"output_format"
+:
+"mov"
+,
+"tools"
+:
+null
+},
+"created_at"
+:
+1787120243000
+,
+"updated_at"
+:
+1787121052000
+}
+错误码
+错误码
+HTTP 状态
+说明
+invalid_video_generation_argument
+400
+参数不合法
+invalid_request_error
+400
+请求格式错误
+task_id is invalid
+400
+查询时未传 task_id
+InvalidParameter.TaskTypeConstraint
+异步
+参数不满足子任务类型约束
+InvalidParameter.TaskTypeMismatch
+异步
+声明的任务类型与模型实际判定不一致

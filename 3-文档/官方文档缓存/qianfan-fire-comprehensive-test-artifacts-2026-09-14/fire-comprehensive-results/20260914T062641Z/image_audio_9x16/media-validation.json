@@ -1,0 +1,8 @@
+{
+  "downloads": {
+    "video": {
+      "error": "<HTTPError 403: 'Forbidden'>"
+    }
+  },
+  "checks": null
+}

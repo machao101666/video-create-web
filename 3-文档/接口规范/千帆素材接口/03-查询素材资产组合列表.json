@@ -1,0 +1,219 @@
+{
+  "debugUrl": {
+    "url": "https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets-group/list",
+    "href": "",
+    "method": "POST"
+  },
+  "debugDesc": "查询符合筛选条件的素材资产组合列表。支持按素材资产组合 Id、类型、名称筛选，支持分页和排序。",
+  "authInfo": "## 权限说明\n\n调用本文API，需使用API Key鉴权方式。使用API Key鉴权调用API流程，具体调用流程，请查看[认证鉴权](https://cloud.baidu.com/doc/qianfan-api/s/ym9chdsy5)。",
+  "requestCode": "POST /beta/aigc/generations/qianfan-assets-group/list HTTP/1.1\nHOST: qianfan.baidubce.com\nAuthorization: Bearer <API Key>\nContent-Type: application/json\n{\n    \"Filter\": {\n        \"GroupType\": \"AIGC\"\n    },\n    \"PageNumber\": 1,\n    \"PageSize\": 10\n}",
+  "requestHeader": false,
+  "requestParam": {
+    "url": false,
+    "body": {
+      "type": "object",
+      "required": [
+        "Filter",
+        "PageNumber",
+        "PageSize"
+      ],
+      "properties": {
+        "Filter": {
+          "type": "object",
+          "required": [
+            "GroupType"
+          ],
+          "properties": {
+            "Name": {
+              "type": "string",
+              "description": "Asset Group（素材资产组合）的名称，上限为 64 个字符。"
+            },
+            "GroupIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Asset Group（素材资产组合）的 Id 列表。"
+            },
+            "GroupType": {
+              "type": "string",
+              "description": "Asset Group（素材资产组合）的类型。可选值：<br>`AIGC`：虚拟人像<br>`LivenessFace`：真人素材"
+            }
+          },
+          "description": "搜索的过滤条件。"
+        },
+        "SortBy": {
+          "type": "string",
+          "description": "排序字段。可选值：<br>`CreateTime`：根据创建时间排序<br>`UpdateTime`：根据更新时间排序"
+        },
+        "PageSize": {
+          "type": "integer",
+          "description": "每页展示数量，上限为 `100`"
+        },
+        "SortOrder": {
+          "type": "string",
+          "description": "排序顺序。默认降序（`Desc`），可选升序（`Asc`）"
+        },
+        "PageNumber": {
+          "type": "integer",
+          "description": "搜索页码，列表分页"
+        }
+      },
+      "propertyOrder": [
+        "Filter",
+        "PageNumber",
+        "PageSize",
+        "SortBy",
+        "SortOrder"
+      ]
+    },
+    "query": false,
+    "urlDesc": "",
+    "bodyDesc": "",
+    "queryDesc": ""
+  },
+  "requestExampleCode": [
+    {
+      "scene": "不指定 GroupIds 的场景",
+      "sceneDesc": "",
+      "languageTabs": [
+        {
+          "code": "curl -X POST \"https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets-group/list\" \\\n  -H \"Authorization: Bearer bce-v3/ALTAK-*************eb1c5e9ddc8cf3edf18ef6d03f1517ec9408\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"Filter\": {\n        \"GroupType\": \"AIGC\"\n    },\n    \"PageNumber\": 1,\n    \"PageSize\": 10\n}'",
+          "lang": "curl",
+          "codeHtml": "<pre class=\"shiki github-dark-default\" style=\"background-color:#0d1117;color:#e6edf3\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color:#FFA657\">curl</span><span style=\"color:#79C0FF\"> -X</span><span style=\"color:#A5D6FF\"> POST</span><span style=\"color:#A5D6FF\"> \"https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets-group/list\"</span><span style=\"color:#FF7B72\"> \\</span></span>\n<span class=\"line\"><span style=\"color:#79C0FF\">  -H</span><span style=\"color:#A5D6FF\"> \"Authorization: Bearer bce-v3/ALTAK-*************eb1c5e9ddc8cf3edf18ef6d03f1517ec9408\"</span><span style=\"color:#FF7B72\"> \\</span></span>\n<span class=\"line\"><span style=\"color:#79C0FF\">  -H</span><span style=\"color:#A5D6FF\"> \"Content-Type: application/json\"</span><span style=\"color:#FF7B72\"> \\</span></span>\n<span class=\"line\"><span style=\"color:#79C0FF\">  -d</span><span style=\"color:#A5D6FF\"> '{</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"Filter\": {</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">        \"GroupType\": \"AIGC\"</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    },</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"PageNumber\": 1,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"PageSize\": 10</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">}'</span></span></code></pre>"
+        }
+      ]
+    },
+    {
+      "scene": "指定 GroupIds 的场景",
+      "sceneDesc": "",
+      "languageTabs": [
+        {
+          "code": "curl -X POST \"https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets-group/list\" \\\n  -H \"Authorization: Bearer bce-v3/ALTAK-*************eb1c5e9ddc8cf3edf18ef6d03f1517ec9408\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"Filter\": {\n        \"GroupIds\": [\"6a54c458e59cfce7a6fd7b66\"],\n        \"GroupType\": \"AIGC\"\n    },\n    \"PageNumber\": 1,\n    \"PageSize\": 10\n}'",
+          "lang": "",
+          "codeHtml": "<pre class=\"shiki github-dark-default\" style=\"background-color:#0d1117;color:#e6edf3\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color:#FFA657\">curl</span><span style=\"color:#79C0FF\"> -X</span><span style=\"color:#A5D6FF\"> POST</span><span style=\"color:#A5D6FF\"> \"https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets-group/list\"</span><span style=\"color:#FF7B72\"> \\</span></span>\n<span class=\"line\"><span style=\"color:#79C0FF\">  -H</span><span style=\"color:#A5D6FF\"> \"Authorization: Bearer bce-v3/ALTAK-*************eb1c5e9ddc8cf3edf18ef6d03f1517ec9408\"</span><span style=\"color:#FF7B72\"> \\</span></span>\n<span class=\"line\"><span style=\"color:#79C0FF\">  -H</span><span style=\"color:#A5D6FF\"> \"Content-Type: application/json\"</span><span style=\"color:#FF7B72\"> \\</span></span>\n<span class=\"line\"><span style=\"color:#79C0FF\">  -d</span><span style=\"color:#A5D6FF\"> '{</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"Filter\": {</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">        \"GroupIds\": [\"6a54c458e59cfce7a6fd7b66\"],</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">        \"GroupType\": \"AIGC\"</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    },</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"PageNumber\": 1,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"PageSize\": 10</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">}'</span></span></code></pre>"
+        }
+      ]
+    }
+  ],
+  "responseHeader": false,
+  "responseBody": {
+    "type": "object",
+    "properties": {
+      "field": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "错误码，`0` 表示操作成功"
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "Items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "Id": {
+                      "type": "string",
+                      "description": "素材资产组合的 Id"
+                    },
+                    "Name": {
+                      "type": "string",
+                      "description": "素材资产组合名称，上限为 64 个字符"
+                    },
+                    "GroupType": {
+                      "type": "string",
+                      "description": "素材资产组合的类型"
+                    },
+                    "CreateTime": {
+                      "type": "string",
+                      "description": "创建时间（UTC 时间，格式如 `2026-07-15T04:43:26Z`）"
+                    },
+                    "UpdateTime": {
+                      "type": "string",
+                      "description": "更新时间（UTC 时间，格式如 `2026-07-15T04:45:13Z`）"
+                    },
+                    "Description": {
+                      "type": "string",
+                      "description": "素材资产组合描述，上限为 300 字符"
+                    }
+                  }
+                },
+                "description": "符合筛选条件的素材资产组合列表"
+              },
+              "PageSize": {
+                "type": "integer",
+                "description": "每页展示数量，上限为 `100`"
+              },
+              "PageNumber": {
+                "type": "integer",
+                "description": "搜索页码，列表分页"
+              },
+              "TotalCount": {
+                "type": "integer",
+                "description": "返回的素材资产组合总数"
+              }
+            },
+            "description": "查询结果对象"
+          },
+          "message": {
+            "type": "string",
+            "description": "请求结果信息，成功时为 `success`"
+          },
+          "request_id": {
+            "type": "string",
+            "description": "本次请求的 ID"
+          }
+        },
+        "propertyOrder": [
+          "code",
+          "message",
+          "request_id",
+          "result"
+        ]
+      }
+    },
+    "code": 0,
+    "message": "success",
+    "request_id": "as-he2dekpgd6",
+    "result": {
+      "TotalCount": 2,
+      "Items": [
+        {
+          "Id": "6a570feea3a97258df4144b8",
+          "Name": "0714testGroup-1134",
+          "Description": "test",
+          "GroupType": "AIGC",
+          "CreateTime": "2026-07-15T04:43:26Z",
+          "UpdateTime": "2026-07-15T04:45:13Z"
+        },
+        {
+          "Id": "6a54c458e59cfce7a6fd7b66",
+          "Name": "0713testGroup-02",
+          "Description": "",
+          "GroupType": "AIGC",
+          "CreateTime": "2026-07-13T10:56:24Z",
+          "UpdateTime": "2026-07-13T10:56:24Z"
+        }
+      ],
+      "PageNumber": 1,
+      "PageSize": 10
+    }
+  },
+  "responseExampleCode": [
+    {
+      "scene": "响应示例",
+      "sceneDesc": "",
+      "languageTabs": [
+        {
+          "code": "{\n    \"code\": 0,\n    \"message\": \"success\",\n    \"request_id\": \"as-he2dekpgd6\",\n    \"result\": {\n        \"TotalCount\": 2,\n        \"Items\": [\n            {\n                \"Id\": \"6a570feea3a97258df4144b8\",\n                \"Name\": \"0714testGroup-1134\",\n                \"Description\": \"test\",\n                \"GroupType\": \"AIGC\",\n                \"CreateTime\": \"2026-07-15T04:43:26Z\",\n                \"UpdateTime\": \"2026-07-15T04:45:13Z\"\n            },\n            {\n                \"Id\": \"6a54c458e59cfce7a6fd7b66\",\n                \"Name\": \"0713testGroup-02\",\n                \"Description\": \"\",\n                \"GroupType\": \"AIGC\",\n                \"CreateTime\": \"2026-07-13T10:56:24Z\",\n                \"UpdateTime\": \"2026-07-13T10:56:24Z\"\n            }\n        ],\n        \"PageNumber\": 1,\n        \"PageSize\": 10\n    }\n}",
+          "lang": "JSON",
+          "codeHtml": "<pre class=\"shiki github-dark-default\" style=\"background-color:#0d1117;color:#e6edf3\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color:#E6EDF3\">{</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"code\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#79C0FF\">0</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"message\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"success\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"request_id\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"as-he2dekpgd6\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"result\"</span><span style=\"color:#E6EDF3\">: {</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">        \"TotalCount\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#79C0FF\">2</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">        \"Items\"</span><span style=\"color:#E6EDF3\">: [</span></span>\n<span class=\"line\"><span style=\"color:#E6EDF3\">            {</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                \"Id\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"6a570feea3a97258df4144b8\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                \"Name\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"0714testGroup-1134\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                \"Description\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"test\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                \"GroupType\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"AIGC\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                \"CreateTime\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"2026-07-15T04:43:26Z\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                \"UpdateTime\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"2026-07-15T04:45:13Z\"</span></span>\n<span class=\"line\"><span style=\"color:#E6EDF3\">            },</span></span>\n<span class=\"line\"><span style=\"color:#E6EDF3\">            {</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                \"Id\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"6a54c458e59cfce7a6fd7b66\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                \"Name\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"0713testGroup-02\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                \"Description\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                \"GroupType\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"AIGC\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                \"CreateTime\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"2026-07-13T10:56:24Z\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                \"UpdateTime\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"2026-07-13T10:56:24Z\"</span></span>\n<span class=\"line\"><span style=\"color:#E6EDF3\">            }</span></span>\n<span class=\"line\"><span style=\"color:#E6EDF3\">        ],</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">        \"PageNumber\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#79C0FF\">1</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">        \"PageSize\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#79C0FF\">10</span></span>\n<span class=\"line\"><span style=\"color:#E6EDF3\">    }</span></span>\n<span class=\"line\"><span style=\"color:#E6EDF3\">}</span></span></code></pre>"
+        }
+      ]
+    }
+  ],
+  "otherContent": ""
+}

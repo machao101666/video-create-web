@@ -1,0 +1,670 @@
+{
+  "url": "https://klingai.com/document-api/api/video/o1/video-omni/legacy",
+  "title": {
+    "en": "Video Omni",
+    "zh": "视频Omni"
+  },
+  "endpoints": [
+    {
+      "id": "create-omni-video",
+      "method": "POST",
+      "path": "/v1/videos/omni-video",
+      "title": {
+        "en": "Create Task",
+        "zh": "创建任务"
+      },
+      "description": {
+        "en": "The Omni model can achieve various capabilities through Prompt with elements, images, videos, and other content.",
+        "zh": "Omni 模型可以通过 Prompt 结合元素、图片、视频等内容实现多种能力。"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "type": "string",
+          "required": true,
+          "default": "application/json",
+          "description": {
+            "en": "Data Exchange Format",
+            "zh": "数据交换格式"
+          }
+        },
+        {
+          "name": "Authorization",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Authentication information, refer to API authentication",
+            "zh": "鉴权信息，参考接口鉴权"
+          }
+        }
+      ],
+      "requestBody": [
+        {
+          "name": "model_name",
+          "type": "string",
+          "required": false,
+          "default": "kling-video-o1",
+          "description": {
+            "en": "Model Name",
+            "zh": "模型名称"
+          },
+          "enum": [
+            "kling-video-o1",
+            "kling-v3-omni"
+          ]
+        },
+        {
+          "name": "multi_shot",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": {
+            "en": "Whether to generate multi-shot video.",
+            "zh": "是否生成多镜头视频。"
+          },
+          "notes": [
+            {
+              "en": "When true: the prompt parameter is invalid.",
+              "zh": "当前参数为 true 时，prompt 参数无效。"
+            },
+            {
+              "en": "When false: the shot_type and multi_prompt parameters are invalid.",
+              "zh": "当前参数为 false 时，shot_type 参数及 multi_prompt 参数无效。"
+            }
+          ]
+        },
+        {
+          "name": "shot_type",
+          "type": "string",
+          "required": false,
+          "description": {
+            "en": "Storyboard method.",
+            "zh": "分镜方式。"
+          },
+          "enum": [
+            "customize",
+            "intelligence"
+          ],
+          "notes": [
+            {
+              "en": "When multi_shot is `true`, this parameter is required.",
+              "zh": "当 multi_shot 参数为 `true` 时，当前参数必填。"
+            }
+          ]
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": false,
+          "description": {
+            "en": "Text prompt words, which can include positive and negative descriptions.",
+            "zh": "文本提示词，可包含正向描述和负向描述。"
+          },
+          "notes": [
+            {
+              "en": "- The prompt words can be templated to meet different video generation needs",
+              "zh": "- 可将提示词模板化来满足不同的视频生成需求"
+            },
+            {
+              "en": "- Must not exceed 2,500 characters",
+              "zh": "- 不能超过 2,500 个字符"
+            },
+            {
+              "en": "When the \"multi_shot\" parameter is set to `false` or when the \"multi_shot\" parameter is set to `true` and the \"shot-type\" parameter is set to `intelligence`, the current parameter must not be empty.",
+              "zh": "当 \"multi_shot 为 `false` \"或\" multi_shot参数为`true`且shot-type参数为`intelligence`\"时，当前参数不得为空。"
+            },
+            {
+              "en": "```highlight-block\nThe Omni model can achieve various capabilities through Prompt with elements, images, videos, and other content:\n- Specify elements/images/videos using <<<>>> format, e.g.: <<<element_1>>>, <<<image_1>>>, <<<video_1>>>\n- For detailed capabilities, see: [KLING Omni Model User Guide](/quickstart/klingai-video-o1-user-guide), [Kling VIDEO 3.0 Omni Model User Guide](/quickstart/klingai-video-3-omni-model-user-guide)\n```",
+              "zh": "```highlight-block\nOmni模型可通过Prompt与主体、图片、视频等内容实现多种能力：\n- 通过<<<>>>的格式来指定某个主体、图片或视频，如：<<<element_1>>>、<<<image_1>>>、<<<video_1>>>\n- 能力范围详见使用手册：[可灵Omni模型使用指南](https://docs.qingque.cn/d/home/eZQCg5xHvxDaE-jP2GcnaNc6O?identityId=2Cn18n4EIHT)、[可灵视频 3.0 Omni 使用指南](https://docs.qingque.cn/d/home/eZQDPQ5RCKYKpTbz1poE88YSp?identityId=2Cn18n4EIHT)\n```"
+            },
+            {
+              "en": "```sub-text2\nThe support range for different model versions and video modes varies. For details, see [Capability Map](/document-api/guides/capability-map/video)\n```",
+              "zh": "```sub-text2\n不同模型版本、视频模式支持范围不同，详见 [能力地图](/document-api/guides/capability-map/video)\n```"
+            }
+          ]
+        },
+        {
+          "name": "multi_prompt",
+          "type": "array",
+          "required": false,
+          "description": {
+            "en": "Information about each storyboard, such as prompts and duration.",
+            "zh": "各分镜信息，如提示词、时长等。"
+          },
+          "notes": [
+            {
+              "en": "Define shot sequence number, corresponding prompt and duration via index, prompt, and duration parameters.",
+              "zh": "通过 index、prompt、duration 参数定义分镜序号及相应提示词和时长。"
+            },
+            {
+              "en": "- Supports up to 6 storyboards, minimum 1.\n- Max length per storyboard content: 512.\n- Each storyboard duration must not exceed total task duration and must be ≥ 1.\n- Sum of all storyboard durations must equal total task duration.",
+              "zh": "- 最多支持 6 个分镜，最小支持 1 个分镜。\n- 每个分镜相关内容的最大长度不超过 512。\n- 每个分镜的时长不大于当前任务的总时长，不小于 1。\n- 所有分镜的时长之和等于当前任务的总时长。"
+            },
+            {
+              "en": "When multi_shot is true and shot_type is customize, this parameter is required. Format:\n```json\n\"multi_prompt\":[\n  { \"index\": int, \"prompt\": \"string\", \"duration\": \"5\" },\n  { \"index\": int, \"prompt\": \"string\", \"duration\": \"5\" }\n]\n```",
+              "zh": "当 multi_shot 为 true 且 shot_type 为 customize 时，当前参数不得为空。格式如下：\n```json\n\"multi_prompt\":[\n  { \"index\": int, \"prompt\": \"string\", \"duration\": \"5\" },\n  { \"index\": int, \"prompt\": \"string\", \"duration\": \"5\" }\n]\n```"
+            }
+          ]
+        },
+        {
+          "name": "image_list",
+          "type": "array",
+          "required": false,
+          "description": {
+            "en": "Reference Image List, including element, scene, style reference images.",
+            "zh": "参考图列表，包括主体、场景、风格等参考图片。"
+          },
+          "notes": [
+            {
+              "en": "- Including reference images of the element, scene, style, etc., it can also be used as the start or end frame to generate videos; When generating a video as the start or end frame:\n  - Define whether the image is in the first and last frames using the `type` parameter: `first_frame` is the start frame, `end_frame` is the end frame.\n    - Currently does not support only the end frame, which means that when there is a end frame image, there must be a first frame image.\n    - If the image is not the start & end frame, do not configure the `type` parameter.\n  - When generating a video using the first frame or the first and last frames, video editing functions cannot be used.",
+              "zh": "- 包括主体、场景、风格等参考图片，也可作为首帧或尾帧生成视频；当作为首帧或尾帧生成视频时：\n  - 通过 `type` 参数来定义图片是否为首尾帧：`first_frame` 为首帧，`end_frame` 为尾帧；其中：\n    - 如图片非首帧或尾帧，请勿配置 `type` 参数\n    - 暂时不支持仅尾帧，即有尾帧图时必须有首帧图\n  - 首帧或首尾帧生视频时，不能使用视频编辑功能"
+            },
+            {
+              "en": "Load with key:value, details as follows:\n```json\n\"image_list\":[\n  { \"image_url\": \"image_url\"},\n  { \"image_url\": \"image_url\" }\n]\n```",
+              "zh": "用 key:value 承载，如下：\n```json\n\"image_list\":[\n  { \"image_url\": \"image_url\"},\n  { \"image_url\": \"image_url\" }\n]\n```"
+            },
+            {
+              "en": "**Image Requirements:**\n- Supports Base64 encoding or image URL (ensure accessibility)\n- Formats: .jpg / .jpeg / .png\n- File size: ≤10MB\n- Dimensions: min 300px, aspect ratio 1:2.5 ~ 2.5:1",
+              "zh": "**图片要求：**\n- 支持传入图片Base64编码或图片URL（确保可访问）\n- 格式：.jpg / .jpeg / .png\n- 文件大小：≤10MB\n- 尺寸：宽和高都不小于300px，宽高比1:2.5 ~ 2.5:1"
+            },
+            {
+              "en": "",
+              "zh": "- 参考图片数量与参考主体数量和参考主体类型有关，其中：\n   - 无参考视频+仅有多图主体时，参考图片与多图主体数量之和不得超过7；"
+            },
+            {
+              "en": "**Quantity Limits:**\n- The number of reference images is related to the number and type of elements, where:\n     - When there is no reference video and only multi-image elements, the sum of the number of reference images and multi-image elements must not exceed 7.\n   - When there is no reference video but there is a video character element, the sum of the number of reference images and multi-image elements must not exceed 4.\n  - When there is a reference video and only multi-image elements, the sum of the number of reference images and multi-image elements must not exceed 4.\n- When using the `kling-video-o1` model, setting the start & end frame is not supported when there are more than two images in the array.",
+              "zh": "**数量限制：**\n- 参考图片数量与参考主体数量和参考主体类型有关，其中：\n   - 无参考视频+仅有多图主体时，参考图片与多图主体数量之和不得超过7；\n    - 无参考视频+有视频主体时，参考图片与多图主体数量之和不得超过4；\n   - 有参考视频+仅有多图主体时，参考图片与多图主体数量之和不得超过4；\n- 使用`kling-video-o1`模型时，数组中超过2张图片时，不支持设置首尾帧"
+            },
+            {
+              "en": "- `image_url` parameter value must not be empty",
+              "zh": "- `image_url` 参数值不得为空"
+            }
+          ],
+          "children": [
+            {
+              "name": "image_url",
+              "type": "string",
+              "required": true,
+              "description": {
+                "en": "Image URL or Base64",
+                "zh": "图片 URL 或 Base64"
+              }
+            },
+            {
+              "name": "type",
+              "type": "string",
+              "required": false,
+              "description": {
+                "en": "Frame type: first_frame or end_frame",
+                "zh": "帧类型：first_frame 为首帧，end_frame 为尾帧"
+              },
+              "enum": [
+                "first_frame",
+                "end_frame"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "element_list",
+          "type": "array",
+          "required": false,
+          "description": {
+            "en": "Reference Element List, based on element ID from element library.",
+            "zh": "主体参考列表，基于主体库中主体的ID配置。"
+          },
+          "notes": [
+            {
+              "en": "- Load with key:value format as follows:\n```json\n\"element_list\":[\n  { \"element_id\": long },\n  { \"element_id\": long }\n]\n```",
+              "zh": "- 用 key:value 承载，格式如下：\n```json\n\"element_list\":[\n  { \"element_id\": long },\n  { \"element_id\": long }\n]\n```"
+            },
+            {
+              "en": "- The elements are categorized into video element (named as Video Character Elements) and image elements (named as Multi-Image Elements), each with distinct scopes of application. Please exercise caution in distinguishing between them.",
+              "zh": "- 主体分为视频定制主体（简称：视频角色主体）和图片定制主体（简称：多图主体），适用范围不同，请注意区分"
+            },
+            {
+              "en": "- The number of reference elements is related to factors such as the type of elements, the presence or absence of reference videos, and the number of reference images, among which:\n  -  When generating videos using the start frame or the start & end frames, the `kling-v3-omni model` supports up to 3 elements.\n  - When generating videos using the start & end frames, the `kling-video-o1` model does not support elements.\n  - When there is no reference video and only multi-image element, the sum of the number of reference images and multi-image element must not exceed 7.\n  - When there is no reference video and only the video character element is present, the number of video character elements should not exceed 3.\n  - When there is no reference video and both video character elements and multi-image elements are present, the number of video character elements must not exceed 3, and the sum of the number of reference images and multi-image elements must not exceed 4.\n  - When there is a reference video and only multi-image element, the sum of the number of reference images and multi-image element must not exceed 4.\n  - When there is a reference video and only the video character elements, the number of video character elements must not exceed 1.\n  - When there is a reference video, the use of video character elements is not supported.",
+              "zh": "- 参考主体数量与主体类型、有无参考视频、参考图片数量等因素有关，其中：\n  - 当使用首帧或首尾帧生成视频时，`kling-v3-omni`模型最多支持3个主体；\n  - 当使用首尾帧生成视频时，`kling-video-o1`模型不支持主体；\n  - 无参考视频+仅有多图主体时，参考图片与多图主体数量之和不得超过7；\n  - 无参考视频+仅有视频角色主体时，视频角色主体数量不得超过3；\n  - 无参考视频+同时有视频角色主体和多图主体时，视频角色主体数量不得超过3，参考图片与多图主体数量之和不得超过4；\n  - 有参考视频+仅有多图主体时，参考图片与多图主体数量之和不得超过4；\n  - 有参考视频时，不支持使用视频角色主体；"
+            },
+            {
+              "en": "For more detailed information on the elements, please refer to: [Kling Element Library User Guide](/quickstart/klingai-element-library-3-user-guide).",
+              "zh": "更多主体信息详见：[可灵「主体库 3.0」使用指南](https://docs.qingque.cn/d/home/eZQCXlb985uYAZ-c8NgyTv11X?identityId=2Cn18n4EIHT#section=h.ihbooeem1vo)。"
+            },
+            {
+              "en": "```sub-text2\nThe support range for different model versions and video modes varies. For details, see [Capability Map](/document-api/guides/capability-map/video)\n```",
+              "zh": "```sub-text2\n不同模型版本、视频模式支持范围不同，详见 [能力地图](/document-api/guides/capability-map/video)\n```"
+            }
+          ],
+          "children": [
+            {
+              "name": "element_id",
+              "type": "long",
+              "required": true,
+              "description": {
+                "en": "Element ID from element library",
+                "zh": "主体库中的主体 ID"
+              }
+            }
+          ]
+        },
+        {
+          "name": "video_list",
+          "type": "array",
+          "required": false,
+          "description": {
+            "en": "Reference video could only be obtained through URL",
+            "zh": "参考视频，通过URL方式获取。"
+          },
+          "notes": [
+            {
+              "en": "- It can serve as a feature reference video (feature) or as a video to be edited (base). By default, it is treated as a video to be edited (base). You can also choose to keep the original audio.\n  - Use the `refer_type` parameter to specify the type of reference video: `feature` for feature reference, `base` for video to be edited.\n  - Use the `keep_original_sound` parameter to choose whether to retain the original audio: `yes` to keep, `no` to discard. This parameter also applies to feature reference videos (`feature`).",
+              "zh": "- 可作为特征参考视频，也可作为待编辑视频，默认为待编辑视频；可选择性保留视频原声\n  - 通过 `refer_type` 参数区分参考视频类型：`feature` 为特征参考视频，`base` 为待编辑视频\n  - 通过 `keep_original_sound` 参数选择是否保留视频原声：`yes` 保留，`no` 不保留；对特征参考视频（`feature`）也生效"
+            },
+            {
+              "en": "- When using reference videos, the following parameter constraints apply:\n  - When the reference video is the base video to be edited, the first and last frames of the video cannot be defined; generating multi-shot videos is not supported, and the `multi_shot` parameter must be set to `false`.\n  - When the reference video is a feature reference video (`feature`), a multi-shot video can be generated through intelligent storyboarding, and the multiple shots are defined by the `prompt` parameter; at this time, the `shot_type` parameter needs to be set to `intelligence`.",
+              "zh": "- 参考视频用法与使用场景有关：\n  - 参考视频为待编辑视频（`base`）时，不能定义视频首尾帧；且不支持生成多镜头视频，`multi_shot` 参数需为 `false`\n  - 参考视频为特征参考视频（`feature`）时，可通过智能分镜的方式生成多镜头视频，多镜头通过 `prompt` 参数定义；此时，`shot_type` 参数需为 `intelligence`"
+            },
+            {
+              "en": "When there is a reference video, the `sound` parameter value can only be set to `off`.",
+              "zh": "有参考视频时，sound 参数值只能为 off。"
+            },
+            {
+              "en": "- Load with key:value format as follows:\n```json\n\"video_list\":[\n  { \"video_url\": \"video_url\", \"refer_type\": \"base\", \"keep_original_sound\": \"yes\" }\n]\n```",
+              "zh": "用 key:value 承载，格式如下：\n```json\n\"video_list\":[\n  { \"video_url\": \"video_url\", \"refer_type\": \"base\", \"keep_original_sound\": \"yes\" }\n]\n```"
+            },
+            {
+              "en": "**Video Requirements:**\n- Format: MP4/MOV only\n- Duration: ≥3 seconds, upper limit depends on model version (see Capability Map)\n- Resolution: 720px-2160px (width and height)\n- Frame rate: 24-60fps (output will be 24fps)\n- Max 1 video, size ≤200MB, aspect ratio between 1:2.5 and 2.5:1",
+              "zh": "**视频要求：**\n- 格式：仅支持 MP4/MOV\n- 时长：不少于 3 秒，上限与模型版本有关，详见能力地图\n- 分辨率：720px-2160px（宽高尺寸）\n- 帧率：24-60fps（生成视频时会输出为 24fps）\n- 至多 1 段视频，大小≤200MB，宽高比 1:2.5 ~ 2.5:1"
+            },
+            {
+              "en": "- `video_url` parameter value must not be empty",
+              "zh": "- `video_url` 参数值不得为空"
+            },
+            {
+              "en": "```sub-text2\nThe support range for different model versions and video modes varies. For details, see [Capability Map](/document-api/guides/capability-map/video)\n```",
+              "zh": "```sub-text2\n不同模型版本、视频模式支持范围不同，详见 [能力地图](/document-api/guides/capability-map/video)\n```"
+            }
+          ],
+          "children": [
+            {
+              "name": "video_url",
+              "type": "string",
+              "required": true,
+              "description": {
+                "en": "Video URL",
+                "zh": "视频 URL"
+              }
+            },
+            {
+              "name": "refer_type",
+              "type": "string",
+              "required": false,
+              "default": "base",
+              "description": {
+                "en": "Reference type: feature (feature reference) or base (video to be edited)",
+                "zh": "参考类型：feature（特征参考视频）或 base（待编辑视频）"
+              },
+              "enum": [
+                "feature",
+                "base"
+              ],
+              "notes": [
+                {
+                  "en": "- `base` - Video Edit:\nEdit the video, such as add/remove/modify elements, change shot composition, angles, styles, colors, weather, etc.",
+                  "zh": "- `base` - 视频编辑：\n修改视频，如增加/删除/修改内容（主体/背景/局部/视频风格/物体颜色/天气等），切换景别/视角。"
+                },
+                {
+                  "en": "- `feature` - Video Reference:\nReference video content to generate next/previous shot, or reference video style/camera movement.",
+                  "zh": "- `feature` - 视频参考：\n参考视频内容生成下一个镜头/上一个镜头，或者参考视频的风格/运镜方式进行视频生成。"
+                }
+              ]
+            },
+            {
+              "name": "keep_original_sound",
+              "type": "string",
+              "required": false,
+              "description": {
+                "en": "Keep original sound: yes to keep, no to discard",
+                "zh": "保留原声：yes 保留，no 不保留"
+              },
+              "enum": [
+                "yes",
+                "no"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "sound",
+          "type": "string",
+          "required": false,
+          "default": "off",
+          "description": {
+            "en": "Whether to generate sound simultaneously when generating videos.",
+            "zh": "生成视频时是否同时生成声音。"
+          },
+          "enum": [
+            "on",
+            "off"
+          ],
+          "notes": [
+            {
+              "en": "```sub-text2\nThe support range for different model versions and video modes varies. For details, see [Capability Map](/document-api/guides/capability-map/video)\n```",
+              "zh": "```sub-text2\n不同模型版本、视频模式支持范围不同，详见 [能力地图](/document-api/guides/capability-map/video)\n```"
+            }
+          ]
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "default": "pro",
+          "description": {
+            "en": "Video generation mode",
+            "zh": "生成视频的模式"
+          },
+          "enum": [
+            "std",
+            "pro",
+            "4k"
+          ],
+          "notes": [
+            {
+              "en": "- `std`: Standard Mode, basic mode, cost-effective. The output video resolution is 720P.\n- `pro`: Professional Mode, generates videos use longer duration but higher quality video output. The output video resolution is 1080P.\n- `4k`: 4K Mode, generates videos use longer duration but higher quality video output. The output video resolution is 4K.",
+              "zh": "- `std`：标准模式（标准），基础模式，性价比高，输出视频分辨率为720P。\n- `pro`：专家模式（高品质），高表现模式，生成视频质量更佳，输出视频分辨率为1080P。\n- `4k`：4K模式，高表现（同pro），生成视频质量更佳，输出视频分辨率为4K。"
+            },
+            {
+              "en": "```sub-text2\nThe support range for different model versions and video modes varies. For details, see [Capability Map](/document-api/guides/capability-map/video)\n```",
+              "zh": "```sub-text2\n不同模型版本、视频模式支持范围不同，详见 [能力地图](/document-api/guides/capability-map/video)\n```"
+            }
+          ]
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "description": {
+            "en": "Aspect ratio of generated video frame (width:height)",
+            "zh": "生成视频的画面纵横比（宽:高）"
+          },
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "notes": [
+            {
+              "en": "- This parameter is required when NOT using first-frame reference or video editing function.",
+              "zh": "- 未使用首帧参考或视频编辑功能时，当前参数必填。"
+            }
+          ]
+        },
+        {
+          "name": "duration",
+          "type": "string",
+          "required": false,
+          "default": "5",
+          "description": {
+            "en": "Video duration in seconds",
+            "zh": "生成视频时长，单位s"
+          },
+          "enum": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "notes": [
+            {
+              "en": "- When using the video editing function (\"refer_type\": \"base\"), the output result is the same as the duration of the incoming video, and the current parameter is invalid. Calculate billing by rounding the input video duration to the nearest integer.",
+              "zh": "- 使用视频编辑功能（\"refer_type\":\"base\"）时，输出结果与传入视频时长相同，此时当前参数无效；此时，按输入视频时长四舍五入取整计量计费"
+            },
+            {
+              "en": "```sub-text2\nThe support range for different model versions and video modes varies. For details, see [Capability Map](/document-api/guides/capability-map/video)\n```",
+              "zh": "```sub-text2\n不同模型版本、视频模式支持范围不同，详见 [能力地图](/document-api/guides/capability-map/video)\n```"
+            }
+          ]
+        },
+        {
+          "name": "watermark_info",
+          "type": "object",
+          "required": false,
+          "description": {
+            "en": "Whether to generate watermarked results simultaneously",
+            "zh": "是否同时生成含水印的结果"
+          },
+          "notes": [
+            {
+              "en": "- Defined by the enabled parameter, format: \n```json\n  \"watermark_info\": { \"enabled\": boolean } \n```",
+              "zh": "- 通过enabled参数定义，具体格式如下：\n```json\n \"watermark_info\": { \"enabled\": boolean } \n```"
+            },
+            {
+              "en": "- true: generate watermarked result, false: do not generate",
+              "zh": "- true 为生成，false 为不生成"
+            },
+            {
+              "en": "- Custom watermarks are not currently supported",
+              "zh": "- 暂不支持自定义水印"
+            }
+          ]
+        },
+        {
+          "name": "callback_url",
+          "type": "string",
+          "required": false,
+          "description": {
+            "en": "Callback notification URL for task result. If configured, server will actively notify when task status changes.",
+            "zh": "本次任务结果回调通知地址，如果配置，服务端会在任务状态发生变更时主动通知。"
+          },
+          "notes": [
+            {
+              "en": "- For specific message schema, see [Callback Protocol](/document-api/api/get-started/callbacks)",
+              "zh": "- 具体通知的消息 schema 见 [Callback 协议](/document-api/api/get-started/callbacks)"
+            }
+          ]
+        },
+        {
+          "name": "external_task_id",
+          "type": "string",
+          "required": false,
+          "description": {
+            "en": "Custom task ID defined by user.",
+            "zh": "自定义任务ID。"
+          },
+          "notes": [
+            {
+              "en": "- Will not overwrite system-generated task ID, but supports querying task by this ID.",
+              "zh": "- 传入不会覆盖系统生成的任务ID，但支持通过该ID进行任务查询。"
+            },
+            {
+              "en": "- Must be unique within a single user account.",
+              "zh": "- 请注意，单用户下需要保证唯一性。"
+            }
+          ]
+        }
+      ],
+      "responseExample": {
+        "zh": "{\n  \"code\": 0, // 错误码；具体定义见错误码\n  \"message\": \"string\", // 错误信息\n  \"request_id\": \"string\", // 请求ID，系统生成，用于跟踪请求、排查问题\n  \"data\": {\n    \"task_id\": \"string\", // 任务ID，系统生成\n    \"task_info\": { //任务创建时的参数信息\n      \"external_task_id\": \"string\" //客户自定义任务ID\n    },\n    \"task_status\": \"string\", // 任务状态，枚举值：submitted（已提交）、processing（处理中）、succeed（成功）、failed（失败）\n    \"created_at\": 1722769557708, // 任务创建时间，Unix时间戳、单位ms\n    \"updated_at\": 1722769557708 //任务更新时间，Unix时间戳、单位ms\n  }\n}",
+        "en": "{\n  \"code\": 0, // Error codes; Specific definitions can be found in \"Error Code\"\n  \"message\": \"string\", // Error information\n  \"request_id\": \"string\", // Request ID, generated by the system, is used for tracking requests and troubleshooting\n  \"data\": {\n    \"task_id\": \"string\", // Task ID, generated by the system\n    \"task_info\": { //Task creation parameters\n      \"external_task_id\": \"string\" //User-defined task ID\n    },\n    \"task_status\": \"string\", // Task status, Enum values: submitted, processing, succeed, failed\n    \"created_at\": 1722769557708, // Task creation time, Unix timestamp, unit: ms\n    \"updated_at\": 1722769557708 //Task update time, Unix timestamp, unit: ms\n  }\n}"
+      },
+      "codeExamples": [
+        {
+          "language": "cURL",
+          "code": {
+            "zh": "curl --request POST \\\n  --url https://api-beijing.klingai.com/v1/videos/omni-video \\\n  --header \"Authorization: Bearer ${KLING_API_KEY}\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model_name\": \"kling-video-o1\",\n  \"prompt\": \"让<<<image_1>>>中的人物向镜头挥手\",\n  \"image_list\": [\n    {\n      \"image_url\": \"https://p2-kling.klingai.com/kcdn/cdn-kcdn112452/kling-qa-test/multi-1.png\"\n    }\n  ],\n  \"duration\": \"5\",\n  \"mode\": \"pro\",\n  \"aspect_ratio\": \"16:9\",\n  \"callback_url\": \"\",\n  \"external_task_id\": \"\"\n}'",
+            "en": "curl --request POST \\\n  --url https://api-singapore.klingai.com/v1/videos/omni-video \\\n  --header \"Authorization: Bearer ${KLING_API_KEY}\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model_name\": \"kling-video-o1\",\n  \"prompt\": \"Make the person in <<<image_1>>> wave to the camera\",\n  \"image_list\": [\n    {\n      \"image_url\": \"https://p2-kling.klingai.com/kcdn/cdn-kcdn112452/kling-qa-test/multi-1.png\"\n    }\n  ],\n  \"duration\": \"5\",\n  \"mode\": \"pro\",\n  \"aspect_ratio\": \"16:9\",\n  \"callback_url\": \"\",\n  \"external_task_id\": \"\"\n}'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "query-omni-video",
+      "method": "GET",
+      "path": "/v1/videos/omni-video/{id}",
+      "title": {
+        "en": "Query Task (Single)",
+        "zh": "查询任务（单个）"
+      },
+      "description": {
+        "en": "Query the status and result of a single task by ID.",
+        "zh": "通过 ID 查询单个任务的状态和结果。"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "type": "string",
+          "required": true,
+          "default": "application/json",
+          "description": {
+            "en": "Data Exchange Format",
+            "zh": "数据交换格式"
+          }
+        },
+        {
+          "name": "Authorization",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Authentication information, refer to API authentication",
+            "zh": "鉴权信息，参考接口鉴权"
+          }
+        }
+      ],
+      "pathParams": [
+        {
+          "name": "task_id",
+          "type": "string",
+          "required": false,
+          "description": {
+            "en": "Task ID for video generation task. Use either task_id or external_task_id as the {id} path parameter; exactly one is required.",
+            "zh": "视频生成的任务ID。task_id 与 external_task_id 必须且只能选择一个，并将所选值作为 {id} 路径参数。"
+          },
+          "notes": [
+            {
+              "en": "Request path parameter, fill the value directly in the request path. Choose either task_id OR external_task_id for querying.",
+              "zh": "请求路径参数，直接将值填写在请求路径中，与external_task_id两种查询方式二选一。"
+            }
+          ]
+        },
+        {
+          "name": "external_task_id",
+          "type": "string",
+          "required": false,
+          "description": {
+            "en": "Custom Task ID for video generation task. Use either task_id or external_task_id as the {id} path parameter; exactly one is required.",
+            "zh": "视频生成的自定义任务ID。task_id 与 external_task_id 必须且只能选择一个，并将所选值作为 {id} 路径参数。"
+          },
+          "notes": [
+            {
+              "en": "The external_task_id provided when creating the task. Choose either task_id OR external_task_id for querying.",
+              "zh": "创建任务时填写的external_task_id，与task_id两种查询方式二选一。"
+            }
+          ]
+        }
+      ],
+      "responseExample": {
+        "zh": "{\n  \"code\": 0, // 错误码；具体定义见错误码\n  \"message\": \"string\", // 错误信息\n  \"request_id\": \"string\", // 请求ID，系统生成，用于跟踪请求、排查问题\n  \"data\": {\n    \"task_id\": \"string\", // 任务ID，系统生成\n    \"task_status\": \"string\", // 任务状态，枚举值：submitted（已提交）、processing（处理中）、succeed（成功）、failed（失败）\n    \"task_status_msg\": \"string\", // 任务状态信息，当任务失败时展示失败原因（如触发平台的内容风控等）\n    \"watermark_info\": {\n      \"enabled\": boolean\n    },\n    \"task_result\": {\n      \"videos\": [\n        {\n          \"id\": \"string\", // 生成的视频ID；全局唯一\n          \"url\": \"string\", // 生成视频的URL，防盗链格式（请注意，为保障信息安全，生成的图片/视频会在30天后被清理，请及时转存）\n          \"watermark_url\": \"string\", // 含水印视频下载URL，防盗链格式\n          \"duration\": \"string\" //视频总时长，单位s\n        }\n      ]\n    },\n    \"task_info\": { //任务创建时的参数信息\n      \"external_task_id\": \"string\" //客户自定义任务ID\n    },\n    \"final_unit_deduction\": \"string\", // 任务最终扣减积分数值\n    \"final_balance_deduction\": { // 额度扣减信息\n      \"quota\": \"string\", // 额度扣减折扣价\n      \"list_price\": \"string\" // 额度扣减刊例价\n    },\n    \"created_at\": 1722769557708, // 任务创建时间，Unix时间戳、单位ms\n    \"updated_at\": 1722769557708 //任务更新时间，Unix时间戳、单位ms\n  }\n}",
+        "en": "{\n  \"code\": 0, // Error codes; Specific definitions can be found in \"Error Code\"\n  \"message\": \"string\", // Error information\n  \"request_id\": \"string\", // Request ID, generated by the system, is used for tracking requests and troubleshooting\n  \"data\": {\n    \"task_id\": \"string\", // Task ID, generated by the system\n    \"task_status\": \"string\", // Task status, Enum values: submitted, processing, succeed, failed\n    \"task_status_msg\": \"string\", // Task status message, displaying the failure reason when the task fails (such as triggering the content risk control of the platform, etc.)\n    \"task_info\": { //Task creation parameters\n      \"external_task_id\": \"string\" //User-defined task ID\n    },\n    \"task_result\": {\n      \"videos\": [\n        {\n          \"id\": \"string\", // Generated video ID; globally unique\n          \"url\": \"string\", // Generated video URL, anti-leech format (Please note that for security purposes, generated images/videos will be deleted after 30 days. Please save them promptly.)\n          \"watermark_url\": \"string\", // Watermarked video download URL, anti-leech format\n          \"duration\": \"string\" //Total video duration, unit: s (seconds)\n        }\n      ]\n    },\n    \"watermark_info\": {\n      \"enabled\": boolean\n    },\n    \"final_unit_deduction\": \"string\", // Final unit deduction for the task\n    \"final_balance_deduction\": {\n      \"quota\": \"string\"\n    },\n    \"created_at\": 1722769557708, // Task creation time, Unix timestamp, unit: ms\n    \"updated_at\": 1722769557708 //Task update time, Unix timestamp, unit: ms\n  }\n}"
+      },
+      "codeExamples": [
+        {
+          "language": "cURL",
+          "code": {
+            "zh": "curl --request GET \\\n  --url https://api-beijing.klingai.com/v1/videos/omni-video/{task_id} \\\n  --header \"Authorization: Bearer ${KLING_API_KEY}\"",
+            "en": "curl --request GET \\\n  --url https://api-singapore.klingai.com/v1/videos/omni-video/{task_id} \\\n  --header \"Authorization: Bearer ${KLING_API_KEY}\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "query-omni-video-list",
+      "method": "GET",
+      "path": "/v1/videos/omni-video",
+      "title": {
+        "en": "Query Task (List)",
+        "zh": "查询任务（列表）"
+      },
+      "description": {
+        "en": "Query a list of tasks with pagination.",
+        "zh": "分页查询任务列表。"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "type": "string",
+          "required": true,
+          "default": "application/json",
+          "description": {
+            "en": "Data Exchange Format",
+            "zh": "数据交换格式"
+          }
+        },
+        {
+          "name": "Authorization",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Authentication information, refer to API authentication",
+            "zh": "鉴权信息，参考接口鉴权"
+          }
+        }
+      ],
+      "queryParams": [
+        {
+          "name": "pageNum",
+          "type": "int",
+          "required": false,
+          "default": "1",
+          "description": {
+            "en": "Page number",
+            "zh": "页码"
+          },
+          "notes": [
+            {
+              "en": "Value range: [1, 1000]",
+              "zh": "取值范围：[1, 1000]"
+            }
+          ]
+        },
+        {
+          "name": "pageSize",
+          "type": "int",
+          "required": false,
+          "default": "30",
+          "description": {
+            "en": "Data volume per page",
+            "zh": "每页数据量"
+          },
+          "notes": [
+            {
+              "en": "Value range: [1, 500]",
+              "zh": "取值范围：[1, 500]"
+            }
+          ]
+        }
+      ],
+      "responseExample": {
+        "zh": "{\n  \"code\": 0, // 错误码；具体定义见错误码\n  \"message\": \"string\", // 错误信息\n  \"request_id\": \"string\", // 请求ID，系统生成，用于跟踪请求、排查问题\n  \"data\": [\n    {\n      \"task_id\": \"string\", // 任务ID，系统生成\n      \"task_status\": \"string\", // 任务状态，枚举值：submitted（已提交）、processing（处理中）、succeed（成功）、failed（失败）\n      \"task_status_msg\": \"string\", // 任务状态信息，当任务失败时展示失败原因（如触发平台的内容风控等）\n      \"task_info\": { //任务创建时的参数信息\n        \"external_task_id\": \"string\" //任务ID，客户自定义生成，与task_id两种查询方式二选一\n      },\n      \"task_result\": {\n        \"videos\": [\n          {\n            \"id\": \"string\", // 生成的视频ID；全局唯一\n            \"url\": \"string\", // 生成视频的URL，防盗链格式（请注意，为保障信息安全，生成的图片/视频会在30天后被清理，请及时转存）\n            \"watermark_url\": \"string\", // 含水印视频下载URL，防盗链格式\n            \"duration\": \"string\" //视频总时长，单位s\n          }\n        ]\n      },\n      \"watermark_info\": {\n        \"enabled\": boolean\n      },\n      \"final_unit_deduction\": \"string\", // 任务最终扣减积分数值\n      \"final_balance_deduction\": { // 额度扣减信息\n        \"quota\": \"string\", // 额度扣减折扣价\n        \"list_price\": \"string\" // 额度扣减刊例价\n      },\n      \"created_at\": 1722769557708, // 任务创建时间，Unix时间戳、单位ms\n      \"updated_at\": 1722769557708 //任务更新时间，Unix时间戳、单位ms\n    }\n  ]\n}",
+        "en": "{\n  \"code\": 0, // Error codes; Specific definitions can be found in \"Error Code\"\n  \"message\": \"string\", // Error information\n  \"request_id\": \"string\", // Request ID, generated by the system, is used for tracking requests and troubleshooting\n  \"data\": [\n    {\n      \"task_id\": \"string\", // Task ID, generated by the system\n      \"task_status\": \"string\", // Task status, Enum values: submitted, processing, succeed, failed\n      \"task_status_msg\": \"string\", // Task status message, displaying the failure reason when the task fails (such as triggering the content risk control of the platform, etc.)\n      \"task_info\": { //Task creation parameters\n        \"external_task_id\": \"string\" //User-defined task ID, choose either task_id or external_task_id for querying\n      },\n      \"task_result\": {\n        \"videos\": [\n          {\n            \"id\": \"string\", // Generated video ID; globally unique\n            \"url\": \"string\", // Generated video URL, anti-leech format (Please note that for security purposes, generated images/videos will be deleted after 30 days. Please save them promptly.)\n            \"watermark_url\": \"string\", // Watermarked video download URL, anti-leech format\n            \"duration\": \"string\" //Total video duration, unit: s (seconds)\n          }\n        ]\n      },\n      \"watermark_info\": {\n        \"enabled\": boolean\n      },\n      \"final_unit_deduction\": \"string\", // Final unit deduction for the task\n      \"final_balance_deduction\": {\n        \"quota\": \"string\"\n      },\n      \"created_at\": 1722769557708, // Task creation time, Unix timestamp, unit: ms\n      \"updated_at\": 1722769557708 //Task update time, Unix timestamp, unit: ms\n    }\n  ]\n}"
+      },
+      "codeExamples": [
+        {
+          "language": "cURL",
+          "code": {
+            "zh": "curl --request GET \\\n  --url 'https://api-beijing.klingai.com/v1/videos/omni-video?pageNum=1&pageSize=30' \\\n  --header \"Authorization: Bearer ${KLING_API_KEY}\"",
+            "en": "curl --request GET \\\n  --url 'https://api-singapore.klingai.com/v1/videos/omni-video?pageNum=1&pageSize=30' \\\n  --header \"Authorization: Bearer ${KLING_API_KEY}\""
+          }
+        }
+      ]
+    }
+  ]
+}

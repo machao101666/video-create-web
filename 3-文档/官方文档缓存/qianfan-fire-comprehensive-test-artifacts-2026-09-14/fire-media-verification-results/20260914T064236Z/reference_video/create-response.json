@@ -1,0 +1,44 @@
+{
+  "features": [
+    "reference-video"
+  ],
+  "request": {
+    "model": "S2.0-Mini",
+    "content": [
+      {
+        "type": "text",
+        "text": "沿用〖视频 1〗的运镜节奏，生成稳定写实的自然风景短片，无文字或标志。"
+      },
+      {
+        "type": "video_url",
+        "video_url": {
+          "url": "https://samplelib.com/lib/preview/mp4/sample-5s.mp4"
+        },
+        "role": "reference_video"
+      }
+    ],
+    "return_last_frame": false,
+    "generate_audio": false,
+    "ratio": "16:9",
+    "duration": 4,
+    "resolution": "480p",
+    "watermark": false
+  },
+  "create_http_status": 200,
+  "create_latency_s": 0.737,
+  "create_response": {
+    "code": 0,
+    "message": "",
+    "request_id": "as-6ppa5dftzi",
+    "data": {
+      "task_id": "6aa7975e36d05f09fb37bbb2",
+      "task_status": "submitted",
+      "created_at": 1789368158000,
+      "updated_at": 1789368158000,
+      "task_info": {}
+    }
+  },
+  "task_id": "6aa7975e36d05f09fb37bbb2",
+  "status": "queued",
+  "timeline": []
+}

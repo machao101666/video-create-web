@@ -1,0 +1,18 @@
+{
+  "request": {
+    "GroupId": "6aa77b76f33764a7c58537cc",
+    "URL": "https://samplelib.com/lib/preview/mp4/sample-5s.mp4",
+    "Name": "codex-fire-video-20260914-044332",
+    "AssetType": "Video"
+  },
+  "http_status": 200,
+  "latency_s": 6.11,
+  "response": {
+    "code": 0,
+    "message": "",
+    "request_id": "as-x1cm8dj8sx",
+    "result": {
+      "id": "6aa77b7f5bb0b94e9c29ebfe"
+    }
+  }
+}

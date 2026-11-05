@@ -1,0 +1,84 @@
+{
+  "id": "Bmn5nsodj",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Bmn5nsodj",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "20219d73622bde96ae7e009542fb07af936902207b3c95a5c3fef9e18510053e",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n创建文生视频任务，通过输入纯文本提示词生成视频，返回\ntask_id\n用于后续查询结果。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "type",
+        "type": "string",
+        "required": true,
+        "description": "任务类型，固定值：\ntext2video",
+        "children": []
+      },
+      {
+        "name": "model",
+        "type": "string",
+        "required": true,
+        "description": "模型名称。可选值:\nVQ3-Pro\n：支持音画同步及分镜生成，画质效果最佳。\nVQ3-Turbo\n：支持音画同步及分镜生成，生成速度更快。\nVQ2\n：最新模型，生成速度快，综合效果优秀。",
+        "children": []
+      },
+      {
+        "name": "model_parameters",
+        "type": "object {7}",
+        "required": true,
+        "description": "模型参数配置。",
+        "children": [
+          {
+            "name": "prompt",
+            "type": "string",
+            "required": true,
+            "description": "文本提示词，生成视频的文本描述，字符长度不能超过 1500 个字符",
+            "children": []
+          },
+          {
+            "name": "duration",
+            "type": "integer",
+            "required": false,
+            "description": "视频时长（单位：秒）。\nVQ3 系列：默认值 5s，可选范围：1 - 16 的任意整数\nVQ2：默认值 5s，可选范围：1 - 10 的任意整数；",
+            "children": []
+          },
+          {
+            "name": "seed",
+            "type": "integer",
+            "required": false,
+            "description": "随机种子。\n当未传入种子或传入值为0时，系统将自动生成随机数作为种子，确保每次生成结果具有随机性。\n用户可传入非零整数值作为固定种子，以实现结果的可复现性。",
+            "children": []
+          },
+          {
+            "name": "aspect_ratio",
+            "type": "string",
+            "required": false,
+            "description": "视频比例，默认值 16:9。\n可选值: 16:9、9:16、1:1。\n注：3:4 和 4:3 仅支持 VQ2和VQ3系列模型。",
+            "children": []
+          },
+          {
+            "name": "resolution",
+            "type": "string",
+            "required": false,
+            "description": "分辨率参数，默认值依据模型和视频时长而定：\nVQ3-Pro\n、\nVQ3-Turbo\n：默认 720p，可选：540p、720p、1080p\nVQ2\n（1-8秒）：默认为 720p，可选：540p、720p、1080p",
+            "children": []
+          },
+          {
+            "name": "bgm",
+            "type": "boolean",
+            "required": false,
+            "description": "是否为生成的视频添加背景音乐，默认值：\nfalse\n。\ntrue\n：开启。系统将从预设 BGM 库中自动挑选并适配适合视频时长的音乐。\nfalse\n：关闭。不添加背景音乐。\n生效限制：\n该参数在\nVQ3\n模型中不生效。\n在\nVQ2\n系列模型且视频时长 (duration) 设置为 9秒 或 10秒 时，\nbgm\n参数不生效。",
+            "children": []
+          },
+          {
+            "name": "audio",
+            "type": "boolean",
+            "required": false,
+            "description": "是否使用音视频直出能力，默认为\ntrue\nfalse\n：静音视频\ntrue\n：音画同步视频\n注：仅\nVQ3\n系列模型支持该参数。",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "chars": 3121
+}

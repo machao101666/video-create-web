@@ -1,0 +1,53 @@
+{
+  "features": [
+    "video+audio",
+    "4:3",
+    "generate_audio"
+  ],
+  "request": {
+    "model": "S2.0-Mini",
+    "content": [
+      {
+        "type": "text",
+        "text": "沿用〖视频 1〗的镜头节奏，并使用〖音频 1〗作为背景音，生成写实自然短片。"
+      },
+      {
+        "type": "video_url",
+        "video_url": {
+          "url": "https://samplelib.com/lib/preview/mp4/sample-5s.mp4"
+        },
+        "role": "reference_video"
+      },
+      {
+        "type": "audio_url",
+        "audio_url": {
+          "url": "https://samplelib.com/lib/preview/mp3/sample-3s.mp3"
+        },
+        "role": "reference_audio"
+      }
+    ],
+    "return_last_frame": false,
+    "generate_audio": true,
+    "ratio": "4:3",
+    "duration": 4,
+    "resolution": "480p",
+    "watermark": false
+  },
+  "create_http_status": 200,
+  "create_latency_s": 0.309,
+  "create_response": {
+    "code": 0,
+    "message": "",
+    "request_id": "as-ds77idsbap",
+    "data": {
+      "task_id": "6aa7975f5bb0b94e9c29eda0",
+      "task_status": "submitted",
+      "created_at": 1789368159000,
+      "updated_at": 1789368159000,
+      "task_info": {}
+    }
+  },
+  "task_id": "6aa7975f5bb0b94e9c29eda0",
+  "status": "queued",
+  "timeline": []
+}

@@ -1,0 +1,30 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "index": 0,
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 752,
+      "height": 560,
+      "sample_aspect_ratio": "1:1",
+      "display_aspect_ratio": "47:35",
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "24/1",
+      "nb_frames": "97"
+    },
+    {
+      "index": 1,
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "avg_frame_rate": "0/0",
+      "nb_frames": "180"
+    }
+  ],
+  "format": {
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration": "4.128005",
+    "size": "3719831"
+  }
+}

@@ -1,0 +1,510 @@
+https://platform.vidu.cn/docs/api-reference/solutions/effects/scene-template
+
+模型
+解决方案
+产品价格
+技术文档
+体验台
+支持
+生态伙伴计划
+白皮书下载
+帮助中心
+关于
+公司介绍
+新闻动态
+开始接入
+当前页面
+搜索文档
+搜索文档标题、目录、正文标题、表格和全文内容。
+搜索文档
+⌘K / Ctrl K
+概览
+平台介绍
+模型地图
+产品定价
+功能清单
+常见问题
+场景示例中心
+Vidu主体示例中心
+接口文档
+更新公告
+Vidu Q-视频模型
+Vidu Q4 Preview
+Vidu Q3
+Vidu Q2
+Vidu Q1
+Vidu S2 数字人
+HOT
+图片生成
+音频生成
+可控文生音效
+声音复刻
+文生音频
+语音合成
+一键解决方案
+特效
+泛互
+漫剧
+广告
+通用
+任务管理接口
+查询任务详情
+查询任务列表
+取消任务
+查询账户余额
+创建与管理主体库
+其他说明
+回调签名算法
+错误码清单
+MCP服务
+条款和协议
+用户协议
+隐私协议
+充值协议
+个人信息收集清单
+第三方共享信息清单和第三方SDK目录
+开放平台隐私政策
+隐私政策摘要
+场景模板 | Vidu API
+一键解决方案
+特效
+场景模板
+复制页面
+复制页面
+当前页面
+当前页面
+目录
+POST
+创建任务
+GET
+查询生成物
+创建任务
+POST
+/ent/v2/template
+查询生成物
+GET
+/ent/v2/tasks/{id}/creations
+请求头
+Authorization
+string
+*
+将
+{your api key}
+替换为您的 token
+示例值:
+Token {your api key}
+Body 参数
+template
+string
+*
+场景模版参数
+不同的场景模板，对应的调用参数不同，我们提供两种查看方式：
+官网示例中心：
+场景示例中心
+文档（支持按上线时间查询）：
+场景示例中心文档
+示例值:
+hugging
+images
+string
+*
+图像
+模型将以此参数中传入的图片来生成视频。
+注1：支持传入图片 Base64 编码或图片URL（确保可访问）
+注2：图片支持 png、jpeg、jpg、webp格式
+注3：图片比例需要小于 1:4 或者 4:1 ；
+注4：图片大小不超过 50 MB；
+注5：请注意，http请求的post body不超过20MB，且编码必须包含适当的内容类型字符串，base64,{base64_encode}normal
+示例值:
+data:image/png
+prompt
+string
+文本提示词
+生成视频的文本描述，字符长度不超过 2000 字符。
+注：当 template=
+subject_3
+、
+pubg_winner_hit
+时，提示词非必传
+示例值:
+Video content\n画面中的两个主体转向彼此，并开始拥抱# 要求\n将Motion Level设置为‘Large’
+seed
+integer
+随机种子
+当默认不传或者传0时，会使用随机数替代
+手动设置则使用设置的种子
+示例值:
+0
+aspect_ratio
+string
+比例
+默认
+16:9
+，可选值如下：
+16:9
+、
+9:16
+\* 不同 template 支持的可选值不同，详情见模版说明
+area
+string
+异域公主特效专属参数
+仅当 template 传
+exotic_princess
+时可用，可选值如下：
+默认：
+auto
+, 可选：
+denmark
+,
+uk
+,
+africa
+,
+china
+,
+mexico
+,
+switzerland
+,
+russia
+,
+italy
+,
+korea
+,
+thailand
+,
+india
+,
+japan
+beast
+string
+与兽同行特效专属参数
+仅当 template 传
+beast_companion
+时可用，可选值如下：
+默认
+auto
+,可选：
+bear
+,
+tiger
+,
+elk
+,
+snake
+,
+lion
+,
+wolf
+bgm
+boolean
+是否为生成的视频添加背景音乐。
+默认：false，可选值 true 、false
+传 true 时系统将从预设 BGM 库中自动挑选合适的音乐并添加；不传或为 false 则不添加 BGM。
+BGM不限制时长，系统根据视频时长自动适配
+payload
+string
+透传参数
+不做任何处理，仅数据传输
+注：最多 1048576个字符
+watermark
+boolean
+是否添加水印
+true：添加水印；
+false：不添加水印；
+注1：目前水印内容为固定，内容由AI生成，默认不加
+注2：您可以通过watermarked_url参数查询获取带水印的视频内容，详情见
+查询任务接口
+wm_position
+integer
+水印位置，表示水印出现在图片的位置，可选项为：
+1
+：左上角
+2
+：右上角
+3
+：右下角
+4
+：左下角
+默认为：3
+wm_url
+string
+水印内容，此处为图片URL
+不传时，使用默认水印：内容由AI生成
+meta_data
+string
+元数据标识，json格式字符串，透传字段，您可以 自定义格式 或使用 示例格式 ，示例如下：
+{
+"Label": "your_label",
+"ContentProducer": "your_content_producer",
+"ContentPropagator": "your_content_propagator",
+"ProduceID": "your_product_id",
+"PropagateID": "your_propagate_id",
+"ReservedCode1": "your_reserved_code1",
+"ReservedCode2": "your_reserved_code2"
+}
+该参数为空时，默认使用vidu生成的元数据标识
+callback_url
+string
+Callback 协议
+需要您在创建任务时主动设置
+callback_url
+，请求方法为 POST，当视频生成任务有状态变化时，Vidu 将向此地址发送包含任务最新状态的回调请求。回调请求内容结构与查询任务API的返回体一致
+回调返回的"status"包括以下状态：
+processing
+任务处理中
+success
+任务完成（如发送失败，回调三次）
+failed
+任务失败（如发送失败，回调三次）
+Vidu采用回调签名算法进行认证，详情见：
+回调签名算法
+返回结果
+请求头
+Authorization
+string
+*
+将 {your api key} 替换为您的 token
+示例值:
+Token {your api key}
+路径参数
+id
+string
+*
+路径参数，任务的唯一标识（ID）。
+示例值:
+{your_id}
+Body 参数
+id
+string
+*
+任务id，由创建任务接口创建成功返回
+返回结果
+cURL
+请求示例
+curl
+--request
+POST
+\
+--url
+'https://api.vidu.cn/ent/v2/template'
+\
+--header
+'Authorization: Token {your api key}'
+\
+--header
+'Content-Type: application/json'
+\
+--data
+'{
+"template": "hugging",
+"images": "data:image/png",
+"prompt": "Video content\\n画面中的两个主体转向彼此，并开始拥抱# 要求\\n将Motion Level设置为‘Large’",
+"seed": 0,
+"aspect_ratio": "string",
+"area": "string",
+"beast": "string",
+"bgm": true,
+"payload": "string",
+"watermark": true,
+"wm_position": 0,
+"wm_url": "string",
+"meta_data": "string",
+"callback_url": "string"
+}'
+200
+返回示例
+{
+"task_id"
+:
+"your_task_id_here"
+,
+"state"
+:
+"created"
+,
+"template"
+:
+"hug"
+,
+"images"
+: [
+"https://prod-ss-images.s3.cn-northwest-1.amazonaws.com.cn/vidu-maas/scene-template/hug.jpeg"
+],
+"prompt"
+:
+"hug"
+,
+"seed"
+:
+random_number
+,
+"payload"
+:
+""
+,
+"credits"
+:
+credits_number
+,
+"created_at"
+:
+"2025-01-01T15:41:31.968916Z"
+}
+cURL
+请求示例
+curl
+--request
+GET
+\
+--url
+'https://api.vidu.cn/ent/v2/tasks/{your_id}/creations'
+\
+--header
+'Authorization: Token {your api key}'
+\
+--header
+'Content-Type: application/json'
+200
+返回示例
+{
+"id"
+:
+"your_task_id"
+,
+"state"
+:
+"success"
+,
+"err_code"
+:
+""
+,
+"credits"
+:
+4
+,
+"payload"
+:
+""
+,
+"creations"
+: [
+{
+"id"
+:
+"your_creations_id"
+,
+"url"
+:
+"your_generated_results_url"
+,
+"cover_url"
+:
+"your_generated_results_cover_url"
+,
+"watermarked_url"
+:
+"your_generated_results_watermarked_url"
+}
+]
+}
+200
+OK
+application/json
+返回参数
+task_id
+string
+Vidu 生成的任务ID
+state
+string
+处理状态
+可选值：
+created
+创建成功
+queueing
+任务排队中
+processing
+任务处理中
+success
+任务成功
+failed
+任务失败
+template
+string
+本次调用的场景参数
+prompt
+200
+OK
+application/json
+返回参数
+展开全部
+id
+string
+任务ID
+state
+string
+处理状态
+可选值：
+created 创建成功
+queueing 任务排队中
+processing 任务处理中
+success 任务成功
+failed 任务失败
+err_code
+string
+错误码，具体见错误码表
+credits
+integer
+该任务消耗的积分数量，单位：积分
+payload
+string
+本次任务调用时传入的透传参数
+bgm
+boolean
+本次任务调用是否使用bgm
+off_peak
+boolean
+本次任务调用是否使用错峰模式
+creations
+array
+生成物结果
+id
+string
+生成物id，用来标识不同的生成物
+url
+string
+生成物URL， 24小时有效期
+cover_url
+string
+生成物封面，24小时有效期
+watermarked_url
+string
+带水印的生成物url，24小时有效期
+string
+本次调用的提示词参数
+images
+string
+本次调用的图像参数
+seed
+integer
+本次调用的随机种子参数
+aspect_ratio
+string
+本次调用的 比例 参数
+bgm
+boolean
+本次调用的背景音乐参数
+payload
+string
+本次调用时传入的透传参数
+watermark
+boolean
+本次调用是否使用水印
+credits
+integer
+本次调用使用的积分数
+created_at
+string
+任务创建时间

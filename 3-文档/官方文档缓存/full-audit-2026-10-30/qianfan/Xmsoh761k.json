@@ -1,0 +1,65 @@
+{
+  "id": "Xmsoh761k",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Xmsoh761k",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "2ad52a647676ee6484e2b1a09d067533903ca8a2b9ccbe11af0b53a5f939fc88",
+  "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/m-series/list\n本接口用于分页查询任务列表，支持按任务状态、任务 ID、模型名称和任务类型组合筛选。\n创建视频生成任务、创建提示词优化任务和创建视频再生成任务均通过本接口查询，可由响应中的\ntask_type\n字段区分任务类型。\n任务记录仅保留最近 7 天，超出该时间范围的任务不会出现在查询结果中，也不计入\ntotal\n。",
+  "parameters": {
+    "Query 参数": [
+      {
+        "name": "page_num",
+        "type": "integer",
+        "required": false,
+        "description": "页码，从\n1\n开始。",
+        "children": []
+      },
+      {
+        "name": "page_size",
+        "type": "integer",
+        "required": false,
+        "description": "每页返回的任务数量。",
+        "children": []
+      }
+    ],
+    "Body 参数": [
+      {
+        "name": "status",
+        "type": "string",
+        "required": false,
+        "description": "按任务状态过滤。\nqueued\n：排队中。\nrunning\n：运行中。\nsucceeded\n：已成功。\nfailed\n：已失败。\ncancelled\n：已取消。",
+        "children": []
+      },
+      {
+        "name": "task_ids",
+        "type": "array",
+        "required": false,
+        "description": "按任务 ID 过滤，支持传入多个任务 ID。",
+        "children": [
+          {
+            "name": "items",
+            "type": "string",
+            "required": false,
+            "description": "",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "model",
+        "type": "string",
+        "required": false,
+        "description": "按模型名称过滤。",
+        "children": []
+      },
+      {
+        "name": "task_type",
+        "type": "string",
+        "required": false,
+        "description": "按任务类型过滤。\ngeneration\n：视频生成。\nh3_context_ir\n：提示词优化。\nregeneration\n：视频再生成。",
+        "children": []
+      }
+    ]
+  },
+  "chars": 3804
+}

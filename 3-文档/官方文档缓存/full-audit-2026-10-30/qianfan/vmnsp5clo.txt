@@ -1,0 +1,105 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/vmnsp5clo
+
+POST
+https://qianfan.baidubce.com/beta/aigc/generations/qianfan-elements/delete-elements
+本接口用于删除指定自定义主体，返回任务状态信息。
+权限说明
+调用本文API，需使用API Key鉴权方式。使用API Key鉴权调用API流程，具体调用流程，请查看
+认证鉴权
+。
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Body 参数
+element_id
+string
+要删除的主体ID，仅支持删除自定义主体。
+必选
+请求结构
+复制
+POST
+/
+beta
+/
+aigc
+/
+generations
+/
+qianfan
+-
+elements
+/delete-
+elements
+HTTP
+/
+1.1
+HOST
+: qianfan.baidubce.com
+Authorization
+: Bearer
+<
+API
+Key
+>
+Content
+-
+Type
+: application
+/
+json
+{
+"element_id"
+:
+"your_element_id"
+}
+示例代码
+请求示例
+复制
+curl
+-X
+POST
+"https://qianfan.baidubce.com/beta/aigc/generations/qianfan-elements/delete-elements"
+\
+-H
+"Authorization: Bearer bce-v3/ALTAK-******ZftZDTn7/125eeb1c5e9ddc8cf3edf18ef6d03f1517ec9408"
+\
+-H
+"Content-Type: application/json"
+\
+-d
+'{
+"element_id": "your_element_id"
+}'
+返回响应
+Headers 参数
+除公共头域外，无其它特殊头域
+返回参数
+code
+integer
+错误码，
+0
+表示成功。
+必选
+message
+string
+错误信息或状态描述。
+必选
+request_id
+string
+请求唯一 ID，用于问题排查。
+必选
+响应示例
+复制
+{
+"code"
+:
+0
+,
+"message"
+:
+"SECCEED"
+,
+"request_id"
+:
+"your_request_id"
+}

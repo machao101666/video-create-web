@@ -1,0 +1,20 @@
+{
+  "id": "Imsztp5i9",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Imsztp5i9",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "4bc950cfca6c0fa29e5764b41a06d7267725163d2f3cb8fe94729582d6897005",
+  "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries\n本接口根据任务 ID 查询单个视频生成任务的状态、产物和用量信息。\n任务记录仅保留最近 7 天，超出该时间范围的任务无法查询。",
+  "parameters": {
+    "Query 参数": [
+      {
+        "name": "task_id",
+        "type": "string",
+        "required": true,
+        "description": "需要查询的视频生成任务的 ID，由创建视频生成任务接口返回。",
+        "children": []
+      }
+    ]
+  },
+  "chars": 2724
+}

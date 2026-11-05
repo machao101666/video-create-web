@@ -1,0 +1,25 @@
+{
+  "id": "6aa777f8f33764a7c5853783",
+  "status": "success",
+  "err_code": "",
+  "usage": {
+    "duration": "4",
+    "resolution": "480p",
+    "total_tokens": 40594
+  },
+  "result": {
+    "model": "S2.0-Mini",
+    "content": {
+      "video_url": "https://bj.bcebos.com/qianfan-modelbuilder/video/24b71bbfcbdd4f82b2be3393766cecce/006768e0d61f4af5b9c732046c907097/6aa777f8f33764a7c5853783/video-8dship9ogn0vhsq2bmtm1vmd.mp4",
+      "last_frame_url": "https://ark-acg-cn-beijing.tos-cn-beijing.volces.com/doubao-seedance-2-0-mini/02178936012909100000000000000000000ffffac1742e874d514_last-frame.png"
+    },
+    "seed": 0,
+    "resolution": "480p",
+    "ratio": "16:9",
+    "duration": 4,
+    "framespersecond": 24,
+    "execution_expires_after": 172800,
+    "generate_audio": false,
+    "tools": null
+  }
+}

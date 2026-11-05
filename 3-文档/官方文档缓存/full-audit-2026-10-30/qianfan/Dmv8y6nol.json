@@ -1,0 +1,48 @@
+{
+  "id": "Dmv8y6nol",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Dmv8y6nol",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "6555306e9a59bcf4544317a02d936e036f03663bb21ca4a4a794858cbd2aad97",
+  "endpoint": "GET\nhttps://qianfan.baidubce.com/v2/mm/m-series/tasks/list\n分页查询视频生成任务列表，支持按状态、任务 ID、模型过滤。仅统计最近 7 天内的任务。",
+  "parameters": {
+    "Query 参数": [
+      {
+        "name": "page_num",
+        "type": "string",
+        "required": false,
+        "description": "页码，从\n1\n开始",
+        "children": []
+      },
+      {
+        "name": "page_size",
+        "type": "string",
+        "required": false,
+        "description": "每页返回数量",
+        "children": []
+      },
+      {
+        "name": "filter.status",
+        "type": "string",
+        "required": false,
+        "description": "按任务状态过滤：\nqueued\n、\nrunning\n、\nsucceeded\n、\nfailed\n、\ncancelled",
+        "children": []
+      },
+      {
+        "name": "filter.task_ids",
+        "type": "string",
+        "required": false,
+        "description": "按任务\nID\n过滤，可传多个",
+        "children": []
+      },
+      {
+        "name": "filter.model",
+        "type": "string",
+        "required": false,
+        "description": "按模型名称过滤，如\nqianfan-video-v4-max",
+        "children": []
+      }
+    ]
+  },
+  "chars": 1964
+}

@@ -1,0 +1,59 @@
+{
+  "features": [
+    "image+video+audio",
+    "generate_audio"
+  ],
+  "request": {
+    "model": "S2.0-Mini",
+    "content": [
+      {
+        "type": "text",
+        "text": "融合〖图片 1〗的场景、〖视频 1〗的运动和〖音频 1〗的背景音，生成写实风景短片。"
+      },
+      {
+        "type": "image_url",
+        "image_url": {
+          "url": "https://picsum.photos/id/29/1280/720"
+        },
+        "role": "reference_image"
+      },
+      {
+        "type": "video_url",
+        "video_url": {
+          "url": "https://samplelib.com/lib/preview/mp4/sample-5s.mp4"
+        },
+        "role": "reference_video"
+      },
+      {
+        "type": "audio_url",
+        "audio_url": {
+          "url": "https://samplelib.com/lib/preview/mp3/sample-3s.mp3"
+        },
+        "role": "reference_audio"
+      }
+    ],
+    "return_last_frame": false,
+    "generate_audio": true,
+    "ratio": "3:4",
+    "duration": 4,
+    "resolution": "480p",
+    "watermark": false
+  },
+  "create_http_status": 200,
+  "create_latency_s": 0.301,
+  "create_response": {
+    "code": 0,
+    "message": "",
+    "request_id": "as-cui547vjyn",
+    "data": {
+      "task_id": "6aa7975f36d05f09fb37bbb3",
+      "task_status": "submitted",
+      "created_at": 1789368159000,
+      "updated_at": 1789368159000,
+      "task_info": {}
+    }
+  },
+  "task_id": "6aa7975f36d05f09fb37bbb3",
+  "status": "queued",
+  "timeline": []
+}

@@ -1,0 +1,12 @@
+{
+  "http_status": 400,
+  "latency_s": 0.192,
+  "response": {
+    "error": {
+      "code": "malformed_json",
+      "message": "json: cannot unmarshal object into struct field CreateQianfanVideoFireSeries.tools of type []model.FireSeriesTools",
+      "type": "invalid_request_error"
+    },
+    "id": "as-qxdu8dq5e6"
+  }
+}

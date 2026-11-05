@@ -1,0 +1,27 @@
+{
+  "id": "Cmn5nik5c",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Cmn5nik5c",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "85afc97949d1fc67d80aa6287dc44d2de14481b28dea95344ef1660e70935af0",
+  "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n根据\ntask_id\n和\nmodel\n获取视频生成结果信息。",
+  "parameters": {
+    "Query 参数": [
+      {
+        "name": "task_id",
+        "type": "string",
+        "required": true,
+        "description": "此次视频生成的任务ID。",
+        "children": []
+      },
+      {
+        "name": "model",
+        "type": "string",
+        "required": false,
+        "description": "创建当前任务的模型名称。",
+        "children": []
+      }
+    ]
+  },
+  "chars": 2731
+}

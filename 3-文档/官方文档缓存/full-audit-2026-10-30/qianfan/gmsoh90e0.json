@@ -1,0 +1,20 @@
+{
+  "id": "gmsoh90e0",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/gmsoh90e0",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "d1845199f276b7555dbf387a575042fc31995f593cf117e413e7e1a56e4136bc",
+  "endpoint": "DELETE\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/m-series?task_id={task_id}\n本接口对指定的视频生成任务执行取消或删除操作。\n实际执行的操作由任务当前状态自动决定：排队中的任务被取消，已结束的任务其记录被删除。请以响应中的\ntask_status\n字段确认实际结果。",
+  "parameters": {
+    "Query 参数": [
+      {
+        "name": "task_id",
+        "type": "string",
+        "required": true,
+        "description": "需要操作的视频生成任务 ID。\n实际执行的操作由任务当前状态决定：\nqueued\n：取消任务，任务尚未开始处理，不产生费用。\nsucceeded\n、\nfailed\n：删除任务记录。\nrunning\n、\ncancelled\n：不可操作，接口返回错误。",
+        "children": []
+      }
+    ]
+  },
+  "chars": 1187
+}

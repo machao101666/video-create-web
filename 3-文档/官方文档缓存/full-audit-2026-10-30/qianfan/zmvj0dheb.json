@@ -1,0 +1,77 @@
+{
+  "id": "zmvj0dheb",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/zmvj0dheb",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "20f0cd0985b5d8ecb976c09e1d9c303d94798b6c6e9fbf38590a8d9c3dbb8d99",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/assets?Action=ListAssetGroups\n分页查询素材组列表，支持按组 ID、类型、名称筛选。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "PageNumber",
+        "type": "string",
+        "required": false,
+        "description": "页码，默认\n1",
+        "children": []
+      },
+      {
+        "name": "PageSize",
+        "type": "string",
+        "required": false,
+        "description": "每页数量，默认\n20\n，范围 1~100",
+        "children": []
+      },
+      {
+        "name": "Filter",
+        "type": "object {3}",
+        "required": false,
+        "description": "筛选条件",
+        "children": [
+          {
+            "name": "GroupIds",
+            "type": "string",
+            "required": false,
+            "description": "按素材组 ID 列表筛选",
+            "children": []
+          },
+          {
+            "name": "GroupType",
+            "type": "string",
+            "required": false,
+            "description": "按素材组类型筛选，可选值：\n·\nAIGC\n：虚拟素材组\n·\nLivenessFace\n：真人素材组",
+            "children": []
+          },
+          {
+            "name": "Name",
+            "type": "string",
+            "required": false,
+            "description": "按名称模糊筛选",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "SortBy",
+        "type": "string",
+        "required": false,
+        "description": "排序字段，可选值：\n·\nCreateTime\n（默认）\n·\nUpdateTime",
+        "children": []
+      },
+      {
+        "name": "SortOrder",
+        "type": "string",
+        "required": false,
+        "description": "排序方向，可选值：\n·\nDesc\n（默认）\n·\nAsc",
+        "children": []
+      },
+      {
+        "name": "ProjectName",
+        "type": "string",
+        "required": false,
+        "description": "项目名称，默认\ndefault",
+        "children": []
+      }
+    ]
+  },
+  "chars": 1916
+}

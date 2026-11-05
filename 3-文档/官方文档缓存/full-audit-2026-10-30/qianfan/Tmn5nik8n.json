@@ -1,0 +1,34 @@
+{
+  "id": "Tmn5nik8n",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Tmn5nik8n",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "fa674f2ac742912e239166411958a8dbb3a90809c07f06907d03d773804e1226",
+  "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n本接口用于查询自定义或预置主体的任务详情。",
+  "parameters": {
+    "Query 参数": [
+      {
+        "name": "model",
+        "type": "string",
+        "required": true,
+        "description": "查询主体类型。\n自定义主体列表：\nCustom-Elements\n预置主体列表：\nPresets-Elements",
+        "children": []
+      },
+      {
+        "name": "pageNum",
+        "type": "integer",
+        "required": true,
+        "description": "页码，默认值可填1，取值范围：[1,1000]",
+        "children": []
+      },
+      {
+        "name": "pageSize",
+        "type": "integer",
+        "required": false,
+        "description": "每页数据量，默认值30，取值范围：[1,500]",
+        "children": []
+      }
+    ]
+  },
+  "chars": 2355
+}

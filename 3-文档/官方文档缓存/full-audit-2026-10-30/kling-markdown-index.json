@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://klingai.com/document-api/api/get-started/authentication",
+    "file": "api__get-started__authentication.md",
+    "asset": "zh-DcTdUN10.js",
+    "chars": 2863
+  },
+  {
+    "url": "https://klingai.com/document-api/api/get-started/callbacks",
+    "file": "api__get-started__callbacks.md",
+    "asset": "zh-8t9Z9jxp.js",
+    "chars": 21848
+  },
+  {
+    "url": "https://klingai.com/document-api/api/get-started/concurrency-rules",
+    "file": "api__get-started__concurrency-rules.md",
+    "asset": "zh-BFawRDzX.js",
+    "chars": 985
+  },
+  {
+    "url": "https://klingai.com/document-api/api/get-started/error-codes",
+    "file": "api__get-started__error-codes.md",
+    "asset": "zh-D7nFkul-.js",
+    "chars": 2450
+  },
+  {
+    "url": "https://klingai.com/document-api/api/get-started/kling-skills",
+    "file": "api__get-started__kling-skills.md",
+    "asset": "zh-CDJcCSoP.js",
+    "chars": 1602
+  },
+  {
+    "url": "https://klingai.com/document-api/api/get-started/rate-limits",
+    "file": "api__get-started__rate-limits.md",
+    "asset": "zh-ah8yUKtI.js",
+    "chars": 1026
+  },
+  {
+    "url": "https://klingai.com/document-api/guides/get-started/quick-start",
+    "file": "guides__get-started__quick-start.md",
+    "asset": "zh-DiWIsDtp.js",
+    "chars": 4010
+  }
+]

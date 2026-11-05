@@ -1,0 +1,16 @@
+{
+  "http_status": 200,
+  "latency_s": 0.305,
+  "response": {
+    "code": 0,
+    "message": "",
+    "request_id": "as-sfgu0t27j2",
+    "data": {
+      "task_id": "6aa793a25bb0b94e9c29ed6d",
+      "task_status": "submitted",
+      "created_at": 1789367202000,
+      "updated_at": 1789367202000,
+      "task_info": {}
+    }
+  }
+}

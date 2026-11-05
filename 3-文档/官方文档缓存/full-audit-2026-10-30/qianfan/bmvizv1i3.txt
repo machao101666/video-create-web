@@ -1,0 +1,142 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/bmvizv1i3
+
+POST
+https://qianfan.baidubce.com/v2/mm/fire/assets?Action=CreateAssetGroup
+建立一个虚拟人像素材组（
+GroupType=AIGC
+），用于归集后续上传的虚拟素材。真人素材组请通过「建立真人认证会话」创建。
+权限说明
+调用本 API，需使用 API Key 鉴权。具体流程请参见
+认证鉴权
+。
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Body 参数
+Name
+string
+素材组名称
+必选
+Description
+string
+素材组描述
+可选
+GroupType
+string
+素材组类型，省略或填写
+AIGC
+（虚拟组）
+可选
+ProjectName
+string
+项目名称，默认
+default
+可选
+请求结构
+复制
+POST
+/
+v2
+/
+mm
+/
+fire
+/
+assets
+?
+Action
+=
+CreateAssetGroup
+HTTP
+/
+1.1
+Host
+:
+qianfan.baidubce.com
+Authorization
+: Bearer
+<
+API_KEY
+>
+Content
+-
+Type
+: application
+/
+json
+{
+"Name"
+:
+"虚拟角色组"
+,
+"Description"
+:
+"测试素材"
+,
+"GroupType"
+:
+"AIGC"
+}
+示例代码
+请求示例
+复制
+curl
+-X
+POST
+"https://qianfan.baidubce.com/v2/mm/fire/assets?Action=CreateAssetGroup"
+-H
+"Authorization: Bearer <API_KEY>"
+-H
+"Content-Type: application/json"
+-d
+'{
+"Name": "虚拟角色组",
+"Description": "测试素材",
+"GroupType": "AIGC"
+}'
+返回响应
+Headers 参数
+除公共头域外，无其它特殊头域
+返回参数
+Result
+object {1}
+素材组结果
+可选
+显示子属性
+隐藏子属性
+Id
+string
+新建素材组的 ID
+可选
+响应示例
+复制
+{
+"ResponseMetadata"
+: {
+"RequestId"
+:
+"xxxxxxxxxxxxx"
+,
+"Action"
+:
+"CreateAssetGroup"
+,
+"Version"
+:
+"2024-01-01"
+,
+"Service"
+:
+"qianfan"
+,
+"Region"
+:
+"cn-beijing"
+},
+"Result"
+: {
+"Id"
+:
+"group-xxxxxxxxxxxxx"
+}
+}

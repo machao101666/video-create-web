@@ -1,0 +1,77 @@
+{
+  "id": "kmvjecobw",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/kmvjecobw",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "02bb234f9a2579d404086142ff3027e8720ea5032a01524b187601c0387a4ed5",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/assets?Action=ListAssets\n分页查询素材列表，支持按素材组、状态、名称筛选。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "PageNumber",
+        "type": "integer",
+        "required": false,
+        "description": "页码，默认\n1",
+        "children": []
+      },
+      {
+        "name": "PageSize",
+        "type": "string",
+        "required": false,
+        "description": "每页数量，默认\n20\n，范围 1~100",
+        "children": []
+      },
+      {
+        "name": "Filter",
+        "type": "object {3}",
+        "required": false,
+        "description": "筛选条件",
+        "children": [
+          {
+            "name": "GroupIds",
+            "type": "string",
+            "required": false,
+            "description": "按素材组 ID 筛选；不传时查询当前可见素材",
+            "children": []
+          },
+          {
+            "name": "Statuses",
+            "type": "string",
+            "required": false,
+            "description": "按状态筛选，可选值：\n·\nProcessing\n·\nActive\n·\nFailed",
+            "children": []
+          },
+          {
+            "name": "Name",
+            "type": "string",
+            "required": false,
+            "description": "按名称模糊筛选",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "SortBy",
+        "type": "string",
+        "required": false,
+        "description": "排序字段，可选值：\n·\nCreateTime\n（默认）\n·\nUpdateTime",
+        "children": []
+      },
+      {
+        "name": "SortOrder",
+        "type": "string",
+        "required": false,
+        "description": "排序方向，可选值：\n·\nDesc\n（默认）\n·\nAsc",
+        "children": []
+      },
+      {
+        "name": "ProjectName",
+        "type": "string",
+        "required": false,
+        "description": "项目名称，默认\ndefault",
+        "children": []
+      }
+    ]
+  },
+  "chars": 2244
+}

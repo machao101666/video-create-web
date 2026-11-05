@@ -1,0 +1,14 @@
+{
+  "kind": "negative",
+  "http_status": 400,
+  "response": {
+    "error": {
+      "code": "malformed_json",
+      "message": "duration incorrect",
+      "type": "invalid_request_error"
+    },
+    "id": "as-31hvyyyimp"
+  },
+  "rejected": true,
+  "unexpected_task_id": "as-31hvyyyimp"
+}

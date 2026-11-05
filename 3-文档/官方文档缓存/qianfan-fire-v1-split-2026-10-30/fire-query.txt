@@ -1,0 +1,23 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/Xmrysjm9f
+
+GET
+https://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries
+
+本接口根据创建任务时返回的 task_id 获取视频生成任务的状态和结果信息，任务成功后返回生成视频的 URL 。
+
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Query 参数
+task_id
+string
+
+需要查询的视频生成任务的 ID，即创建视频生成任务接口返回的 id
+
+必选
+请求结构
+复制
+GET /beta/video/generations/qianfan-video/fireseries?task_id=<task_id> HTTP/1.1
+HOST: qianfan.baidubce.com
+Authorization: Bearer <API Key>
+Content-Type: application/json

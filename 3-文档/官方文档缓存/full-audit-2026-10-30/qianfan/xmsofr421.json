@@ -1,0 +1,20 @@
+{
+  "id": "xmsofr421",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/xmsofr421",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "9ee2565b570dab22f7a9902ded2940c790abffc555afaf30848a2d95d4dbaa74",
+  "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/m-series?task_id={task_id}\n本接口根据任务 ID 查询单个异步任务的状态、产物和用量信息。\n创建视频生成任务、创建提示词优化任务和创建视频再生成任务均通过本接口查询，可由响应中的\ntask_type\n字段区分任务类型。\n任务记录仅保留最近 7 天，超出该时间范围的任务无法查询。",
+  "parameters": {
+    "Query 参数": [
+      {
+        "name": "task_id",
+        "type": "string",
+        "required": true,
+        "description": "需要查询的任务 ID，由创建任务接口返回。",
+        "children": []
+      }
+    ]
+  },
+  "chars": 2763
+}

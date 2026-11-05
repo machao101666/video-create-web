@@ -1,0 +1,122 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/Lmv8y80yw
+
+DELETE
+https://qianfan.baidubce.com/v2/mm/m-series/tasks/{taskID}/cancel
+根据 task_id 删除或取消视频生成任务。该端点会根据任务的当前状态自动进行取消或删除，具体如下：
+任务状态
+操作
+描述
+queued
+cancelled
+取消任务；处理尚未开始，无需收费
+succeeded
+deleted
+删除任务记录
+failed
+deleted
+删除任务记录
+running
+—
+不允许，返回错误（处理中不能取消）
+cancelled
+—
+不允许，返回错误
+权限说明
+调用本文API，需使用API Key鉴权方式。使用API Key鉴权调用API流程，具体调用流程，请查看
+认证鉴权
+。
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+URL 参数
+taskID
+string
+创建任务返回的
+task_id
+必选
+请求结构
+复制
+DELETE
+/
+v2
+/
+mm
+/
+m
+-
+series
+/
+tasks
+/
+6ac74e9cbce1ede71e3f5aeb
+/
+cancel
+HTTP
+/
+1.1
+Host
+: qianfan.baidubce.com
+Authorization
+: Bearer
+<
+API_KEY
+>
+示例代码
+请求示例
+复制
+curl
+--request
+DELETE
+\
+--url
+'https://qianfan.baidubce.com/v2/mm/m-series/tasks/6ac74e9cbce1ede71e3f5aeb/cancel'
+\
+--header
+'Authorization: Bearer <API_KEY>'
+返回响应
+Headers 参数
+除公共头域外，无其它特殊头域
+返回参数
+id
+string
+本次请求的唯一标识
+可选
+task_id
+string
+视频生成任务 ID
+可选
+action
+string
+实际执行的操作：
+cancelled
+（取消，仅 queued 态）或
+deleted
+（删除成功 / 失败的任务记录）
+可选
+status
+string
+操作结果状态：
+cancelled
+（已取消）或
+deleted
+（记录已删除）
+可选
+响应示例
+复制
+{
+"id"
+:
+"as-xxxxxxxxxx"
+,
+"task_id"
+:
+"6ac74e9cbce1ede71e3f5aeb"
+,
+"action"
+:
+"cancelled"
+,
+"status"
+:
+"cancelled"
+}

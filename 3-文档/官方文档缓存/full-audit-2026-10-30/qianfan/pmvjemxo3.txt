@@ -1,0 +1,124 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/pmvjemxo3
+
+POST
+https://qianfan.baidubce.com/v2/mm/fire/assets?Action=UpdateAsset
+修改素材的名称，素材 ID 不变。
+权限说明
+调用本 API，需使用 API Key 鉴权。具体流程请参见
+认证鉴权
+。
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Body 参数
+Id
+string
+素材 ID
+必选
+Name
+string
+新的素材名称
+必选
+请求结构
+复制
+POST
+/
+v2
+/
+mm
+/
+fire
+/
+assets
+?
+Action
+=
+UpdateAsset
+HTTP
+/
+1.1
+Host
+:
+qianfan.baidubce.com
+Authorization
+: Bearer
+<
+API_KEY
+>
+Content
+-
+Type
+: application
+/
+json
+{
+"Id"
+:
+"asset-xxxxxxxxxxxxx"
+,
+"Name"
+:
+"新名称"
+}
+示例代码
+请求示例
+复制
+curl
+-X
+POST
+"https://qianfan.baidubce.com/v2/mm/fire/assets?Action=UpdateAsset"
+-H
+"Authorization: Bearer <API_KEY>"
+-H
+"Content-Type: application/json"
+-d
+'{
+"Id": "asset-xxxxxxxxxxxxx",
+"Name": "新名称"
+}'
+返回响应
+Headers 参数
+除公共头域外，无其它特殊头域
+返回参数
+Result
+object {1}
+结果信息
+可选
+显示子属性
+隐藏子属性
+Id
+string
+被更新的素材 ID
+可选
+响应示例
+复制
+{
+"ResponseMetadata"
+: {
+"RequestId"
+:
+"xxxxxxxxxxxxx"
+,
+"Action"
+:
+"UpdateAsset"
+,
+"Version"
+:
+"2024-01-01"
+,
+"Service"
+:
+"qianfan"
+,
+"Region"
+:
+"cn-beijing"
+},
+"Result"
+: {
+"Id"
+:
+"asset-xxxxxxxxxxxxx"
+}
+}

@@ -1,0 +1,28 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/Tmt1h8gii
+
+积分单价
+Qianfan-Video-Fire2 系列按模型实际消耗的 Token 数量计费。
+视频生成费用 = Token 单价 × 实际 Token 用量。
+实际 Token 用量以 API 返回的 usage.total_tokens 字段为准。
+Token 用量可按以下公式估算:
+Token 用量 ≈ (输入视频时长 + 输出视频时长) × 输出视频宽度 × 输出视频高度 × 输出视频帧率 ÷ 1024
+模型
+输出规格
+输入类型
+价格
+S2.5
+480p / 720p
+不含视频
+70 积分/百万 Token
+S2.5
+480p / 720p
+含视频
+42 积分/百万 Token
+S2.5
+1080p
+不含视频
+77 积分/百万 Token
+S2.5
+1080p
+含视频
+46 积分/百万 Token

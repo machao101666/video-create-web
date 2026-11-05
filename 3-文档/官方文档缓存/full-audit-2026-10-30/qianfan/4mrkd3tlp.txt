@@ -1,0 +1,363 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/4mrkd3tlp
+
+POST
+https://qianfan.baidubce.com/beta/video/generations/qianfan-video
+根据输入的一张首帧图像和文本提示词生成视频，支持多镜头分镜，返回
+task_id
+用于后续查询结果。
+权限说明
+调用本文 API，需使用 API Key 鉴权方式。使用 API Key 鉴权调用 API 的具体流程，请查看
+认证鉴权
+。
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Body 参数
+model
+string
+模型ID。
+固定值：
+k3.0-turbo
+。
+注：模型 ID 区分大小写，请严格按上述写法填写。
+必选
+type
+string
+任务类型。
+固定值：
+img2video
+。
+必选
+model_parameters
+object {3}
+必选
+显示子属性
+隐藏子属性
+contents
+array
+参考素材合集，如提示词、图片等。
+同一个素材的相关字段请放在同一个目录结构中。
+参考格式如下，参数说明详见下文：
+Plain Text
+复制
+"contents": [
+{ "type": "prompt", "text": "string" },
+{ "type": "first_frame", "url": "https://your-cdn.com/start-frame.jpg" }
+]
+必选
+显示子属性
+隐藏子属性
+items
+object {3}
+显示子属性
+隐藏子属性
+type
+string
+素材类型，支持：提示词、首帧图。
+prompt
+：提示词素材标识。
+first_frame
+：首帧图素材标识。
+必选
+text
+string
+文本提示词，可包含正向描述和负向描述。当
+type
+为
+prompt
+时填写。
+内容不超过 2500 个字符。
+可将提示词模板化来满足不同的视频生成需求。
+多镜头视频通过在本字段内嵌固定格式实现，格式为“镜头n,m,words; 镜头n,m,words;”，用半角符号分隔，其中：
+n
+：分镜序号；最多支持 6 个分镜，最少支持 1 个分镜。
+m
+：分镜时长；每个分镜时长不小于 1，所有分镜时长之和等于当前所生成视频总时长。
+words
+：分镜提示词；最大长度 512。
+可选
+url
+string
+首帧图素材内容，支持通过 url 或 base64 的方式提供。当
+type
+为
+first_frame
+时必填。
+图片格式支持
+.jpg
+/
+.jpeg
+/
+.png
+。
+图片文件大小不能超过 50MB。
+图片宽高尺寸不小于 300px，图片宽高比要在 1:2.5 ~ 2.5:1 之间。
+支持仅首帧，暂不支持首帧+尾帧和仅尾帧。
+可选
+settings
+object {2}
+输出配置相关参数，如清晰度、时长等。
+可选
+显示子属性
+隐藏子属性
+resolution
+string
+生成视频的清晰度。
+720p
+：输出清晰度为 720P 的视频。
+1080p
+：输出清晰度为 1080P 的视频。
+可选
+duration
+integer
+生成视频时长，单位为秒（s），默认值：5。
+枚举值：3，4，5，6，7，8，9，10，11，12，13，14，15。
+可选
+options
+object {1}
+通用配置，如回调地址、是否含水印等。
+可选
+显示子属性
+隐藏子属性
+watermark_info
+object {1}
+是否同时生成含水印的结果。
+通过
+enabled
+参数定义，格式：
+"watermark_info": { "enabled": boolean }
+。
+true
+为生成，
+false
+为不生成。
+暂不支持自定义水印。
+可选
+显示子属性
+隐藏子属性
+enabled
+boolean
+是否生成含水印的结果。
+可选
+请求结构
+复制
+POST
+/
+beta
+/
+video
+/
+generations
+/
+qianfan
+-
+video
+HTTP
+/
+1.1
+HOST
+: qianfan.baidubce.com
+Authorization
+: Bearer
+<
+API
+Key
+>
+Content
+-
+Type
+: application
+/
+json
+{
+"model"
+:
+"k3.0-turbo"
+,
+"type"
+:
+"img2video"
+,
+"model_parameters"
+: {
+"contents"
+: [
+{
+"type"
+:
+"prompt"
+,
+"text"
+:
+"一个女孩坐在火车上，望着窗外，神情忧郁，头随着火车轻轻摇晃。"
+},
+{
+"type"
+:
+"first_frame"
+,
+"url"
+:
+"https://your-cdn.com/start-frame.jpg"
+}
+],
+"settings"
+: {
+"resolution"
+:
+"1080p"
+,
+"duration"
+:
+10
+}
+}
+}
+示例代码
+请求示例
+复制
+curl
+-X
+POST
+"https://qianfan.baidubce.com/beta/video/generations/qianfan-video"
+\
+-H
+"Authorization: Bearer bce-v3/ALTAK-******/****"
+\
+-H
+"Content-Type: application/json"
+\
+-d
+'{
+"model": "k3.0-turbo",
+"type": "img2video",
+"model_parameters": {
+"contents": [
+{
+"type": "prompt",
+"text": "一个女孩坐在火车上，望着窗外，神情忧郁，头随着火车轻轻摇晃。"
+},
+{
+"type": "first_frame",
+"url": "https://your-cdn.com/start-frame.jpg"
+}
+],
+"settings": {
+"resolution": "1080p",
+"duration": 10
+}
+}
+}'
+返回响应
+Headers 参数
+除公共头域外，无其它特殊头域
+返回参数
+code
+integer
+错误码。
+必选
+message
+string
+错误信息。
+必选
+request_id
+string
+请求ID。
+必选
+data
+object {5}
+返回数据体，包含任务相关信息。
+必选
+显示子属性
+隐藏子属性
+task_id
+string
+任务ID。
+必选
+task_status
+string
+任务状态。
+submitted
+：已提交
+processing
+：处理中
+succeed
+：成功
+failed
+：失败
+必选
+created_at
+integer
+任务创建时间，Unix 时间戳（毫秒）。
+必选
+updated_at
+integer
+任务更新时间，Unix 时间戳（毫秒）。
+必选
+task_info
+object
+任务详细信息。
+必选
+显示子属性
+隐藏子属性
+响应示例
+复制
+{
+"code"
+:
+0
+,
+"message"
+:
+""
+,
+"request_id"
+:
+"as-i1kccxq9vi"
+,
+"data"
+: {
+"task_id"
+:
+"6a54adf4b8a1abbf0e85f6e8"
+,
+"task_status"
+:
+"submitted"
+,
+"created_at"
+:
+1783934452000
+,
+"updated_at"
+:
+1783934452000
+,
+"task_info"
+: {}
+}
+}
+错误码
+如果调用失败并返回报错信息，请参见错误码进行解决。
+公共错误码：
+查看公共错误码
+视频模型通用错误码
+HTTP状态码
+错误码
+错误信息
+错误描述
+500
+internal_error
+video_generation_internal_error
+video generation service internal error
+400
+invalid_request_error
+invalid_lipsync_argument
+429
+rate_limit_exceeded
+video_generation_concurrency_exceeded
+Rate limit reached for Concurrency
+403
+unsafe_request
+video_generation_prompt_unsafe
+the content of prompt field is unsafe

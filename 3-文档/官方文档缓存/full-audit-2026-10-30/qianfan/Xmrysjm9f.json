@@ -1,0 +1,20 @@
+{
+  "id": "Xmrysjm9f",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Xmrysjm9f",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "1e25c7086d20aa281de6ae19f7a400cabebc28ef668b756e40758a25fd7d97fa",
+  "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries\n本接口根据创建任务时返回的\ntask_id\n获取视频生成任务的状态和结果信息，任务成功后返回生成视频的 URL 。",
+  "parameters": {
+    "Query 参数": [
+      {
+        "name": "task_id",
+        "type": "string",
+        "required": true,
+        "description": "需要查询的视频生成任务的 ID，即创建视频生成任务接口返回的\nid",
+        "children": []
+      }
+    ]
+  },
+  "chars": 2351
+}

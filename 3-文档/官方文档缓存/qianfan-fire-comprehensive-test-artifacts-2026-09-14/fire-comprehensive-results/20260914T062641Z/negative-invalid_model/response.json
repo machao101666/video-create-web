@@ -1,0 +1,14 @@
+{
+  "kind": "negative",
+  "http_status": 404,
+  "response": {
+    "error": {
+      "code": "no_such_model",
+      "message": "API name not exist",
+      "type": "invalid_request_error"
+    },
+    "id": "as-i4sak6ptdp"
+  },
+  "rejected": true,
+  "unexpected_task_id": "as-i4sak6ptdp"
+}

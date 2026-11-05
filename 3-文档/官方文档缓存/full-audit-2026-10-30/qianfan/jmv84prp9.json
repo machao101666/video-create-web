@@ -1,0 +1,100 @@
+{
+  "id": "jmv84prp9",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/jmv84prp9",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "5f077618c8a5235e907e1240da0bd3040d559119fe6b4131ba2d5919b93e6868",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/m-series/tasks/create\n本接口用于创建异步视频生成任务，支持文生视频（t2va）与图生视频（i2va，首帧 / 首尾帧）两类场景。提交成功后返回\ntask_id\n，需通过查询接口轮询任务状态并获取生成视频。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "model",
+        "type": "string",
+        "required": true,
+        "description": "模型名称，可选值\nqianfan-video-v4-max",
+        "children": []
+      },
+      {
+        "name": "content",
+        "type": "array",
+        "required": true,
+        "description": "生成视频的输入信息，支持文本与图片组合",
+        "children": [
+          {
+            "name": "items",
+            "type": "object {4}",
+            "required": false,
+            "description": "",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "required": true,
+                "description": "内容类型，可选\ntext\n（文本）、\nimage_url\n（图片）",
+                "children": []
+              },
+              {
+                "name": "text",
+                "type": "string",
+                "required": false,
+                "description": "文本提示词，\ncontent.type\n为\ntext\n时填写",
+                "children": []
+              },
+              {
+                "name": "role",
+                "type": "string",
+                "required": false,
+                "description": "图片用途，\ncontent.type\n为\nimage_url\n时条件必填：\nfirst_frame\n首帧图片（仅一张图且不填\nrole\n时默认按\nfirst_frame\n处理）、\nlast_frame\n尾帧图片（需与\nfirst_frame\n成对）；\n仅支持文生视频与图生视频（首帧 / 尾帧），不支持多模态参考（参考图 / 参考视频 / 参考音频）",
+                "children": []
+              },
+              {
+                "name": "image_url",
+                "type": "object {1}",
+                "required": false,
+                "description": "图片链接",
+                "children": [
+                  {
+                    "name": "url",
+                    "type": "string",
+                    "required": false,
+                    "description": "图片地址，\ncontent.type\n为\nimage_url\n时填写，支持公网可访问的 URL。\n图片要求：格式 JPG / JPEG / PNG / WEBP / HEIC / HEIF；\n单文件 ≤ 30 MB；宽高范围 [256, 5760] px；\n长宽比（宽 / 高）[0.4, 2.5]；\n数量首帧 ≤ 1、尾帧 ≤ 1",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "resolution",
+        "type": "string",
+        "required": false,
+        "description": "视频分辨率，可选\n480P\n、\n768P\n，默认\n768P\n（不支持\n2K\n）",
+        "children": []
+      },
+      {
+        "name": "duration",
+        "type": "integer",
+        "required": true,
+        "description": "生成视频时长（秒），整数，可选 5~15（不支持 4 秒）",
+        "children": []
+      },
+      {
+        "name": "ratio",
+        "type": "string",
+        "required": false,
+        "description": "视频宽高比，默认\nadaptive\n，可选\nadaptive\n、\n21:9\n、\n16:9\n、\n4:3\n、\n1:1\n、\n3:4\n、\n9:16\n；\n文生视频（\ncontent\n仅含\ntext\n）时\nratio\n必填且不能为\nadaptive\n；\n图生视频（\ncontent\n含图片）时宽高比由输入图片决定，\nratio\n恒按\nadaptive\n处理，传其他值会被忽略",
+        "children": []
+      },
+      {
+        "name": "aigc_watermark",
+        "type": "boolean",
+        "required": false,
+        "description": "是否在生成视频中添加\nAIGC\n标识水印，默认\nfalse",
+        "children": []
+      }
+    ]
+  },
+  "chars": 2340
+}

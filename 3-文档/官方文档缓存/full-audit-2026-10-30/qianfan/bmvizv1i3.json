@@ -1,0 +1,41 @@
+{
+  "id": "bmvizv1i3",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/bmvizv1i3",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "2a6563cab9bb93dfd9e65cadf44fc64d712ebd4828fbe68af345be2a6ddb0528",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/assets?Action=CreateAssetGroup\n建立一个虚拟人像素材组（\nGroupType=AIGC\n），用于归集后续上传的虚拟素材。真人素材组请通过「建立真人认证会话」创建。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "Name",
+        "type": "string",
+        "required": true,
+        "description": "素材组名称",
+        "children": []
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "required": false,
+        "description": "素材组描述",
+        "children": []
+      },
+      {
+        "name": "GroupType",
+        "type": "string",
+        "required": false,
+        "description": "素材组类型，省略或填写\nAIGC\n（虚拟组）",
+        "children": []
+      },
+      {
+        "name": "ProjectName",
+        "type": "string",
+        "required": false,
+        "description": "项目名称，默认\ndefault",
+        "children": []
+      }
+    ]
+  },
+  "chars": 1159
+}

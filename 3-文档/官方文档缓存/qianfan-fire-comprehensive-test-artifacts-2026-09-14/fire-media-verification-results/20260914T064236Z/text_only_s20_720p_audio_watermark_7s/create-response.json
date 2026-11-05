@@ -1,0 +1,43 @@
+{
+  "features": [
+    "S2.0",
+    "720p",
+    "4:3",
+    "duration=7",
+    "generate_audio",
+    "watermark",
+    "return_last"
+  ],
+  "request": {
+    "model": "S2.0",
+    "content": [
+      {
+        "type": "text",
+        "text": "宁静海岸日出，海浪缓慢拍岸，镜头从礁石平稳抬升；生成自然海浪环境声，不出现人物或品牌。"
+      }
+    ],
+    "return_last_frame": true,
+    "generate_audio": true,
+    "ratio": "4:3",
+    "duration": 7,
+    "resolution": "720p",
+    "watermark": true
+  },
+  "create_http_status": 200,
+  "create_latency_s": 0.333,
+  "create_response": {
+    "code": 0,
+    "message": "",
+    "request_id": "as-f632kyc7wj",
+    "data": {
+      "task_id": "6aa7975c36d05f09fb37bbb0",
+      "task_status": "submitted",
+      "created_at": 1789368156000,
+      "updated_at": 1789368156000,
+      "task_info": {}
+    }
+  },
+  "task_id": "6aa7975c36d05f09fb37bbb0",
+  "status": "queued",
+  "timeline": []
+}

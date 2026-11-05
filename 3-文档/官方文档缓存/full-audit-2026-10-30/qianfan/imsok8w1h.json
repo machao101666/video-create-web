@@ -1,0 +1,130 @@
+{
+  "id": "imsok8w1h",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/imsok8w1h",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "f9b6c35eba23ecac8fc576d054f45495a988ac0fac602b320c05c42a370e3c0b",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video/m-series/h3_context_ir\n本接口用于创建提示词优化任务，将原始输入改写为结构化增强提示词，用于提升视频生成效果。生成的提示词可作为创建视频生成任务的\ntext\n内容项使用。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "model",
+        "type": "string",
+        "required": true,
+        "description": "任务使用的模型名称。\n当前支持：\nqianfan-video-v4\n。",
+        "children": []
+      },
+      {
+        "name": "content",
+        "type": "array",
+        "required": true,
+        "description": "输入内容项列表，用于描述本次任务的文本、图片、视频和音频输入。\n支持以下输入组合：\n文生视频：仅包含\ntext\n内容项。\n图生视频：包含\nfirst_frame\n图片内容项，可搭配\nlast_frame\n，首帧与尾帧须成对使用。\n多模态参考生视频：包含\nreference_image\n、\nreference_video\n或\nreference_audio\n内容项。",
+        "children": [
+          {
+            "name": "items",
+            "type": "object {6}",
+            "required": false,
+            "description": "",
+            "children": [
+              {
+                "name": "type",
+                "type": "string",
+                "required": true,
+                "description": "内容项的类型。\ntext\n：文本提示词。\nimage_url\n：图片输入。\nvideo_url\n：视频输入。\naudio_url\n：音频输入。",
+                "children": []
+              },
+              {
+                "name": "role",
+                "type": "string",
+                "required": false,
+                "description": "内容项的位置或用途，媒体类内容项条件必填。\nfirst_frame\n：首帧图片，用于图生视频。仅传入一张图片且未设置该字段时，默认按\nfirst_frame\n处理。\nlast_frame\n：尾帧图片，用于图生视频首尾帧模式，须与\nfirst_frame\n成对使用。\nreference_image\n：参考图片，用于多模态参考生视频。\nreference_video\n：参考视频，用于多模态参考生视频。\nreference_audio\n：参考音频，用于多模态参考生视频。",
+                "children": []
+              },
+              {
+                "name": "text",
+                "type": "string",
+                "required": false,
+                "description": "文本提示词，\ntype\n取值为\ntext\n时必填。",
+                "children": []
+              },
+              {
+                "name": "image_url",
+                "type": "object {1}",
+                "required": false,
+                "description": "图片输入对象，\ntype\n取值为\nimage_url\n时必填。\n格式：JPG、JPEG、PNG、WEBP、HEIC、HEIF。\n大小：单个文件不超过 30 MB。\n尺寸：宽和高均为 256~5760 px，宽高比（宽/高）为 0.4~2.5。\n数量：首帧最多 1 张，尾帧最多 1 张，参考图片最多 9 张。",
+                "children": [
+                  {
+                    "name": "url",
+                    "type": "string",
+                    "required": true,
+                    "description": "图片的公网可访问 URL。",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "name": "video_url",
+                "type": "object {1}",
+                "required": false,
+                "description": "视频输入对象，\ntype\n取值为\nvideo_url\n时必填。\n格式：MP4、MOV，视频编码支持 H.264/AVC、H.265/HEVC，音频编码支持 AAC、MP3。\n大小：单个文件不超过 50 MB。\n时长：单个文件 2~15 秒，多个文件总时长不超过 15 秒。\n尺寸：宽和高均为 256~5760 px，宽高比（宽/高）为 0.4~2.5。\n帧率：23.976~60 fps。\n数量：最多 3 个。",
+                "children": [
+                  {
+                    "name": "url",
+                    "type": "string",
+                    "required": true,
+                    "description": "视频的公网可访问 URL。",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "name": "audio_url",
+                "type": "object {1}",
+                "required": false,
+                "description": "音频输入对象，\ntype\n取值为\naudio_url\n时必填。\n格式：WAV、MP3。\n大小：单个文件不超过 15 MB。\n时长：单个文件 2~15 秒，多个文件总时长不超过 15 秒。\n数量：最多 3 个。",
+                "children": [
+                  {
+                    "name": "url",
+                    "type": "string",
+                    "required": true,
+                    "description": "音频的公网可访问 URL。",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "resolution",
+        "type": "string",
+        "required": false,
+        "description": "生成视频的分辨率。\n768P\n：768P 分辨率。\n2K\n：2K 分辨率。",
+        "children": []
+      },
+      {
+        "name": "duration",
+        "type": "integer",
+        "required": true,
+        "description": "生成视频的时长，单位：秒。\n取值范围：4~15 的整数。",
+        "children": []
+      },
+      {
+        "name": "ratio",
+        "type": "string",
+        "required": false,
+        "description": "生成视频的宽高比，默认值\nadaptive\n，表示由输入内容自适应选择最合适的宽高比，实际比例可在查询任务接口的\nratio\n字段中获取。\n不同场景的取值要求如下：\n文生视频：必填，且不可取\nadaptive\n，可取\n21:9\n、\n16:9\n、\n4:3\n、\n1:1\n、\n3:4\n、\n9:16\n。\n图生视频：宽高比由输入图片决定，取值恒为\nadaptive\n。传入其他合法值不会报错，但会被忽略。\n多模态参考生视频：可选，默认\nadaptive\n，也可指定上述任一具体比例。",
+        "children": []
+      },
+      {
+        "name": "aigc_watermark",
+        "type": "boolean",
+        "required": false,
+        "description": "是否在生成视频中添加 AIGC 标识水印。\ntrue\n：添加。\nfalse\n：不添加，默认值。",
+        "children": []
+      }
+    ]
+  },
+  "chars": 3567
+}

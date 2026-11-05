@@ -1,0 +1,48 @@
+{
+  "id": "Umvjchfvn",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Umvjchfvn",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "6752208a66ebaf868f1306612dd39f21fb8b948e1414c453ebbd3543a0599065",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/assets?Action=CreateAsset\n通过公网可访问的 URL 上传图片、视频或音频素材，归属到指定素材组。返回素材 ID，需再查询素材状态确认是否可用。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "GroupId",
+        "type": "string",
+        "required": true,
+        "description": "所属素材组 ID（虚拟组或已认证真人组）",
+        "children": []
+      },
+      {
+        "name": "URL",
+        "type": "string",
+        "required": true,
+        "description": "素材文件的公网可访问\nHTTP(S)\n地址",
+        "children": []
+      },
+      {
+        "name": "AssetType",
+        "type": "string",
+        "required": false,
+        "description": "素材类型，默认\nImage\n。可选值：\n·\nImage\n：图片\n·\nVideo\n：视频\n·\nAudio\n：音频",
+        "children": []
+      },
+      {
+        "name": "Name",
+        "type": "string",
+        "required": false,
+        "description": "素材显示名",
+        "children": []
+      },
+      {
+        "name": "ProjectName",
+        "type": "string",
+        "required": false,
+        "description": "项目名称，默认\ndefault",
+        "children": []
+      }
+    ]
+  },
+  "chars": 1359
+}

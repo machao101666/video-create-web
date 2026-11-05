@@ -1,0 +1,20 @@
+{
+  "id": "9mvi4g8hu",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/9mvi4g8hu",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "e20c19aa40b0781f17348e409964bdb87eacd2c90edbe088f8b1ea4d363cfa8e",
+  "endpoint": "DELETE\nhttps://qianfan.baidubce.com/v2/mm/fire/generations/tasks/{taskID}\n对指定任务执行取消（排队中）或删除（已结束）操作，删除后不支持查询。",
+  "parameters": {
+    "URL 参数": [
+      {
+        "name": "taskID",
+        "type": "string",
+        "required": true,
+        "description": "要取消或删除的视频生成任务 ID",
+        "children": []
+      }
+    ]
+  },
+  "chars": 816
+}

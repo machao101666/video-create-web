@@ -1,0 +1,262 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MiniMax API",
+    "description": "MiniMax video template generation API",
+    "license": {
+      "name": "MIT"
+    },
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.minimax.io"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/video_template_generation": {
+      "post": {
+        "summary": "Video Template Generation",
+        "operationId": "videoTemplateGeneration",
+        "tags": ["Video"],
+        "parameters": [
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "description": "The media type of the request body. Must be set to `application/json` to ensure the data is sent in JSON format.",
+            "schema": {
+              "type": "string",
+              "enum": ["application/json"],
+              "default": "application/json"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoTemplateGenerationReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoTemplateGenerationResp"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/query/video_template_generation": {
+      "get": {
+        "operationId": "queryVideoTemplateGenerationTask",
+        "tags": ["Video"],
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "query",
+            "required": true,
+            "description": "The ID of the task to query. You can only query tasks created under the current account.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "401047179385389059"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryVideoTemplateGenerationTaskResp"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": ["error", "message"],
+        "properties": {
+          "error": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Error code"
+          },
+          "message": {
+            "type": "string",
+            "description": "Error message"
+          }
+        }
+      },
+      "VideoTemplateGenerationReq": {
+        "type": "object",
+        "required": ["template_id"],
+        "properties": {
+          "template_id": {
+            "type": "string",
+            "description": "The ID of the video template. For details on available IDs and required inputs, see [Video Agent Template List](/faq/video-agent-templates)."
+          },
+          "text_inputs": {
+            "type": "array",
+            "description": "An array of text inputs used to fill the text fields in the template. The requirements vary by template.",
+            "items": {
+              "$ref": "#/components/schemas/TextInput"
+            }
+          },
+          "media_inputs": {
+            "type": "array",
+            "description": "An array of media inputs (e.g., images) used to fill the media fields in the template. The requirements vary by template.",
+            "items": {
+              "$ref": "#/components/schemas/MediaInput"
+            }
+          },
+          "callback_url": {
+            "type": "string",
+            "description": "A callback URL to receive task status updates. You can configure this parameter to receive asynchronous notifications when the task status changes.\n\n**1. URL Verification:** Once configured, the MiniMax server will send a `POST` request to the `callback_url` containing a `challenge` field. Your server must return the same `challenge` value within 3 seconds to complete verification.\n\n**2. Status Updates:** After verification, MiniMax will push the latest task status to the callback URL whenever the task state changes. The pushed data structure is identical to the response body of the task query API.\n\nThe `status` field in the callback includes the following states:\n- `processing` - In progress\n- `success` - Completed successfully\n- `failed` - Failed\n\nCallback Service Example:\n```python dark\nfrom fastapi import FastAPI, HTTPException, Request\nfrom fastapi.middleware.cors import CORSMiddleware\nimport json\n\napp = FastAPI()\n\n@app.post(\"/get_callback\")\nasync def get_callback(request: Request):\n    try:\n        json_data = await request.json()\n        challenge = json_data.get(\"challenge\")\n        if challenge is not None:\n            # Verification request, return challenge as is\n            return {\"challenge\": challenge}\n        else:\n            # Callback request, handle your own logic here\n            # Example payload:\n            # {\n            #     \"task_id\": \"115334141465231360\",\n            #     \"status\": \"Success\",\n            #     \"file_id\": \"205258526306433\",\n            #     \"base_resp\": {\n            #         \"status_code\": 0,\n            #         \"status_msg\": \"success\"\n            #     }\n            # }\n            return {\"status\": \"success\"}\n    except Exception as e:\n        raise HTTPException(status_code=500, detail=str(e))\n\nif __name__ == \"__main__\":\n    import uvicorn\n    uvicorn.run(\n        app,  # required\n        host=\"0.0.0.0\",  # required\n        port=8000,  # required, can be customized\n        # ssl_keyfile=\"yourname.yourDomainName.com.key\", # optional, enable SSL if needed\n        # ssl_certfile=\"yourname.yourDomainName.com.crt\", # optional, enable SSL if needed\n    )\n```"
+          }
+        },
+        "example": {
+          "template_id": "393769180141805569",
+          "media_inputs": [
+            {
+              "value": "https://cdn.hailuoai.com/prod/2024-09-18-16/user/multi_chat_file/9c0b5c14-ee88-4a5b-b503-4f626f018639.jpeg"
+            }
+          ],
+          "text_inputs": [{ "value": "Lion" }]
+        }
+      },
+      "VideoTemplateGenerationResp": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "description": "The unique ID of the task, used to query task status later."
+          },
+          "base_resp": {
+            "$ref": "#/components/schemas/BaseResp"
+          }
+        },
+        "example": {
+          "task_id": "401047179385389059",
+          "base_resp": {
+            "status_code": 0,
+            "status_msg": "success"
+          }
+        }
+      },
+      "QueryVideoTemplateGenerationTaskResp": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "description": "The ID of the queried task."
+          },
+          "status": {
+            "$ref": "#/components/schemas/VideoProcessStatus"
+          },
+          "video_url": {
+            "type": "string",
+            "description": "Returned when the task is successful. The download URL of the generated video.\n\n⚠️ Note: The download link is valid for 9 hours."
+          },
+          "base_resp": {
+            "$ref": "#/components/schemas/QueryBaseResp"
+          }
+        },
+        "example": {
+          "task_id": "401047179385389059",
+          "status": "Success",
+          "video_url": "https://cdn.hailuoai.com/prod/video_20250714_141232_cdc5ba74.mp4",
+          "base_resp": {
+            "status_code": 0,
+            "status_msg": "success"
+          }
+        }
+      },
+      "VideoProcessStatus": {
+        "type": "string",
+        "enum": ["Preparing", "Processing", "Success", "Fail"],
+        "description": "The status of the task. Possible values:\n\n- `Preparing` – Preparing\n- `Processing` – In progress\n- `Success` – Completed successfully\n- `Fail` – Failed"
+      },
+      "TextInput": {
+        "type": "object",
+        "required": ["value"],
+        "properties": {
+          "value": {
+            "type": "string",
+            "description": "The text content to be filled in."
+          }
+        }
+      },
+      "MediaInput": {
+        "type": "object",
+        "required": ["value"],
+        "properties": {
+          "value": {
+            "type": "string",
+            "description": "The image file. Supports both public URLs and Base64-encoded Data URLs (`data:image/jpeg;base64,...`).\n\nImage requirements:\n- Format: JPG, JPEG, PNG, WebP\n- Size: less than 20MB\n- Dimensions: shorter side must be greater than 300px\n- Aspect ratio: between 2:5 and 5:2"
+          }
+        }
+      },
+      "BaseResp": {
+        "type": "object",
+        "description": "Contains the status code and message.",
+        "properties": {
+          "status_code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Status code and meanings:\n\n`0`: Request successful\n`1002`: Rate limit triggered, please try again later\n`1004`: Authentication failed, check if the API Key is correct\n`1008`: Insufficient account balance\n`1026`: Text contains sensitive content, please adjust\n`2013`: Invalid parameters, check if inputs meet requirements\n`2049`: Invalid API Key, please verify\n\nFor more information, please refer to the [Error Code Reference](/api-reference/errorcode)."
+          },
+          "status_msg": {
+            "type": "string",
+            "description": "Detailed error description."
+          }
+        }
+      },
+      "QueryBaseResp": {
+        "type": "object",
+        "description": "Contains the status code and details.",
+        "properties": {
+          "status_code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Status codes and their meanings:\n\n`0`: Request successful\n`1002`: Rate limit triggered, please try again later\n`1004`: Authentication failed, check if the API Key is correct\n`1026`: Input content contains sensitive material\n`1027`: Generated video contains sensitive material\n\nFor more information, please refer to the [Error Code Reference](https://platform.minimax.io/docs/api-reference/errorcode)."
+          },
+          "status_msg": {
+            "type": "string",
+            "description": "Status message. Returns success if the request is successful."
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "`HTTP: Bearer Auth`\n- Security Scheme Type: http\n- HTTP Authorization Scheme: `Bearer API_key`, can be found in [Account Management>API Keys](https://platform.minimax.io/user-center/basic-information/interface-key)."
+      }
+    }
+  }
+}

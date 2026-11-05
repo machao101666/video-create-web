@@ -1,0 +1,19 @@
+{
+  "request": null,
+  "http_status": 200,
+  "latency_s": 0.225,
+  "response": {
+    "code": 0,
+    "message": "success",
+    "request_id": "as-zmg5ncky7b",
+    "result": {
+      "Id": "6aa77b76f33764a7c58537cc",
+      "Name": "codex-fire-smoke-20260914-044332",
+      "Description": "temporary Fire asset CRUD smoke test",
+      "GroupType": "AIGC",
+      "ProjectName": "hnhfy",
+      "CreateTime": "2026-09-14T04:43:33Z",
+      "UpdateTime": "2026-09-14T04:43:33Z"
+    }
+  }
+}

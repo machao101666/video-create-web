@@ -1,0 +1,14 @@
+{
+  "kind": "negative",
+  "http_status": 400,
+  "response": {
+    "error": {
+      "code": "invalid_argument",
+      "message": "you must provide a model parameter",
+      "type": "invalid_request_error"
+    },
+    "id": "as-xyjze3p6n4"
+  },
+  "rejected": true,
+  "unexpected_task_id": "as-xyjze3p6n4"
+}

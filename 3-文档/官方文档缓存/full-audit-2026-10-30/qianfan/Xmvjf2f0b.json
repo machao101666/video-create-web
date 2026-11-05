@@ -1,0 +1,27 @@
+{
+  "id": "Xmvjf2f0b",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Xmvjf2f0b",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "4a5d8ad45d1d8354c0e29148ea0152e688b0a01b12ad17fe387f192d6b2c97e8",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/assets?Action=GetVisualValidateResult\n使用建立会话返回的\nGroupId\n查询真人认证结果，通过返回的\nStatus\n判断认证进度；认证完成后该真人素材组即可用于上传真人素材。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "GroupId",
+        "type": "string",
+        "required": true,
+        "description": "建立真人认证会话返回的真人素材组 ID",
+        "children": []
+      },
+      {
+        "name": "ProjectName",
+        "type": "string",
+        "required": false,
+        "description": "项目名称，默认\ndefault",
+        "children": []
+      }
+    ]
+  },
+  "chars": 1692
+}

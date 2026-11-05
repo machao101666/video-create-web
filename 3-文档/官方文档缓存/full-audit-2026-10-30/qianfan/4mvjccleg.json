@@ -1,0 +1,20 @@
+{
+  "id": "4mvjccleg",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/4mvjccleg",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "ae78cc2bfe87bb387f2e1357b46ceac2934d9684f6007a9ac81af524799a72d9",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/assets?Action=DeleteAssetGroup\n删除指定素材组。删除可能涉及组内素材及关联资源，操作不可撤销，请谨慎调用。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "Id",
+        "type": "string",
+        "required": true,
+        "description": "素材组 ID",
+        "children": []
+      }
+    ]
+  },
+  "chars": 938
+}

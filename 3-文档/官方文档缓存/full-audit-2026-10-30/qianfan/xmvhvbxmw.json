@@ -1,0 +1,193 @@
+{
+  "id": "xmvhvbxmw",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/xmvhvbxmw",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "ef57188aa9c48b3958664875b38fa71bb752714f757c149f13389f611dfee96a",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/generations/tasks\n根据文本、图片、音频、视频等输入创建视频生成任务，异步返回任务 ID，需通过查询接口获取结果。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "model",
+        "type": "string",
+        "required": true,
+        "description": "模型 ID，可选值：\n·\nS2.0\n·\nS2.0-Fast\n·\nS2.0-Mini\n·\nS2.5",
+        "children": []
+      },
+      {
+        "name": "content",
+        "type": "object {6}",
+        "required": true,
+        "description": "输入内容列表，支持文本、图片、视频、音频及其组合。\n支持以下组合：\n· 纯文本\n· 文本（可选）+ 图片\n· 文本（可选）+ 视频\n· 文本（可选）+ 音频（仅 S2.5 支持单独传入音频）\n· 文本（可选）+ 图片 + 音频\n· 文本（可选）+ 图片 + 视频\n· 文本（可选）+ 视频 + 音频\n· 文本（可选）+ 图片 + 视频 + 音频\n注：不支持直接上传含真人人脸的参考图/视频，真人肖像需通过真人认证素材（asset:// 引用）方式使用",
+        "children": [
+          {
+            "name": "type",
+            "type": "string",
+            "required": true,
+            "description": "内容类型，可选值：\n·\ntext\n：文本\n·\nimage_url\n：图片\n·\nvideo_url\n：视频\n·\naudio_url\n：音频",
+            "children": []
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "required": false,
+            "description": "文本提示词，\ntype=text\n时必填；建议中文≤500 字、英文≤1000 词",
+            "children": []
+          },
+          {
+            "name": "role",
+            "type": "string",
+            "required": false,
+            "description": "素材用途，可选值：\n·\nfirst_frame\n：首帧\n·\nlast_frame\n：尾帧\n·\nreference_image\n：参考图\n·\nreference_video\n：参考视频\n·\nreference_audio\n：参考音频",
+            "children": []
+          },
+          {
+            "name": "image_url",
+            "type": "object {1}",
+            "required": false,
+            "description": "type=image_url\n时必填",
+            "children": [
+              {
+                "name": "url",
+                "type": "string",
+                "required": false,
+                "description": "图片来源，支持公网\nURL\n、\nBase64\n编码、素材\nID\n（asset://<素材ID>）",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "video_url",
+            "type": "object {1}",
+            "required": false,
+            "description": "type=video_url\n时必填",
+            "children": [
+              {
+                "name": "url",
+                "type": "string",
+                "required": false,
+                "description": "视频来源，支持公网\nURL\n、素材\nID\n（asset://<素材ID>）",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "audio_url",
+            "type": "object {1}",
+            "required": false,
+            "description": "type=audio_url\n时必填，单独传入音频仅 S2.5 支持",
+            "children": [
+              {
+                "name": "url",
+                "type": "string",
+                "required": false,
+                "description": "音频来源，支持公网\nURL\n、素材\nID\n（asset://<素材ID>）",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ratio",
+        "type": "string",
+        "required": false,
+        "description": "视频宽高比，默认\nadaptive\n。可选值：\n·\n16:9\n·\n4:3\n·\n1:1\n·\n3:4\n·\n9:16\n·\n21:9\n·\nadaptive\n：根据输入自动适配",
+        "children": []
+      },
+      {
+        "name": "resolution",
+        "type": "string",
+        "required": false,
+        "description": "视频分辨率，默认\n720p\n。可选值：\n·\n480p\n·\n720p\n·\n1080p\n·\n4k\n注：S2.0 支持至\n4k\n；S2.5 支持至\n1080p\n；S2.0-Fast / S2.0-Mini 支持至\n720p",
+        "children": []
+      },
+      {
+        "name": "duration",
+        "type": "integer",
+        "required": false,
+        "description": "生成视频时长（秒），与\nframes\n二选一，\nframes\n优先；S2.0 取值\n[4,15]\n、S2.5 取值\n[4,30]\n，或\n-1\n表示由模型智能选择时长",
+        "children": []
+      },
+      {
+        "name": "frames",
+        "type": "integer",
+        "required": false,
+        "description": "生成视频帧数，与\nduration\n二选一且优先级更高，用于生成小数秒视频",
+        "children": []
+      },
+      {
+        "name": "generate_audio",
+        "type": "boolean",
+        "required": false,
+        "description": "是否生成有声视频，默认\ntrue\n；\ntrue\n时模型自动生成与画面同步的人声、音效及背景音乐",
+        "children": []
+      },
+      {
+        "name": "return_last_frame",
+        "type": "boolean",
+        "required": false,
+        "description": "是否返回生成视频的尾帧图像，默认\nfalse\n；\ntrue\n时可通过查询接口获取尾帧图，用于生成连续视频",
+        "children": []
+      },
+      {
+        "name": "watermark",
+        "type": "boolean",
+        "required": false,
+        "description": "是否添加水印，默认\nfalse\n；\ntrue\n时视频右下角展示「AI 生成」水印",
+        "children": []
+      },
+      {
+        "name": "output_format",
+        "type": "string",
+        "required": false,
+        "description": "输出视频格式，默认\nmp4\n。可选值：\n·\nmp4\n：通用格式\n·\nmov\n：专业色彩格式（仅 S2.5 支持，适用于调色、抠像等专业后期）",
+        "children": []
+      },
+      {
+        "name": "omni_reference_task_type",
+        "type": "string",
+        "required": false,
+        "description": "全模态参考任务类型引导，仅 S2.5 支持，用于提前校验子任务参数约束。默认\nauto\n。可选值：\n·\nauto\n：自动判定\n·\nreference\n：参考生视频\n·\nedit\n：视频编辑\n·\nextend\n：视频延长",
+        "children": []
+      },
+      {
+        "name": "execution_expires_after",
+        "type": "integer",
+        "required": false,
+        "description": "任务超时阈值（秒），从创建时间起算，默认\n172800\n（48 小时），取值范围\n[3600, 259200]\n；超时任务自动终止并标记为\nexpired",
+        "children": []
+      },
+      {
+        "name": "priority",
+        "type": "integer",
+        "required": false,
+        "description": "执行优先级，默认\n0\n，数值越大优先级越高；高优先级请求会插队到同优先级队列前执行",
+        "children": []
+      },
+      {
+        "name": "callback_url",
+        "type": "string",
+        "required": false,
+        "description": "回调地址，任务状态变化时以\nPOST\n推送结果，推送内容结构与查询接口返回体一致",
+        "children": []
+      },
+      {
+        "name": "tools",
+        "type": "object {1}",
+        "required": false,
+        "description": "工具配置，\ntools[].type=web_search\n时开启联网搜索",
+        "children": [
+          {
+            "name": "type",
+            "type": "string",
+            "required": false,
+            "description": "使用的工具",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "chars": 5311
+}

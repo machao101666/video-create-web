@@ -1,0 +1,48 @@
+{
+  "id": "Vmvhyw5xc",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Vmvhyw5xc",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "af0f0e11f4d8a54f5ab2a725c945df18b8795c2b5bf9d7a8a08c6a8120ac44cb",
+  "endpoint": "GET\nhttps://qianfan.baidubce.com/v2/mm/fire/generations/tasks\n按条件分页查询视频生成任务列表。",
+  "parameters": {
+    "Query 参数": [
+      {
+        "name": "page_num",
+        "type": "integer",
+        "required": false,
+        "description": "返回结果页码，默认\n1",
+        "children": []
+      },
+      {
+        "name": "page_size",
+        "type": "integer",
+        "required": false,
+        "description": "每页结果数量，默认\n20",
+        "children": []
+      },
+      {
+        "name": "filter.status",
+        "type": "string",
+        "required": false,
+        "description": "按任务状态筛选，可选值：\n·\nqueued\n：排队中\n·\nrunning\n：运行中\n·\nsucceeded\n：成功\n·\nfailed\n：失败\n·\ncancelled\n：已取消",
+        "children": []
+      },
+      {
+        "name": "filter.task_ids",
+        "type": "string",
+        "required": false,
+        "description": "按任务 ID 精确筛选，支持多个，需通过重复参数名传递（如\nfilter.task_ids=id1&filter.task_ids=id2\n）",
+        "children": []
+      },
+      {
+        "name": "filter.model",
+        "type": "string",
+        "required": false,
+        "description": "按模型名称筛选",
+        "children": []
+      }
+    ]
+  },
+  "chars": 2951
+}

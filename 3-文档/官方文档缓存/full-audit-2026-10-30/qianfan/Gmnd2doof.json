@@ -1,0 +1,27 @@
+{
+  "id": "Gmnd2doof",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Gmnd2doof",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "c1c984f4c1fb33631ca32ad8db13ac44dbc4fe463d37d21b6893de22d23f5abc",
+  "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video?task_id={task_id}&model={model}\n根据\ntask_id\n和\nmodel\n获取自定义音色生成结果信息。",
+  "parameters": {
+    "Query 参数": [
+      {
+        "name": "task_id",
+        "type": "string",
+        "required": true,
+        "description": "此次自定义音色生成的任务ID。",
+        "children": []
+      },
+      {
+        "name": "model",
+        "type": "string",
+        "required": false,
+        "description": "创建当前任务的模型名称。\n固定值：\nCustom-Voice\n。",
+        "children": []
+      }
+    ]
+  },
+  "chars": 2369
+}

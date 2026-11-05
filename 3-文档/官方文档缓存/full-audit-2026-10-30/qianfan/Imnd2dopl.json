@@ -1,0 +1,34 @@
+{
+  "id": "Imnd2dopl",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Imnd2dopl",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "383df02f5dee057cf958f4ee2444fa6c9ba021d196d2b123f9bbb4ba4f91c87b",
+  "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video?model={model}&pageNum={pageNum}&pageSize={pageSize}\n查询预置音色生成任务状态，返回预置元素数据，包含音色名称、描述等信息。",
+  "parameters": {
+    "Query 参数": [
+      {
+        "name": "model",
+        "type": "string",
+        "required": true,
+        "description": "模型名称。\n固定值：\nPresets-Voices\n。",
+        "children": []
+      },
+      {
+        "name": "pageNum",
+        "type": "string",
+        "required": false,
+        "description": "页码，取值范围：[1, 1000]，默认值：1。",
+        "children": []
+      },
+      {
+        "name": "pageSize",
+        "type": "string",
+        "required": false,
+        "description": "每页数据量，取值范围：[1, 1000]，默认值：30。",
+        "children": []
+      }
+    ]
+  },
+  "chars": 2573
+}

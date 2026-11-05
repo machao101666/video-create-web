@@ -1,0 +1,177 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/qmv7tkg0h
+
+POST
+https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets-group/real-person-verify
+拉起端上 H5 活体认证页，用于真人人像素材入库前的肖像授权与活体认证。认证通过后自动创建一个真人素材组（GroupType=LivenessFace）。具体使用流程如下：
+如需使用虚拟人像，则无需调用本接口，具体流程如下：
+权限说明
+调用本文API，需使用API Key鉴权方式。使用API Key鉴权调用API流程，具体调用流程，请查看
+认证鉴权
+。
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Body 参数
+Name
+string
+真人素材组名称
+必选
+请求结构
+复制
+POST
+/
+beta
+/
+aigc
+/
+generations
+/
+qianfan
+-
+assets
+-
+group
+/
+real
+-
+person
+-
+verify
+HTTP
+/
+1.1
+HOST
+: qianfan.baidubce.com
+Authorization
+: Bearer
+<
+API
+Key
+>
+Content
+-
+Type
+: application
+/
+json
+{
+"Name"
+:
+"真人认证组"
+}
+示例代码
+请求示例
+复制
+curl
+-X
+POST
+"https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets-group/real-person-verify"
+-H
+"Authorization: Bearer <API Key>"
+-H
+"Content-Type: application/json"
+-d
+'{ "Name": "真人认证组" }'
+返回响应
+Headers 参数
+除公共头域外，无其它特殊头域
+返回参数
+code
+integer
+错误码,0 表示成功
+可选
+message
+string
+提示信息,成功时为空串
+可选
+request_id
+string
+本次请求 ID
+可选
+result
+object {2}
+返回结果对象
+可选
+显示子属性
+隐藏子属性
+ResponseMetadata
+object {0}
+响应元信息
+可选
+显示子属性
+隐藏子属性
+暂无参数
+Result
+object {3}
+结果信息
+可选
+显示子属性
+隐藏子属性
+Id
+string
+占位素材组 ID,此时不代表认证通过
+可选
+H5Link
+string
+活体认证 H5 页面链接,交终端用户在手机端完成认证
+⚠️注意：返回的 JSON 中，链接内的 & 会以 \u0026 转义形式出现，属标准 JSON 转义；使用 JSON 解析器（如 json.loads / JSON.parse）解析后即为真实可打开的链接。如手工复制原始响应串，需先把 \u0026 还原为 &，否则链接无法打开。
+可选
+BytedToken
+string
+认证会话凭证,用于查询认证结果
+可选
+响应示例
+复制
+{
+"code"
+:
+0
+,
+"message"
+:
+""
+,
+"request_id"
+:
+"as-w5sis2txxx"
+,
+"result"
+: {
+"ResponseMetadata"
+: {
+"RequestId"
+:
+"8d5d0c3d0b5a462fa5da599959a1exxx"
+,
+"Action"
+:
+"CreateVisualValidateSession"
+,
+"Version"
+:
+"2024-01-01"
+,
+"Service"
+:
+"xxx"
+,
+"Region"
+:
+"cn-beijing"
+},
+"Result"
+: {
+"BytedToken"
+:
+"2026101414561095A226CE5E8BA45F7xxx"
+,
+"H5Link"
+:
+"xxxxxxxxxxxxxxxxx"
+,
+"Id"
+:
+"6acf27a4b07993ec4af30xxx"
+}
+}
+}

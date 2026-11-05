@@ -1,0 +1,11 @@
+{
+  "downloads": {
+    "video": {
+      "error": "<HTTPError 403: 'Forbidden'>"
+    },
+    "last_frame": {
+      "error": "<HTTPError 403: 'Forbidden'>"
+    }
+  },
+  "checks": null
+}

@@ -1,0 +1,29 @@
+{
+  "model": "S2.0-Mini",
+  "content": [
+    {
+      "type": "text",
+      "text": "使用〖图片 1〗作为视觉参考、〖音频 1〗作为背景音，生成竖屏写实风景短片。"
+    },
+    {
+      "type": "image_url",
+      "image_url": {
+        "url": "https://picsum.photos/id/27/1280/720"
+      },
+      "role": "reference_image"
+    },
+    {
+      "type": "audio_url",
+      "audio_url": {
+        "url": "https://samplelib.com/lib/preview/mp3/sample-3s.mp3"
+      },
+      "role": "reference_audio"
+    }
+  ],
+  "return_last_frame": false,
+  "generate_audio": true,
+  "ratio": "9:16",
+  "duration": 4,
+  "resolution": "480p",
+  "watermark": false
+}

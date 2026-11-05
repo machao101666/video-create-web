@@ -1,0 +1,42 @@
+{
+  "id": "Tmmt3c9m0",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Tmmt3c9m0",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "a3952482c31ce1c6d12a878ea1a79f07f792b51a74896f18dfc4bb0d397b305f",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/image/qianfan-image-v1\n创建智能补全主体图任务，提交异步图像生成请求，返回任务ID及初始任务状态。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "model",
+        "type": "string",
+        "required": true,
+        "description": "指定的图像生成模型。\n固定值：\nmulti-shot\n。",
+        "children": []
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": true,
+        "description": "任务类型。\nmulti-shot\n：支持智能补全主体图，模型范围：multi-shot",
+        "children": []
+      },
+      {
+        "name": "model_parameters",
+        "type": "object {1}",
+        "required": true,
+        "description": "",
+        "children": [
+          {
+            "name": "element_frontal_image",
+            "type": "string",
+            "required": false,
+            "description": "主体正面参考图，支持传入图片Base64编码或图片URL（确保可访问）。\n图片格式支持：\n.jpg\n/\n.jpeg\n/\n.png\n尺寸要求：图片文件大小不能超过\n10MB\n，图片宽高尺寸不小于\n300px\n，图片宽高比要在\n1:2.5\n~\n2.5:1\n之间。",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "chars": 2287
+}

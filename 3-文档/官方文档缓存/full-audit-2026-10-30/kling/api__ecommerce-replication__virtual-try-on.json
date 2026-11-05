@@ -1,0 +1,569 @@
+{
+  "url": "https://klingai.com/document-api/api/ecommerce-replication/virtual-try-on",
+  "title": {
+    "en": "Virtual Try-on",
+    "zh": "虚拟试穿"
+  },
+  "endpoints": [
+    {
+      "id": "create-virtual-try-on",
+      "method": "POST",
+      "path": "/solutions/virtual_try_on",
+      "title": {
+        "en": "Create Task",
+        "zh": "创建任务"
+      },
+      "description": {
+        "en": "Submit a virtual try-on task and get back a task ID for subsequent status queries.",
+        "zh": "提交一个虚拟试穿任务，返回任务 ID 用于后续状态查询。"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "type": "string",
+          "required": true,
+          "default": "application/json",
+          "description": {
+            "en": "Request body format",
+            "zh": "请求体数据格式"
+          }
+        },
+        {
+          "name": "Authorization",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Authentication credential, refer to API Authentication",
+            "zh": "鉴权凭证，获取方式参见接口鉴权文档"
+          }
+        }
+      ],
+      "requestBody": [
+        {
+          "name": "contents",
+          "type": "array",
+          "required": true,
+          "description": {
+            "en": "The list of input image assets. It must contain exactly 1 product_image and 1 person_image, 2 items in total.",
+            "zh": "输入图片资产列表，必须包含且仅包含 1 项 product_image 和 1 项 person_image，共 2 项。"
+          },
+          "notes": [
+            {
+              "en": "- The reference format is as follows; see below for parameter descriptions:\n```json\n\"contents\": [\n  {\n    \"type\": \"product_image\",\n    \"url\": \"https://cdn.example.com/product.jpg\"\n  },\n  {\n    \"type\": \"person_image\",\n    \"url\": \"https://cdn.example.com/person.jpg\"\n  }\n]\n```",
+              "zh": "- 参考格式如下，参数说明详见下文：\n```json\n\"contents\": [\n  {\n    \"type\": \"product_image\",\n    \"url\": \"https://cdn.example.com/product.jpg\"\n  },\n  {\n    \"type\": \"person_image\",\n    \"url\": \"https://cdn.example.com/person.jpg\"\n  }\n]\n```"
+            },
+            {
+              "en": "- Provide one item of each type, in any order; missing either type causes the request to fail.",
+              "zh": "- 两种类型各提供 1 项，顺序不限；缺少任意一种类型将导致请求失败。"
+            }
+          ],
+          "children": [
+            {
+              "name": "type",
+              "type": "string",
+              "required": true,
+              "description": {
+                "en": "The image type enum value, specifying what the current entry is used for.",
+                "zh": "图片类型枚举值，指定当前条目的图片用途。"
+              },
+              "enum": [
+                "product_image",
+                "person_image"
+              ],
+              "notes": [
+                {
+                  "en": "- Enum values: `product_image`, `person_image`.",
+                  "zh": "- 枚举值：`product_image`、`person_image`。"
+                }
+              ],
+              "enumDescriptions": [
+                {
+                  "value": "product_image",
+                  "description": {
+                    "en": "The clothing image to be applied. On-model, mannequin, and flat-lay clothing images are supported.",
+                    "zh": "待试穿的服饰参考图，支持真人上身图、人台图和平铺服装图。"
+                  },
+                  "notes": [
+                    {
+                      "en": "- Defined in JSON format, as follows:\n```json\n{\n  \"type\": \"product_image\", // Product image identifier; required\n  \"url\": \"https://cdn.example.com/product.jpg\" // A publicly accessible image URL; required\n}\n```",
+                      "zh": "- 通过 JSON 的格式定义，具体如下：\n```json\n{\n  \"type\": \"product_image\", // 商品图标识；必填\n  \"url\": \"https://cdn.example.com/product.jpg\" // 公网可访问的图片 URL；必填\n}\n```"
+                    },
+                    {
+                      "en": "- Use a clear, complete, and unobstructed image, and avoid excessive text, watermarks, or visible editing artifacts.",
+                      "zh": "- 建议使用清晰、完整、无遮挡的图片，避免过多文字、水印或明显合成痕迹。"
+                    },
+                    {
+                      "en": "- Supported image formats: jpg, jpeg, png, webp. The longest side must not exceed 2048px, the shortest side must be greater than 300px, and the file size must not exceed 10MB.",
+                      "zh": "- 图片格式支持 jpg、jpeg、png、webp；图片最长边不超过 2048px，短边大于 300px，体积不超过 10MB。"
+                    }
+                  ]
+                },
+                {
+                  "value": "person_image",
+                  "description": {
+                    "en": "The person image used as the base for the try-on result.",
+                    "zh": "用于生成试穿结果的人物图。"
+                  },
+                  "notes": [
+                    {
+                      "en": "- Defined in JSON format, as follows:\n```json\n{\n  \"type\": \"person_image\", // Person image identifier; required\n  \"url\": \"https://cdn.example.com/person.jpg\" // A publicly accessible image URL; required\n}\n```",
+                      "zh": "- 通过 JSON 的格式定义，具体如下：\n```json\n{\n  \"type\": \"person_image\", // 人物图标识；必填\n  \"url\": \"https://cdn.example.com/person.jpg\" // 公网可访问的图片 URL；必填\n}\n```"
+                    },
+                    {
+                      "en": "- Use a clear single-person image, preferably front-facing or three-quarter view, with the target try-on area fully visible.",
+                      "zh": "- 建议使用单人、清晰、正面或四分之三侧身图片，确保试穿区域完整可见。"
+                    },
+                    {
+                      "en": "- With `keep_pose: true`, the pose in the person image is preserved; a natural standing pose with the hands unobstructed is recommended.",
+                      "zh": "- 启用 `keep_pose: true` 时，人物图中的姿势将被保留；建议使用身体自然舒展的站姿图，避免遮挡手部区域。"
+                    },
+                    {
+                      "en": "- Supported image formats: jpg, jpeg, png, webp. The longest side must not exceed 2048px, the shortest side must be greater than 300px, and the file size must not exceed 10MB.",
+                      "zh": "- 图片格式支持 jpg、jpeg、png、webp；图片最长边不超过 2048px，短边大于 300px，体积不超过 10MB。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "url",
+              "type": "string",
+              "required": true,
+              "description": {
+                "en": "A publicly accessible image URL.",
+                "zh": "公网可访问的图片 URL。"
+              },
+              "notes": [
+                {
+                  "en": "- Supported image formats: jpg, jpeg, png, webp. The longest side must not exceed 2048px, the shortest side must be greater than 300px, and the file size must not exceed 10MB.",
+                  "zh": "- 图片格式支持 jpg、jpeg、png、webp；图片最长边不超过 2048px，短边大于 300px，体积不超过 10MB。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "settings",
+          "type": "object",
+          "required": false,
+          "description": {
+            "en": "Controls how the person's face, pose, and background are preserved. Each field takes effect independently.",
+            "zh": "控制人物面部、姿态与背景的保留方式，各字段独立生效。"
+          },
+          "notes": [
+            {
+              "en": "- When the entire `settings` object is omitted, all control dimensions use their default values (all preservation enabled):\n```json\n\"settings\": {\n  \"keep_face\": true,\n  \"keep_pose\": true,\n  \"keep_background\": true\n}\n```",
+              "zh": "- 省略整个 `settings` 对象时，所有控制维度均使用默认值（全部保留原始状态）：\n```json\n\"settings\": {\n  \"keep_face\": true,\n  \"keep_pose\": true,\n  \"keep_background\": true\n}\n```"
+            }
+          ],
+          "children": [
+            {
+              "name": "keep_face",
+              "type": "boolean",
+              "required": false,
+              "default": "true",
+              "description": {
+                "en": "Controls whether the person's facial features are preserved.",
+                "zh": "控制是否保留人物的面部特征。"
+              },
+              "notes": [
+                {
+                  "en": "- Enum values: true, false. Among them:\n  - true (default): preserves the facial features, appearance, expression, and hairstyle.\n  - false: allows the face to change naturally with the outfit style, while maintaining skin tone and body proportions.",
+                  "zh": "- 枚举值：true、false。其中：\n  - true（默认）：保留面部特征、五官、表情与发型。\n  - false：允许面部随服饰风格自然变化，仍保持肤色与体型比例。"
+                }
+              ]
+            },
+            {
+              "name": "keep_pose",
+              "type": "boolean",
+              "required": false,
+              "default": "true",
+              "description": {
+                "en": "Controls whether the person's pose is preserved.",
+                "zh": "控制是否保留人物的姿势。"
+              },
+              "notes": [
+                {
+                  "en": "- Enum values: true, false. Among them:\n  - true (default): preserves the original pose, body orientation, and position.\n  - false: allows the model to naturally adjust the pose for better outfit presentation.",
+                  "zh": "- 枚举值：true、false。其中：\n  - true（默认）：保留原始姿势、身体朝向与位置。\n  - false：允许模型为更好地展示服饰效果而自然调整姿态。"
+                }
+              ]
+            },
+            {
+              "name": "keep_background",
+              "type": "boolean",
+              "required": false,
+              "default": "true",
+              "description": {
+                "en": "Controls whether the background of the person image is preserved.",
+                "zh": "控制是否保留人物图背景。"
+              },
+              "notes": [
+                {
+                  "en": "- Enum values: true, false. Among them:\n  - true (default): preserves the original background of the person image.\n  - false: allows a new background that complements the outfit style to be generated.",
+                  "zh": "- 枚举值：true、false。其中：\n  - true（默认）：保留人物图的原始背景。\n  - false：允许生成与服饰风格协调的新背景。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "options",
+          "type": "object",
+          "required": false,
+          "description": {
+            "en": "Task customization options, supporting the callback URL and the caller-defined task ID.",
+            "zh": "任务自定义选项，支持配置回调地址与业务方任务 ID。"
+          },
+          "notes": [
+            {
+              "en": "- When the entire `options` object is omitted, task results must be retrieved by actively polling the query endpoint:\n```json\n\"options\": {\n  \"callback_url\": \"https://example.com/callback\",\n  \"external_task_id\": \"virtual-tryon-001\",\n  \"watermark\": {\n    \"enabled\": false\n  }\n}\n```",
+              "zh": "- 省略整个 `options` 对象时，任务结果需通过查询接口主动轮询获取：\n```json\n\"options\": {\n  \"callback_url\": \"https://example.com/callback\",\n  \"external_task_id\": \"virtual-tryon-001\",\n  \"watermark\": {\n    \"enabled\": false\n  }\n}\n```"
+            }
+          ],
+          "children": [
+            {
+              "name": "callback_url",
+              "type": "string",
+              "required": false,
+              "description": {
+                "en": "The callback URL to receive the task result upon completion.",
+                "zh": "任务完成后的结果回调地址。"
+              },
+              "notes": [
+                {
+                  "en": "- When it is not provided, the task status and result can be polled through the query endpoint.",
+                  "zh": "- 未填写时，可通过查询接口主动轮询任务状态与结果。"
+                },
+                {
+                  "en": "- For the schema of the notification message, see [Callback Protocol](/document-api/api/get-started/callbacks).",
+                  "zh": "- 具体通知的消息 schema 见 [Callback 协议](/document-api/api/get-started/callbacks)。"
+                }
+              ]
+            },
+            {
+              "name": "external_task_id",
+              "type": "string",
+              "required": false,
+              "description": {
+                "en": "A caller-defined custom task ID for associating with your own business system.",
+                "zh": "业务方自定义任务 ID，用于与业务系统关联。"
+              },
+              "notes": [
+                {
+                  "en": "- After creation, the matching task can be retrieved through `external_task_ids` in the query endpoint.",
+                  "zh": "- 创建后可在查询接口中通过 `external_task_ids` 检索对应任务。"
+                },
+                {
+                  "en": "- Please note that uniqueness must be guaranteed within a single user account.",
+                  "zh": "- 请注意，单用户下需要保证唯一性。"
+                }
+              ]
+            },
+            {
+              "name": "watermark",
+              "type": "object",
+              "required": false,
+              "description": {
+                "en": "Whether to also generate a watermarked result. Defined via the enabled parameter; the specific object format is as follows:",
+                "zh": "是否同时生成含水印的结果。通过 enabled 参数定义，具体 object 格式如下："
+              },
+              "notes": [
+                {
+                  "en": "```json\n\"watermark\": {\n  \"enabled\": boolean // Whether to generate a watermarked result, true means generate, false means do not generate; the default is false\n}\n```",
+                  "zh": "```json\n\"watermark\": {\n  \"enabled\": boolean // 是否生成含水印结果，true为生成，false为不生成；默认为false\n}\n```"
+                },
+                {
+                  "en": "- Custom watermarks are not supported for now.",
+                  "zh": "- 暂不支持自定义水印。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "responseExample": {
+        "zh": "{\n  \"code\": 0, // 错误码；具体定义见错误码\n  \"message\": \"string\", // 错误信息\n  \"request_id\": \"string\", // 请求 ID，系统生成，用于跟踪请求、排查问题\n  \"data\": {\n    \"task_id\": \"string\", // 系统生成的任务 ID，用于后续查询\n    \"status\": \"string\", // 任务状态，枚举值：submitted（已提交）、processing（处理中）、succeed（成功）、failed（失败）\n    \"create_time\": 1788595200000, // 任务创建时间，Unix 时间戳，单位 ms\n    \"update_time\": 1788595200000, // 任务更新时间，Unix 时间戳，单位 ms\n    \"external_id\": \"string\" // 该任务的自定义任务 ID（如有）\n  }\n}",
+        "en": "{\n  \"code\": 0, // Error code; see Error Codes for the specific definitions\n  \"message\": \"string\", // Error message\n  \"request_id\": \"string\", // Request ID, generated by the system, used to track requests and troubleshoot issues\n  \"data\": {\n    \"task_id\": \"string\", // The task ID generated by the system, used for subsequent queries\n    \"status\": \"string\", // Task status, enum values: submitted, processing, succeed, failed\n    \"create_time\": 1788595200000, // Task creation time, Unix timestamp, in ms\n    \"update_time\": 1788595200000, // Task update time, Unix timestamp, in ms\n    \"external_id\": \"string\" // The custom task ID of this task (if any)\n  }\n}"
+      },
+      "codeExamples": [
+        {
+          "language": "cURL",
+          "code": {
+            "zh": "curl --location --request POST 'https://api-beijing.klingai.com/solutions/virtual_try_on' \\\n--header \"Authorization: Bearer ${KLING_API_KEY}\" \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n  \"contents\": [\n    {\n      \"type\": \"product_image\",\n      \"url\": \"https://cdn.example.com/product.jpg\"\n    },\n    {\n      \"type\": \"person_image\",\n      \"url\": \"https://cdn.example.com/person.jpg\"\n    }\n  ],\n  \"settings\": {\n    \"keep_face\": true,\n    \"keep_pose\": true,\n    \"keep_background\": true\n  },\n  \"options\": {\n    \"callback_url\": \"https://example.com/callback\",\n    \"external_task_id\": \"virtual-tryon-001\",\n    \"watermark\": {\n      \"enabled\": false\n    }\n  }\n}'",
+            "en": "curl --location --request POST 'https://api-singapore.klingai.com/solutions/virtual_try_on' \\\n--header \"Authorization: Bearer ${KLING_API_KEY}\" \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n  \"contents\": [\n    {\n      \"type\": \"product_image\",\n      \"url\": \"https://cdn.example.com/product.jpg\"\n    },\n    {\n      \"type\": \"person_image\",\n      \"url\": \"https://cdn.example.com/person.jpg\"\n    }\n  ],\n  \"settings\": {\n    \"keep_face\": true,\n    \"keep_pose\": true,\n    \"keep_background\": true\n  },\n  \"options\": {\n    \"callback_url\": \"https://example.com/callback\",\n    \"external_task_id\": \"virtual-tryon-001\",\n    \"watermark\": {\n      \"enabled\": false\n    }\n  }\n}'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "query-virtual-try-on-by-id",
+      "method": "GET",
+      "path": "/solutions",
+      "title": {
+        "en": "Query Task (by Specified Task ID)",
+        "zh": "查询任务（指定任务ID）"
+      },
+      "description": {
+        "en": "Query the status and result of a try-on task by platform task ID or caller-defined task ID.\n\nAfter a task succeeds, read the finished image from the `url` field of the entry whose `type` is `image` in the `outputs` array; when a task fails, the `message` field returns a failure description for the caller to handle.",
+        "zh": "按任务 ID 或业务方任务 ID 查询试穿任务的状态与结果。\n\n任务成功后，通过 `outputs` 数组中 `type` 为 `image` 的条目的 `url` 字段获取成品图片；任务失败时，`message` 字段返回可供调用方处理的失败说明。"
+      },
+      "notices": [
+        {
+          "en": "Task query is a platform-level general API, applicable to all Kling solution APIs.",
+          "zh": "任务查询为平台级通用接口，适用于所有可灵解决方案API。"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "type": "string",
+          "required": true,
+          "default": "application/json",
+          "description": {
+            "en": "Request body format",
+            "zh": "请求体数据格式"
+          }
+        },
+        {
+          "name": "Authorization",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Authentication credential, refer to API Authentication",
+            "zh": "鉴权凭证，获取方式参见接口鉴权文档"
+          }
+        }
+      ],
+      "queryParams": [
+        {
+          "name": "task_ids",
+          "type": "string",
+          "required": false,
+          "description": {
+            "en": "The system-defined task ID to be queried; pass the data.task_id returned by the create endpoint.",
+            "zh": "需要查询的系统定义的任务 ID，传入创建接口返回的 data.task_id。"
+          },
+          "notes": [
+            {
+              "en": "- A request query parameter; append the value after the `?` in the request URL.",
+              "zh": "- 请求查询参数，将值拼接在请求 URL 的 `?` 之后。"
+            },
+            {
+              "en": "- Multiple IDs are separated by commas, up to 20 at a time.",
+              "zh": "- 多个 ID 用英文逗号分隔，最多 20 个。"
+            },
+            {
+              "en": "- You must choose one and only one of the two ID types, task_ids and external_task_ids; they cannot be used at the same time.",
+              "zh": "- task_ids 与 external_task_ids 两种 ID 至少且只能选择一种，不可同时使用。"
+            }
+          ]
+        },
+        {
+          "name": "external_task_ids",
+          "type": "string",
+          "required": false,
+          "description": {
+            "en": "The custom task ID to be queried; pass the options.external_task_id specified at creation.",
+            "zh": "需要查询的自定义任务 ID，传入创建时指定的 options.external_task_id。"
+          },
+          "notes": [
+            {
+              "en": "- A request query parameter; append the value after the `?` in the request URL.",
+              "zh": "- 请求查询参数，将值拼接在请求 URL 的 `?` 之后。"
+            },
+            {
+              "en": "- Multiple IDs are separated by commas, up to 20 at a time.",
+              "zh": "- 多个 ID 用英文逗号分隔，最多 20 个。"
+            },
+            {
+              "en": "- You must choose one and only one of the two ID types, task_ids and external_task_ids; they cannot be used at the same time.",
+              "zh": "- task_ids 与 external_task_ids 两种 ID 至少且只能选择一种，不可同时使用。"
+            }
+          ]
+        }
+      ],
+      "responseExample": {
+        "zh": "{\n  \"code\": 0, // 错误码；具体定义见错误码\n  \"message\": \"string\", // 错误信息\n  \"request_id\": \"string\", // 请求 ID，系统生成，用于跟踪请求、排查问题\n  \"data\": [ // 任务列表\n    {\n      \"id\": \"string\", // 被查询的任务 ID\n      \"status\": \"string\", // 任务状态，枚举值：submitted（已提交）、processing（处理中）、succeed（成功）、failed（失败）\n      \"message\": \"string\", // 任务状态信息，当任务失败时返回可供调用方处理的失败说明\n      \"create_time\": 1788870967898, // 任务创建时间，Unix 时间戳，单位 ms\n      \"update_time\": 1788870971958, // 任务更新时间，Unix 时间戳，单位 ms\n      \"external_id\": \"string\", // 该任务的自定义任务 ID（如有）\n      \"outputs\": [ // 生成产物列表\n        {\n          \"type\": \"image\", // 产物类型：image（试穿成品图）\n          \"url\": \"string\", // 生成结果的 URL，防盗链格式（请注意，为保障信息安全，生成的图片会在 30 天后被清理，请及时转存）\n          \"watermark_url\": \"string\" // 含水印下载 URL，防盗链格式\n        }\n      ],\n      \"billing\": [ // 任务消耗信息；实际按本次扣费方式只返回其中一种\n        {\n          \"charge_type\": \"unit\", // 消耗账户类型：资源包\n          \"amount\": \"string\", // 扣减数额；unit 时代表积分扣减量；十进制\n          \"package_type\": \"string\" // 消耗资源包类型，仅 charge_type=unit 时存在；固定枚举值：image\n        },\n        {\n          \"charge_type\": \"cash\", // 消耗账户类型：余额\n          \"amount\": \"string\", // 扣减数额；cash 时代表额度扣减折扣价；十进制\n          \"cash_type\": \"balance\", // 额度类型，仅 charge_type=cash 时存在；枚举值：balance（正式额度）、test_balance（测试金）\n          \"list_price\": \"string\", // 额度扣减刊例价，仅 charge_type=cash 时存在\n          \"currency\": \"CNY\" // 货币类型，仅 charge_type=cash 时存在；枚举值：CNY（人民币）、USD（美元）\n        }\n      ]\n    }\n  ]\n}",
+        "en": "{\n  \"code\": 0, // Error code; see Error Codes for the specific definitions\n  \"message\": \"string\", // Error message\n  \"request_id\": \"string\", // Request ID, generated by the system, used to track requests and troubleshoot issues\n  \"data\": [ // Task list\n    {\n      \"id\": \"string\", // The task ID being queried\n      \"status\": \"string\", // Task status, enum values: submitted, processing, succeed, failed\n      \"message\": \"string\", // Task status information; when the task fails, a failure description is returned for the caller to handle\n      \"create_time\": 1788870967898, // Task creation time, Unix timestamp, in ms\n      \"update_time\": 1788870971958, // Task update time, Unix timestamp, in ms\n      \"external_id\": \"string\", // The custom task ID of this task (if any)\n      \"outputs\": [ // The list of generated outputs\n        {\n          \"type\": \"image\", // Output type: image (the finished try-on image)\n          \"url\": \"string\", // The URL of the generated result, in anti-leech format (please note that to ensure information security, generated images will be cleared after 30 days, please transfer and save them in time)\n          \"watermark_url\": \"string\" // The watermarked download URL, in anti-leech format\n        }\n      ],\n      \"billing\": [ // Task consumption information; only the entry matching how this task was charged is returned\n        {\n          \"charge_type\": \"unit\", // The type of account consumed, enum: unit (resource package/credits)\n          \"amount\": \"string\", // The deducted amount (decimal string): for unit it represents the number of credits deducted\n          \"package_type\": \"string\" // The type of resource package consumed, only exists when charge_type=unit, fixed enum value: image\n        },\n        {\n          \"charge_type\": \"cash\", // The type of account consumed, enum: cash (balance)\n          \"amount\": \"string\", // The deducted amount (decimal string): for cash it represents the discounted price of the quota deduction\n          \"cash_type\": \"balance\", // Quota type, only exists when charge_type=cash. Enum values: balance (formal quota), test_balance (test credit)\n          \"list_price\": \"string\", // The list price of the quota deduction, only exists when charge_type=cash\n          \"currency\": \"CNY\" // Currency type, only exists when charge_type=cash. Enum values: CNY (Chinese Yuan), USD (US Dollar)\n        }\n      ]\n    }\n  ]\n}"
+      },
+      "codeExamples": [
+        {
+          "language": "cURL",
+          "code": {
+            "zh": "# 按 task_id 查询\ncurl --location --request GET 'https://api-beijing.klingai.com/solutions?task_ids=882836916432285766' \\\n--header \"Authorization: Bearer ${KLING_API_KEY}\" \\\n--header 'Content-Type: application/json'\n\n# 按 external_task_id 查询\ncurl --location --request GET 'https://api-beijing.klingai.com/solutions?external_task_ids=virtual-tryon-001' \\\n--header \"Authorization: Bearer ${KLING_API_KEY}\" \\\n--header 'Content-Type: application/json'",
+            "en": "# Query by task_id\ncurl --location --request GET 'https://api-singapore.klingai.com/solutions?task_ids=882836916432285766' \\\n--header \"Authorization: Bearer ${KLING_API_KEY}\" \\\n--header 'Content-Type: application/json'\n\n# Query by external_task_id\ncurl --location --request GET 'https://api-singapore.klingai.com/solutions?external_task_ids=virtual-tryon-001' \\\n--header \"Authorization: Bearer ${KLING_API_KEY}\" \\\n--header 'Content-Type: application/json'"
+          }
+        }
+      ]
+    },
+    {
+      "id": "query-virtual-try-on-cursor",
+      "method": "POST",
+      "path": "/solutions",
+      "title": {
+        "en": "Query Task (by Cursor)",
+        "zh": "查询任务（游标）"
+      },
+      "description": {
+        "en": "Query try-on tasks in bulk by time range or task status, with cursor-based pagination. Suitable for data reconciliation, batch status synchronization, and similar scenarios.",
+        "zh": "按时间范围或任务状态批量查询试穿任务，支持游标翻页，适用于数据对账、批量状态同步等场景。"
+      },
+      "notices": [
+        {
+          "en": "Task query is a platform-level general API, applicable to all Kling solution APIs.",
+          "zh": "任务查询为平台级通用接口，适用于所有可灵解决方案API。"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "type": "string",
+          "required": true,
+          "default": "application/json",
+          "description": {
+            "en": "Request body format",
+            "zh": "请求体数据格式"
+          }
+        },
+        {
+          "name": "Authorization",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Authentication credential, refer to API Authentication",
+            "zh": "鉴权凭证，获取方式参见接口鉴权文档"
+          }
+        }
+      ],
+      "requestBody": [
+        {
+          "name": "start_time",
+          "type": "long",
+          "required": false,
+          "default": {
+            "en": "30 days before end_time",
+            "zh": "end_time 前 30 天"
+          },
+          "description": {
+            "en": "Query start time as a Unix millisecond timestamp, inclusive.",
+            "zh": "查询起始时间，Unix 毫秒时间戳，包含该时刻。"
+          },
+          "notes": [
+            {
+              "en": "- When omitted, it defaults to 30 days before end_time.",
+              "zh": "- 省略时默认取 end_time 往前推 30 天。"
+            }
+          ]
+        },
+        {
+          "name": "end_time",
+          "type": "long",
+          "required": false,
+          "default": {
+            "en": "Current time",
+            "zh": "当前时间"
+          },
+          "description": {
+            "en": "Query end time as a Unix millisecond timestamp, exclusive.",
+            "zh": "查询结束时间，Unix 毫秒时间戳，不包含该时刻。"
+          },
+          "notes": [
+            {
+              "en": "- Must be greater than start_time; when omitted, it defaults to the current time.",
+              "zh": "- 须大于 start_time；省略时默认取当前时间。"
+            }
+          ]
+        },
+        {
+          "name": "cursor",
+          "type": "string",
+          "required": false,
+          "description": {
+            "en": "The pagination cursor; pass the next_cursor value from the previous response.",
+            "zh": "续页游标，取上一次响应中的 next_cursor 值。"
+          },
+          "notes": [
+            {
+              "en": "- Once provided, start_time and end_time are ignored; the other filter conditions must stay the same as in the previous request.",
+              "zh": "- 传入后 start_time 和 end_time 将被忽略；其他筛选条件须与上次请求保持一致。"
+            }
+          ]
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "required": false,
+          "default": "500",
+          "description": {
+            "en": "The number of results per page, ranging from 1 to 500.",
+            "zh": "每页返回条数，取值范围 1–500。"
+          }
+        },
+        {
+          "name": "filters",
+          "type": "array",
+          "required": false,
+          "description": {
+            "en": "Filter conditions for the task query, such as task status.",
+            "zh": "查询任务筛选条件，如：任务状态。"
+          },
+          "notes": [
+            {
+              "en": "- Specify filter conditions using key and values. For example, to query tasks with a status of succeed:\n- The reference format is as follows; see below for parameter descriptions:\n```json\n\"filters\": [\n  {\n    \"key\": \"status\",\n    \"values\": [\"succeed\"]\n  }\n]\n```",
+              "zh": "- 通过 key & values 的方式设置查询条件，如：查询状态为 succeed 的任务。\n- 参考格式如下，参数说明详见下文：\n```json\n\"filters\": [\n  {\n    \"key\": \"status\",\n    \"values\": [\"succeed\"]\n  }\n]\n```"
+            }
+          ],
+          "children": [
+            {
+              "name": "key",
+              "type": "string",
+              "required": false,
+              "description": {
+                "en": "The filter dimension; currently filtering by conditions such as task status is supported.",
+                "zh": "筛选维度，目前支持按任务状态等条件筛选。"
+              },
+              "enum": [
+                "status"
+              ],
+              "notes": [
+                {
+                  "en": "- Enum values: `status`. Among them:\n  - `status`: task status",
+                  "zh": "- 枚举值：`status`。其中：\n  - `status`：任务状态"
+                }
+              ],
+              "enumDescriptions": [
+                {
+                  "value": "status",
+                  "description": {
+                    "en": "Filter by task status.",
+                    "zh": "按任务状态筛选。"
+                  },
+                  "notes": [
+                    {
+                      "en": "- Defined in JSON format, as follows:\n```json\n{\n  \"key\": \"status\", // The filter dimension; filter by task status, fixed parameter value: status; required\n  \"values\": [\"succeed\"] // The conditions corresponding to the filter dimension, enum values: submitted, processing, succeed, failed, meaning respectively: submitted, generating, generated successfully, generation failed; required\n}\n```",
+                      "zh": "- 通过 JSON 的格式定义，具体如下：\n```json\n{\n  \"key\": \"status\", // 筛选维度，按任务状态筛选，固定参数值：status；必填\n  \"values\": [\"succeed\"] // 筛选维度对应条件，枚举值：submitted、processing、succeed、failed，依次为：已提交、生成中、生成成功、生成失败；必填\n}\n```"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "responseExample": {
+        "zh": "{\n  \"code\": 0,\n  \"message\": \"string\",\n  \"request_id\": \"string\",\n  \"data\": {\n    \"result\": [ \"... 结构与「查询任务（指定任务ID）」响应体一致 ...\" ], // 任务列表，结构与查询任务（指定任务ID）响应体一致\n    \"count\": 1, // 查询结果数量\n    \"next_cursor\": \"string\", // 游标信息，has_more 为 true 时作为下次请求的 cursor 继续翻页\n    \"has_more\": true // 基于游标信息，是否还有未查询到的数据；为 false 时表示已到达最后一页\n  }\n}",
+        "en": "{\n  \"code\": 0,\n  \"message\": \"string\",\n  \"request_id\": \"string\",\n  \"data\": {\n    \"result\": [ \"... the structure is the same as the response body of Query Task (by Specified Task ID) ...\" ], // The list of tasks. The structure is the same as the response body of Query Task (by Specified Task ID).\n    \"count\": 1, // The number of query results\n    \"next_cursor\": \"string\", // The pagination cursor; when has_more is true, pass it as the cursor of the next request to continue paging\n    \"has_more\": true // Whether more data is available based on the cursor; false means the last page has been reached\n  }\n}"
+      },
+      "codeExamples": [
+        {
+          "language": "cURL",
+          "code": {
+            "zh": "# 首次请求：按时间范围 + 状态筛选\ncurl --location --request POST 'https://api-beijing.klingai.com/solutions' \\\n--header \"Authorization: Bearer ${KLING_API_KEY}\" \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n  \"start_time\": 1788134400000,\n  \"end_time\": 1788739200000,\n  \"limit\": 20,\n  \"filters\": [\n    {\n      \"key\": \"status\",\n      \"values\": [\"succeed\"]\n    }\n  ]\n}'\n\n# 翻页请求：传入 cursor 后，start_time / end_time 将被忽略\ncurl --location --request POST 'https://api-beijing.klingai.com/solutions' \\\n--header \"Authorization: Bearer ${KLING_API_KEY}\" \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n  \"cursor\": \"882836916432285766\",\n  \"limit\": 20,\n  \"filters\": [\n    {\n      \"key\": \"status\",\n      \"values\": [\"succeed\"]\n    }\n  ]\n}'",
+            "en": "# Initial request: filter by time range and status\ncurl --location --request POST 'https://api-singapore.klingai.com/solutions' \\\n--header \"Authorization: Bearer ${KLING_API_KEY}\" \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n  \"start_time\": 1788134400000,\n  \"end_time\": 1788739200000,\n  \"limit\": 20,\n  \"filters\": [\n    {\n      \"key\": \"status\",\n      \"values\": [\"succeed\"]\n    }\n  ]\n}'\n\n# Pagination request: once cursor is provided, start_time / end_time are ignored\ncurl --location --request POST 'https://api-singapore.klingai.com/solutions' \\\n--header \"Authorization: Bearer ${KLING_API_KEY}\" \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n  \"cursor\": \"882836916432285766\",\n  \"limit\": 20,\n  \"filters\": [\n    {\n      \"key\": \"status\",\n      \"values\": [\"succeed\"]\n    }\n  ]\n}'"
+          }
+        }
+      ]
+    }
+  ]
+}

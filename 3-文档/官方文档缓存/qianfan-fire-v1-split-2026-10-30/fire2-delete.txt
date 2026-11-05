@@ -1,0 +1,35 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/Tmszv9pdk
+
+DELETE
+https://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries
+
+本接口对指定的视频生成任务执行取消或删除操作，实际执行的操作由任务当前状态自动决定。
+
+只支持排队中（queued）状态的任务被取消，取消状态保留 24 小时后自动删除。
+
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Body 参数
+task_id
+string
+
+需要取消或者删除的视频生成任务 ID。
+任务状态不同，调用 DELETE 接口，执行的操作有所不同，具体说明如下：
+queued：支持 DELETE 操作，任务取消排队，任务状态被变更为 cancelled。
+running：不支持 DELETE 操作。
+succeeded：支持 DELETE 操作，删除视频生成任务记录，后续将不支持查询。
+failed：支持 DELETE 操作，删除视频生成任务记录，后续将不支持查询。
+cancelled：不支持 DELETE 操作。
+expired：支持 DELETE 操作，删除视频生成任务记录，后续将不支持查询。
+
+必选
+请求结构
+复制
+DELETE /beta/video/generations/qianfan-video/fireseries HTTP/1.1
+Host: qianfan.baidubce.com
+Authorization: Bearer <API_KEY>
+Content-Type: application/json
+{
+  "task_id": "6a4c8e40a1c1173d2b9f01e7"
+}

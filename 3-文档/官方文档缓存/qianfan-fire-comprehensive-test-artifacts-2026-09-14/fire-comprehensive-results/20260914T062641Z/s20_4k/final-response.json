@@ -1,0 +1,29 @@
+{
+  "log_id": "as-xuhi285khp",
+  "id": "6aa793a5f33764a7c5853921",
+  "status": "success",
+  "err_code": "",
+  "usage": {
+    "duration": "4",
+    "resolution": "4k",
+    "total_tokens": 785700
+  },
+  "result": {
+    "model": "S2.0",
+    "content": {
+      "video_url": "https://bj.bcebos.com/qianfan-modelbuilder/video/24b71bbfcbdd4f82b2be3393766cecce/006768e0d61f4af5b9c732046c907097/6aa793a5f33764a7c5853921/video-5pkvyrhfh1oud6ni5jwas2gt.mp4",
+      "last_frame_url": ""
+    },
+    "seed": 87643,
+    "resolution": "4k",
+    "ratio": "16:9",
+    "duration": 4,
+    "framespersecond": 24,
+    "execution_expires_after": 172800,
+    "generate_audio": false,
+    "output_format": "mp4",
+    "tools": null
+  },
+  "created_at": 1789367205000,
+  "updated_at": 1789367715000
+}

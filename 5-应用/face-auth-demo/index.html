@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>千帆 · 人脸活体认证</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone" id="phone">
+
+  <!-- ========== 页面 1：供应商列表 ========== -->
+  <section class="screen active" id="screen-list">
+    <header class="nav">
+      <span class="nav-title">实名人脸认证</span>
+    </header>
+    <div class="list-body">
+      <div class="brand">
+        <div class="brand-logo">千帆</div>
+        <div class="brand-txt">
+          <h1>fire 系列人脸认证中心</h1>
+          <div class="brand-notice">
+            <p class="notice-head">⚠️ 注意：</p>
+            <p><b>1.</b> 请在 <b>30 分钟内</b> 按顺序完成各渠道认证。</p>
+            <p><b>2.</b> 人脸校验较严格，若认证失败请重新发起对应渠道认证。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-overview">
+        <div><span id="doneCount">0</span>/<span id="totalCount">3</span> 已认证</div>
+        <div class="bar"><i id="ovBar" style="width:0%"></i></div>
+      </div>
+
+      <ul class="vendor-list" id="vendorList"></ul>
+
+      <p class="tip">提示：认证信息仅用于对应供应商的合规校验，千帆不会存储您的人脸原始数据。</p>
+    </div>
+  </section>
+
+  <!-- ========== 页面 2：认证须知 ========== -->
+  <section class="screen" id="screen-intro">
+    <header class="nav">
+      <button class="nav-back" data-back="screen-list">‹</button>
+      <span class="nav-title" id="introTitle">活体认证</span>
+    </header>
+    <div class="intro-body">
+      <div class="intro-face">
+        <svg viewBox="0 0 120 120" width="96" height="96"><circle cx="60" cy="60" r="56" fill="none" stroke="#2d6cff" stroke-width="4" stroke-dasharray="6 8"/><circle cx="45" cy="52" r="5" fill="#2d6cff"/><circle cx="75" cy="52" r="5" fill="#2d6cff"/><path d="M44 78 Q60 92 76 78" stroke="#2d6cff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+      </div>
+      <h2 id="introVendor">供应商活体检测</h2>
+      <p class="intro-sub">即将进行人脸活体检测，请按屏幕提示完成动作</p>
+      <ul class="intro-rules">
+        <li>光线充足，避免逆光</li>
+        <li>正对手机，露出完整面部</li>
+        <li>摘下口罩、墨镜等遮挡物</li>
+        <li>按提示完成眨眼 / 张嘴 / 转头动作</li>
+      </ul>
+      <label class="agree"><input type="checkbox" id="agreeChk"> 我已阅读并同意 <a>《人脸信息处理授权》</a></label>
+      <button class="btn-primary" id="startBtn" disabled>开始认证</button>
+    </div>
+  </section>
+
+  <!-- ========== 页面 3：H5 活体检测 ========== -->
+  <section class="screen" id="screen-live">
+    <header class="nav dark">
+      <button class="nav-back" data-back="screen-intro">‹</button>
+      <span class="nav-title">活体检测中</span>
+    </header>
+    <div class="live-body">
+      <div class="camera-wrap">
+        <div class="camera-ring" id="camRing">
+          <div class="scan-line"></div>
+          <div class="camera-face">
+            <svg viewBox="0 0 120 120" width="140" height="140"><circle cx="45" cy="52" r="6" fill="#fff" id="eyeL"/><circle cx="75" cy="52" r="6" fill="#fff" id="eyeR"/><path id="mouth" d="M44 80 Q60 88 76 80" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="action-prompt" id="actionPrompt">请将面部置于框内</div>
+      <div class="live-steps" id="liveSteps"></div>
+      <div class="live-bar"><i id="liveBar" style="width:0%"></i></div>
+    </div>
+  </section>
+
+  <!-- ========== 页面 4：结果 ========== -->
+  <section class="screen" id="screen-result">
+    <div class="result-body" id="resultBody"></div>
+  </section>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>

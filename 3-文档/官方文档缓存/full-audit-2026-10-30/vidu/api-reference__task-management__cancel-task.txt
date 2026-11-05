@@ -1,0 +1,154 @@
+https://platform.vidu.cn/docs/api-reference/task-management/cancel-task
+
+模型
+解决方案
+产品价格
+技术文档
+体验台
+支持
+生态伙伴计划
+白皮书下载
+帮助中心
+关于
+公司介绍
+新闻动态
+开始接入
+当前页面
+搜索文档
+搜索文档标题、目录、正文标题、表格和全文内容。
+搜索文档
+⌘K / Ctrl K
+概览
+平台介绍
+模型地图
+产品定价
+功能清单
+常见问题
+场景示例中心
+Vidu主体示例中心
+接口文档
+更新公告
+Vidu Q-视频模型
+Vidu Q4 Preview
+Vidu Q3
+Vidu Q2
+Vidu Q1
+Vidu S2 数字人
+HOT
+图片生成
+音频生成
+可控文生音效
+声音复刻
+文生音频
+语音合成
+一键解决方案
+特效
+泛互
+漫剧
+广告
+通用
+任务管理接口
+查询任务详情
+查询任务列表
+取消任务
+查询账户余额
+创建与管理主体库
+其他说明
+回调签名算法
+错误码清单
+MCP服务
+条款和协议
+用户协议
+隐私协议
+充值协议
+个人信息收集清单
+第三方共享信息清单和第三方SDK目录
+开放平台隐私政策
+隐私政策摘要
+取消任务 | Vidu API
+任务管理接口
+取消任务
+复制页面
+POST
+/ent/v2/tasks/{id}/cancel
+取消任务接口
+取消任务成功返回空值取消任务失败返回错误码，详情见：错误码
+cURL
+请求示例
+curl
+--request
+POST
+\
+--url
+'https://api.vidu.cn/ent/v2/tasks/{your_id}/cancel'
+\
+--header
+'Authorization: Token {your api key}'
+\
+--header
+'Content-Type: application/json'
+\
+--data
+'{
+"id": "your_task_id_here"
+}'
+200
+返回示例
+{}
+复制页面
+当前页面
+响应体
+成功示例
+失败示例
+请求头
+Authorization
+string
+*
+将
+{your api key}
+替换为您的 token
+示例值:
+Token {your api key}
+路径参数
+id
+string
+*
+路径参数，任务的唯一标识（ID）。
+示例值:
+{your_id}
+Body 参数
+id
+string
+*
+任务id，由创建任务接口创建成功返回
+示例值:
+your_task_id_here
+返回结果
+200
+OK
+application/json
+200
+OK
+application/json
+返回示例
+json
+{
+"code"
+:
+400
+,
+"reason"
+:
+"BadRequest"
+,
+"message"
+:
+"task state is scheduled, can not cancel"
+,
+"metadata"
+: {
+"trace_id"
+:
+"04e5c2fe159ff7c574acd0424e78c35f"
+}
+}

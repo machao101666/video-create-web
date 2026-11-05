@@ -1,0 +1,144 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/Rmrxgdu60
+
+DELETE
+https://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries
+本接口根据
+task_id
+对指定的视频生成任务执行取消（排队中的任务）或删除（已结束的任务）操作，删除后的任务将不支持查询。
+权限说明
+调用本文API，需使用API Key鉴权方式。使用API Key鉴权调用API流程，具体调用流程，请查看
+认证鉴权
+。
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Body 参数
+task_id
+string
+需要取消或者删除的视频生成任务的 ID，即创建视频生成任务接口返回的
+id
+必选
+请求结构
+复制
+DELETE
+/
+beta
+/
+video
+/
+generations
+/
+qianfan
+-
+video
+/
+fireseries
+HTTP
+/
+1.1
+HOST
+: qianfan.baidubce.com
+Authorization
+: Bearer
+<
+API
+Key
+>
+Content
+-
+Type
+: application
+/
+json
+{
+"task_id"
+:
+"6a4c8e******40a1c1173d2"
+}
+示例代码
+请求示例
+复制
+curl
+-X
+DELETE
+"https://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries"
+\
+-H
+"Authorization: Bearer bce-v3/ALTAK-*************eb1c5e9ddc8cf3edf18ef6d03f1517ec9408"
+\
+-H
+"Content-Type: application/json"
+\
+-d
+'{
+"task_id": "6a4c8e******740a1c1173d2"
+}'
+返回响应
+Headers 参数
+除公共头域外，无其它特殊头域
+返回参数
+log_id
+integer
+本次请求的日志 ID
+可选
+task_id
+string
+被取消或删除的视频生成任务的 ID
+可选
+task_status
+string
+操作后的任务状态，如
+Terminated
+（任务已终止）
+可选
+error_code
+integer
+错误码，
+0
+表示操作成功
+可选
+error_msg
+string
+错误信息，操作成功时为空字符串
+可选
+响应示例
+复制
+{
+"log_id"
+:
+8271
+******
+69565
+,
+"task_id"
+:
+"6a5f5******f28885e31bc"
+,
+"task_status"
+:
+"Terminated"
+,
+"error_code"
+:
+0
+,
+"error_msg"
+:
+""
+}
+注意事项
+不同任务状态下，DELETE 操作的含义不同：
+当前任务状态
+操作含义
+queued
+取消排队，任务状态变更到 cancelled。
+running
+不支持 DELETE 操作
+succeeded
+删除记录，后续将不支持查询。
+failed
+删除记录，后续将不支持查询。
+cancelled
+-
+expired
+删除记录，后续将不支持查询。

@@ -1,0 +1,968 @@
+https://platform.vidu.cn/docs/api-reference/solutions/advertising/one-click-ad-film
+
+模型
+解决方案
+产品价格
+技术文档
+体验台
+支持
+生态伙伴计划
+白皮书下载
+帮助中心
+关于
+公司介绍
+新闻动态
+开始接入
+当前页面
+搜索文档
+搜索文档标题、目录、正文标题、表格和全文内容。
+搜索文档
+⌘K / Ctrl K
+概览
+平台介绍
+模型地图
+产品定价
+功能清单
+常见问题
+场景示例中心
+Vidu主体示例中心
+接口文档
+更新公告
+Vidu Q-视频模型
+Vidu Q4 Preview
+Vidu Q3
+Vidu Q2
+Vidu Q1
+Vidu S2 数字人
+HOT
+图片生成
+音频生成
+可控文生音效
+声音复刻
+文生音频
+语音合成
+一键解决方案
+特效
+泛互
+漫剧
+广告
+通用
+任务管理接口
+查询任务详情
+查询任务列表
+取消任务
+查询账户余额
+创建与管理主体库
+其他说明
+回调签名算法
+错误码清单
+MCP服务
+条款和协议
+用户协议
+隐私协议
+充值协议
+个人信息收集清单
+第三方共享信息清单和第三方SDK目录
+开放平台隐私政策
+隐私政策摘要
+一键生成电商成片 | Vidu API
+一键解决方案
+广告
+一键生成电商成片
+复制页面
+复制页面
+当前页面
+当前页面
+目录
+POST
+创建任务
+GET
+查询生成物
+GET
+查询子任务
+说明
+POST
+分镜编辑
+POST
+分镜合成
+创建任务
+POST
+/ent/v2/ad-one-click
+查询生成物
+GET
+/ent/v2/tasks/{id}/creations
+查询子任务
+GET
+/ent/v2/ad-one-click/{id}
+说明
+用于查询成片任务的所有子任务，包含：
+分镜列表，以及每个分镜下的视频信息集合
+旁白任务信息集合
+背景音乐任务信息集合
+合成成片任务信息集合
+分镜编辑
+POST
+/ent/v2/ad-one-click/edit
+分镜合成
+POST
+/ent/v2/ad-one-click/compose
+请求头
+Authorization
+string
+*
+将 {your api key} 替换为您的 token
+示例值:
+Token {your api key}
+Body 参数
+images
+string
+*
+需要生成广告成片的商品图、模特图（可选）等
+注1：支持传入图片 Base64 编码或图片URL（确保可访问）；
+注2：支持输入 1\~7 张图；
+注3：图片支持 png、jpeg、jpg、webp格式；
+注4：图片比例需要小于 1:4 或者 4:1 ；
+注5：图片大小不超过 50 MB；
+注6：请注意，http请求的post body不超过 20MB，且编码必须包含适当的内容类型字符串，base64,{base64_encode}
+注7：首张商品图为正面展示的效果最好normal
+示例值:
+data:image/png
+prompt
+string
+用户提示词
+生成视频的文本描述。
+注1：字符长度不能超过 2000 个字符
+duration
+integer
+时长，8～60s，默认为15s
+aspect_ratio
+string
+输出比例，默认16:9
+可选值 1:1，16:9，9:16
+language
+string
+台词或旁白使用的语言，默认zh
+可选值 zh，en
+creative
+boolean
+成片中是否需要创意片段，默认为false
+false：真实成片
+true：创意成片
+callback_url
+string
+Callback 协议
+需要您在创建任务时主动设置 callback_url，请求方法为 POST，当视频生成任务有状态变化时，Vidu 将向此地址发送包含任务最新状态的回调请求。回调请求内容结构与查询任务API的返回体一致
+回调返回的"status"包括以下状态：
+processing 任务处理中
+success 任务完成（如发送失败，回调三次）
+failed 任务失败（如发送失败，回调三次）
+Vidu采用回调签名算法进行认证，详情见：
+回调签名算法
+返回结果
+请求头
+Authorization
+string
+*
+将 {your api key} 替换为您的 token
+示例值:
+Token {your api key}
+路径参数
+id
+string
+*
+暂无说明
+Body 参数
+id
+string
+*
+成片id或子任务id
+返回结果
+请求头
+Authorization
+string
+*
+将 {your api key} 替换为您的 token
+示例值:
+Token {your api key}
+路径参数
+id
+string
+*
+成片任务id，由创建任务接口创建成功返回
+返回结果
+请求头
+Authorization
+string
+*
+将 {your api key} 替换为您的 token
+示例值:
+Token {your api key}
+Body 参数
+ad_one_click_task_id
+string
+*
+一键成片主任务id
+type
+string
+*
+任务类型
+generate_video 生视频任务
+generate_narration 生成旁白任务
+generate_bgm 生成背景音乐任务
+storyboard_video_index
+integer
+分镜序号，type为generate_video时必传，用于指定想要修改的分镜编号
+注意：分镜序号从0起始
+prompt
+string
+*
+根据任务类型不同，有不同的含义：
+generate_video 用于生成分镜的提示词
+generate_narration 用于生成成片旁白的文本（音色不变）
+generate_bgm 用于生成成片背景音乐的提示词
+注：修改时，时长不变
+callback_url
+string
+Callback 协议
+需要您在创建任务时主动设置 callback_url，请求方法为 POST，当视频生成任务有状态变化时，Vidu 将向此地址发送包含任务最新状态的回调请求。回调请求内容结构与查询任务API的返回体一致
+回调返回的"status"包括以下状态：
+processing 任务处理中
+success 任务完成（如发送失败，回调三次）
+failed 任务失败（如发送失败，回调三次）
+Vidu采用回调签名算法进行认证，详情见：\[回调签名算法](https://platform.vidu.cn/docs/callback-signature)\
+payload
+string
+Callback 透传参数
+返回结果
+请求头
+Authorization
+string
+*
+将 {your api key} 替换为您的 token
+示例值:
+Token {your api key}
+Body 参数
+ad_one_click_task_id
+string
+*
+一键成片主任务id（通过创建任务接口获取）
+video_task_ids
+string
+*
+视频任务id列表，必须与原主任务的分镜数量相同
+bgm_task_id
+string
+*
+背景音乐任务id
+narration_task_id
+string
+*
+旁白任务id
+callback_url
+string
+Callback 协议
+需要您在创建任务时主动设置 callback_url，请求方法为 POST，当视频生成任务有状态变化时，Vidu 将向此地址发送包含任务最新状态的回调请求。回调请求内容结构与查询任务API的返回体一致
+回调返回的"status"包括以下状态：
+processing 任务处理中
+success 任务完成（如发送失败，回调三次）
+failed 任务失败（如发送失败，回调三次）
+Vidu采用回调签名算法进行认证，详情见：\[回调签名算法](https://platform.vidu.cn/docs/callback-signature)\
+payload
+string
+Callback 透传参数
+返回结果
+cURL
+请求示例
+curl
+--request
+POST
+\
+--url
+'https://api.vidu.cn/ent/v2/ad-one-click'
+\
+--header
+'Authorization: Token {your api key}'
+\
+--header
+'Content-Type: application/json'
+\
+--data
+'{
+"images": "data:image/png",
+"prompt": "",
+"duration": 15,
+"aspect_ratio": "16:9",
+"language": "zh",
+"creative": true,
+"callback_url": "string"
+}'
+200
+返回示例
+{
+"task_id"
+:
+"your_task_id_here"
+,
+"state"
+:
+"created"
+,
+"images"
+: [
+"https://prod-ss-images.s3.cn-northwest-1.amazonaws.com.cn/vidu-maas/template/image2video.png"
+],
+"prompt"
+:
+""
+,
+"duration"
+:
+15
+,
+"aspect_ratio"
+:
+"16:9"
+,
+"language"
+:
+"zh"
+,
+"credits"
+:
+credits_number
+}
+cURL
+请求示例
+curl
+--request
+GET
+\
+--url
+'https://api.vidu.cn/ent/v2/tasks/{your_id}/creations'
+\
+--header
+'Authorization: Token {your api key}'
+\
+--header
+'Content-Type: application/json'
+200
+返回示例
+{
+"id"
+:
+"your_task_id"
+,
+"state"
+:
+"success"
+,
+"err_code"
+:
+""
+,
+"credits"
+:
+400
+,
+"payload"
+:
+""
+"creations"
+:
+[
+{
+"id"
+:
+"your_creations_id"
+,
+"url"
+:
+"your_generated_results_url"
+,
+"cover_url"
+:
+"your_generated_results_cover_url"
+,
+"watermarked_url"
+:
+"your_generated_results_watermarked_url"
+}
+],
+"progress"
+:
+90
+}
+cURL
+请求示例
+curl
+--request
+GET
+\
+--url
+'https://api.vidu.cn/ent/v2/ad-one-click/{id}'
+\
+--header
+'Authorization: Token {your api key}'
+200
+返回示例
+{
+"id"
+:
+"891100896237203456"
+,
+"err_code"
+:
+""
+,
+"state"
+:
+"success"
+,
+"data_records"
+: {
+"storyboards"
+: [
+{
+"stroyboard_id"
+:
+0
+,
+"records"
+: [
+{
+"id"
+:
+"891101095923822592"
+,
+"type"
+:
+"generate_video"
+,
+"prompt"
+:
+"string"
+,
+"creation_url"
+:
+"string"
+,
+"state"
+:
+"success"
+,
+"err_code"
+:
+""
+},
+{
+"id"
+:
+"891101095923822593"
+,
+"type"
+:
+"generate_video"
+,
+"prompt"
+:
+"string"
+,
+"creation_url"
+:
+"string"
+,
+"state"
+:
+"success"
+,
+"err_code"
+:
+""
+},
+]
+},
+{
+"stroyboard_id"
+:
+1
+,
+"records"
+: [
+{
+"id"
+:
+"891101095923822594"
+,
+"type"
+:
+"generate_video"
+,
+"prompt"
+:
+"string"
+,
+"creation_url"
+:
+"string"
+,
+"state"
+:
+"success"
+,
+"err_code"
+:
+""
+}
+]
+},
+{
+"stroyboard_id"
+:
+2
+,
+"records"
+: [
+{
+"id"
+:
+"891101095923822595"
+,
+"type"
+:
+"generate_video"
+,
+"prompt"
+:
+"string"
+,
+"creation_url"
+:
+"string"
+,
+"state"
+:
+"success"
+,
+"err_code"
+:
+""
+}
+]
+}
+],
+"narration_records"
+: [
+{
+"id"
+:
+"891101095923822596"
+,
+"type"
+:
+"generate_video"
+,
+"prompt"
+:
+"string"
+,
+"creation_url"
+:
+"string"
+,
+"state"
+:
+"success"
+,
+"err_code"
+:
+""
+}
+],
+"bgm_records"
+: [
+{
+"id"
+:
+"891101095923822597"
+,
+"type"
+:
+"generate_video"
+,
+"prompt"
+:
+"string"
+,
+"creation_url"
+:
+"string"
+,
+"state"
+:
+"success"
+,
+"err_code"
+:
+""
+}
+],
+"completed_creation_records"
+: [
+{
+"id"
+:
+"891100914109132807"
+,
+"state"
+:
+"success"
+,
+"params"
+: {
+"video_task_ids"
+: [
+"891101095923822592"
+,
+"891101095923822593"
+,
+"891101095923822594"
+,
+"891101095923822595"
+,
+],
+"bgm_task_id"
+:
+"891101095923822597"
+,
+"narration_task_id"
+:
+"891101095923822596"
+},
+"creation_url"
+:
+"string"
+"err_code"
+:
+""
+}
+]
+}
+}
+cURL
+请求示例
+curl
+--request
+POST
+\
+--url
+'https://api.vidu.cn/ent/v2/ad-one-click/edit'
+\
+--header
+'Authorization: Token {your api key}'
+\
+--header
+'Content-Type: application/json'
+\
+--data
+'{
+"ad_one_click_task_id": "123",
+"type": "generate_video",
+"storyboard_video_index": 0,
+"prompt": "your_prompt",
+"callback_url": "string",
+"payload": "string"
+}'
+200
+返回示例
+{
+"ad_one_click_task_id"
+:
+"your_ad_one_click_task_id"
+,
+"sub_task_id"
+:
+"new_sub_task_id"
+,
+"state"
+:
+"success"
+,
+"err_code"
+:
+""
+,
+"credits"
+:
+400
+}
+cURL
+请求示例
+curl
+--request
+POST
+\
+--url
+'https://api.vidu.cn/ent/v2/ad-one-click/compose'
+\
+--header
+'Authorization: Token {your api key}'
+\
+--header
+'Content-Type: application/json'
+\
+--data
+'{
+"ad_one_click_task_id": "123",
+"video_task_ids": [
+"your_sub_task_id_1",
+"your_sub_task_id_2",
+"your_sub_task_id_3"
+],
+"bgm_task_id": "your_bgm_id_1",
+"narration_task_id": "your_narration_id_1",
+"callback_url": "string",
+"payload": "string"
+}'
+200
+返回示例
+{
+"ad_one_click_task_id"
+:
+"your_task_id"
+,
+"compose_sub_task_id"
+:
+"new_id"
+,
+"state"
+:
+"success"
+,
+"credits"
+:
+400
+}
+200
+OK
+application/json
+返回参数
+task_id
+string
+本次任务vidu生成的任务id
+state
+string
+任务状态
+可选值：
+created创建成功
+queueing任务排队中
+processing任务处理中
+success任务成功
+failed任务失败
+images
+string
+本次成片中使用的图片
+prompt
+string
+本次成片中用户输入的提示词
+duration
+integer
+200
+OK
+application/json
+返回参数
+ad_one_click_task_id
+string
+一键成片主任务id
+sub_task_id
+string
+本次编辑的任务id，可在查询生成物接口中获取任务状态
+state
+string
+任务状态
+created创建成功
+queueing任务排队中
+processing任务处理中
+success任务成功
+failed任务失败
+credits
+integer
+本次成片消耗的积分点数
+200
+OK
+application/json
+返回参数
+ad_one_click_task_id
+string
+一键成片主任务id
+compose_sub_task_id
+string
+本次重新合成的任务id, 可在查询生成物接口中获取任务状态
+state
+string
+任务状态
+created创建成功
+queueing任务排队中
+processing任务处理中
+success任务成功
+failed任务失败
+credits
+integer
+本次成片消耗的积分点数
+200
+OK
+application/json
+返回参数
+展开全部
+id
+string
+任务ID
+state
+string
+处理状态
+可选值：
+created 创建成功
+queueing 任务排队中
+processing 任务处理中
+success 任务成功
+failed 任务失败
+err_code
+string
+错误码，具体见错误码表
+credits
+integer
+该任务消耗的积分数量，单位：积分
+payload
+string
+本次任务调用时传入的透传参数
+bgm
+boolean
+本次任务调用是否使用bgm
+off_peak
+boolean
+本次任务调用是否使用错峰模式
+progress
+integer
+任务生成进度
+creations
+array
+生成物结果
+id
+string
+生成物id，用来标识不同的生成物
+url
+string
+生成物URL， 一个小时有效期
+cover_url
+string
+生成物封面，一个小时有效期
+watermarked_url
+string
+带水印的生成物url，一小时有效期
+200
+OK
+application/json
+返回参数
+展开全部
+id
+string
+本次成片任务id
+err_code
+string
+错误码
+state
+string
+任务状态
+created创建成功
+queueing任务排队中
+processing任务处理中
+success任务成功
+failed任务失败
+data_records
+object
+子任务集合
+storyboards
+string
+分镜任务记录
+narration_records
+string
+旁白任务记录
+bgm_records
+string
+背景音乐任务记录
+completed_creation_records
+string
+合成成片任务记录
+stroyboard_id
+integer
+分镜序号，从0开始，例如 0，1，2，3
+records
+array
+当前分镜序号的所有视频任务记录
+id
+string
+子任务唯一id
+state
+string
+任务状态
+created创建成功
+queueing任务排队中
+processing任务处理中
+success任务成功
+failed任务失败
+err_code
+string
+错误码
+type
+string
+任务类型
+generate_video 生视频任务
+generate_narration 生成旁白任务
+generate_bgm 生成背景音乐任务
+prompt
+string
+根据任务类型不同，有不同的含义：
+generate_video 用于生成分镜的提示词
+generate_narration 旁白内容
+generate_bgm 用于生成背景音乐的提示词
+creation_url
+string
+生成物url
+id
+string
+子任务唯一id
+state
+string
+任务状态
+created创建成功
+queueing任务排队中
+processing任务处理中
+success任务成功
+failed任务失败
+err_code
+string
+错误码
+creation_url
+string
+生成物url
+params
+object
+参数信息
+video_task_ids
+string
+参与合成的视频任务id列表
+bgm_task_id
+string
+参与合成的bgm任务id
+bgm_task_id
+string
+参与合成的旁白任务id
+本次成片生成的视频时长
+aspect_ratio
+string
+本次成片的视频比例
+language
+string
+本次成片中旁白/台词生成的语言
+credits
+integer
+本次成片消耗的积分点数

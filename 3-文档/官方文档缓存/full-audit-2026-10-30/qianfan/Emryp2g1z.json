@@ -1,0 +1,20 @@
+{
+  "id": "Emryp2g1z",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Emryp2g1z",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "4424e976fea4329feca6e1addf9b2b716979b8aad0c57e52d8631fe9140d2e4e",
+  "endpoint": "GET\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets\n查询创建/传入的素材资产状态，确认素材是否已完成预处理并可用于生成任务。根据素材资产的\nid\n获取素材资产的详细信息、处理状态和错误信息。",
+  "parameters": {
+    "Query 参数": [
+      {
+        "name": "id",
+        "type": "string",
+        "required": true,
+        "description": "Asset（素材资产）的 Id，即创建素材资产接口返回的\nid\n。",
+        "children": []
+      }
+    ]
+  },
+  "chars": 3185
+}

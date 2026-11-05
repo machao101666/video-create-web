@@ -1,0 +1,24 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/Imsztp5i9
+
+GET
+https://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries
+
+本接口根据任务 ID 查询单个视频生成任务的状态、产物和用量信息。
+
+任务记录仅保留最近 7 天，超出该时间范围的任务无法查询。
+
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Query 参数
+task_id
+string
+
+需要查询的视频生成任务的 ID，由创建视频生成任务接口返回。
+
+必选
+请求结构
+复制
+GET /beta/video/generations/qianfan-video/fireseries?task_id={task_id} HTTP/1.1
+Host: qianfan.baidubce.com
+Authorization: Bearer <API_KEY>

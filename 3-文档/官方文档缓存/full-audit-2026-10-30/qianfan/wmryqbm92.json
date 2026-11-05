@@ -1,0 +1,27 @@
+{
+  "id": "wmryqbm92",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/wmryqbm92",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "3289e5ded536562920a553f0932347b10863d1d6f249681159b1ea7fab218f26",
+  "endpoint": "PUT\nhttps://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets\n更新单个素材资产信息。根据素材资产的\nId\n更新该素材资产的名称。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "Id",
+        "type": "string",
+        "required": true,
+        "description": "需要更新的 Asset（素材资产）的 Id，即创建素材资产接口返回的\nid\n。",
+        "children": []
+      },
+      {
+        "name": "Name",
+        "type": "string",
+        "required": true,
+        "description": "需要更新的 Asset（素材资产）名称，上限为 64 个字符。",
+        "children": []
+      }
+    ]
+  },
+  "chars": 1182
+}

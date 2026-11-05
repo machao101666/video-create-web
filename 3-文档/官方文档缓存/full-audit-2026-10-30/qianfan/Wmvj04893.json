@@ -1,0 +1,27 @@
+{
+  "id": "Wmvj04893",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Wmvj04893",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "9c6576e7bb60dfcc2490a1f7416aa398ddc8e6154d1367b9570728faf237f98a",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/v2/mm/fire/assets?Action=GetAssetGroup\n查询单个素材组的详情。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "Id",
+        "type": "string",
+        "required": true,
+        "description": "素材组 ID",
+        "children": []
+      },
+      {
+        "name": "ProjectName",
+        "type": "string",
+        "required": false,
+        "description": "项目名称，默认\ndefault",
+        "children": []
+      }
+    ]
+  },
+  "chars": 1256
+}

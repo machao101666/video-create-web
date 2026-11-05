@@ -1,0 +1,162 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/Umvjchfvn
+
+POST
+https://qianfan.baidubce.com/v2/mm/fire/assets?Action=CreateAsset
+通过公网可访问的 URL 上传图片、视频或音频素材，归属到指定素材组。返回素材 ID，需再查询素材状态确认是否可用。
+权限说明
+调用本 API，需使用 API Key 鉴权。具体流程请参见
+认证鉴权
+。
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Body 参数
+GroupId
+string
+所属素材组 ID（虚拟组或已认证真人组）
+必选
+URL
+string
+素材文件的公网可访问
+HTTP(S)
+地址
+必选
+AssetType
+string
+素材类型，默认
+Image
+。可选值：
+·
+Image
+：图片
+·
+Video
+：视频
+·
+Audio
+：音频
+可选
+Name
+string
+素材显示名
+可选
+ProjectName
+string
+项目名称，默认
+default
+可选
+请求结构
+复制
+POST
+/
+v2
+/
+mm
+/
+fire
+/
+assets
+?
+Action
+=
+CreateAsset
+HTTP
+/
+1.1
+Host
+:
+qianfan.baidubce.com
+Authorization
+: Bearer
+<
+API_KEY
+>
+Content
+-
+Type
+: application
+/
+json
+{
+"GroupId"
+:
+"group-xxxxxxxxxxxxx"
+,
+"URL"
+:
+"https://example.com/portrait.jpg"
+,
+"AssetType"
+:
+"Image"
+,
+"Name"
+:
+"真人照片"
+}
+示例代码
+请求示例
+复制
+curl
+-X
+POST
+"https://qianfan.baidubce.com/v2/mm/fire/assets?Action=CreateAsset"
+-H
+"Authorization: Bearer <API_KEY>"
+-H
+"Content-Type: application/json"
+-d
+'{
+"GroupId": "group-xxxxxxxxxxxxx",
+"URL": "https://example.com/portrait.jpg",
+"AssetType": "Image",
+"Name": "照片"
+}'
+返回响应
+Headers 参数
+除公共头域外，无其它特殊头域
+返回参数
+Result
+object {1}
+结果信息
+可选
+显示子属性
+隐藏子属性
+Id
+string
+素材 ID；返回仅代表提交成功，需通过「查询素材资产信息」确认状态为
+Active
+后方可用于生成
+可选
+响应示例
+复制
+{
+"ResponseMetadata"
+: {
+"RequestId"
+:
+"xxxxxxxxxxxxx"
+,
+"Action"
+:
+"CreateAsset"
+,
+"Version"
+:
+"2024-01-01"
+,
+"Service"
+:
+"qianfan"
+,
+"Region"
+:
+"cn-beijing"
+},
+"Result"
+: {
+"Id"
+:
+"asset-xxxxxxxxxxxxx"
+}
+}

@@ -1,0 +1,365 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/wmryow5h2
+
+POST
+https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets/list
+查询符合筛选条件的素材资产列表。支持按素材资产组合 Id、组合类型、素材状态、名称筛选，支持分页和排序。
+权限说明
+调用本文API，需使用API Key鉴权方式。使用API Key鉴权调用API流程，具体调用流程，请查看
+认证鉴权
+。
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Body 参数
+Filter
+object {4}
+搜索的过滤条件。
+必选
+显示子属性
+隐藏子属性
+Name
+string
+素材资产的名称，上限为 64 个字符。
+可选
+GroupIds
+array
+Asset（素材资产）所属的 Asset Group（素材资产组合）的 Id 列表。
+可选
+显示子属性
+隐藏子属性
+items
+string
+Statuses
+array
+素材资产状态。可选值：
+Active
+：素材资产已处理完毕，可以使用
+Processing
+：素材资产正在预处理，无法使用
+Failed
+：素材资产处理失败
+可选
+显示子属性
+隐藏子属性
+items
+string
+GroupType
+string
+Asset Group（素材资产组合）的类型。可选值：
+AIGC
+：虚拟人像
+LivenessFace
+：真人素材
+必选
+PageNumber
+integer
+搜索页码，列表分页
+必选
+PageSize
+integer
+每页展示数量，上限为
+100
+必选
+SortBy
+string
+排序字段。可选值：
+CreateTime
+：根据创建时间排序
+UpdateTime
+：根据更新时间排序
+可选
+SortOrder
+string
+排序顺序。默认降序（
+Desc
+），可选升序（
+Asc
+）
+可选
+请求结构
+复制
+POST
+/
+beta
+/
+aigc
+/
+generations
+/
+qianfan
+-
+assets
+/
+list
+HTTP
+/
+1.1
+HOST
+: qianfan.baidubce.com
+Authorization
+: Bearer
+<
+API
+Key
+>
+Content
+-
+Type
+: application
+/
+json
+{
+"Filter"
+: {
+"GroupIds"
+: [
+"6a5de0060b6a0aca73b11735"
+],
+"GroupType"
+:
+"AIGC"
+},
+"PageNumber"
+:
+1
+,
+"PageSize"
+:
+10
+}
+示例代码
+curl
+复制
+curl
+-X
+POST
+"https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets/list"
+\
+-H
+"Authorization: Bearer bce-v3/ALTAK-*************eb1c5e9ddc8cf3edf18ef6d03f1517ec9408"
+\
+-H
+"Content-Type: application/json"
+\
+-d
+'{
+"Filter": {
+"GroupIds": ["6a5de0060b6a0aca73b11735"],
+"GroupType": "AIGC"
+},
+"PageNumber": 1,
+"PageSize": 10
+}'
+返回响应
+Headers 参数
+除公共头域外，无其它特殊头域
+返回参数
+code
+integer
+错误码，
+0
+表示操作成功
+可选
+message
+string
+请求结果信息，成功时为
+success
+可选
+request_id
+string
+本次请求的 ID
+可选
+result
+object {4}
+查询结果对象
+可选
+显示子属性
+隐藏子属性
+Items
+array
+符合筛选条件的 Asset（素材资产）数组。
+可选
+显示子属性
+隐藏子属性
+items
+object {11}
+显示子属性
+隐藏子属性
+Id
+string
+Asset（素材资产）的 Id。
+可选
+URL
+string
+Asset（素材资产）的公共可访问地址。有效期为 12 小时，请及时保存。
+可选
+Name
+string
+Asset（素材资产）的名称，上限为 64 个字符。
+可选
+Error
+object {2}
+错误信息。
+可选
+显示子属性
+隐藏子属性
+Code
+string
+错误码。
+可选
+Message
+string
+错误信息。
+可选
+Status
+string
+任务状态。可选值：
+Active
+：素材资产已处理完毕，可以使用
+Processing
+：素材资产正在预处理，无法使用
+Failed
+：素材资产处理失败
+可选
+GroupId
+string
+Asset（素材资产）所属的 Asset Group（素材资产组合）的 Id。
+可选
+AssetType
+string
+Asset（素材资产）的类型。可选值：
+Image
+：图像
+Video
+：视频
+Audio
+：音频
+可选
+CreateTime
+string
+创建时间（UTC 时间，格式如
+2026-07-20T08:45:04Z
+）。
+可选
+Moderation
+object {1}
+内容审核相关信息。
+可选
+显示子属性
+隐藏子属性
+Strategy
+string
+该素材的内容审核策略，该字段返回固定值
+Default
+。
+可选
+UpdateTime
+string
+更新时间（UTC 时间，格式如
+2026-07-20T08:45:07Z
+）。
+可选
+ProjectName
+string
+资源所属的项目名称。
+可选
+PageSize
+integer
+每页搜索结果的数量，上限为
+100
+。
+可选
+PageNumber
+integer
+返回的页数。
+可选
+TotalCount
+integer
+返回总数。
+可选
+响应示例
+复制
+{
+"code"
+:
+0
+,
+"message"
+:
+"success"
+,
+"request_id"
+:
+"as-dtamaerkps"
+,
+"result"
+: {
+"TotalCount"
+:
+1
+,
+"Items"
+: [
+{
+"Id"
+:
+"6a5de0100b6a0aca73b11737"
+,
+"Name"
+:
+"qf-test-asset-0720-01"
+,
+"URL"
+:
+"https://bj.bcebos.com/qianfan-assets/2100088896/072016450313065372.jpg?xxx"
+,
+"GroupId"
+:
+"6a5de0060b6a0aca73b11735"
+,
+"AssetType"
+:
+"Image"
+,
+"Status"
+:
+"Active"
+,
+"Moderation"
+: {
+"Strategy"
+:
+"Default"
+},
+"Error"
+: {
+"Code"
+:
+""
+,
+"Message"
+:
+""
+},
+"ProjectName"
+:
+"default"
+,
+"CreateTime"
+:
+"2026-07-20T08:45:04Z"
+,
+"UpdateTime"
+:
+"2026-07-20T08:45:07Z"
+}
+],
+"PageNumber"
+:
+1
+,
+"PageSize"
+:
+10
+}
+}

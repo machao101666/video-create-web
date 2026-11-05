@@ -1,0 +1,123 @@
+{
+  "id": "8mmt3c9jr",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/8mmt3c9jr",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "c2adb290b0b5228a3f50cc4eadf5d6527fe6ee140c97d5401f15f785956ce3f9",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/image/qianfan-image-v1\n创建图像生成任务，提交异步图像生成请求，返回任务ID及初始任务状态。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "model",
+        "type": "string",
+        "required": true,
+        "description": "指定的图像生成模型。\n固定值：\no1-base\n、\nv3o\n。",
+        "children": []
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": true,
+        "description": "任务类型。\nomni\n：支持所有功能，模型范围：o1-base、v3o",
+        "children": []
+      },
+      {
+        "name": "model_parameters",
+        "type": "object {8}",
+        "required": true,
+        "description": "",
+        "children": [
+          {
+            "name": "prompt",
+            "type": "string",
+            "required": true,
+            "description": "文本提示词，用于描述预期生成的图像内容。可同时包含正向与负向描述。\n长度限制：不超过 2500 个字符。\n支持通过\n<<<>>>\n格式引用某个图片（例：\n<<<image_1>>>\n）。",
+            "children": []
+          },
+          {
+            "name": "image_list",
+            "type": "array",
+            "required": false,
+            "description": "参考图列表。\n支持\n.jpg\n,\n.jpeg\n,\n.png\n。\n尺寸限制：单张图片大小 ≤ 10MB，单边分辨率 ≥ 300px，宽高比介于 1:2.5 至 2.5:1 之间。\n参考主体数量和参考图片数量之和不得超过10。",
+            "children": [
+              {
+                "name": "items",
+                "type": "object {1}",
+                "required": false,
+                "description": "",
+                "children": [
+                  {
+                    "name": "image",
+                    "type": "string",
+                    "required": true,
+                    "description": "参考图片的访问 URL 或完整的 Base64 编码数据。",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "element_list",
+            "type": "array",
+            "required": false,
+            "description": "主体参考列表。基于主体库中的主体ID配置。\n参考主体数量和参考图片数量之和不得超过10。",
+            "children": [
+              {
+                "name": "items",
+                "type": "object {1}",
+                "required": false,
+                "description": "",
+                "children": [
+                  {
+                    "name": "element_id",
+                    "type": "integer",
+                    "required": true,
+                    "description": "主体ID。",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "resolution",
+            "type": "string",
+            "required": false,
+            "description": "生成图片的清晰度。\n枚举值：\n1k\n：标清质量（默认）。\n2k\n：高清质量。",
+            "children": []
+          },
+          {
+            "name": "result_type",
+            "type": "string",
+            "required": false,
+            "description": "生成结果单图/组图切换开关。\n枚举值：\nsingle\n：单图（默认）。\nseries\n：多图。",
+            "children": []
+          },
+          {
+            "name": "series_amount",
+            "type": "integer",
+            "required": false,
+            "description": "生成图像个数。\n取值范围：\n2\n~\n9\n当result_type值为\nsingle\n时，当前参数无效。",
+            "children": []
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "required": false,
+            "description": "单次请求生成的图片数量。\n取值范围：\n1\n~\n9\n。",
+            "children": []
+          },
+          {
+            "name": "aspect_ratio",
+            "type": "string",
+            "required": false,
+            "description": "目标图像的宽高比例。\n支持：\n16:9\n,\n9:16\n,\n1:1\n,\n4:3\n,\n3:4\n,\n3:2\n,\n2:3\n,\n21:9\n,\nauto\n（由模型基于 Prompt 智能推断）。\n注：参考原图宽高比生成新图时，当前参数无效。",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "chars": 3142
+}

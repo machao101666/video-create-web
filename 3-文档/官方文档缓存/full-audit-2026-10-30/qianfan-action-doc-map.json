@@ -1,0 +1,79 @@
+{
+  "qianfan_k": {
+    "create_text2video": "Amn5nik2z",
+    "create_img2video": "Dmn5nik46",
+    "create_omni": "Nmn5nik6g",
+    "create_motion_control": "Jmn5ntzzi",
+    "create_face_identify": "7mrj7mlpf",
+    "create_lipsync": "dmrj7mlo2",
+    "query_task": "Cmn5nik5c",
+    "create_element": "Fmn5nik7k",
+    "list_elements": "Tmn5nik8n",
+    "create_voice": "cmnd2don9",
+    "query_voice_task": "Gmnd2doof",
+    "list_voice_tasks": "Rmnsozdyp",
+    "query_preset_voice_task": "Imnd2dopl",
+    "delete_voice_task": "tmnsozdzy",
+    "create_k30_text2video": "imrkd3tkb",
+    "create_k30_img2video": "4mrkd3tlp"
+  },
+  "qianfan_v": {
+    "create_text2video": "Bmn5nsodj",
+    "create_img2video": "fmn5nsoey",
+    "create_reference2video": "Vmv4z33e7",
+    "create_start_end2video": "gmn5nsoga",
+    "query_task": "1mn5nsohk"
+  },
+  "qianfan": {
+    "create_fire_task": "amrysjm7y",
+    "create_fire2_task": "Umszsytbn",
+    "query_task": "Xmrysjm9f",
+    "list_tasks": "4mrxfogv2",
+    "list_fire2_tasks": "rmszuyolo",
+    "delete_task": "Rmrxgdu60",
+    "create_asset_group": "1mryofjn5",
+    "get_asset_group": "Fmrypfiml",
+    "list_asset_groups": "Bmryomw71",
+    "update_asset_group": "Hmryqhw7m",
+    "delete_asset_group": "mmryrtwae",
+    "create_asset": "ymryo7mgg",
+    "get_asset": "Emryp2g1z",
+    "list_assets": "wmryow5h2",
+    "update_asset": "wmryqbm92",
+    "delete_asset": "4mryrkz24",
+    "create_visual_validate_session": "qmv7tkg0h",
+    "get_visual_validate_result": "xmv7u5oh2"
+  },
+  "qianfanv3": {
+    "create_task": "xmvhvbxmw",
+    "query_task": "mmvhwfh9d",
+    "list_tasks": "Vmvhyw5xc",
+    "delete_task": "9mvi4g8hu",
+    "create_asset_group": "bmvizv1i3",
+    "get_asset_group": "Wmvj04893",
+    "list_asset_groups": "zmvj0dheb",
+    "update_asset_group": "4mvjc4485",
+    "delete_asset_group": "4mvjccleg",
+    "create_asset": "Umvjchfvn",
+    "get_asset": "Qmvje2086",
+    "list_assets": "kmvjecobw",
+    "update_asset": "pmvjemxo3",
+    "delete_asset": "gmvjepq8k",
+    "create_visual_validate_session": "bmvjev5xl",
+    "get_visual_validate_result": "Xmvjf2f0b"
+  },
+  "qianfan_v4_old": {
+    "create_task": "Ymsoa1uer",
+    "create_prompt_optimize": "imsok8w1h",
+    "create_regeneration": "ymsokydul",
+    "query_task": "xmsofr421",
+    "list_tasks": "Xmsoh761k",
+    "delete_task": "gmsoh90e0"
+  },
+  "qianfan_v4_new": {
+    "create_task": "jmv84prp9",
+    "query_task": "Tmv85jcck",
+    "list_tasks": "Dmv8y6nol",
+    "delete_task": "Lmv8y80yw"
+  }
+}

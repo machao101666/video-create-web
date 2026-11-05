@@ -1,0 +1,224 @@
+{
+  "run_at": "2026-09-16T11:53:59.642737",
+  "cases": [
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter",
+      "error_type": "BadRequest",
+      "error_message": "The parameter `content[0].image_url` specified in the request is not valid: resource not found. Request id: 0217895306363705fbc2824c96fe07bca989dad8a4db3a0143723",
+      "created_id": null,
+      "log_file": "log/2026-09-16/seedance_create_task/115036_870337.json",
+      "case": "图片URL 404/不可达",
+      "expect": "InvalidParameter(下载失败)"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter.UnsupportedImageFormat",
+      "error_type": "BadRequest",
+      "error_message": "The request failed because the image format is not supported by the API. Request id: 0217895306374625bd2f0b9e6315ce45b86fb4e22ec7496468561",
+      "created_id": null,
+      "log_file": "log/2026-09-16/seedance_create_task/115037_687427.json",
+      "case": "URL 指向 HTML 不是图片",
+      "expect": "InvalidParameter(格式)"
+    },
+    {
+      "http_status": 200,
+      "ok": true,
+      "error_code": null,
+      "error_type": null,
+      "error_message": null,
+      "created_id": "cgt-20260916115038-qqpw2",
+      "log_file": "log/2026-09-16/seedance_create_task/115039_977758.json",
+      "case": "图片过小(20x20 <300px)",
+      "expect": "InvalidParameter(尺寸)"
+    },
+    {
+      "http_status": 200,
+      "ok": true,
+      "error_code": null,
+      "error_type": null,
+      "error_message": null,
+      "created_id": "cgt-20260916115040-bgc6l",
+      "log_file": "log/2026-09-16/seedance_create_task/115042_477680.json",
+      "case": "图片宽高比超范围(3000x200)",
+      "expect": "InvalidParameter(宽高比)"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter",
+      "error_type": "BadRequest",
+      "error_message": "The parameter `content[0].image_url` specified in the request is not valid: resource download failed. Request id: 021789530643062fc70b79e699e1a6fcafbbefdc4fb041298eed7",
+      "created_id": null,
+      "log_file": "log/2026-09-16/seedance_create_task/115043_934554.json",
+      "case": "非图片大文件当图片",
+      "expect": "InvalidParameter(格式/大小)"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter",
+      "error_type": "BadRequest",
+      "error_message": "The parameter `content[0].image_url.url` specified in the request is not valid: Your account has not activated the Asset Service. You may activate it it at https://console.volcengine.com/ark/region:ark+cn-beijing/openManagement?LLM=%!B(MISSING)%!D(MISSING)&adv",
+      "created_id": null,
+      "log_file": "log/2026-09-16/seedance_create_task/115044_519392.json",
+      "case": "素材ID不存在 asset://",
+      "expect": "InvalidParameter/NotFound"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter",
+      "error_type": "BadRequest",
+      "error_message": "The parameter `content` specified in the request is not valid: last frame image content cannot be mixed with first frame or reference image content. Request id: 02178953064510427ce9617f6c3913264d7d32061afe934a4a714",
+      "created_id": null,
+      "log_file": "log/2026-09-16/seedance_create_task/115045_089829.json",
+      "case": "只给 last_frame 不给 first_frame",
+      "expect": "InvalidParameter/TaskType"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter.TaskTypeConstraint",
+      "error_type": "BadRequest",
+      "error_message": "The parameter ratio specified in the request is not valid. For first-frame or first-last-frame generation, the output ratio follows the first-frame image. Request id: 0217895306456834b9bc39337c792d38f4e57e23b62aa4a3c04e4",
+      "created_id": null,
+      "log_file": "log/2026-09-16/seedance_create_task/115045_736231.json",
+      "case": "2.5 首尾帧但 ratio=16:9(应adaptive)",
+      "expect": "TaskTypeConstraint"
+    },
+    {
+      "http_status": 200,
+      "ok": true,
+      "error_code": null,
+      "error_type": null,
+      "error_message": null,
+      "created_id": "cgt-20260916115046-p974h",
+      "log_file": "log/2026-09-16/seedance_create_task/115049_260987.json",
+      "case": "参考图数量过多(传6张ref)",
+      "expect": "InvalidParameter/接受"
+    },
+    {
+      "http_status": 200,
+      "ok": true,
+      "error_code": null,
+      "error_type": null,
+      "error_message": null,
+      "created_id": "cgt-20260916115050-65rp7",
+      "log_file": "log/2026-09-16/seedance_create_task/115050_801541.json",
+      "case": "提示词超长(2000字)",
+      "expect": "InvalidParameter/接受"
+    },
+    {
+      "http_status": 200,
+      "ok": true,
+      "error_code": null,
+      "error_type": null,
+      "error_message": null,
+      "created_id": "cgt-20260916115051-8px7p",
+      "log_file": "log/2026-09-16/seedance_create_task/115051_608015.json",
+      "case": "纯emoji提示词",
+      "expect": "InvalidParameter/接受"
+    },
+    {
+      "http_status": 200,
+      "ok": true,
+      "error_code": null,
+      "error_type": null,
+      "error_message": null,
+      "created_id": "cgt-20260916115052-cdvcp",
+      "log_file": "log/2026-09-16/seedance_create_task/115052_432758.json",
+      "case": "2.0 传 omni_reference_task_type(2.5专用)",
+      "expect": "InvalidParameter/接受"
+    },
+    {
+      "http_status": 404,
+      "ok": false,
+      "error_code": "InvalidEndpointOrModel.NotFound",
+      "error_type": "Not Found",
+      "error_message": "The model or endpoint doubao-seedance-1-5-pro-251215 does not exist or you do not have access to it. Request id: 021789530653012618be72f3907769bd1896ffa0351d575fd5b7e",
+      "created_id": null,
+      "log_file": "log/2026-09-16/seedance_create_task/115052_985309.json",
+      "case": "1.5pro 传 generate_audio(仅部分支持)",
+      "expect": "InvalidParameter/接受"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter",
+      "error_type": "BadRequest",
+      "error_message": "the specified parameter frames is not supported for model doubao-seedance-2-0 in t2v, must be empty Request id: 021789530653576f79d90d738734a45cb3eac38ebc4a074c94f00",
+      "created_id": null,
+      "log_file": "log/2026-09-16/seedance_create_task/115053_635514.json",
+      "case": "frames 与模型不匹配(frames=1)",
+      "expect": "InvalidParameter"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter",
+      "error_type": "BadRequest",
+      "error_message": "the parameter seed specified in the request must be less than or equal to 4294967296 for model doubao-seedance-2-0 in t2v Request id: 021789530654215a656cb432d181fdc284dfe34ae53a1bbdf52cd",
+      "created_id": null,
+      "log_file": "log/2026-09-16/seedance_create_task/115054_133629.json",
+      "case": "seed 超大值",
+      "expect": "InvalidParameter/接受"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter",
+      "error_type": "BadRequest",
+      "error_message": "The parameter `watermark` specified in the request is not valid. Request id: 0217895306547172d417bd9da6e7dfe27ae15305eaa9a4fe2533a",
+      "created_id": null,
+      "log_file": "log/2026-09-16/seedance_create_task/115055_002818.json",
+      "case": "watermark 传字符串",
+      "expect": "InvalidParameter/接受"
+    },
+    {
+      "http_status": 200,
+      "ok": true,
+      "error_code": null,
+      "error_type": null,
+      "error_message": null,
+      "created_id": "cgt-20260916115055-d99dd",
+      "log_file": "log/2026-09-16/seedance_create_task/115055_757054.json",
+      "case": "callback_url 非法",
+      "expect": "InvalidParameter/接受"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter.TaskTypeConstraint",
+      "error_type": "BadRequest",
+      "error_message": "The parameter omni_reference_task_type specified in the request is not valid. This parameter is only supported in the multimodal reference scenario, and is not applicable to text-to-video generation or first-frame / first-last-frame generation. Request id: 021",
+      "created_id": null,
+      "log_file": "log/2026-09-16/seedance_create_task/115057_040613.json",
+      "case": "2.5 编辑无参考视频只给文字",
+      "expect": "TaskTypeConstraint/InvalidParameter"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter",
+      "error_type": "BadRequest",
+      "error_message": "The parameter `content[1].video_url.url` specified in the request is not valid: resource not found. Request id: 0217895306576173ea4fa82759f0cae4f2ffa723d4f9dd6c0bd49",
+      "created_id": null,
+      "log_file": "log/2026-09-16/seedance_create_task/115058_580176.json",
+      "case": "2.5 延长任务参考视频URL不可达",
+      "expect": "InvalidParameter(下载)/TaskType"
+    }
+  ],
+  "created_ids": [
+    "cgt-20260916115038-qqpw2",
+    "cgt-20260916115040-bgc6l",
+    "cgt-20260916115046-p974h",
+    "cgt-20260916115050-65rp7",
+    "cgt-20260916115051-8px7p",
+    "cgt-20260916115052-cdvcp",
+    "cgt-20260916115055-d99dd"
+  ],
+  "cleanup_left": []
+}

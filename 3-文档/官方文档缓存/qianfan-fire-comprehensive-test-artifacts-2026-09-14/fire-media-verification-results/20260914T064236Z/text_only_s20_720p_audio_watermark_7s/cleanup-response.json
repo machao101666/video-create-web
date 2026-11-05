@@ -1,0 +1,10 @@
+{
+  "http_status": 200,
+  "response": {
+    "log_id": 7185861281472346073,
+    "task_id": "6aa7975c36d05f09fb37bbb0",
+    "task_status": "Terminated",
+    "error_code": 0,
+    "error_msg": ""
+  }
+}

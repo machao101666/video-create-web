@@ -1,0 +1,26 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/Rmrxgdu60
+
+DELETE
+https://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries
+
+本接口根据 task_id 对指定的视频生成任务执行取消（排队中的任务）或删除（已结束的任务）操作，删除后的任务将不支持查询。
+
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Body 参数
+task_id
+string
+
+需要取消或者删除的视频生成任务的 ID，即创建视频生成任务接口返回的 id
+
+必选
+请求结构
+复制
+DELETE /beta/video/generations/qianfan-video/fireseries HTTP/1.1
+HOST: qianfan.baidubce.com
+Authorization: Bearer <API Key>
+Content-Type: application/json
+{
+    "task_id": "6a4c8e******40a1c1173d2"
+}

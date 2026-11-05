@@ -1,0 +1,217 @@
+{
+  "debugUrl": {
+    "url": "https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets/list",
+    "href": "",
+    "method": "POST"
+  },
+  "debugDesc": "查询符合筛选条件的素材资产列表。支持按素材资产组合 Id、组合类型、素材状态、名称筛选，支持分页和排序。",
+  "authInfo": "## 权限说明\n\n调用本文API，需使用API Key鉴权方式。使用API Key鉴权调用API流程，具体调用流程，请查看[认证鉴权](https://cloud.baidu.com/doc/qianfan-api/s/ym9chdsy5)。",
+  "requestCode": "POST /beta/aigc/generations/qianfan-assets/list HTTP/1.1\nHOST: qianfan.baidubce.com\nAuthorization: Bearer <API Key>\nContent-Type: application/json\n{\n    \"Filter\": {\n        \"GroupIds\": [\"6a5de0060b6a0aca73b11735\"],\n        \"GroupType\": \"AIGC\"\n    },\n    \"PageNumber\": 1,\n    \"PageSize\": 10\n}",
+  "requestHeader": false,
+  "requestParam": {
+    "url": false,
+    "body": {
+      "type": "object",
+      "required": [
+        "Filter",
+        "PageNumber",
+        "PageSize"
+      ],
+      "properties": {
+        "Filter": {
+          "type": "object",
+          "properties": {
+            "Name": {
+              "type": "string",
+              "description": "素材资产的名称，上限为 64 个字符。"
+            },
+            "GroupIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Asset（素材资产）所属的 Asset Group（素材资产组合）的 Id 列表。"
+            },
+            "Statuses": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "素材资产状态。可选值：<br>`Active`：素材资产已处理完毕，可以使用<br>`Processing`：素材资产正在预处理，无法使用<br>`Failed`：素材资产处理失败"
+            },
+            "GroupType": {
+              "type": "string",
+              "description": "Asset Group（素材资产组合）的类型。可选值：<br>`AIGC`：虚拟人像<br>`LivenessFace`：真人素材"
+            }
+          },
+          "description": "搜索的过滤条件。"
+        },
+        "SortBy": {
+          "type": "string",
+          "description": "排序字段。可选值：<br>`CreateTime`：根据创建时间排序<br>`UpdateTime`：根据更新时间排序"
+        },
+        "PageSize": {
+          "type": "integer",
+          "description": "每页展示数量，上限为 `100`"
+        },
+        "SortOrder": {
+          "type": "string",
+          "description": "排序顺序。默认降序（`Desc`），可选升序（`Asc`）"
+        },
+        "PageNumber": {
+          "type": "integer",
+          "description": "搜索页码，列表分页"
+        }
+      },
+      "propertyOrder": [
+        "Filter",
+        "PageNumber",
+        "PageSize",
+        "SortBy",
+        "SortOrder"
+      ]
+    },
+    "query": false,
+    "urlDesc": "",
+    "bodyDesc": "",
+    "queryDesc": ""
+  },
+  "requestExampleCode": [
+    {
+      "scene": "",
+      "sceneDesc": "",
+      "languageTabs": [
+        {
+          "code": "curl -X POST \"https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets/list\" \\\n  -H \"Authorization: Bearer bce-v3/ALTAK-*************eb1c5e9ddc8cf3edf18ef6d03f1517ec9408\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"Filter\": {\n        \"GroupIds\": [\"6a5de0060b6a0aca73b11735\"],\n        \"GroupType\": \"AIGC\"\n    },\n    \"PageNumber\": 1,\n    \"PageSize\": 10\n}'",
+          "lang": "curl",
+          "codeHtml": "<pre class=\"shiki github-dark-default\" style=\"background-color:#0d1117;color:#e6edf3\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color:#FFA657\">curl</span><span style=\"color:#79C0FF\"> -X</span><span style=\"color:#A5D6FF\"> POST</span><span style=\"color:#A5D6FF\"> \"https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets/list\"</span><span style=\"color:#FF7B72\"> \\</span></span>\n<span class=\"line\"><span style=\"color:#79C0FF\">  -H</span><span style=\"color:#A5D6FF\"> \"Authorization: Bearer bce-v3/ALTAK-*************eb1c5e9ddc8cf3edf18ef6d03f1517ec9408\"</span><span style=\"color:#FF7B72\"> \\</span></span>\n<span class=\"line\"><span style=\"color:#79C0FF\">  -H</span><span style=\"color:#A5D6FF\"> \"Content-Type: application/json\"</span><span style=\"color:#FF7B72\"> \\</span></span>\n<span class=\"line\"><span style=\"color:#79C0FF\">  -d</span><span style=\"color:#A5D6FF\"> '{</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"Filter\": {</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">        \"GroupIds\": [\"6a5de0060b6a0aca73b11735\"],</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">        \"GroupType\": \"AIGC\"</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    },</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"PageNumber\": 1,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"PageSize\": 10</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">}'</span></span></code></pre>"
+        }
+      ]
+    }
+  ],
+  "responseHeader": false,
+  "responseBody": {
+    "type": "object",
+    "properties": {
+      "code": {
+        "type": "integer",
+        "description": "错误码，`0` 表示操作成功"
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "Items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "Id": {
+                  "type": "string",
+                  "description": "Asset（素材资产）的 Id。"
+                },
+                "URL": {
+                  "type": "string",
+                  "description": "Asset（素材资产）的公共可访问地址。有效期为 12 小时，请及时保存。"
+                },
+                "Name": {
+                  "type": "string",
+                  "description": "Asset（素材资产）的名称，上限为 64 个字符。"
+                },
+                "Error": {
+                  "type": "object",
+                  "properties": {
+                    "Code": {
+                      "type": "string",
+                      "description": "错误码。"
+                    },
+                    "Message": {
+                      "type": "string",
+                      "description": "错误信息。"
+                    }
+                  },
+                  "description": "错误信息。"
+                },
+                "Status": {
+                  "type": "string",
+                  "description": "任务状态。可选值：<br>`Active`：素材资产已处理完毕，可以使用<br>`Processing`：素材资产正在预处理，无法使用<br>`Failed`：素材资产处理失败"
+                },
+                "GroupId": {
+                  "type": "string",
+                  "description": "Asset（素材资产）所属的 Asset Group（素材资产组合）的 Id。"
+                },
+                "AssetType": {
+                  "type": "string",
+                  "description": "Asset（素材资产）的类型。可选值：<br>`Image`：图像<br>`Video`：视频<br>`Audio`：音频"
+                },
+                "CreateTime": {
+                  "type": "string",
+                  "description": "创建时间（UTC 时间，格式如 `2026-07-20T08:45:04Z`）。"
+                },
+                "Moderation": {
+                  "type": "object",
+                  "properties": {
+                    "Strategy": {
+                      "type": "string",
+                      "description": "该素材的内容审核策略，该字段返回固定值 `Default`。"
+                    }
+                  },
+                  "description": "内容审核相关信息。"
+                },
+                "UpdateTime": {
+                  "type": "string",
+                  "description": "更新时间（UTC 时间，格式如 `2026-07-20T08:45:07Z`）。"
+                },
+                "ProjectName": {
+                  "type": "string",
+                  "description": "资源所属的项目名称。"
+                }
+              }
+            },
+            "description": "符合筛选条件的 Asset（素材资产）数组。"
+          },
+          "PageSize": {
+            "type": "integer",
+            "description": "每页搜索结果的数量，上限为 `100`。"
+          },
+          "PageNumber": {
+            "type": "integer",
+            "description": "返回的页数。"
+          },
+          "TotalCount": {
+            "type": "integer",
+            "description": "返回总数。"
+          }
+        },
+        "description": "查询结果对象"
+      },
+      "message": {
+        "type": "string",
+        "description": "请求结果信息，成功时为 `success`"
+      },
+      "request_id": {
+        "type": "string",
+        "description": "本次请求的 ID"
+      }
+    },
+    "propertyOrder": [
+      "code",
+      "message",
+      "request_id",
+      "result"
+    ]
+  },
+  "responseExampleCode": [
+    {
+      "scene": "响应示例",
+      "sceneDesc": "",
+      "languageTabs": [
+        {
+          "code": "{\n    \"code\": 0,\n    \"message\": \"success\",\n    \"request_id\": \"as-dtamaerkps\",\n    \"result\": {\n        \"TotalCount\": 1,\n        \"Items\": [\n            {\n                \"Id\": \"6a5de0100b6a0aca73b11737\",\n                \"Name\": \"qf-test-asset-0720-01\",\n                \"URL\": \"https://bj.bcebos.com/qianfan-assets/2100088896/072016450313065372.jpg?xxx\",\n                \"GroupId\": \"6a5de0060b6a0aca73b11735\",\n                \"AssetType\": \"Image\",\n                \"Status\": \"Active\",\n                \"Moderation\": {\n                    \"Strategy\": \"Default\"\n                },\n                \"Error\": {\n                    \"Code\": \"\",\n                    \"Message\": \"\"\n                },\n                \"ProjectName\": \"default\",\n                \"CreateTime\": \"2026-07-20T08:45:04Z\",\n                \"UpdateTime\": \"2026-07-20T08:45:07Z\"\n            }\n        ],\n        \"PageNumber\": 1,\n        \"PageSize\": 10\n    }\n}",
+          "lang": "JSON",
+          "codeHtml": "<pre class=\"shiki github-dark-default\" style=\"background-color:#0d1117;color:#e6edf3\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color:#E6EDF3\">{</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"code\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#79C0FF\">0</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"message\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"success\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"request_id\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"as-dtamaerkps\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"result\"</span><span style=\"color:#E6EDF3\">: {</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">        \"TotalCount\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#79C0FF\">1</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">        \"Items\"</span><span style=\"color:#E6EDF3\">: [</span></span>\n<span class=\"line\"><span style=\"color:#E6EDF3\">            {</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                \"Id\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"6a5de0100b6a0aca73b11737\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                \"Name\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"qf-test-asset-0720-01\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                \"URL\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"https://bj.bcebos.com/qianfan-assets/2100088896/072016450313065372.jpg?xxx\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                \"GroupId\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"6a5de0060b6a0aca73b11735\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                \"AssetType\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"Image\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                \"Status\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"Active\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                \"Moderation\"</span><span style=\"color:#E6EDF3\">: {</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                    \"Strategy\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"Default\"</span></span>\n<span class=\"line\"><span style=\"color:#E6EDF3\">                },</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                \"Error\"</span><span style=\"color:#E6EDF3\">: {</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                    \"Code\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                    \"Message\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"\"</span></span>\n<span class=\"line\"><span style=\"color:#E6EDF3\">                },</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                \"ProjectName\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"default\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                \"CreateTime\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"2026-07-20T08:45:04Z\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">                \"UpdateTime\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"2026-07-20T08:45:07Z\"</span></span>\n<span class=\"line\"><span style=\"color:#E6EDF3\">            }</span></span>\n<span class=\"line\"><span style=\"color:#E6EDF3\">        ],</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">        \"PageNumber\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#79C0FF\">1</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">        \"PageSize\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#79C0FF\">10</span></span>\n<span class=\"line\"><span style=\"color:#E6EDF3\">    }</span></span>\n<span class=\"line\"><span style=\"color:#E6EDF3\">}</span></span></code></pre>"
+        }
+      ]
+    }
+  ],
+  "otherContent": ""
+}

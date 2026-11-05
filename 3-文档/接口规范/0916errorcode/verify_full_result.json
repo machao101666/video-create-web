@@ -1,0 +1,656 @@
+{
+  "run_at": "2026-09-16T11:42:58.634824",
+  "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+  "run_paid": true,
+  "paid_task_id": "cgt-20260916114032-h7pjl",
+  "cases": [
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter",
+      "error_type": "BadRequest",
+      "error_message": "The parameter `content` specified in the request is not valid: content field cannot be empty. Request id: 0217895300146769ef299c750278aff859a2ad68462f46a106b62",
+      "resp_body": {
+        "error": {
+          "code": "InvalidParameter",
+          "message": "The parameter `content` specified in the request is not valid: content field cannot be empty. Request id: 0217895300146769ef299c750278aff859a2ad68462f46a106b62",
+          "param": "content",
+          "type": "BadRequest"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114014_664384.json",
+      "case": "2.0 空 content",
+      "expect": "InvalidParameter",
+      "method": "create_task"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter",
+      "error_type": "BadRequest",
+      "error_message": "The parameter `content[0].text.text` specified in the request is not valid: text content must contain a prompt description when no image is provided. Request id: 02178953001521366701df21cea91c839fa89f5ad11c1c22e4860",
+      "resp_body": {
+        "error": {
+          "code": "InvalidParameter",
+          "message": "The parameter `content[0].text.text` specified in the request is not valid: text content must contain a prompt description when no image is provided. Request id: 02178953001521366701df21cea91c839fa89f5ad11c1c22e4860",
+          "param": "content[0].text.text",
+          "type": "BadRequest"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114015_148569.json",
+      "case": "2.0 只有空文本节点",
+      "expect": "InvalidParameter",
+      "method": "create_task"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter",
+      "error_type": "BadRequest",
+      "error_message": "The parameter `content[0].type` specified in the request is not valid: invalid value: `document`, supported values are: `text`, `image_url`, `audio_url`, `video_url` and `draft_task`. Request id: 021789530015713a5f7f353bde1da5db62ca0b3bf372",
+      "resp_body": {
+        "error": {
+          "code": "InvalidParameter",
+          "message": "The parameter `content[0].type` specified in the request is not valid: invalid value: `document`, supported values are: `text`, `image_url`, `audio_url`, `video_url` and `draft_task`. Request id: 021789530015713a5f7f353bde1da5db62ca0b3bf37282e515abb",
+          "param": "content[0].type",
+          "type": "BadRequest"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114015_651440.json",
+      "case": "2.0 content 非法 type=document",
+      "expect": "InvalidParameter",
+      "method": "create_task"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter",
+      "error_type": "BadRequest",
+      "error_message": "The parameter `content` specified in the request is not valid: invalid role specified for image content. Request id: 0217895300162066ccf9412c566ef0a3e60cd40e04646752faf56",
+      "resp_body": {
+        "error": {
+          "code": "InvalidParameter",
+          "message": "The parameter `content` specified in the request is not valid: invalid role specified for image content. Request id: 0217895300162066ccf9412c566ef0a3e60cd40e04646752faf56",
+          "param": "content",
+          "type": "BadRequest"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114016_248820.json",
+      "case": "2.0 role 非法",
+      "expect": "InvalidParameter",
+      "method": "create_task"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter",
+      "error_type": "BadRequest",
+      "error_message": "the parameter ratio specified in the request is not valid for model doubao-seedance-2-0 in t2v Request id: 021789530016807a04a47ac73179d3e64c063d7b69771fc994d0d",
+      "resp_body": {
+        "error": {
+          "code": "InvalidParameter",
+          "message": "the parameter ratio specified in the request is not valid for model doubao-seedance-2-0 in t2v Request id: 021789530016807a04a47ac73179d3e64c063d7b69771fc994d0d",
+          "param": "",
+          "type": "BadRequest"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114016_737708.json",
+      "case": "2.0 ratio 非法 999:1",
+      "expect": "InvalidParameter",
+      "method": "create_task"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter",
+      "error_type": "BadRequest",
+      "error_message": "the parameter duration specified in the request is not valid for model doubao-seedance-2-0 in t2v Request id: 02178953001728999f913e5b3ccf9b27055ed446253232968c6b7",
+      "resp_body": {
+        "error": {
+          "code": "InvalidParameter",
+          "message": "the parameter duration specified in the request is not valid for model doubao-seedance-2-0 in t2v Request id: 02178953001728999f913e5b3ccf9b27055ed446253232968c6b7",
+          "param": "",
+          "type": "BadRequest"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114017_228317.json",
+      "case": "2.0 duration=0",
+      "expect": "InvalidParameter",
+      "method": "create_task"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter",
+      "error_type": "BadRequest",
+      "error_message": "the parameter duration specified in the request is not valid for model doubao-seedance-2-0 in t2v Request id: 021789530017790006c460d0b2d36d003716bcb3522c0d13f6216",
+      "resp_body": {
+        "error": {
+          "code": "InvalidParameter",
+          "message": "the parameter duration specified in the request is not valid for model doubao-seedance-2-0 in t2v Request id: 021789530017790006c460d0b2d36d003716bcb3522c0d13f6216",
+          "param": "",
+          "type": "BadRequest"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114017_823890.json",
+      "case": "2.0 duration=999 超范围",
+      "expect": "InvalidParameter",
+      "method": "create_task"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter",
+      "error_type": "BadRequest",
+      "error_message": "the parameter resolution specified in the request is not valid for model doubao-seedance-2-0 in t2v Request id: 0217895300183722a8a12ba4ff96db35a2adc2caf7562c31af7e8",
+      "resp_body": {
+        "error": {
+          "code": "InvalidParameter",
+          "message": "the parameter resolution specified in the request is not valid for model doubao-seedance-2-0 in t2v Request id: 0217895300183722a8a12ba4ff96db35a2adc2caf7562c31af7e8",
+          "param": "",
+          "type": "BadRequest"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114018_450437.json",
+      "case": "2.0 resolution=99k",
+      "expect": "InvalidParameter",
+      "method": "create_task"
+    },
+    {
+      "http_status": 200,
+      "ok": true,
+      "error_code": null,
+      "error_type": null,
+      "error_message": null,
+      "resp_body": {
+        "id": "cgt-20260916114019-nrrqm",
+        "status": null
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114019_077711.json",
+      "case": "2.0 resolution=4k(2.0上限?)",
+      "expect": "InvalidParameter/接受",
+      "method": "create_task"
+    },
+    {
+      "http_status": 200,
+      "ok": true,
+      "error_code": null,
+      "error_type": null,
+      "error_message": null,
+      "resp_body": {
+        "id": "cgt-20260916114019-nwv9r",
+        "status": null
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114019_760536.json",
+      "case": "2.0 fps 非法=7",
+      "expect": "InvalidParameter/接受",
+      "method": "create_task"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter",
+      "error_type": "BadRequest",
+      "error_message": "The parameter `execution_expires_after` specified in the request is not valid: the specified execution_expires_after 1 does not support content generation. Request id: 021789530020305370bb23d252740693083f3a4ebee927fc62043",
+      "resp_body": {
+        "error": {
+          "code": "InvalidParameter",
+          "message": "The parameter `execution_expires_after` specified in the request is not valid: the specified execution_expires_after 1 does not support content generation. Request id: 021789530020305370bb23d252740693083f3a4ebee927fc62043",
+          "param": "execution_expires_after",
+          "type": "BadRequest"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114020_314716.json",
+      "case": "2.0 execution_expires_after=1",
+      "expect": "InvalidParameter",
+      "method": "create_task"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter",
+      "error_type": "BadRequest",
+      "error_message": "The parameter `content[0].image_url.url` specified in the request is not valid: url field cannot be empty. Request id: 0217895300208766c88a39b89e3e3930a4a1be3bade808418ca2c",
+      "resp_body": {
+        "error": {
+          "code": "InvalidParameter",
+          "message": "The parameter `content[0].image_url.url` specified in the request is not valid: url field cannot be empty. Request id: 0217895300208766c88a39b89e3e3930a4a1be3bade808418ca2c",
+          "param": "content[0].image_url.url",
+          "type": "BadRequest"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114020_808588.json",
+      "case": "2.0 空图片 url",
+      "expect": "InvalidParameter",
+      "method": "create_task"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter",
+      "error_type": "BadRequest",
+      "error_message": "Invalid base64 image_url Request id: 021789530021359160995723eabea0b8c1f90eb8f6ac3e3c3839c",
+      "resp_body": {
+        "error": {
+          "code": "InvalidParameter",
+          "message": "Invalid base64 image_url Request id: 021789530021359160995723eabea0b8c1f90eb8f6ac3e3c3839c",
+          "param": "image_url",
+          "type": "BadRequest"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114021_658716.json",
+      "case": "2.0 非法 base64 图",
+      "expect": "InvalidParameter",
+      "method": "create_task"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter",
+      "error_type": "BadRequest",
+      "error_message": "the specified parameter service_tier is not supported for model doubao-seedance-2-0 in t2v, must be empty Request id: 0217895300222124d276ae6b5ce6fd767138ff54dc0bd26e9e17a",
+      "resp_body": {
+        "error": {
+          "code": "InvalidParameter",
+          "message": "the specified parameter service_tier is not supported for model doubao-seedance-2-0 in t2v, must be empty Request id: 0217895300222124d276ae6b5ce6fd767138ff54dc0bd26e9e17a",
+          "param": "",
+          "type": "BadRequest"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114022_153028.json",
+      "case": "2.0 service_tier=flex",
+      "expect": "InvalidParameter",
+      "method": "create_task"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter",
+      "error_type": "BadRequest",
+      "error_message": "The parameter `seed` specified in the request is not valid. Request id: 021789530022704c03100eb43b2c5f2b8bc80f756d3dfeff5bc71",
+      "resp_body": {
+        "error": {
+          "code": "InvalidParameter",
+          "message": "The parameter `seed` specified in the request is not valid. Request id: 021789530022704c03100eb43b2c5f2b8bc80f756d3dfeff5bc71",
+          "param": "seed",
+          "type": "BadRequest"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114022_634838.json",
+      "case": "2.0 seed 非法(字符串)",
+      "expect": "InvalidParameter/接受",
+      "method": "create_task"
+    },
+    {
+      "http_status": 200,
+      "ok": true,
+      "error_code": null,
+      "error_type": null,
+      "error_message": null,
+      "resp_body": {
+        "id": "cgt-20260916114023-pf7hx",
+        "status": null
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114023_319389.json",
+      "case": "2.0 未知顶层参数",
+      "expect": "InvalidParameter/接受",
+      "method": "create_task"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter",
+      "error_type": "BadRequest",
+      "error_message": "the specified parameter frames is not supported for model doubao-seedance-2-0 in t2v, must be empty Request id: 021789530023892f79d90d738734a45cb3eac38ebc4a0748fe16b",
+      "resp_body": {
+        "error": {
+          "code": "InvalidParameter",
+          "message": "the specified parameter frames is not supported for model doubao-seedance-2-0 in t2v, must be empty Request id: 021789530023892f79d90d738734a45cb3eac38ebc4a0748fe16b",
+          "param": "",
+          "type": "BadRequest"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114023_962548.json",
+      "case": "2.0 同时 duration 与 frames",
+      "expect": "InvalidParameter/接受",
+      "method": "create_task"
+    },
+    {
+      "http_status": 404,
+      "ok": false,
+      "error_code": "InvalidEndpointOrModel.NotFound",
+      "error_type": "Not Found",
+      "error_message": "The model or endpoint doubao-seedance-not-exist-000000 does not exist or you do not have access to it. Request id: 0217895300245162abf1227a14b352d5dc70daecccf2aa578e38f",
+      "resp_body": {
+        "error": {
+          "code": "InvalidEndpointOrModel.NotFound",
+          "message": "The model or endpoint doubao-seedance-not-exist-000000 does not exist or you do not have access to it. Request id: 0217895300245162abf1227a14b352d5dc70daecccf2aa578e38f",
+          "param": "",
+          "type": "Not Found"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114024_447027.json",
+      "case": "不存在 model id",
+      "expect": "InvalidEndpointOrModel.NotFound",
+      "method": "create_task"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "MissingParameter",
+      "error_type": "Bad Request",
+      "error_message": "The request failed because it is missing `model` parameter. Request id: 0217895300252512b35cfdb86d4e4b324c5d7f5a75557a2a0dc92",
+      "resp_body": {
+        "error": {
+          "code": "MissingParameter",
+          "message": "The request failed because it is missing `model` parameter. Request id: 0217895300252512b35cfdb86d4e4b324c5d7f5a75557a2a0dc92",
+          "param": "",
+          "type": "Bad Request"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114025_172890.json",
+      "case": "空 model",
+      "expect": "InvalidParameter/NotFound",
+      "method": "create_task"
+    },
+    {
+      "http_status": 404,
+      "ok": false,
+      "error_code": "ResourceNotFound",
+      "error_type": "NotFound",
+      "error_message": "The specified resource `cgt-00000000000000-zzzzz` is not found. Request id: 021789530025742637105f9e0c7bada5e282be23591e67a7fbf21",
+      "resp_body": {
+        "error": {
+          "code": "ResourceNotFound",
+          "message": "The specified resource `cgt-00000000000000-zzzzz` is not found. Request id: 021789530025742637105f9e0c7bada5e282be23591e67a7fbf21",
+          "param": "",
+          "type": "NotFound"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_query_task/114025_673683.json",
+      "case": "查询不存在 task",
+      "expect": "ResourceNotFound",
+      "method": "query_task"
+    },
+    {
+      "http_status": 404,
+      "ok": false,
+      "error_code": "ResourceNotFound",
+      "error_type": "NotFound",
+      "error_message": "The specified resource `cgt-00000000000000-zzzzz` is not found. Request id: 02178953002624353952e287ddd1b7d9109cd0048896ba0d58e82",
+      "resp_body": {
+        "error": {
+          "code": "ResourceNotFound",
+          "message": "The specified resource `cgt-00000000000000-zzzzz` is not found. Request id: 02178953002624353952e287ddd1b7d9109cd0048896ba0d58e82",
+          "param": "",
+          "type": "NotFound"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_delete_task/114026_178426.json",
+      "case": "删除不存在 task",
+      "expect": "ResourceNotFound",
+      "method": "delete_task"
+    },
+    {
+      "http_status": 404,
+      "ok": false,
+      "error_code": "ResourceNotFound",
+      "error_type": "NotFound",
+      "error_message": "The specified resource `not-a-valid-id` is not found. Request id: 0217895300267239ccb9afc7f062b2675deaa60a1d1ba87c0ee4c",
+      "resp_body": {
+        "error": {
+          "code": "ResourceNotFound",
+          "message": "The specified resource `not-a-valid-id` is not found. Request id: 0217895300267239ccb9afc7f062b2675deaa60a1d1ba87c0ee4c",
+          "param": "",
+          "type": "NotFound"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_query_task/114026_657687.json",
+      "case": "查询格式非法 task_id",
+      "expect": "ResourceNotFound/InvalidParameter",
+      "method": "query_task"
+    },
+    {
+      "http_status": 401,
+      "ok": false,
+      "error_code": "AuthenticationError",
+      "error_type": "Unauthorized",
+      "error_message": "The API key format is incorrect. Request id: 0217895300272193694b53d1b7644bc84f9058822e8eff24a9b04",
+      "resp_body": {
+        "error": {
+          "code": "AuthenticationError",
+          "message": "The API key format is incorrect. Request id: 0217895300272193694b53d1b7644bc84f9058822e8eff24a9b04",
+          "param": "",
+          "type": "Unauthorized"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114027_138761.json",
+      "case": "错误 API Key",
+      "expect": "AuthenticationError(401)",
+      "method": "create_task"
+    },
+    {
+      "http_status": 401,
+      "ok": false,
+      "error_code": "AuthenticationError",
+      "error_type": "Unauthorized",
+      "error_message": "the API key or AK/SK in the request is missing or invalid. request id: 0217895300276966a861da7d15ce34477456226ae15cbba8ddd52",
+      "resp_body": {
+        "error": {
+          "code": "AuthenticationError",
+          "message": "the API key or AK/SK in the request is missing or invalid. request id: 0217895300276966a861da7d15ce34477456226ae15cbba8ddd52",
+          "param": "",
+          "type": "Unauthorized"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114027_615852.json",
+      "case": "空 API Key",
+      "expect": "AuthenticationError(401)",
+      "method": "create_task"
+    },
+    {
+      "http_status": 401,
+      "ok": false,
+      "error_code": "AuthenticationError",
+      "error_type": "Unauthorized",
+      "error_message": "The API key format is incorrect. Request id: 0217895300281736be565a09cf39c914f18dfcb4ec7b34fc2098f",
+      "resp_body": {
+        "error": {
+          "code": "AuthenticationError",
+          "message": "The API key format is incorrect. Request id: 0217895300281736be565a09cf39c914f18dfcb4ec7b34fc2098f",
+          "param": "",
+          "type": "Unauthorized"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114028_096847.json",
+      "case": "Bearer 格式不符",
+      "expect": "AuthenticationError(401)",
+      "method": "create_task"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter.TaskTypeConstraint",
+      "error_type": "BadRequest",
+      "error_message": "The parameter duration specified in the request is not valid. You specified the task type video editing. For this task type, the output ratio and duration follow the input video selected by the model for editing, and the video selected must",
+      "resp_body": {
+        "error": {
+          "code": "InvalidParameter.TaskTypeConstraint",
+          "message": "The parameter duration specified in the request is not valid. You specified the task type video editing. For this task type, the output ratio and duration follow the input video selected by the model for editing, and the video selected must satisfy the duration requirement of 4 to 30 seconds. Request id: 02178953002864341b543c0bdbbf2d644f33f27e04d485e443ef3",
+          "param": "duration",
+          "type": "BadRequest"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114028_591976.json",
+      "case": "2.5 编辑任务 ratio=16:9(应adaptive)",
+      "expect": "InvalidParameter.TaskTypeConstraint",
+      "method": "create_task"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter.TaskTypeConstraint",
+      "error_type": "BadRequest",
+      "error_message": "The parameter duration specified in the request is not valid. You specified the task type video editing. For this task type, the output ratio and duration follow the input video selected by the model for editing, and the video selected must",
+      "resp_body": {
+        "error": {
+          "code": "InvalidParameter.TaskTypeConstraint",
+          "message": "The parameter duration specified in the request is not valid. You specified the task type video editing. For this task type, the output ratio and duration follow the input video selected by the model for editing, and the video selected must satisfy the duration requirement of 4 to 30 seconds. Request id: 021789530029142b7d8c272fa1fe35aa5baeadeea4f72cc16c45a",
+          "param": "duration",
+          "type": "BadRequest"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114029_197643.json",
+      "case": "2.5 编辑任务 duration=10(应-1)",
+      "expect": "InvalidParameter.TaskTypeConstraint",
+      "method": "create_task"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter.TaskTypeConstraint",
+      "error_type": "BadRequest",
+      "error_message": "The parameter ratio specified in the request is not valid. You specified the task type video extension. For this task type, the output ratio follows the input video selected by the model for extension. Request id: 021789530029763a55ca27c1f8",
+      "resp_body": {
+        "error": {
+          "code": "InvalidParameter.TaskTypeConstraint",
+          "message": "The parameter ratio specified in the request is not valid. You specified the task type video extension. For this task type, the output ratio follows the input video selected by the model for extension. Request id: 021789530029763a55ca27c1f8284dab197b5d3e38acb65438034",
+          "param": "ratio",
+          "type": "BadRequest"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114029_763854.json",
+      "case": "2.5 延长任务 ratio=1:1(应adaptive)",
+      "expect": "InvalidParameter.TaskTypeConstraint",
+      "method": "create_task"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter.TaskTypeConstraint",
+      "error_type": "BadRequest",
+      "error_message": "The parameter ratio specified in the request is not valid. For first-frame or first-last-frame generation, the output ratio follows the first-frame image. Request id: 0217895300303232f9349bea7dcfdfeb5ceeba9779d3bab690f06",
+      "resp_body": {
+        "error": {
+          "code": "InvalidParameter.TaskTypeConstraint",
+          "message": "The parameter ratio specified in the request is not valid. For first-frame or first-last-frame generation, the output ratio follows the first-frame image. Request id: 0217895300303232f9349bea7dcfdfeb5ceeba9779d3bab690f06",
+          "param": "ratio",
+          "type": "BadRequest"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114030_270352.json",
+      "case": "2.5 首帧任务 ratio=16:9(应adaptive)",
+      "expect": "InvalidParameter.TaskTypeConstraint/接受",
+      "method": "create_task"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter.TaskTypeConstraint",
+      "error_type": "BadRequest",
+      "error_message": "The parameter omni_reference_task_type specified in the request is not valid. This parameter is only supported in the multimodal reference scenario, and is not applicable to text-to-video generation or first-frame / first-last-frame generat",
+      "resp_body": {
+        "error": {
+          "code": "InvalidParameter.TaskTypeConstraint",
+          "message": "The parameter omni_reference_task_type specified in the request is not valid. This parameter is only supported in the multimodal reference scenario, and is not applicable to text-to-video generation or first-frame / first-last-frame generation. Request id: 021789530030985f0c372f6e4f4854baf3c7c3163c5b79d9431b5",
+          "param": "omni_reference_task_type",
+          "type": "BadRequest"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114031_006630.json",
+      "case": "2.5 显式 edit 无参考视频",
+      "expect": "InvalidParameter/TaskType",
+      "method": "create_task"
+    },
+    {
+      "http_status": 400,
+      "ok": false,
+      "error_code": "InvalidParameter",
+      "error_type": "BadRequest",
+      "error_message": "The parameter `omni_reference_task_type` specified in the request is not valid: invalid value `not_a_type`, allowed values: auto, reference, edit, extend. Request id: 021789530031568d58e3edad71566bed3cb03770f22004fd7e04d",
+      "resp_body": {
+        "error": {
+          "code": "InvalidParameter",
+          "message": "The parameter `omni_reference_task_type` specified in the request is not valid: invalid value `not_a_type`, allowed values: auto, reference, edit, extend. Request id: 021789530031568d58e3edad71566bed3cb03770f22004fd7e04d",
+          "param": "omni_reference_task_type",
+          "type": "BadRequest"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114031_508280.json",
+      "case": "2.5 omni_reference_task_type 非法值",
+      "expect": "InvalidParameter",
+      "method": "create_task"
+    },
+    {
+      "http_status": 200,
+      "ok": true,
+      "error_code": null,
+      "error_type": null,
+      "error_message": null,
+      "resp_body": {
+        "id": "cgt-20260916114032-4whj2",
+        "status": null
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114032_285741.json",
+      "case": "空提示词+无素材",
+      "expect": "InvalidParameter",
+      "method": "create_task"
+    },
+    {
+      "http_status": 200,
+      "ok": true,
+      "error_code": null,
+      "error_type": null,
+      "error_message": null,
+      "resp_body": {
+        "id": "cgt-20260916114032-h7pjl",
+        "status": null
+      },
+      "log_file": "log/2026-09-16/seedance_create_task/114032_892773.json",
+      "case": "[PAID]创建真实任务",
+      "expect": "200 返回 task_id",
+      "method": "create_task"
+    },
+    {
+      "http_status": 409,
+      "ok": false,
+      "error_code": "InvalidAction.RunningTaskDeletion",
+      "error_type": "Conflict",
+      "error_message": "Cannot delete task `cgt-20260916114032-h7pjl` because it is currently running. Request id: 0217895300350506bc656bbd49cfaee971fadc31892ba5b67e0d9",
+      "resp_body": {
+        "error": {
+          "code": "InvalidAction.RunningTaskDeletion",
+          "message": "Cannot delete task `cgt-20260916114032-h7pjl` because it is currently running. Request id: 0217895300350506bc656bbd49cfaee971fadc31892ba5b67e0d9",
+          "param": "",
+          "type": "Conflict"
+        }
+      },
+      "log_file": "log/2026-09-16/seedance_delete_task/114034_978239.json",
+      "case": "删除运行中的任务(期望409)",
+      "expect": "InvalidAction.RunningTaskDeletion",
+      "method": "delete_task"
+    },
+    {
+      "case": "[PAID]轮询到终态",
+      "expect": "succeeded",
+      "method": "query_task",
+      "final_status": "succeeded",
+      "log_file": "log/2026-09-16/seedance_query_task/114258_530836.json"
+    },
+    {
+      "http_status": 200,
+      "ok": true,
+      "error_code": null,
+      "error_type": null,
+      "error_message": null,
+      "resp_body": {
+        "id": null,
+        "status": null
+      },
+      "log_file": "log/2026-09-16/seedance_delete_task/114258_633134.json",
+      "case": "删除已完成任务(期望200)",
+      "expect": "200 删除记录",
+      "method": "delete_task"
+    }
+  ]
+}

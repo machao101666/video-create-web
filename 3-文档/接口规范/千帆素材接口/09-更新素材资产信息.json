@@ -1,0 +1,99 @@
+{
+  "debugUrl": {
+    "url": "https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets",
+    "href": "",
+    "method": "PUT"
+  },
+  "debugDesc": "更新单个素材资产信息。根据素材资产的 `Id` 更新该素材资产的名称。",
+  "authInfo": "## 权限说明\n\n调用本文API，需使用API Key鉴权方式。使用API Key鉴权调用API流程，具体调用流程，请查看[认证鉴权](https://cloud.baidu.com/doc/qianfan-api/s/ym9chdsy5)。",
+  "requestCode": "PUT /beta/aigc/generations/qianfan-assets HTTP/1.1\nHOST: qianfan.baidubce.com\nAuthorization: Bearer <API Key>\nContent-Type: application/json\n{\n    \"Id\": \"6a5554d4c3710841ec02302a\",\n    \"Name\": \"0714testAsset-1134\"\n}",
+  "requestHeader": false,
+  "requestParam": {
+    "url": false,
+    "body": {
+      "type": "object",
+      "required": [
+        "Id"
+      ],
+      "properties": {
+        "Id": {
+          "type": "string",
+          "description": "需要更新的 Asset（素材资产）的 Id，即创建素材资产接口返回的 `id`。"
+        },
+        "Name": {
+          "type": "string",
+          "description": "需要更新的 Asset（素材资产）名称，上限为 64 个字符。"
+        }
+      },
+      "propertyOrder": [
+        "Id",
+        "Name"
+      ]
+    },
+    "query": false,
+    "urlDesc": "",
+    "bodyDesc": "",
+    "queryDesc": ""
+  },
+  "requestExampleCode": [
+    {
+      "scene": "",
+      "sceneDesc": "",
+      "languageTabs": [
+        {
+          "code": "curl -X PUT \"https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets\" \\\n  -H \"Authorization: Bearer bce-v3/ALTAK-*************eb1c5e9ddc8cf3edf18ef6d03f1517ec9408\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"Id\": \"6a5554d4c3710841ec02302a\",\n    \"Name\": \"0714testAsset-1134\"\n}'",
+          "lang": "curl",
+          "codeHtml": "<pre class=\"shiki github-dark-default\" style=\"background-color:#0d1117;color:#e6edf3\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color:#FFA657\">curl</span><span style=\"color:#79C0FF\"> -X</span><span style=\"color:#A5D6FF\"> PUT</span><span style=\"color:#A5D6FF\"> \"https://qianfan.baidubce.com/beta/aigc/generations/qianfan-assets\"</span><span style=\"color:#FF7B72\"> \\</span></span>\n<span class=\"line\"><span style=\"color:#79C0FF\">  -H</span><span style=\"color:#A5D6FF\"> \"Authorization: Bearer bce-v3/ALTAK-*************eb1c5e9ddc8cf3edf18ef6d03f1517ec9408\"</span><span style=\"color:#FF7B72\"> \\</span></span>\n<span class=\"line\"><span style=\"color:#79C0FF\">  -H</span><span style=\"color:#A5D6FF\"> \"Content-Type: application/json\"</span><span style=\"color:#FF7B72\"> \\</span></span>\n<span class=\"line\"><span style=\"color:#79C0FF\">  -d</span><span style=\"color:#A5D6FF\"> '{</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"Id\": \"6a5554d4c3710841ec02302a\",</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"Name\": \"0714testAsset-1134\"</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">}'</span></span></code></pre>"
+        }
+      ]
+    }
+  ],
+  "responseHeader": false,
+  "responseBody": {
+    "type": "object",
+    "properties": {
+      "code": {
+        "type": "integer",
+        "description": "错误码，`0` 表示操作成功"
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "Id": {
+            "type": "string",
+            "description": "更新的 Asset（素材资产）的 Id。"
+          }
+        },
+        "description": "更新结果对象"
+      },
+      "message": {
+        "type": "string",
+        "description": "请求结果信息，成功时为 `success`"
+      },
+      "request_id": {
+        "type": "string",
+        "description": "本次请求的 ID"
+      }
+    },
+    "propertyOrder": [
+      "code",
+      "message",
+      "request_id",
+      "result"
+    ]
+  },
+  "responseExampleCode": [
+    {
+      "scene": "响应示例",
+      "sceneDesc": "",
+      "languageTabs": [
+        {
+          "code": "{\n    \"code\": 0,\n    \"message\": \"success\",\n    \"request_id\": \"as-9k2v7djqxm\",\n    \"result\": {\n        \"Id\": \"6a5554d4c3710841ec02302a\"\n    }\n}",
+          "lang": "JSON",
+          "codeHtml": "<pre class=\"shiki github-dark-default\" style=\"background-color:#0d1117;color:#e6edf3\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color:#E6EDF3\">{</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"code\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#79C0FF\">0</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"message\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"success\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"request_id\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"as-9k2v7djqxm\"</span><span style=\"color:#E6EDF3\">,</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">    \"result\"</span><span style=\"color:#E6EDF3\">: {</span></span>\n<span class=\"line\"><span style=\"color:#A5D6FF\">        \"Id\"</span><span style=\"color:#E6EDF3\">: </span><span style=\"color:#A5D6FF\">\"6a5554d4c3710841ec02302a\"</span></span>\n<span class=\"line\"><span style=\"color:#E6EDF3\">    }</span></span>\n<span class=\"line\"><span style=\"color:#E6EDF3\">}</span></span></code></pre>"
+        }
+      ]
+    }
+  ],
+  "otherContent": ""
+}

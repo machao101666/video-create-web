@@ -1,0 +1,80 @@
+{
+  "request": {
+    "Filter": {
+      "GroupIds": [
+        "6aa77b76f33764a7c58537cc"
+      ],
+      "GroupType": "AIGC"
+    },
+    "PageNumber": 1,
+    "PageSize": 10
+  },
+  "http_status": 200,
+  "latency_s": 0.724,
+  "response": {
+    "code": 0,
+    "message": "success",
+    "request_id": "as-zvmt1szpqk",
+    "result": {
+      "TotalCount": 3,
+      "Items": [
+        {
+          "Id": "6aa77b7936d05f09fb37ba47",
+          "Name": "codex-fire-image-updated-20260914-044332",
+          "URL": "https://picsum.photos/id/29/1280/720",
+          "GroupId": "6aa77b76f33764a7c58537cc",
+          "AssetType": "Image",
+          "Status": "Active",
+          "Moderation": {
+            "Strategy": "Default"
+          },
+          "Error": {
+            "Code": "",
+            "Message": ""
+          },
+          "ProjectName": "default",
+          "CreateTime": "2026-09-14T12:43:37",
+          "UpdateTime": "2026-09-14T12:43:53"
+        },
+        {
+          "Id": "6aa77b7f5bb0b94e9c29ebfe",
+          "Name": "codex-fire-video-20260914-044332",
+          "URL": "https://samplelib.com/lib/preview/mp4/sample-5s.mp4",
+          "GroupId": "6aa77b76f33764a7c58537cc",
+          "AssetType": "Video",
+          "Status": "Active",
+          "Moderation": {
+            "Strategy": "Default"
+          },
+          "Error": {
+            "Code": "",
+            "Message": ""
+          },
+          "ProjectName": "default",
+          "CreateTime": "2026-09-14T12:43:38",
+          "UpdateTime": "2026-09-14T12:45:05"
+        },
+        {
+          "Id": "6aa77b81f33764a7c58537cf",
+          "Name": "codex-fire-audio-updated-20260914-044332",
+          "URL": "https://samplelib.com/lib/preview/mp3/sample-3s.mp3",
+          "GroupId": "6aa77b76f33764a7c58537cc",
+          "AssetType": "Audio",
+          "Status": "Active",
+          "Moderation": {
+            "Strategy": "Default"
+          },
+          "Error": {
+            "Code": "",
+            "Message": ""
+          },
+          "ProjectName": "default",
+          "CreateTime": "2026-09-14T12:43:44",
+          "UpdateTime": "2026-09-14T12:43:56"
+        }
+      ],
+      "PageNumber": 1,
+      "PageSize": 10
+    }
+  }
+}

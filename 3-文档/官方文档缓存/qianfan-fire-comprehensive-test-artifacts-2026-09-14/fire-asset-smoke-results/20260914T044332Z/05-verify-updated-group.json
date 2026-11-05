@@ -1,0 +1,19 @@
+{
+  "request": null,
+  "http_status": 200,
+  "latency_s": 0.218,
+  "response": {
+    "code": 0,
+    "message": "success",
+    "request_id": "as-f2t4bptwfa",
+    "result": {
+      "Id": "6aa77b76f33764a7c58537cc",
+      "Name": "codex-fire-smoke-updated-20260914-044332",
+      "Description": "updated temporary Fire asset smoke test",
+      "GroupType": "AIGC",
+      "ProjectName": "hnhfy",
+      "CreateTime": "2026-09-14T04:43:33Z",
+      "UpdateTime": "2026-09-14T04:43:35Z"
+    }
+  }
+}

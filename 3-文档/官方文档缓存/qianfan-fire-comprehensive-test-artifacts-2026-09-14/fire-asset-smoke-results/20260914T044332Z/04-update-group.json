@@ -1,0 +1,17 @@
+{
+  "request": {
+    "Id": "6aa77b76f33764a7c58537cc",
+    "Name": "codex-fire-smoke-updated-20260914-044332",
+    "Description": "updated temporary Fire asset smoke test"
+  },
+  "http_status": 200,
+  "latency_s": 1.157,
+  "response": {
+    "code": 0,
+    "message": "success",
+    "request_id": "as-us9a8td2y5",
+    "result": {
+      "Id": "6aa77b76f33764a7c58537cc"
+    }
+  }
+}

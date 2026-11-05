@@ -1,0 +1,84 @@
+{
+  "task_management": {
+    "task_id": "6aa777f8f33764a7c5853783",
+    "list_with_task_filter": {
+      "timeout_s": 60,
+      "result": "read timeout with no HTTP response body"
+    },
+    "list_without_task_filter": {
+      "timeout_s": 20.004856,
+      "curl_exit_code": 28,
+      "http_status": "000",
+      "received_bytes": 0
+    },
+    "delete": {
+      "http_status": 200,
+      "response": {
+        "log_id": 3122220735645603867,
+        "task_id": "6aa777f8f33764a7c5853783",
+        "task_status": "Terminated",
+        "error_code": 0,
+        "error_msg": ""
+      }
+    },
+    "get_after_delete": [
+      {
+        "delay_s": 0,
+        "http_status": 500,
+        "error_code": "video_internal_error",
+        "request_id": "as-qzf5c0zmzk"
+      },
+      {
+        "delay_s": 2,
+        "http_status": 500,
+        "error_code": "video_internal_error",
+        "request_id": "as-j7nw4gaua1"
+      },
+      {
+        "delay_s": 5,
+        "http_status": 500,
+        "error_code": "video_internal_error",
+        "request_id": "as-98gbsp6itb"
+      }
+    ]
+  },
+  "asset_delete_probe": {
+    "group_id": "6aa77c22f33764a7c58537d9",
+    "asset_id": "6aa77c235bb0b94e9c29ec08",
+    "asset_type": "Image",
+    "delete_request": {
+      "method": "DELETE",
+      "path": "/beta/aigc/generations/qianfan-assets",
+      "body": {
+        "Id": "6aa77c235bb0b94e9c29ec08"
+      }
+    },
+    "delete_result": {
+      "http_status": 200,
+      "code": 0,
+      "message": "success"
+    },
+    "detail_after_delete": {
+      "observations": 5,
+      "result_for_every_observation": "HTTP 400 resource not found"
+    },
+    "list_after_delete": {
+      "observations": 5,
+      "result_for_every_observation": "HTTP 200; deleted asset remained present and Active"
+    },
+    "cleanup_group": {
+      "http_status": 200,
+      "code": 0
+    },
+    "group_list_after_cleanup": {
+      "http_status": 500,
+      "error_code": "internal_error",
+      "message": "Internal error",
+      "request_id": "as-maki3yab17"
+    }
+  },
+  "notes": [
+    "All URLs in persisted responses have authorization query strings removed.",
+    "The user-provided Bearer key is not stored in this file or any packaged artifact."
+  ]
+}

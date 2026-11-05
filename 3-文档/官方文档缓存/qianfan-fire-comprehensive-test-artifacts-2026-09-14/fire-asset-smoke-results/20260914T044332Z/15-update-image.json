@@ -1,0 +1,16 @@
+{
+  "request": {
+    "Id": "6aa77b7936d05f09fb37ba47",
+    "Name": "codex-fire-image-updated-20260914-044332"
+  },
+  "http_status": 200,
+  "latency_s": 1.31,
+  "response": {
+    "code": 0,
+    "message": "success",
+    "request_id": "as-tagwt1j6m1",
+    "result": {
+      "Id": "6aa77b7936d05f09fb37ba47"
+    }
+  }
+}

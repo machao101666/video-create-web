@@ -1,0 +1,69 @@
+https://cloud.baidu.com/doc/qianfan-multimodal/s/rmszuyolo
+
+GET
+https://qianfan.baidubce.com/beta/video/generations/qianfan-video/fireseries/list
+
+本接口分页查询视频生成任务列表，支持按任务状态、任务 ID、推理接入点 ID 和服务等级筛选。
+
+任务记录仅保留最近 7 天；已取消的任务仅能查询到 24 小时内取消的记录。
+
+请求参数
+Headers 参数
+除公共头域外，无其它特殊头域
+Query 参数
+page_num
+integer
+
+页码，取值范围：1~500。
+
+可选
+page_size
+integer
+
+每页数据量，取值范围：1~500。
+
+可选
+filter.status
+string
+
+过滤参数，查询某个任务状态。
+queued：排队中的任务。
+running：运行中任务。
+cancelled：取消的任务，只能查询到 24 小时内取消的任务。取消任务超出 24 小时，会被删除。
+succeeded：成功的任务。
+failed：失败的任务。
+
+可选
+filter.task_ids
+string
+
+视频生成任务 ID，精确搜索。
+支持同时搜索多个任务 ID。多个任务 ID 之间通过 & 连接。
+
+可选
+filter.model
+string
+
+与返回参数不同，为任务使用的推理接入点 ID，精确搜索。
+
+可选
+model
+string
+
+按模型 ID 过滤，如 S2.5。
+说明：该参数在实测 cURL 中确认可用（无 filter. 前缀），与 filter.model 的关系待确认。
+
+可选
+filter.service_tier
+string
+
+处理任务使用的服务等级。
+default：在线推理模式。
+flex：离线推理模式。
+
+可选
+请求结构
+复制
+GET /beta/video/generations/qianfan-video/fireseries/list?page_num=1&page_size=20 HTTP/1.1
+Host: qianfan.baidubce.com
+Authorization: Bearer <API_KEY>

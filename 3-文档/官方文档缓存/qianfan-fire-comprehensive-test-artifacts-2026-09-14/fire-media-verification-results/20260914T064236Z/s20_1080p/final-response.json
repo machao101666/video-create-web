@@ -1,0 +1,28 @@
+{
+  "log_id": "as-vm0sk6appb",
+  "id": "6aa797605bb0b94e9c29eda1",
+  "status": "success",
+  "err_code": "",
+  "usage": {
+    "duration": "4",
+    "resolution": "1080p",
+    "total_tokens": 196425
+  },
+  "result": {
+    "model": "S2.0",
+    "content": {
+      "video_url": "https://bj.bcebos.com/qianfan-modelbuilder/video/24b71bbfcbdd4f82b2be3393766cecce/006768e0d61f4af5b9c732046c907097/6aa797605bb0b94e9c29eda1/video-9azogyjqij0rwnozb7n91ffb.mp4",
+      "last_frame_url": ""
+    },
+    "seed": 72902,
+    "resolution": "1080p",
+    "ratio": "1:1",
+    "duration": 4,
+    "framespersecond": 24,
+    "execution_expires_after": 172800,
+    "generate_audio": false,
+    "tools": null
+  },
+  "created_at": 1789368160000,
+  "updated_at": 1789368527000
+}

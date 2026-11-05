@@ -1,0 +1,49 @@
+{
+  "id": "7mrj7mlpf",
+  "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/7mrj7mlpf",
+  "title": "百度智能云",
+  "status": 200,
+  "sha256": "2e8c86bd46d1add237d746ac32d7f91cf614199f5e19696c8197daa2c35fc7c2",
+  "endpoint": "POST\nhttps://qianfan.baidubce.com/beta/video/generations/qianfan-video\n本接口用于发起视频人脸识别分析，作为对口型服务的前置首要步骤。任务创建成功后，将返回 session_id，用于后续调用\n创建视频生成任务-对口型\n接口。",
+  "parameters": {
+    "Body 参数": [
+      {
+        "name": "model",
+        "type": "string",
+        "required": true,
+        "description": "模型名称。\n固定值：\nK-Identify-Face\n。",
+        "children": []
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": true,
+        "description": "任务类型。\n固定值：\nlip-sync\n（人脸识别）。\n支持模型范围：K-Identify-Face。",
+        "children": []
+      },
+      {
+        "name": "model_parameters",
+        "type": "object {2}",
+        "required": true,
+        "description": "人脸识别模型专用参数。",
+        "children": [
+          {
+            "name": "video_id",
+            "type": "string",
+            "required": false,
+            "description": "通过 K 系列模型生成的视频的 ID。\n用于指定视频、判断视频是否可用于对口型服务。\n与\nvideo_url\n参数二选一填写，不能同时为空，也不能同时有值。\n仅支持使用 30 天内生成的时长不超过 60 秒的视频。",
+            "children": []
+          },
+          {
+            "name": "video_url",
+            "type": "string",
+            "required": false,
+            "description": "所上传视频的获取 URL。\n用于指定视频，并判断视频是否可用于对口型服务。\n与\nvideo_id\n参数二选一填写，不能同时为空，也不能同时有值。\n视频文件支持\n.mp4\n/\n.mov\n，文件大小不超过 100MB，视频时长不超过 60s 且不短于 2s，仅支持 720p 和 1080p、长宽的边长均位于 512px~2160px 之间，上述校验不通过会返回错误码等信息。\n系统会校验视频内容，如有问题会返回错误码等信息。",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "chars": 3658
+}

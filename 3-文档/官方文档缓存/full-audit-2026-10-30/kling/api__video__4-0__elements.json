@@ -1,0 +1,507 @@
+{
+  "url": "https://klingai.com/document-api/api/video/4-0/elements",
+  "title": {
+    "en": "Element",
+    "zh": "主体"
+  },
+  "endpoints": [
+    {
+      "id": "create-element",
+      "method": "POST",
+      "path": "/v1/general/advanced-custom-elements",
+      "title": {
+        "en": "Create Element",
+        "zh": "创建主体"
+      },
+      "description": {
+        "en": "```highlight-block\nThe service related to creating entities has been upgraded to a brand new version. If you need to browse the old version, please proceed to:[Kling AI (OLD VERSION) ELEMENTS API Specification](https://ksurl.cn/QYFWJef0)\n```",
+        "zh": "```highlight-block\n创建主体相关服务已升级至全新版本，如需浏览旧版请移步[可灵AI【旧版】主体相关API文档](https://ksurl.cn/0DJoJIiX)\n```"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "type": "string",
+          "required": true,
+          "default": "application/json",
+          "description": {
+            "en": "Data Exchange Format",
+            "zh": "数据交换格式"
+          }
+        },
+        {
+          "name": "Authorization",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Authentication information, refer to API authentication",
+            "zh": "鉴权信息，参考接口鉴权"
+          }
+        }
+      ],
+      "requestBody": [
+        {
+          "name": "element_name",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Element Name",
+            "zh": "主体名称"
+          },
+          "notes": [
+            {
+              "en": "Must not exceed 20 characters.",
+              "zh": "不能超过20个字符"
+            }
+          ]
+        },
+        {
+          "name": "element_description",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Element Description",
+            "zh": "主体描述"
+          },
+          "notes": [
+            {
+              "en": "Must not exceed 100 characters.",
+              "zh": "不能超过100个字符"
+            }
+          ]
+        },
+        {
+          "name": "reference_type",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Reference Method",
+            "zh": "主体参考方式"
+          },
+          "enum": [
+            "video_refer",
+            "image_refer"
+          ],
+          "notes": [
+            {
+              "en": "video_refer: Video Character Elements, at this time, the subject's appearance will be defined with reference to element_video_list.",
+              "zh": "video_refer: 视频角色主体，此时将参考element_video_list定义主体外表"
+            },
+            {
+              "en": "image_refer: Multi-Image Elements, whose appearance will be defined with reference to the element_image_list.",
+              "zh": "image_refer: 多图主体，此时将参考element_image_list定义主体外表"
+            },
+            {
+              "en": "The scope of availability differs between entities customized through videos and those customized through images. Please refer to the capability map and parameter specifications for details.",
+              "zh": "通过视频定制的主体和通过图片定制的主体的可用范围不同，详见能力地图和参数说明。"
+            }
+          ]
+        },
+        {
+          "name": "element_image_list",
+          "type": "object",
+          "required": false,
+          "default": "None",
+          "description": {
+            "en": "The main reference image allows for the setting of the element and its details through multiple images.",
+            "zh": "主体参考图，可通过多张图片设定主体及其细节"
+          },
+          "notes": [
+            {
+              "en": "Include front reference images and reference images from other angles or close-ups: at least one frontal reference image (frontal_image), and 1 to 3 additional reference images (image_url) that differ from the front.",
+              "zh": "包括正面参考图和其他角度或特写参考图，其中：至少包括1张正面参考图，由frontal_image参数定义；需包括1～3张其他参考图，需与正面参考图有差异，由image_url参数定义"
+            },
+            {
+              "en": "Load with key:value format as follows:",
+              "zh": "用key:value承载，如下："
+            },
+            {
+              "en": "```json\n\"element_image_list\": {\n\"frontal_image\": \"image_url_0\", \n\"refer_images\": [{ \"image_url\": \"image_url_1\" }, ...] \n}\n```",
+              "zh": "```json\n\"element_image_list\": {\n\"frontal_image\": \"image_url_0\", \n\"refer_images\": [{ \"image_url\": \"image_url_1\" }, ...] \n}\n```"
+            },
+            {
+              "en": "Supports inputting image Base64 encoding or image URL (ensure accessibility).",
+              "zh": "支持传入图片Base64编码或图片URL（确保可访问）"
+            },
+            {
+              "en": "Supported image formats: .jpg / .jpeg / .png. Image file size cannot exceed 10MB, dimensions not less than 300px, aspect ratio between 1:2.5 ~ 2.5:1.",
+              "zh": "图片格式支持.jpg / .jpeg / .png。图片文件大小不能超过10MB，图片宽高尺寸不小于300px，图片宽高比要在1:2.5 ~ 2.5:1之间"
+            },
+            {
+              "en": "When reference_type is image_refer, this parameter is required.",
+              "zh": "reference_type参数值为 image_refer 时，当前参数必填"
+            }
+          ]
+        },
+        {
+          "name": "element_video_list",
+          "type": "object",
+          "required": false,
+          "default": "None",
+          "description": {
+            "en": "The element is referenced by the video, and its details can be set through the video.",
+            "zh": "主体参考视频，可通过视频设定主体及其细节"
+          },
+          "notes": [
+            {
+              "en": "Videos with audio can be uploaded. If a video contains human speech, it will trigger voice customization (customization, addition to the voice library, and binding to the Element).",
+              "zh": "可上传有声视频，有声视频包含人声则触发音色定制（定制+入音色库+与主体绑定）"
+            },
+            {
+              "en": "Currently, only realistic-style humanoid figures can be customized through video.",
+              "zh": "暂时仅支持通过视频定制写实风格的人形形象"
+            },
+            {
+              "en": "Required when referencing videos; invalid when referencing images.",
+              "zh": "参考视频时当前参数必填，参考图片时当前参数无效"
+            },
+            {
+              "en": "Structure: element_video_list: { refer_videos: [{ video_url: \"video_url_1\" }] }. Only .mp4/.mov formats. Duration 3s–8s, 1080P, aspect ratio 16:9 or 9:16. At most 1 video, size not exceeding 200MB. video_url must not be empty.",
+              "zh": "用key:value承载。视频格式仅支持MP4/MOV。仅支持时长介于3s～8s之间、宽高比例需为16:9或9:16的1080P视频。至多仅支持上传1段视频，视频大小不超过200MB。video_url参数值不得为空"
+            },
+            {
+              "en": "```json\n\"element_video_list\": {\n\"refer_videos\": [{ \"video_url\": \"video_url_1\" }, ...] \n}\n```",
+              "zh": "```json\n\"element_video_list\": {\n\"refer_videos\": [{ \"video_url\": \"video_url_1\" }, ...] \n}\n```"
+            },
+            {
+              "en": "Video-customized elements are only supported for kling-video-o3 and later models.",
+              "zh": "视频定制的主体仅支持用于 kling-video-o3 及之后的模型"
+            }
+          ]
+        },
+        {
+          "name": "element_voice_id",
+          "type": "string",
+          "required": false,
+          "default": "None",
+          "description": {
+            "en": "Voice ID used to bind the Element to an existing voice in the voice library",
+            "zh": "主体音色ID，可绑定音色库中已有音色"
+          },
+          "notes": [
+            {
+              "en": "- When this parameter is empty, the Element is not bound to a voice.",
+              "zh": "- 当前参数为空时，当前主体不绑定音色"
+            },
+            {
+              "en": "- When binding voices to multi-image elements, only character image elements or humanoid image elements are supported",
+              "zh": "- 为多图主体绑定音色时，仅支持人物形象主体或类人形象主体"
+            },
+            {
+              "en": "- The ID can be obtained through the voice-related API. For details, see [Voice Guide](/document-api/api/video/3-0-omni/voice-customization)",
+              "zh": "- 可通过音色相关API获取ID，详见[点此查看](/document-api/api/video/3-0-omni/voice-customization)"
+            }
+          ]
+        },
+        {
+          "name": "tag_list",
+          "type": "array",
+          "required": false,
+          "default": "None",
+          "description": {
+            "en": "Configure tags for the subject, one subject can configure multiple tags.",
+            "zh": "为主体配置标签，一个主体可以配置多个标签"
+          },
+          "notes": [
+            {
+              "en": "Structure: tag_list: [{ tag_id: \"o_101\" }, { tag_id: \"o_102\" }, ...]. Tag ID and name: o_101 Hottest, o_102 Character, o_103 Animal, o_104 Item, o_105 Costume, o_106 Scene, o_107 Effect, o_108 Others.",
+              "zh": "用key:value承载。tag的ID与名称：o_101 热梗, o_102 人物, o_103 动物, o_104 道具, o_105 服饰, o_106 场景, o_107 特效, o_108 其他"
+            },
+            {
+              "en": "```json\n\"tag_list\": [ { \"tag_id\": \"o_101\" }, { \"tag_id\": \"o_102\" } ]\n```",
+              "zh": "```json\n\"tag_list\": [ { \"tag_id\": \"o_101\" }, { \"tag_id\": \"o_102\" } ]\n```"
+            },
+            {
+              "en": "Tag and tag_id correspondence:\n | tag_id | tag_name |\n | ------- | -------- |\n | o_101   | Hottest     |\n | o_102   | Character |\n | o_103   | Animal     |\n | o_104   | Item     |\n | o_105   | Costume     |\n | o_106   | Scene     |\n | o_107   | Effect     |\n | o_108   | Others     |",
+              "zh": "tag和tag_id的对应关系如下：\n | tag_id | tag_name |\n | ------- | -------- |\n | o_101   | 热梗     |\n | o_102   | 人物     |\n | o_103   | 动物     |\n | o_104   | 道具     |\n | o_105   | 服饰     |\n | o_106   | 场景     |\n | o_107   | 特效     |\n | o_108   | 其他     |"
+            }
+          ]
+        },
+        {
+          "name": "callback_url",
+          "type": "string",
+          "required": false,
+          "description": {
+            "en": "The callback notification address for the result of this task. If configured, the server will actively notify when the task status changes.",
+            "zh": "本次任务结果回调通知地址，如果配置，服务端会在任务状态发生变更时主动通知"
+          },
+          "notes": [
+            {
+              "en": "- For the specific message schema, see [Callback Protocol](/document-api/api/get-started/callbacks)",
+              "zh": "- 具体通知的消息schema见 [Callback协议](/document-api/api/get-started/callbacks)"
+            }
+          ]
+        },
+        {
+          "name": "external_task_id",
+          "type": "string",
+          "required": false,
+          "description": {
+            "en": "Customized Task ID. Users can provide a customized task ID, which will not overwrite the system-generated task ID but can be used for task queries. Please note that the customized task ID must be unique within a single user account.",
+            "zh": "自定义任务ID。用户自定义任务ID，传入不会覆盖系统生成的任务ID，但支持通过该ID进行任务查询。请注意，单用户下需要保证唯一性"
+          }
+        }
+      ],
+      "responseExample": {
+        "zh": "{\n  \"code\": 0, //错误码；具体定义见错误码\n  \"message\": \"string\", //错误信息\n  \"request_id\": \"string\", //请求ID，系统生成，用于跟踪请求、排查问题\n  \"data\": {\n    \"task_id\": \"string\", //任务ID，系统生成\n    \"task_info\": { //任务创建时的参数信息\n      \"external_task_id\": \"string\" //客户自定义任务ID\n    },\n    \"task_status\": \"string\", //任务状态，枚举值：submitted（已提交）、processing（处理中）、succeed（成功）、failed（失败）\n    \"created_at\": 1722769557708, //任务创建时间，Unix时间戳、单位ms\n    \"updated_at\": 1722769557708 //任务更新时间，Unix时间戳、单位ms\n  }\n}",
+        "en": "{\n  \"code\": 0, //Error codes; specific definitions see Error codes\n  \"message\": \"string\", //Error information\n  \"request_id\": \"string\", //Request ID, generated by the system, for tracking and troubleshooting\n  \"data\": {\n    \"task_id\": \"string\", //Task ID, generated by the system\n    \"task_info\": { //Task creation parameters\n      \"external_task_id\": \"string\" //Customer-defined task ID\n    },\n    \"task_status\": \"string\", //Task status: submitted, processing, succeed, failed\n    \"created_at\": 1722769557708, //Task creation time, Unix timestamp, ms\n    \"updated_at\": 1722769557708 //Task update time, Unix timestamp, ms\n  }\n}"
+      }
+    },
+    {
+      "id": "query-custom-element-single",
+      "method": "GET",
+      "path": "/v1/general/advanced-custom-elements/{id}",
+      "title": {
+        "en": "Query Custom Element (Single)",
+        "zh": "查询自定义主体（单个）"
+      },
+      "description": {
+        "en": "```highlight-block\nThe service related to creating entities has been upgraded to a brand new version. If you need to browse the old version, please proceed to:[Kling AI (OLD VERSION) ELEMENTS API Specification](https://ksurl.cn/QYFWJef0)\n```",
+        "zh": "```highlight-block\n创建主体相关服务已升级至全新版本，如需浏览旧版请移步[可灵AI【旧版】主体相关API文档](https://ksurl.cn/0DJoJIiX)\n```"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "type": "string",
+          "required": true,
+          "default": "application/json",
+          "description": {
+            "en": "Data Exchange Format",
+            "zh": "数据交换格式"
+          }
+        },
+        {
+          "name": "Authorization",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Authentication information, refer to API authentication",
+            "zh": "鉴权信息，参考接口鉴权"
+          }
+        }
+      ],
+      "pathParams": [
+        {
+          "name": "task_id",
+          "type": "string",
+          "required": false,
+          "description": {
+            "en": "The task ID returned when creating the Element. Use either task_id or external_task_id as the {id} path parameter; exactly one is required.",
+            "zh": "创建主体任务时返回的任务 ID。task_id 与 external_task_id 必须且只能选择一个，并将所选值填写到路径参数 {id} 中"
+          }
+        },
+        {
+          "name": "external_task_id",
+          "type": "string",
+          "required": false,
+          "description": {
+            "en": "Custom task ID for Element creation",
+            "zh": "主体创建任务的用户自定义任务 ID"
+          },
+          "notes": [
+            {
+              "en": "- Use either external_task_id or task_id as the {id} path parameter; exactly one is required\n- external_task_id must be unique for each user",
+              "zh": "- external_task_id 与 task_id 必须且只能选择一个，并将所选值填写到路径参数 {id} 中\n- external_task_id 在单用户下必须保证唯一性"
+            }
+          ]
+        }
+      ],
+      "responseExample": {
+        "zh": "{\n  \"code\": 0, //错误码；具体定义见错误码\n  \"message\": \"string\", //错误信息\n  \"request_id\": \"string\", //请求ID，系统生成，用于跟踪请求、排查问题\n  \"data\": {\n    \"task_id\": \"string\", //任务ID，系统生成\n    \"task_status\": \"string\", //任务状态，枚举值：submitted（已提交）、processing（处理中）、succeed（成功）、failed（失败）\n    \"task_status_msg\": \"string\", //任务状态信息，当任务失败时展示失败原因（如触发平台的内容风控等）\n    \"task_info\": { //任务创建时的参数信息\n      \"external_task_id\": \"string\" //客户自定义任务ID\n    },\n    \"task_result\": {\n      \"elements\": [\n        {\n          \"element_id\": 0, //主体ID\n          \"element_name\": \"string\", //主体名称\n          \"element_description\": \"string\", //主体描述\n          \"reference_type\": \"video_refer\", //参考方式\n          \"element_image_list\": {},\n          \"element_video_list\": {},\n          \"element_voice_info\": {\n            \"voice_id\": \"string\", //定制的音色的ID；全局唯一\n            \"voice_name\": \"string\", //定制的音色的名称\n            \"trial_url\": \"string\", //定制的音色的试听音频下载URL\n            \"owned_by\": \"kling\" //音色来源，kling为官方音色库，数字为创作者ID\n          },\n          \"tag_list\": [],\n          \"owned_by\": \"kling\", //主体来源，kling为官方主体库，其他为创作者ID\n          \"status\": \"succeed\" //主体状态，正常时为succeed，已被删除时为 deleted\n        }\n      ]\n    },\n    \"final_unit_deduction\": \"string\", //任务最终扣减积分数值\n    \"final_balance_deduction\": { // 额度扣减信息\n      \"quota\": \"string\", // 额度扣减折扣价\n      \"list_price\": \"string\" // 额度扣减刊例价\n    },\n    \"created_at\": 1722769557708, //任务创建时间，Unix时间戳、单位ms\n    \"updated_at\": 1722769557708 //任务更新时间，Unix时间戳、单位ms\n  }\n}",
+        "en": "{\n  \"code\": 0, //Error codes; specific definitions see Error codes\n  \"message\": \"string\", //Error information\n  \"request_id\": \"string\", //Request ID, generated by the system\n  \"data\": {\n    \"task_id\": \"string\", //Task ID, generated by the system\n    \"task_status\": \"string\", //Task status: submitted, processing, succeed, failed\n    \"task_status_msg\": \"string\", //Task status message, failure reason when failed\n    \"task_info\": { //Task creation parameters\n      \"external_task_id\": \"string\" //Customer-defined task ID\n    },\n    \"task_result\": {\n      \"elements\": [\n        {\n          \"element_id\": 0,\n          \"element_name\": \"string\",\n          \"element_description\": \"string\",\n          \"reference_type\": \"video_refer\",\n          \"element_image_list\": {},\n          \"element_video_list\": {},\n          \"element_voice_info\": {\n            \"voice_id\": \"string\", //Custom voice ID; globally unique\n            \"voice_name\": \"string\", //Custom voice name\n            \"trial_url\": \"string\", //Trial audio download URL\n            \"owned_by\": \"kling\" //Voice source, kling is official, number is creator ID\n          },\n          \"tag_list\": [],\n          \"owned_by\": \"kling\", //Element source, kling is official element library\n          \"status\": \"succeed\" //Element status: succeed when normal, deleted when removed\n        }\n      ]\n    },\n    \"final_unit_deduction\": \"string\", //Final unit deduction for the task\n    \"final_balance_deduction\": { // Balance deduction information\n      \"quota\": \"string\", // Balance deduction discount price\n      \"list_price\": \"string\" // Balance deduction list price\n    },\n    \"created_at\": 1722769557708, //Task creation time, Unix timestamp, ms\n    \"updated_at\": 1722769557708 //Task update time, Unix timestamp, ms\n  }\n}"
+      }
+    },
+    {
+      "id": "query-custom-elements-list",
+      "method": "GET",
+      "path": "/v1/general/advanced-custom-elements",
+      "title": {
+        "en": "Query Custom Element (List)",
+        "zh": "查询自定义主体（列表）"
+      },
+      "description": {
+        "en": "```highlight-block\nThe service related to creating entities has been upgraded to a brand new version. If you need to browse the old version, please proceed to:[Kling AI (OLD VERSION) ELEMENTS API Specification](https://ksurl.cn/QYFWJef0)\n```",
+        "zh": "```highlight-block\n创建主体相关服务已升级至全新版本，如需浏览旧版请移步[可灵AI【旧版】主体相关API文档](https://ksurl.cn/0DJoJIiX)\n```"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "type": "string",
+          "required": true,
+          "default": "application/json",
+          "description": {
+            "en": "Data Exchange Format",
+            "zh": "数据交换格式"
+          }
+        },
+        {
+          "name": "Authorization",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Authentication information, refer to API authentication",
+            "zh": "鉴权信息，参考接口鉴权"
+          }
+        }
+      ],
+      "queryParams": [
+        {
+          "name": "pageNum",
+          "type": "int",
+          "required": false,
+          "default": "1",
+          "description": {
+            "en": "Page number",
+            "zh": "页码"
+          },
+          "notes": [
+            {
+              "en": "Value range: [1, 1000]",
+              "zh": "取值范围：[1,1000]"
+            }
+          ]
+        },
+        {
+          "name": "pageSize",
+          "type": "int",
+          "required": false,
+          "default": "30",
+          "description": {
+            "en": "Data volume per page",
+            "zh": "每页数据量"
+          },
+          "notes": [
+            {
+              "en": "Value range: [1, 500]",
+              "zh": "取值范围：[1,500]"
+            }
+          ]
+        }
+      ],
+      "responseExample": {
+        "zh": "{\n  \"code\": 0, //错误码；具体定义见错误码\n  \"message\": \"string\", //错误信息\n  \"request_id\": \"string\", //请求ID，系统生成，用于跟踪请求、排查问题\n  \"data\": [\n    {\n      \"task_id\": \"string\", //任务ID，系统生成\n      \"task_status\": \"string\", //任务状态，枚举值：submitted（已提交）、processing（处理中）、succeed（成功）、failed（失败）\n      \"task_status_msg\": \"string\", //任务状态信息，当任务失败时展示失败原因（如触发平台的内容风控等）\n      \"task_info\": { //任务创建时的参数信息\n        \"external_task_id\": \"string\" //客户自定义任务ID\n      },\n      \"task_result\": {\n        \"elements\": [\n          {\n            \"element_id\": 0,\n            \"element_name\": \"string\",\n            \"element_description\": \"string\",\n            \"reference_type\": \"video_refer\",\n            \"element_image_list\": {},\n            \"element_video_list\": {},\n            \"element_voice_info\": {},\n            \"tag_list\": [],\n            \"owned_by\": \"kling\", //主体来源，kling为官方主体库，其他为创作者ID\n            \"status\": \"succeed\" //主体状态，正常时为succeed，已被删除时为 deleted\n          }\n        ]\n      },\n      \"final_unit_deduction\": \"string\", //任务最终扣减积分数值\n      \"final_balance_deduction\": { // 额度扣减信息\n        \"quota\": \"string\", // 额度扣减折扣价\n        \"list_price\": \"string\" // 额度扣减刊例价\n      },\n      \"created_at\": 1722769557708, //任务创建时间，Unix时间戳、单位ms\n      \"updated_at\": 1722769557708 //任务更新时间，Unix时间戳、单位ms\n    }\n  ]\n}",
+        "en": "{\n  \"code\": 0, //Error codes; specific definitions see Error codes\n  \"message\": \"string\", //Error information\n  \"request_id\": \"string\", //Request ID, generated by the system\n  \"data\": [\n    {\n      \"task_id\": \"string\", //Task ID, generated by the system\n      \"task_status\": \"string\", //Task status: submitted, processing, succeed, failed\n      \"task_status_msg\": \"string\", //Task status message\n      \"task_info\": { \"external_task_id\": \"string\" }, //Task creation parameters\n      \"task_result\": {\n        \"elements\": [\n          {\n            \"element_id\": 0,\n            \"element_name\": \"string\",\n            \"element_description\": \"string\",\n            \"reference_type\": \"video_refer\",\n            \"element_image_list\": {},\n            \"element_video_list\": {},\n            \"element_voice_info\": {},\n            \"tag_list\": [],\n            \"owned_by\": \"kling\", //Element source\n            \"status\": \"succeed\" //Element status: succeed, deleted\n          }\n        ]\n      },\n      \"final_unit_deduction\": \"string\", //Final unit deduction\n      \"final_balance_deduction\": { // Balance deduction information\n        \"quota\": \"string\", // Balance deduction discount price\n        \"list_price\": \"string\" // Balance deduction list price\n      },\n      \"created_at\": 1722769557708, //Task creation time, Unix timestamp, ms\n      \"updated_at\": 1722769557708 //Task update time, Unix timestamp, ms\n    }\n  ]\n}"
+      }
+    },
+    {
+      "id": "query-presets-elements-list",
+      "method": "GET",
+      "path": "/v1/general/advanced-presets-elements",
+      "title": {
+        "en": "Query Presets Element (List)",
+        "zh": "查询官方主体（列表）"
+      },
+      "description": {
+        "en": "```highlight-block\nThe service related to creating entities has been upgraded to a brand new version. If you need to browse the old version, please proceed to:[Kling AI (OLD VERSION) ELEMENTS API Specification](https://ksurl.cn/QYFWJef0)\n```",
+        "zh": "```highlight-block\n创建主体相关服务已升级至全新版本，如需浏览旧版请移步[可灵AI【旧版】主体相关API文档](https://ksurl.cn/0DJoJIiX)\n```"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "type": "string",
+          "required": true,
+          "default": "application/json",
+          "description": {
+            "en": "Data Exchange Format",
+            "zh": "数据交换格式"
+          }
+        },
+        {
+          "name": "Authorization",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Authentication information, refer to API authentication",
+            "zh": "鉴权信息，参考接口鉴权"
+          }
+        }
+      ],
+      "queryParams": [
+        {
+          "name": "pageNum",
+          "type": "int",
+          "required": false,
+          "default": "1",
+          "description": {
+            "en": "Page number",
+            "zh": "页码"
+          },
+          "notes": [
+            {
+              "en": "Value range: [1, 1000]",
+              "zh": "取值范围：[1,1000]"
+            }
+          ]
+        },
+        {
+          "name": "pageSize",
+          "type": "int",
+          "required": false,
+          "default": "30",
+          "description": {
+            "en": "Data volume per page",
+            "zh": "每页数据量"
+          },
+          "notes": [
+            {
+              "en": "Value range: [1, 500]",
+              "zh": "取值范围：[1,500]"
+            }
+          ]
+        }
+      ],
+      "responseExample": {
+        "zh": "{\n  \"code\": 0, //错误码；具体定义见错误码\n  \"message\": \"string\", //错误信息\n  \"request_id\": \"string\", //请求ID，系统生成，用于跟踪请求、排查问题\n  \"data\": [\n    {\n      \"task_id\": \"string\", //任务ID，系统生成\n      \"task_status\": \"string\", //任务状态，枚举值：submitted（已提交）、processing（处理中）、succeed（成功）、failed（失败）\n      \"task_status_msg\": \"string\", //任务状态信息，当任务失败时展示失败原因（如触发平台的内容风控等）\n      \"task_info\": { //任务创建时的参数信息\n        \"external_task_id\": \"string\" //客户自定义任务ID\n      },\n      \"task_result\": {\n        \"elements\": [\n          {\n            \"element_id\": 0,\n            \"element_name\": \"string\",\n            \"element_description\": \"string\",\n            \"reference_type\": \"video_refer\",\n            \"element_image_list\": {},\n            \"element_video_list\": {},\n            \"element_voice_info\": {},\n            \"tag_list\": [],\n            \"owned_by\": \"kling\", //主体来源，kling为官方主体库，其他为创作者ID\n            \"status\": \"succeed\" //主体状态，正常时为succeed，已被删除时为 deleted\n          }\n        ]\n      },\n      \"created_at\": 1722769557708, //任务创建时间，Unix时间戳、单位ms\n      \"updated_at\": 1722769557708 //任务更新时间，Unix时间戳、单位ms\n    }\n  ]\n}",
+        "en": "{\n  \"code\": 0, //Error codes; specific definitions see Error codes\n  \"message\": \"string\", //Error information\n  \"request_id\": \"string\", //Request ID, generated by the system\n  \"data\": [\n    {\n      \"task_id\": \"string\", //Task ID, generated by the system\n      \"task_status\": \"string\", //Task status: submitted, processing, succeed, failed\n      \"task_status_msg\": \"string\", //Task status message\n      \"task_info\": { \"external_task_id\": \"string\" }, //Task creation parameters\n      \"task_result\": {\n        \"elements\": [\n          {\n            \"element_id\": 0,\n            \"element_name\": \"string\",\n            \"element_description\": \"string\",\n            \"reference_type\": \"video_refer\",\n            \"element_image_list\": {},\n            \"element_video_list\": {},\n            \"element_voice_info\": {},\n            \"tag_list\": [],\n            \"owned_by\": \"kling\", //Element source\n            \"status\": \"succeed\" //Element status: succeed, deleted\n          }\n        ]\n      },\n      \"created_at\": 1722769557708, //Task creation time, Unix timestamp, ms\n      \"updated_at\": 1722769557708 //Task update time, Unix timestamp, ms\n    }\n  ]\n}"
+      }
+    },
+    {
+      "id": "delete-element",
+      "method": "POST",
+      "path": "/v1/general/delete-advanced-elements",
+      "title": {
+        "en": "Delete Custom Element",
+        "zh": "删除自定义主体"
+      },
+      "description": {
+        "en": "```highlight-block\nThe services related to the delete custom element have been directly upgraded, eliminating the need to browse other documents\n```",
+        "zh": "```highlight-block\n删除自定义主体相关服务已原地升级，无需移步其他文档\n```"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "type": "string",
+          "required": true,
+          "default": "application/json",
+          "description": {
+            "en": "Data Exchange Format",
+            "zh": "数据交换格式"
+          }
+        },
+        {
+          "name": "Authorization",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "Authentication information, refer to API authentication",
+            "zh": "鉴权信息，参考接口鉴权"
+          }
+        }
+      ],
+      "requestBody": [
+        {
+          "name": "element_id",
+          "type": "string",
+          "required": true,
+          "description": {
+            "en": "The ID of the element to be deleted; only supports deleting custom elements.",
+            "zh": "要删除的主体ID，仅支持删除自定义主体"
+          }
+        }
+      ],
+      "responseExample": {
+        "zh": "{\n  \"code\": 0, //错误码；具体定义见错误码\n  \"message\": \"string\", //错误信息\n  \"request_id\": \"string\", //请求ID，系统生成，用于跟踪请求、排查问题\n  \"data\": {\n    \"task_id\": \"string\", //任务ID，系统生成\n    \"task_status\": \"string\" //任务状态，枚举值：submitted（已提交）、processing（处理中）、succeed（成功）、failed（失败）\n  }\n}",
+        "en": "{\n  \"code\": 0, //Error codes; specific definitions see Error codes\n  \"message\": \"string\", //Error information\n  \"request_id\": \"string\", //Request ID, generated by the system\n  \"data\": {\n    \"task_id\": \"string\", //Task ID, generated by the system\n    \"task_status\": \"string\" //Task status: submitted, processing, succeed, failed\n  }\n}"
+      }
+    }
+  ]
+}

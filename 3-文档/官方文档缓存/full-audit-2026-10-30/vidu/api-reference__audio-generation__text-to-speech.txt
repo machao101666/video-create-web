@@ -1,0 +1,346 @@
+https://platform.vidu.cn/docs/api-reference/audio-generation/text-to-speech
+
+模型
+解决方案
+产品价格
+技术文档
+体验台
+支持
+生态伙伴计划
+白皮书下载
+帮助中心
+关于
+公司介绍
+新闻动态
+开始接入
+当前页面
+搜索文档
+搜索文档标题、目录、正文标题、表格和全文内容。
+搜索文档
+⌘K / Ctrl K
+概览
+平台介绍
+模型地图
+产品定价
+功能清单
+常见问题
+场景示例中心
+Vidu主体示例中心
+接口文档
+更新公告
+Vidu Q-视频模型
+Vidu Q4 Preview
+Vidu Q3
+Vidu Q2
+Vidu Q1
+Vidu S2 数字人
+HOT
+图片生成
+音频生成
+可控文生音效
+声音复刻
+文生音频
+语音合成
+一键解决方案
+特效
+泛互
+漫剧
+广告
+通用
+任务管理接口
+查询任务详情
+查询任务列表
+取消任务
+查询账户余额
+创建与管理主体库
+其他说明
+回调签名算法
+错误码清单
+MCP服务
+条款和协议
+用户协议
+隐私协议
+充值协议
+个人信息收集清单
+第三方共享信息清单和第三方SDK目录
+开放平台隐私政策
+隐私政策摘要
+音频生成
+语音合成
+复制页面
+复制页面
+当前页面
+当前页面
+目录
+POST
+创建任务
+GET
+查询生成物
+创建任务
+POST
+/ent/v2/audio-tts
+该接口用于输入文本生成对应的朗读音频，可控制朗读的语速、音量、情绪。
+该接口是同步接口，不需要回调
+查询生成物
+GET
+/ent/v2/tasks/{id}/creations
+语音合成 | Vidu API
+请求头
+Authorization
+string
+*
+将
+{token}
+替换为提供给您的token
+示例值:
+Token {your api key}
+Body 参数
+text
+string
+*
+需要合成语音的文本normal长度限制小于 10000 字符numbernormal段落切换用换行符标记numbernormal停顿控制：支持自定义文本之间的语音时间间隔，以实现自定义文本语音停顿时间的效果。numbernormal使用方式：在文本中增加<#x#>标记，x 为停顿时长（单位：秒），范围 \[0.01, 99.99\]，最多保留两位小数。文本间隔时间需设置在两个可以语音发音的文本之间，不可连续使用多个停顿标记bulletnormal
+示例值:
+你好<#2#>我是vidu<#2#>很高兴见到你bulletnormal
+voice_setting_voice_id
+string
+*
+合成音频的音色id
+可查看
+音色列表
+查询全部可用音色
+示例值:
+your_voice_setting_voice_id
+voice_setting_speed
+number
+语速，默认为1.0
+1.0为正常语速，范围 \[0.5,2\]，值为0.5时播报语速最慢，值为2时播报语速最快
+voice_setting_volume
+integer
+音量大小
+范围 0 - 10，默认为0，代表正常音量，值越大音量越高
+voice_setting_pitch
+integer
+合成音频的语调
+范围 \[-12,12\]，默认 0，其中 0 为原音色输出
+voice_setting_emotion
+string
+控制合成语音的情绪
+参数范围 \["happy", "sad", "angry", "fearful", "disgusted", "surprised", "calm"\]，分别对应 7 种情绪：高兴，悲伤，愤怒，害怕，厌恶，惊讶，中性
+模型会根据输入文本自动匹配合适的情绪，一般无需手动指定
+pronunciation_dict_tone
+array
+定义多音字发音
+定义需要特殊标注的文字或符号对应的注音或发音替换规则，针对多音字场景，在中文文本中，声调用数字表示：一声为 1；二声为 2；三声为 3；四声为 4；轻声为 5。
+示例如下：
+\["燕少飞/(yan4)(shao3)(fei1)", "达菲/(da2)(fei1)", "omg/oh my god"\]
+payload
+string
+透传参数
+不做任何处理，仅数据传输
+注：最多 1048576个字符
+返回结果
+请求头
+Authorization
+string
+*
+将 {your api key} 替换为您的 token
+示例值:
+Token {your api key}
+路径参数
+id
+string
+*
+路径参数，任务的唯一标识（ID）。
+示例值:
+{your_id}
+Body 参数
+id
+string
+*
+任务id，由创建任务接口创建成功返回
+返回结果
+cURL
+请求示例
+curl
+--request
+POST
+\
+--url
+'https://api.vidu.cn/ent/v2/audio-tts'
+\
+--header
+'Authorization: Token {your api key}'
+\
+--header
+'Content-Type: application/json'
+\
+--data
+'{
+"text": "你好<#2#>我是vidu<#2#>很高兴见到你bulletnormal",
+"voice_setting_voice_id": "your_voice_setting_voice_id",
+"voice_setting_speed": 0,
+"voice_setting_volume": 0,
+"voice_setting_pitch": 0,
+"voice_setting_emotion": "string",
+"pronunciation_dict_tone": [],
+"payload": "string"
+}'
+200
+返回示例
+{
+"task_id"
+:
+"your_task_id_here"
+,
+"state"
+:
+"success"
+,
+"file_url"
+:
+"your_file_url_here"
+,
+"credits"
+: ,
+"payload"
+:
+""
+,
+"created_at"
+:
+"2025-01-01T15:41:31.968916Z"
+}
+cURL
+请求示例
+curl
+--request
+GET
+\
+--url
+'https://api.vidu.cn/ent/v2/tasks/{your_id}/creations'
+\
+--header
+'Authorization: Token {your api key}'
+\
+--header
+'Content-Type: application/json'
+200
+返回示例
+{
+"id"
+:
+"your_task_id"
+,
+"state"
+:
+"success"
+,
+"err_code"
+:
+""
+,
+"credits"
+:
+4
+,
+"payload"
+:
+""
+,
+"creations"
+: [
+{
+"id"
+:
+"your_creations_id"
+,
+"url"
+:
+"your_generated_results_url"
+,
+"cover_url"
+:
+"your_generated_results_cover_url"
+,
+"watermarked_url"
+:
+"your_generated_results_watermarked_url"
+}
+]
+}
+200
+OK
+application/json
+返回参数
+task_id
+string
+Vidu生成的任务ID
+state
+string
+处理状态
+可选值：
+queueing
+任务排队中
+success
+任务成功
+failed
+任务失败
+file_url
+string
+音频文件url
+credits
+integer
+本次调用使用的积分数
+200
+OK
+application/json
+返回参数
+展开全部
+id
+string
+任务ID
+state
+string
+处理状态
+可选值：
+created 创建成功
+queueing 任务排队中
+processing 任务处理中
+success 任务成功
+failed 任务失败
+err_code
+string
+错误码，具体见错误码表
+credits
+integer
+该任务消耗的积分数量，单位：积分
+payload
+string
+本次任务调用时传入的透传参数
+bgm
+boolean
+本次任务调用是否使用bgm
+off_peak
+boolean
+本次任务调用是否使用错峰模式
+creations
+array
+生成物结果
+id
+string
+生成物id，用来标识不同的生成物
+url
+string
+生成物URL， 24小时有效期
+cover_url
+string
+生成物封面，24小时有效期
+watermarked_url
+string
+带水印的生成物url，24小时有效期
+payload
+string
+本次调用时传入的透传参数
+created_at
+string
+任务创建时间

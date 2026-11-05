@@ -1,0 +1,43 @@
+{
+  "task_id": "6aa777f8f33764a7c5853783",
+  "final_status": "succeeded",
+  "model": "S2.0-Mini",
+  "resolution": "480p",
+  "ratio": "16:9",
+  "duration": 4,
+  "generate_audio": false,
+  "usage": {
+    "duration": "4",
+    "resolution": "480p",
+    "total_tokens": 40594
+  },
+  "poll_count": 10,
+  "elapsed_s": 94.6,
+  "artifacts": {
+    "video_url": {
+      "present": true,
+      "http_status": 200,
+      "content_type": "video/mp4",
+      "content_length": 3115349
+    },
+    "last_frame_url": {
+      "present": true,
+      "http_status": 200,
+      "content_type": "image/jpeg",
+      "content_length": 292206
+    }
+  },
+  "media_probe": {
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "width": 864,
+    "height": 496,
+    "display_aspect_ratio": "54:31",
+    "fps": 24,
+    "frames": 97,
+    "actual_duration_s": 4.041667,
+    "audio_streams": 0,
+    "video_sha256": "b5f2f4a141e4ac29a6ee0eecacdcfde13ccfcffe7ef00c134642e041ba1941fb",
+    "last_frame_sha256": "5187b78a57d3ab2fac0dd9b5af44db221413a2c7a05536879bc7e287f879ca8b"
+  }
+}
