@@ -64,7 +64,7 @@ QIANFANV3_BASE_URL=https://xxx QIANFANV3_API_KEY=yyy /usr/bin/python3 "1-接口�
 QIANFANV3_LINK=v2 /usr/bin/python3 "1-接口调用/千帆-新链路/test_qianfanv3.py"
 ```
 
-## 两套路径布局（接口语义一致，仅路径不同）
+## 两套路径布局与文档版本
 
 客户端用 `link_version` 切换（`QianfanV3Client(..., link_version="v2"|"v3")`）：
 
@@ -73,7 +73,9 @@ QIANFANV3_LINK=v2 /usr/bin/python3 "1-接口调用/千帆-新链路/test_qianfan
 - **v2（桌面《Fire-V2官网文档》）**：视频走 `/v2/mm/fire/generations/tasks`，
   素材走 `/v2/mm/fire/assets?Action=xxx`（注意是 `/v2/mm/fire/assets`，不带 Version）。
 
-两份文档的**请求体字段、Action、content 结构、模型枚举、错误结构完全一致**，差别只有端点路径。
+V2 以公开官网最新定义为准，V3 保留历史兼容，不能再假定两者只有路径差异。2026-11-05 的 [V2 创建文档](https://cloud.baidu.com/doc/qianfan-multimodal/s/xmvhvbxmw) 已移除 `frames` 请求参数，使用 `duration` 指定时长。客户端在 `link_version="v2"` 时拒绝通过 `frames` 或 `extra` 传入该参数；历史 V3 签名及独立旧页面保持兼容。
+
+当前主调用台使用 V2 官网核验目录；本目录 `docs/FireV3官网文档/` 和独立 V3 页面为历史资料，不作为 V2 参数依据。
 
 ## ⚠️ 端点现状（2026-10-20 实测）
 

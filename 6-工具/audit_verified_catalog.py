@@ -1,4 +1,5 @@
 """离线检查目录与已缓存的官网定义，并生成逐操作/逐文档覆盖清单；零网络请求。"""
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -145,7 +146,10 @@ for r in read('extra-index.json'):
 for r in read('kling-markdown-index.json'):
     sources.append({'site':'kling','url':r['url'],'evidence':'kling/'+r['file'],'status':'read','use':'authentication_and_integration_reference','actions':[]})
 
-result={'date':'2026-10-30','scope':'现有视频调用台及相关模型/主体/素材/任务管理；供应商跳过',
+for source in sources:
+    source['sha256'] = hashlib.sha256((E/source['evidence']).read_bytes()).hexdigest()
+
+result={'date':C['version'],'scope':'现有视频调用台及相关模型/主体/素材/任务管理；供应商跳过',
     'baseline_actions':baseline,'current_actions':actions,'sources':sources,'ambiguities':C['ambiguities'],
     'counts':{'baseline_official_actions':len(baseline),'current_official_forms':len(actions),
         'transport_shapes':len({(a['provider'],a['method'],a['path']) for a in actions}),

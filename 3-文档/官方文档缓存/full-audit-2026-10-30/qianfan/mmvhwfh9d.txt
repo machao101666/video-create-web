@@ -176,10 +176,6 @@ duration
 integer
 生成视频的时长（秒，整数约数）
 可选
-frames
-integer
-生成视频的总帧数
-可选
 framespersecond
 integer
 生成视频的帧率

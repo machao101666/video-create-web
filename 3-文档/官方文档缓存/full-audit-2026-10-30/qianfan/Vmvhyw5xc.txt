@@ -99,7 +99,7 @@ Headers 参数
 除公共头域外，无其它特殊头域
 返回参数
 items
-object {18}
+object {17}
 任务列表，元素字段与查询接口返回一致
 可选
 显示子属性
@@ -192,10 +192,6 @@ string
 duration
 integer
 生成视频的时长（秒）
-可选
-frames
-integer
-生成视频的总帧数
 可选
 framespersecond
 integer

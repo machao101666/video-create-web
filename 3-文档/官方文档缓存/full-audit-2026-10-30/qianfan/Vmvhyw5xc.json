@@ -3,7 +3,7 @@
   "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/Vmvhyw5xc",
   "title": "百度智能云",
   "status": 200,
-  "sha256": "af0f0e11f4d8a54f5ab2a725c945df18b8795c2b5bf9d7a8a08c6a8120ac44cb",
+  "sha256": "841900d98fa141cb7324ff2a532dd6d21977beecda6db7ea3efcb1f00463eef3",
   "endpoint": "GET\nhttps://qianfan.baidubce.com/v2/mm/fire/generations/tasks\n按条件分页查询视频生成任务列表。",
   "parameters": {
     "Query 参数": [
@@ -44,5 +44,5 @@
       }
     ]
   },
-  "chars": 2951
+  "chars": 2924
 }

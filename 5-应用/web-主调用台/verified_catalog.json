@@ -1,5 +1,5 @@
 {
-  "version": "2026-10-30",
+  "version": "2026-11-05",
   "providers": {
     "qianfan_k": {
       "actions": {
@@ -6083,7 +6083,7 @@
                     "name": "image_url",
                     "type": "object {1}",
                     "required": false,
-                    "description": "type=image_url\n时必填",
+                    "description": "type=image_url\n时必填\n传入单张图片要求\n*格式：jpeg、png、webp、bmp、tiff、gif。其中，Seedance 2.0 系列及以上模型版本额外支持 heic、heif。\n*宽高比（宽/高）：[0.4, 2.5]\n*宽高长度（px）：[300, 6000]\n*大小：单张图片小于 30 MB。请求体大小不超过 64 MB。大文件请勿使用 Base64 编码。\n图片数量：\n*图生视频-首帧：1 张\n*图生视频-首尾帧：2 张\n*Seedance 2.5 全模态参考生视频：1-30 张\n*Seedance 2.0 系列全模态参考生视频：1-9 张",
                     "children": [
                       {
                         "name": "url",
@@ -6098,7 +6098,7 @@
                     "name": "video_url",
                     "type": "object {1}",
                     "required": false,
-                    "description": "type=video_url\n时必填",
+                    "description": "type=video_url\n时必填\n传入单个视频要求\n* 视频格式：mp4、mov，支持编码格式见下表。\n* 分辨率：480p、720p、1080p、4k\n时长：\nSeedance 2.5：\n* 非视频编辑任务：单个视频时长 [2, 30] s。\n* 最多传入 10 个参考视频，所有视频总时长不超过 30 s。\nSeedance 2.0 系列：单个视频时长 [2, 15] s，最多传入 3 个参考视频，所有视频总时长不超过 15 s。\n尺寸：\n* 宽高比（宽/高）：[0.4, 2.5]\n* 宽高长度（px）：[300, 6000]\n* 总像素数：[614×664=407696, 3326×2494=8295044]，即宽和高的乘积符合 [407696, 8295044] 的区间要求。\n大小：单个视频不超过 200 MB。\n帧率（FPS）：[24, 60]",
                     "children": [
                       {
                         "name": "url",
@@ -6113,7 +6113,7 @@
                     "name": "audio_url",
                     "type": "object {1}",
                     "required": false,
-                    "description": "type=audio_url\n时必填，单独传入音频仅 S2.5 支持",
+                    "description": "type=audio_url\n时必填，单独传入音频仅 S2.5 支持\n传入单个音频要求\n格式：wav、mp3\n时长：\n* Seedance 2.5：单个音频时长 [2, 30] s，最多传入 10 段参考音频，所有音频总时长不超过 30 s。\n* Seedance 2.0 系列：单个音频时长 [2, 15] s，最多传入 3 段参考音频，所有音频总时长不超过 15 s。\n大小：单个音频不超过 15 MB，请求体大小不超过 64 MB。大文件请勿使用 Base64 编码。",
                     "children": [
                       {
                         "name": "url",
@@ -6219,30 +6219,10 @@
                 "name": "duration",
                 "type": "integer",
                 "required": false,
-                "description": "生成视频时长（秒），与\nframes\n二选一，\nframes\n优先；S2.0 取值\n[4,15]\n、S2.5 取值\n[4,30]\n，或\n-1\n表示由模型智能选择时长",
+                "description": "生成视频时长（秒），S2.0 取值\n[4,15]\n、S2.5 取值\n[4,30]\n，或\n-1\n表示由模型智能选择时长",
                 "children": []
               },
-              "hint": "生成视频时长（秒），与 frames 二选一， frames 优先；S2.0 取值 [4,15] 、S2.5 取值 [4,30] ，或 -1 表示由模型智能选择时长",
-              "type": "number",
-              "step": 1
-            },
-            {
-              "name": "frames",
-              "label": "frames",
-              "required": false,
-              "location": "body",
-              "target": [
-                "frames"
-              ],
-              "valueType": "integer",
-              "documentation": {
-                "name": "frames",
-                "type": "integer",
-                "required": false,
-                "description": "生成视频帧数，与\nduration\n二选一且优先级更高，用于生成小数秒视频",
-                "children": []
-              },
-              "hint": "生成视频帧数，与 duration 二选一且优先级更高，用于生成小数秒视频",
+              "hint": "生成视频时长（秒），S2.0 取值 [4,15] 、S2.5 取值 [4,30] ，或 -1 表示由模型智能选择时长",
               "type": "number",
               "step": 1
             },

@@ -1,5 +1,5 @@
 {
-  "date": "2026-10-30",
+  "date": "2026-11-05",
   "scope": "现有视频调用台及相关模型/主体/素材/任务管理；供应商跳过",
   "baseline_actions": [
     {
@@ -249,7 +249,9 @@
         "create_task"
       ],
       "added_or_renamed_fields": [],
-      "removed_or_renamed_fields": [],
+      "removed_or_renamed_fields": [
+        "frames"
+      ],
       "docs": [
         "https://cloud.baidu.com/doc/qianfan-multimodal/s/xmvhvbxmw"
       ],
@@ -2364,8 +2366,8 @@
       "path": "/v2/mm/fire/generations/tasks",
       "docs": "https://cloud.baidu.com/doc/qianfan-multimodal/s/xmvhvbxmw",
       "evidence": "qianfan/xmvhvbxmw.json",
-      "form_fields": 15,
-      "source_fields": 15,
+      "form_fields": 14,
+      "source_fields": 14,
       "status": "source_match"
     },
     {
@@ -4672,7 +4674,7 @@
       "actions": [
         "qianfanv3/create_task"
       ],
-      "sha256": "ef57188aa9c48b3958664875b38fa71bb752714f757c149f13389f611dfee96a"
+      "sha256": "aa139c8611bea36a50620cb87240b8362690ddb2dd5fd442c7390b0e0f46db6e"
     },
     {
       "site": "qianfan",
@@ -4683,7 +4685,7 @@
       "actions": [
         "qianfanv3/query_task"
       ],
-      "sha256": "bdcf19a8913431cb264bf825db86dd4d272a16ef88c98cb6c4a7c72172375b4a"
+      "sha256": "c8416fdf23c89fb1b91a21f89a3b43675212f1f39e45b4edab49e57160f96114"
     },
     {
       "site": "qianfan",
@@ -4694,7 +4696,7 @@
       "actions": [
         "qianfanv3/list_tasks"
       ],
-      "sha256": "af0f0e11f4d8a54f5ab2a725c945df18b8795c2b5bf9d7a8a08c6a8120ac44cb"
+      "sha256": "841900d98fa141cb7324ff2a532dd6d21977beecda6db7ea3efcb1f00463eef3"
     },
     {
       "site": "qianfan",
@@ -6884,6 +6886,6 @@
     "current_official_forms": 193,
     "transport_shapes": 120,
     "source_documents": 276,
-    "current_form_fields": 1186
+    "current_form_fields": 1185
   }
 }

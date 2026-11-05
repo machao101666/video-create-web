@@ -38,7 +38,7 @@ import requests
 
 DEFAULT_BASE_URL = "https://qianfan.baidubce.com"
 
-# 两套链路的路径布局（接口语义一致，仅路径不同）：
+# 两套链路的路径布局（V2 字段以公开官网为准，V3 保留历史兼容）：
 #   v3（如流《Fire-V3官网文档》）：视频与 Action 式素材共用 /api/v3/contents/generations/tasks，带 Version
 #   v2（桌面《Fire-V2官网文档》）：视频走 /v2/mm/fire/generations/tasks，素材走 /v2/mm/assets，不带 Version
 # 2026-10-20 实测：v2 视频路径线上已通（创建/查询/列表/删除均走到业务层）；
@@ -191,14 +191,19 @@ class QianfanV3Client:
                     generate_audio=None, return_last_frame=None, watermark=None, output_format=None,
                     omni_reference_task_type=None, execution_expires_after=None, priority=None,
                     callback_url=None, tools=None, extra=None):
+        # 2026-11-05 V2 官网删除 frames 请求参数；禁止 extra 绕过，保留历史 V3 调用签名。
+        if self.link_version == "v2" and (frames is not None or "frames" in (extra or {})):
+            raise ValueError("千帆 Fire V2 已移除 frames 请求参数，请使用 duration")
         body = _clean({
             "model": model, "content": content, "ratio": ratio, "resolution": resolution,
-            "duration": duration, "frames": frames, "generate_audio": generate_audio,
+            "duration": duration, "generate_audio": generate_audio,
             "return_last_frame": return_last_frame, "watermark": watermark,
             "output_format": output_format, "omni_reference_task_type": omni_reference_task_type,
             "execution_expires_after": execution_expires_after, "priority": priority,
             "callback_url": callback_url, "tools": tools,
         })
+        if self.link_version == "v3" and frames is not None:
+            body["frames"] = frames
         if extra:
             body.update(extra)
         return self._do("create_task", "POST", self.base_url + self.video_path, body=body)

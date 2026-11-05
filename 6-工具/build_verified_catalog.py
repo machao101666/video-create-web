@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / '3-文档/官方文档缓存/full-audit-2026-10-30'
 WEB = ROOT / '5-应用/web-主调用台'
 BASE = json.loads((EVIDENCE / 'schema-before.json').read_text())['schema']
-CAT = {'version': '2026-10-30', 'providers': {}, 'sections': {}, 'ambiguities': []}
+# 本次仅刷新 Fire V2 创建/查询/列表；其他来源仍使用 2026-10-30 的核验缓存。
+CAT = {'version': '2026-11-05', 'providers': {}, 'sections': {}, 'ambiguities': []}
 
 def desc(value):
     if isinstance(value, dict): return value.get('zh') or value.get('en') or ''

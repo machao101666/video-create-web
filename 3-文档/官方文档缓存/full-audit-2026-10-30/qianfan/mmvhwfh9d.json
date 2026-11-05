@@ -3,7 +3,7 @@
   "url": "https://cloud.baidu.com/doc/qianfan-multimodal/s/mmvhwfh9d",
   "title": "百度智能云",
   "status": 200,
-  "sha256": "bdcf19a8913431cb264bf825db86dd4d272a16ef88c98cb6c4a7c72172375b4a",
+  "sha256": "c8416fdf23c89fb1b91a21f89a3b43675212f1f39e45b4edab49e57160f96114",
   "endpoint": "GET\nhttps://qianfan.baidubce.com/v2/mm/fire/generations/tasks/{taskID}\n根据任务 ID 查询任务状态与结果，任务成功后返回生成视频的 URL。",
   "parameters": {
     "URL 参数": [
@@ -16,5 +16,5 @@
       }
     ]
   },
-  "chars": 2344
+  "chars": 2317
 }

@@ -94,6 +94,77 @@ class VerifiedCatalogTests(unittest.TestCase):
         self.post('qianfanv3','update_asset',{'asset_id':'a','name':'n'})
         self.assertNotIn('ProjectName',self.body())
 
+    def test_fire_v2_create_uses_duration_without_frames(self):
+        fields = self.catalog['providers']['qianfanv3']['actions']['create_task']['fields']
+        self.assertNotIn('frames', [f['name'] for f in fields])
+        duration = next(f for f in fields if f['name'] == 'duration')
+        self.assertNotIn('frames', duration['documentation']['description'])
+        self.post('qianfanv3', 'create_task', {
+            'model': 'S2.0-Fast', 'content': [{'type': 'text', 'text': 'offline'}],
+            'duration': 5, 'generate_audio': False, 'priority': 0,
+        })
+        self.assertEqual(self.http.call_args.args[:2], (
+            'POST', 'https://qianfan.baidubce.com/v2/mm/fire/generations/tasks'))
+        self.assertEqual(self.body()['duration'], 5)
+        self.assertIs(self.body()['generate_audio'], False)
+        self.assertEqual(self.body()['priority'], 0)
+        self.assertNotIn('frames', self.body())
+
+    def test_fire_v2_three_actions_reject_frames_before_transport(self):
+        for action, payload in [
+            ('create_task', {'model': 'S2.0', 'content': [{'type': 'text', 'text': 'offline'}]}),
+            ('query_task', {'task_id': 'offline-task'}),
+            ('list_tasks', {'page_num': 1}),
+        ]:
+            with self.subTest(action=action):
+                response = self.client.post('/api/qianfanv3/' + action, json={**payload, 'frames': 120})
+                self.assertEqual(response.status_code, 400)
+                self.assertIn('frames', response.get_json()['error'])
+        self.http.assert_not_called()
+
+    def test_fire_v2_query_list_contract_and_unfiltered_responses(self):
+        actions = self.catalog['providers']['qianfanv3']['actions']
+        self.assertEqual([(f['location'], f['target']) for f in actions['query_task']['fields']],
+                         [('path', ['taskID'])])
+        self.assertCountEqual([(f['location'], f['target'][0]) for f in actions['list_tasks']['fields']],
+            [('query', key) for key in ['page_num', 'page_size', 'filter.status', 'filter.task_ids', 'filter.model']])
+        # 官网查询示例仍带 frames；有无此字段的真实响应均应原样保留。
+        for body in [{'id': 'offline-task', 'status': 'succeeded', 'duration': 5, 'frames': 120},
+                     {'id': 'offline-task', 'status': 'succeeded', 'duration': 5}]:
+            self.http.return_value.json.return_value = body
+            record = self.post('qianfanv3', 'query_task', {'task_id': 'a/b ?'})
+            self.assertEqual(record['response']['body'], body)
+            self.assertEqual(self.http.call_args.args[:2], (
+                'GET', 'https://qianfan.baidubce.com/v2/mm/fire/generations/tasks/a%2Fb%20%3F'))
+            self.assertIsNone(self.body())
+            self.assertEqual(self.query(), [])
+        body = {'items': [{'id': 'offline-task', 'status': 'succeeded', 'duration': 5}], 'total': 1}
+        self.http.return_value.json.return_value = body
+        record = self.post('qianfanv3', 'list_tasks', {'page_num': 2, 'page_size': 10,
+            'status': 'succeeded', 'task_ids': ['a', 'b'], 'model': 'S2.0'})
+        self.assertEqual(record['response']['body'], body)
+        self.assertEqual(self.http.call_args.args[:2], (
+            'GET', 'https://qianfan.baidubce.com/v2/mm/fire/generations/tasks'))
+        self.assertIsNone(self.body())
+        self.assertCountEqual(self.query(), [('page_num', '2'), ('page_size', '10'),
+            ('filter.status', 'succeeded'), ('filter.task_ids', 'a'), ('filter.task_ids', 'b'), ('filter.model', 'S2.0')])
+
+    def test_fire_v2_client_blocks_frames_including_extra(self):
+        client = web.qianfanv3_client.QianfanV3Client(api_key='offline-placeholder', link_version='v2')
+        payload = {'model': 'S2.0', 'content': [{'type': 'text', 'text': 'offline'}]}
+        for options in [{'frames': 120}, {'frames': 0}, {'extra': {'frames': 120}}, {'extra': {'frames': None}}]:
+            with self.subTest(options=options), self.assertRaisesRegex(ValueError, 'frames'):
+                client.create_task(**payload, **options)
+        self.http.assert_not_called()
+        client.create_task(**payload, duration=5, generate_audio=False)
+        self.assertEqual(self.body(), {**payload, 'duration': 5, 'generate_audio': False})
+
+    def test_historical_v3_client_keeps_its_separate_contract(self):
+        client = web.qianfanv3_client.QianfanV3Client(api_key='offline-placeholder', link_version='v3')
+        client.create_task(model='S2.0', content=[{'type': 'text', 'text': 'offline'}], frames=120)
+        self.assertEqual(self.body()['frames'], 120)
+        self.assertTrue(self.http.call_args.args[1].endswith('/api/v3/contents/generations/tasks'))
+
     def test_v4_v1_get_body_and_v2_paths(self):
         self.post('qianfan_v4_old','list_tasks',{'page_num':2,'status':'succeeded','task_ids':['a','b']})
         self.assertEqual(self.http.call_args.args[0],'GET')

@@ -98,3 +98,22 @@ test("坏 JSON 在本地报错，不被降级成字符串发送", () => {
   const p=page({f_minimax_create_task_extra:{value:'{broken'},content_minimax_create_task:{querySelectorAll:()=>[]}});
   expect(()=>p.collectParams('minimax','create_task')).toThrow('不是有效 JSON');
 });
+
+test("Fire V2 表单与静态定义移除 frames，旧 DOM 字段不会随 duration 发送", () => {
+  const fallback = runInNewContext(readFileSync(new URL('../static/schema.js', import.meta.url), 'utf8') + '\nSCHEMA');
+  const p = page({f_qianfanv3_create_task_duration: {value: '5'},
+    f_qianfanv3_create_task_frames: {value: '120'}, content_qianfanv3_create_task: {querySelectorAll: () => []}});
+  for (const schema of [fallback, p.SCHEMA]) {
+    for (const action of ['create_task', 'query_task', 'list_tasks']) {
+      expect(schema.qianfanv3.actions[action].fields.map(f => f.name)).not.toContain('frames');
+    }
+    expect(schema.qianfanv3.actions.create_task.fields.find(f => f.name === 'duration').hint).not.toContain('frames');
+    expect(schema.seedance.actions.create_task.fields.map(f => f.name)).toContain('frames');
+  }
+  p.select('qianfan_new', 'qianfanv3');
+  const html = p.renderProvider('qianfanv3');
+  expect(html).toContain('f_qianfanv3_create_task_duration');
+  expect(html).not.toContain('f_qianfanv3_create_task_frames');
+  expect(html).toContain('单张图片小于 30 MB');
+  expect(p.collectParams('qianfanv3', 'create_task')).toEqual({duration: 5});
+});
