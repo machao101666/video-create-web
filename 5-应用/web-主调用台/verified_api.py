@@ -84,17 +84,26 @@ def call(provider, action, payload, auth):
     from qianfan_k_client import QianfanKClient
     from qianfan_v_client import QianfanVClient
     from qianfanv3_client import QianfanV3Client
+    from qianfan_k40_client import QianfanK40Client
     from qianfanv4max_client import QianfanV4MaxClient
     from seedance_client import SeedanceClient
     from kling_client import KlingClient
     from vidu_client import ViduClient
     from minimax_client import MiniMaxClient
+    from miaoxiang_client import MiaoxiangClient
     factories = {'qianfan':QianfanFireClient,'qianfan_k':QianfanKClient,'qianfan_v':QianfanVClient,
                  'qianfanv3':QianfanV3Client,'qianfan_v4_old':QianfanV4MaxClient,'qianfan_v4_new':QianfanV4MaxClient,
-                 'seedance':SeedanceClient,'kling':KlingClient,'vidu':ViduClient,'minimax':MiniMaxClient}
+                 'qianfan_k40':QianfanK40Client,
+                 'seedance':SeedanceClient,'kling':KlingClient,'vidu':ViduClient,'minimax':MiniMaxClient,
+                 'miaoxiang':MiaoxiangClient}
     kwargs = {'api_key':auth.get('api_key'), 'base_url':auth.get('base_url') or None}
+    if provider == 'miaoxiang':
+        kwargs = {'ak': auth.get('ak'), 'sk': auth.get('sk'),
+                  'base_url': auth.get('base_url') or None}
     if provider=='qianfanv3':kwargs['link_version']='v2'
     if provider.startswith('qianfan_v4_'):kwargs['protocol']='v1' if provider.endswith('_old') else 'v2'
     client=factories[provider](**kwargs)
     address=wire['path'] if provider in ['qianfan_v4_old','qianfan_v4_new','minimax'] else client.base_url+wire['path']
+    if provider == 'miaoxiang':
+        return client._do(action, wire['method'], address, body=wire['body'])
     return client._do(action,wire['method'],address,params=wire['params'],body=wire['body'])

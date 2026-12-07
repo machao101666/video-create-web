@@ -22,8 +22,9 @@ class VerifiedCatalogTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         clients = [web.qianfan_client, web.qianfan_k_client, web.qianfan_v_client,
-                   web.qianfanv3_client, web.qianfanv4max_client, web.seedance_client,
+                   web.qianfanv3_client, web.qianfan_k40_client, web.qianfanv4max_client, web.seedance_client,
                    web.kling_client, web.vidu_client, web.minimax_client]
+        clients.append(web.miaoxiang_client)
         patches = [patch.object(c, '_LOG_DIR', self.temp.name) for c in clients]
         patches += [patch.object(web, 'LOG_DIR', self.temp.name), patch.dict(web.CONFIG, {}, clear=True),
                     patch('requests.sessions.Session.request', side_effect=AssertionError('禁止访问上游'))]
@@ -38,8 +39,12 @@ class VerifiedCatalogTests(unittest.TestCase):
 
     def post(self, provider, action, payload, section=None):
         source, default = web.PROVIDER_NAVIGATION[provider]
+        auth = {'api_key': 'offline-placeholder'}
+        if provider == 'miaoxiang':
+            auth = {'ak': 'offline-ak', 'sk': 'offline-sk',
+                    'base_url': 'http://offline.invalid'}
         response = self.client.post('/api/' + provider + '/' + action, json={
-            **payload, '_auth': {'api_key': 'offline-placeholder'},
+            **payload, '_auth': auth,
             '_navigation': {'source': source, 'section': section or default},
         })
         self.assertEqual(response.status_code, 200, response.get_json())
@@ -271,7 +276,7 @@ class VerifiedCatalogTests(unittest.TestCase):
                     self.assertIn('navigation',record)
                     self.assertTrue(Path(record['response']['_log_file']).is_file())
                     count+=1
-        self.assertEqual(count,193)
+        self.assertEqual(count,212)
 
     def test_unknown_field_rejected_before_transport(self):
         r=self.client.post('/api/qianfan_k/create_img2video',json={'model':'K3.0','image':'a','prompt':'b','aspect_ratio':'16:9'})

@@ -5,9 +5,9 @@
 ## 子目录
 
 - `千帆-老链路/` — 千帆现网接口（`qianfan.baidubce.com`）：Fire/Fire2（`qianfan_client.py`）、K 系列（`qianfan_k_client.py`）、V 系列（`qianfan_v_client.py`）。
-- `千帆-新链路/` — 千帆 Fire V3（`qianfanv3_client.py` / `qianfanv4max_client.py`），含独立 web 调用台与官网文档。详见其内 README。
+- `千帆-新链路/` — 千帆 Fire V3、V4 与 K4.0 V2（`qianfanv3_client.py` / `qianfanv4max_client.py` / `qianfan_k40_client.py`），含主调用台与官网文档。详见其内 README。
 - `供应商中转/` — 第三方中转：`达信数科/`、`中转站-星枢无极/`。
-- `原厂直连/` — 直连厂商官方域，不经过千帆：`seedance/`（火山 ark）、`可灵-kling/`、`vidu/`。
+- `原厂直连/` — 直连厂商官方域，不经过千帆：`seedance/`（火山 ark）、`可灵-kling/`、`vidu/`、`miaoxiang/`（百度蒸汽机）。
 
 ## 同一厂商的两条接入路径（勿混淆）
 

@@ -1,6 +1,18 @@
-# MaaS 视频模型调用台 · V1.1
+# MaaS 视频模型调用台 · V1.3
 
-统一的多厂商视频模型调用台，覆盖千帆老/新链路、火山方舟 Seedance、可灵 Kling、Vidu、MiniMax，以及原有供应商适配层。页面使用两级横向导航，接口字段与请求拼装共用官网核验目录，响应支持结构化查看和单字段复制。
+统一的多厂商视频模型调用台，覆盖千帆老/新链路、火山方舟 Seedance、可灵 Kling、Vidu、MiniMax、百度蒸汽机（妙想）原厂，以及原有供应商适配层。页面使用两级横向导航，接口字段与请求拼装共用官网核验目录，响应支持结构化查看和单字段复制。
+
+## V1.3 更新
+
+- 新增“百度蒸汽机（原厂）”一级 Tab，按在线文档接入妙影视频提交/任务查询、妙图文生图/图生图 4 个接口。
+- 按文档实现 `gips-auth-v1` AK/SK 签名，Base URL / ADDR 保持可配置，不猜测内部服务地址。
+- 文档核验记录见 [百度蒸汽机接口核验](3-文档/官方文档缓存/miaoxiang/README.md)。
+
+## V1.2 更新
+
+- 新增千帆新链路 K4.0，覆盖文生视频、图生视频、全能参考生视频、主体管理、音色管理五类 15 个接口。
+- K4.0 使用千帆 V2 路径与复用的千帆 API Key；`settings.audio`、主体/音色资源结构和任务查询筛选字段按已核验文档暴露。
+- K4.0 `contents`、`filters` 以及主体/音色嵌套对象支持完整 JSON 输入，避免误用旧链路字段。
 
 ## V1.1 更新
 
@@ -11,9 +23,9 @@
 
 ## 功能
 
-- 七个一级来源：千帆老链路、千帆新链路、Seedance、Kling、Vidu、MiniMax、供应商。
+- 八个一级来源：千帆老链路、千帆新链路、Seedance、Kling、Vidu、MiniMax、百度蒸汽机（原厂）、供应商。
 - 按模型/功能拆分二级 Tab，千帆 Fire 与 Fire2、Vidu Q4 Preview、Kling 新模型等均有独立定义。
-- 193 个已核验表单入口，字段、HTTP 方法、路径、Body/Query/Path 位置集中在 `5-应用/web-主调用台/verified_catalog.json`。
+- 208 个已核验目录入口，以及 4 个百度蒸汽机原厂入口；字段、HTTP 方法和路径分别集中在 `verified_catalog.json` 与百度蒸汽机 schema。
 - 响应只显示文本和字段树，不渲染视频或图片预览；日志支持一级、二级两个维度单独或组合筛选。
 - 官网文档缓存、字段覆盖清单和冲突项位于 `3-文档/官方文档缓存/full-audit-2026-10-30/`。
 
@@ -37,9 +49,12 @@ export ARK_API_KEY="..."
 export KLING_API_KEY="..."
 export VIDU_API_KEY="..."
 export MINIMAX_API_KEY="..."
+export MIAOXIANG_AK="..."
+export MIAOXIANG_SK="..."
+export MIAOXIANG_BASE_URL="http://ip:port"
 ```
 
-可选的 Base URL 环境变量为 `QIANFAN_BASE_URL`、`ARK_BASE_URL`、`KLING_BASE_URL`、`VIDU_BASE_URL`、`MINIMAX_BASE_URL`。供应商适配层对应 `TRANSFER_*` 和 `DAXIN_*` 变量，详见 `5-应用/web-主调用台/app.py` 的 `load_config()`。
+可选的 Base URL 环境变量为 `QIANFAN_BASE_URL`、`ARK_BASE_URL`、`KLING_BASE_URL`、`VIDU_BASE_URL`、`MINIMAX_BASE_URL`、`MIAOXIANG_BASE_URL`。百度蒸汽机的 `MIAOXIANG_BASE_URL` 对应在线文档示例中的 `ADDR`，需填实际 API 地址。供应商适配层对应 `TRANSFER_*` 和 `DAXIN_*` 变量，详见 `5-应用/web-主调用台/app.py` 的 `load_config()`。
 
 ## 部署到自己的服务器
 
@@ -51,7 +66,7 @@ pip install gunicorn
 gunicorn --chdir "5-应用/web-主调用台" app:app --bind 127.0.0.1:5000 --workers 2
 ```
 
-前面建议使用 Nginx/Caddy 提供 HTTPS、访问认证、限流和日志策略。当前 V1.1 是自用调用台：页面会按既有需求显示已配置的 API Key，且没有内置用户登录/权限系统。**不要把它直接以匿名方式暴露到公网**；公网使用前应先加反向代理认证或改造为服务端密钥隔离模式。
+前面建议使用 Nginx/Caddy 提供 HTTPS、访问认证、限流和日志策略。当前 V1.3 是自用调用台：页面会按既有需求显示已配置的 API Key，且没有内置用户登录/权限系统。**不要把它直接以匿名方式暴露到公网**；公网使用前应先加反向代理认证或改造为服务端密钥隔离模式。
 
 ## 安全边界
 

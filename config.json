@@ -24,5 +24,10 @@
   },
   "minimax": {
     "api_key": ""
+  },
+  "miaoxiang": {
+    "ak": "",
+    "sk": "",
+    "base_url": ""
   }
 }

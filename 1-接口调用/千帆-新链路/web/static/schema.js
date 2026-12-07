@@ -1,5 +1,5 @@
 // 千帆 Fire V3 调用台 schema —— 独立于 web/ 的 Fire/Fire2/K/V 调用台。
-// 依据《Qianfan-Video-Fire-V3官网文档》：https://ku.baidu-int.com/knowledge/HFVrC7hq1Q/pKzJfZczuc/tBO_6R3p-S/k-Nu64KpeVFuW2
+// 依据《Qianfan-Video-Fire-V3官网文档》（内部知识库，链接已脱敏）
 // 统一端点：https://qianfan.baidubce.com/api/v3/contents/generations/tasks
 //   视频生成 = REST（POST / POST+{id} / GET 列表 / DELETE {id}）
 //   素材 & 真人认证 = 同路径 + ?Action=xxx

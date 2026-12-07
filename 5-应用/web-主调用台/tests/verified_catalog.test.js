@@ -18,11 +18,11 @@ function page(fields = {}, extra = {}) {
   });
 }
 
-test("目录全部入口可从两级导航到达，保留七个来源与千帆既定分组", () => {
+test("目录全部入口可从两级导航到达，保留既定分组并包含百度蒸汽机", () => {
   const p = page();
-  expect(p.NAVIGATION).toHaveLength(7);
+  expect(p.NAVIGATION).toHaveLength(8);
   expect(p.NAVIGATION[0].sections.map(s => s.id)).toEqual(["qianfan_k","qianfan_v","qianfan","qianfan_v4_old"]);
-  expect(p.NAVIGATION[1].sections).toHaveLength(2);
+  expect(p.NAVIGATION[1].sections.map(s => s.id)).toEqual(["qianfanv3", "qianfan_k40", "qianfan_v4_new"]);
   for (const [provider, spec] of Object.entries(p.SCHEMA)) {
     const visible = new Set(p.NAVIGATION.flatMap(n => n.sections.filter(s => s.provider === provider).flatMap(s => p.sectionActions(s))));
     expect([...visible].sort()).toEqual(Object.keys(spec.actions).sort());
@@ -30,6 +30,12 @@ test("目录全部入口可从两级导航到达，保留七个来源与千帆�
   const kling = p.NAVIGATION.find(n=>n.id === "kling");
   for (const id of ["kling-4.0", "kling-4.0-flash", "kling-3.0-omni", "kling-o1"]) expect(kling.sections.some(s=>s.id===id)).toBe(true);
   expect(p.NAVIGATION.find(n=>n.id === "vidu").sections[0].id).toBe("viduq4-preview");
+  const miaoxiang = p.NAVIGATION.find(n=>n.id === "miaoxiang");
+  expect(miaoxiang.sections.map(s => s.id)).toEqual(["miaoxiang"]);
+  expect(miaoxiang.sections[0].provider).toBe("miaoxiang");
+  expect(Object.keys(p.SCHEMA.miaoxiang.actions)).toEqual([
+    "create_video_task", "query_video_task", "create_text_to_image", "create_image_to_image",
+  ]);
 });
 
 test("真实目录渲染每个二级页面，字段说明包含子字段、默认值、枚举且输出转义", () => {
@@ -75,6 +81,23 @@ test("V4 新链路编辑器仅提供文档支持的内容类型；Seedance 有 d
   expect(p.SCHEMA.qianfan_v4_new.actions.create_task.fields.find(f=>f.name==='content').contentTypes).toEqual(['text','image_url']);
   expect(p.SCHEMA.seedance.actions.create_task.fields.find(f=>f.name==='content').contentTypes).toContain('draft_task');
   expect(p.SCHEMA.minimax.actions.create_regeneration.fields.find(f=>f.name==='content').roles.video_url).toContain('base_video');
+});
+
+test("百度蒸汽机四个接口字段与页面渲染文档一致", () => {
+  const p = page();
+  const actions = p.SCHEMA.miaoxiang.actions;
+  expect(actions.create_video_task.fields.map(f => f.name)).toEqual([
+    "model_name", "prompt", "image_url", "image_last_url", "image_ref_url",
+    "audio_ref_url", "video_ratio", "duration", "need_watermark", "recv_addr", "request_id",
+  ]);
+  expect(actions.query_video_task.fields.map(f => f.name)).toEqual(["task_id", "request_id"]);
+  expect(actions.create_text_to_image.fields.map(f => f.name)).toEqual([
+    "prompt", "image_ratio", "image_quality", "need_watermark", "not_need_url", "request_id",
+  ]);
+  expect(actions.create_image_to_image.fields.map(f => f.name)).toEqual([
+    "prompt", "image_arr", "image_arr_url", "image_ratio", "need_watermark", "not_need_url", "request_id",
+  ]);
+  expect(actions.create_video_task.poll.action).toBe("query_video_task");
 });
 
 test("新动作 ID 的 Kling 自动轮询使用 /tasks 并识别数组终态", async () => {

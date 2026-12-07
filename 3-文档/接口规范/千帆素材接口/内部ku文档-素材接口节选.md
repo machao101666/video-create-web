@@ -1,6 +1,6 @@
 # 内部 ku 文档 · Fire/Fire2 素材接口节选
 
-来源：https://ku.baidu-int.com/d/S4bLGXUPtn07Td （章节「四、QF-Video → AssetGroup / Asset」）
+来源：内部知识库文档（链接已脱敏；章节「四、QF-Video → AssetGroup / Asset」）
 已剔除 Bearer 凭据行。
 
 ---

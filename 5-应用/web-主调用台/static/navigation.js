@@ -31,6 +31,7 @@ const NAVIGATION = [
   ] },
   { id: "qianfan_new", label: "千帆（新链路）", sections: [
     { id: "qianfanv3", label: "fire系列", provider: "qianfanv3", docs: "https://cloud.baidu.com/doc/qianfan-multimodal/s/xmvhvbxmw" },
+    { id: "qianfan_k40", label: "K4.0", provider: "qianfan_k40", docs: null },
     { id: "qianfan_v4_new", label: "V4系列", provider: "qianfan_v4_new", docs: "https://cloud.baidu.com/doc/qianfan-multimodal/s/jmv84prp9" },
   ] },
   { id: "seedance", label: "火山方舟seedance（原厂）", sections: [
@@ -59,6 +60,10 @@ const NAVIGATION = [
   { id: "minimax", label: "minimax（原厂）", sections: modelSections("minimax", {
     common: ["query_task", "list_tasks", "delete_task"],
   }) },
+  { id: "miaoxiang", label: "百度蒸汽机（原厂）", sections: [
+    { id: "miaoxiang", label: "妙想视频与图像", provider: "miaoxiang",
+      docs: null },
+  ] },
   { id: "supplier", label: "供应商", sections: [
     { id: "daxin", label: "达信数科", provider: "daxin", docs: null },
     { id: "transfer", label: "星枢无极", provider: "transfer", docs: null },
@@ -89,6 +94,7 @@ const NAVIGATION_FEATURES = [
   ] },
   { id: "avatar", label: "数字人", actions: ["create_avatar", "get_avatar", "list_avatar"] },
   { id: "audio", label: "音频", actions: ["create_audio", "get_audio", "list_audio"] },
+  { id: "image", label: "图像", actions: ["create_text_to_image", "create_image_to_image"] },
   { id: "assets", label: "素材库", actions: [
     "create_asset_group", "get_asset_group", "list_asset_groups", "update_asset_group", "delete_asset_group",
     "create_asset", "get_asset", "list_assets", "update_asset", "delete_asset", "get_asset_url",

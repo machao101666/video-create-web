@@ -369,6 +369,240 @@ const MINIMAX_SCHEMA = {
   },
 };
 
+// ===== 百度蒸汽机（原厂）/ 妙想 Miaoxiang =====
+// 下面的字段来自百度蒸汽机内部 API 文档页（链接已脱敏），
+// 页面使用 gips-auth-v1 AK/SK 签名；ADDR 由调用方按文档示例配置。
+const MIAOXIANG_SCHEMA = {
+  label: "百度蒸汽机（原厂）",
+  auth: [
+    { name: "ak", label: "AK", type: "text", hint: "gips-auth-v1 签名用 Access Key" },
+    { name: "sk", label: "SK", type: "text", hint: "gips-auth-v1 签名用 Secret Key" },
+    { name: "base_url", label: "Base URL / ADDR", type: "text",
+      hint: "按文档示例填写实际 API 地址（例如 http://ip:port），页面不猜测内部地址" },
+  ],
+  actions: {
+    create_video_task: {
+      method: "POST", title: "妙影2 · 视频提交", path: "/api/v2/miaoying",
+      docs: "", feature: "video",
+      poll: { action: "query_video_task", parameter: "task_id" },
+      fields: [
+        { name: "model_name", label: "model_name 模型", type: "select", required: true,
+          options: ["Shadow-t2v", "Shadow-i2v", "Shadow-r2v"],
+          hint: "Shadow-t2v 文生视频 / Shadow-i2v 图生视频 / Shadow-r2v 参考生视频" },
+        { name: "prompt", label: "prompt 视频生成提示词", type: "textarea", required: true },
+        { name: "image_url", label: "image_url 首帧图 URL", type: "text",
+          hint: "i2v 必填；jpg/png ≤10MB、宽高≥300px、长宽比≤2.5；仅支持内网 URL" },
+        { name: "image_last_url", label: "image_last_url 尾帧图 URL", type: "text",
+          hint: "i2v 可选；必须与首帧一起使用；仅支持内网 URL" },
+        { name: "image_ref_url", label: "image_ref_url 参考图 URL 列表", type: "list", separator: "newline",
+          hint: "r2v 必填，至少 1 张、最多 9 张；仅支持内网 URL，每行一个" },
+        { name: "audio_ref_url", label: "audio_ref_url 参考音频 URL 列表", type: "list", separator: "newline",
+          hint: "r2v 可选，WAV/MP3，最多 3 段；每段 2~15s，总时长≤15s，每行一个" },
+        { name: "video_ratio", label: "video_ratio 视频比例", type: "select",
+          options: ["", "16:9", "9:16", "1:1", "3:4", "4:3", "21:9"],
+          hint: "t2v/r2v 可用；默认 16:9" },
+        { name: "duration", label: "duration 时长(秒)", type: "number", min: 5, max: 15, step: 1,
+          hint: "5~15 秒，默认 5" },
+        { name: "need_watermark", label: "need_watermark 是否加水印", type: "bool",
+          hint: "默认 true" },
+        { name: "recv_addr", label: "recv_addr 回调地址", type: "text",
+          hint: "内网 http/https/bns；回调结果与任务查询一致" },
+        { name: "request_id", label: "request_id traceid", type: "number", step: 1 },
+      ],
+    },
+    query_video_task: {
+      method: "POST", title: "妙影2 · 任务查询", path: "/api/v2/miaoyingQuery",
+      docs: "", feature: "video",
+      fields: [
+        { name: "task_id", label: "task_id 任务 ID", type: "text", required: true,
+          hint: "妙影提交返回的 task_id" },
+        { name: "request_id", label: "request_id traceid", type: "number", step: 1 },
+      ],
+    },
+    create_text_to_image: {
+      method: "POST", title: "妙图 · 文生图", path: "/api/v2/imagecreate",
+      docs: "", feature: "image",
+      fields: [
+        { name: "prompt", label: "prompt 生图提示词", type: "textarea", required: true },
+        { name: "image_ratio", label: "image_ratio 图片比例", type: "select",
+          options: ["", "1:1", "16:9", "9:16", "4:3", "3:4"], hint: "默认 1:1；其他输入回退默认" },
+        { name: "image_quality", label: "image_quality 分辨率档位", type: "select",
+          options: ["", "middle", "high"], hint: "middle 标清 / high 高清；默认 middle" },
+        { name: "need_watermark", label: "need_watermark 是否加水印", type: "bool", hint: "默认否" },
+        { name: "not_need_url", label: "not_need_url 关闭图片 URL", type: "bool",
+          hint: "true 时改返回 img_b64" },
+        { name: "request_id", label: "request_id traceid", type: "number", step: 1 },
+      ],
+    },
+    create_image_to_image: {
+      method: "POST", title: "妙图 · 图生图", path: "/api/v2/imageEdit",
+      docs: "", feature: "image",
+      fields: [
+        { name: "prompt", label: "prompt 生图提示词", type: "textarea", required: true },
+        { name: "image_arr", label: "image_arr 图片 Base64 列表", type: "list", separator: "newline",
+          hint: "与 image_arr_url 至少提供一个；至少 1 张、最多 4 张；每行一段完整 Base64" },
+        { name: "image_arr_url", label: "image_arr_url 图片 URL 列表", type: "list", separator: "newline",
+          hint: "与 image_arr 至少提供一个；gips/内网 URL；至少 1 张、最多 4 张，每行一个" },
+        { name: "image_ratio", label: "image_ratio 图片比例", type: "select",
+          options: ["", "1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3"],
+          hint: "默认保持原图比例" },
+        { name: "need_watermark", label: "need_watermark 是否加水印", type: "bool", hint: "默认否" },
+        { name: "not_need_url", label: "not_need_url 关闭图片 URL", type: "bool",
+          hint: "true 时关闭返回 img_url" },
+        { name: "request_id", label: "request_id traceid", type: "number", step: 1 },
+      ],
+    },
+  },
+};
+
+// ===== 千帆 K4.0 V2（Qianfan-Video-K-V3）=====
+// K4.0 的请求字段按可灵 4.0 五篇原厂渲染文档对齐；千帆只把路径前缀与模型段改为
+// /v2/mm/k/.../k-4-0。contents、filters 和主体/音色嵌套对象保留完整 JSON，避免
+// 用旧链路的内容节点结构误改字段。
+const QIANFAN_K40_SCHEMA = {
+  label: "千帆 K4.0 V2（新链路）",
+  auth: [
+    { name: "api_key", label: "API Key", hint: "Bearer 鉴权，复用千帆新链路 Key", type: "text" },
+    { name: "base_url", label: "Base URL", type: "text", default: "https://qianfan.baidubce.com" },
+  ],
+  actions: {
+    create_text_to_video: {
+      method: "POST", title: "K4.0 文生视频 · 创建任务",
+      path: "/v2/mm/k/text-to-video/k-4-0",
+      fields: [
+        { name: "prompt", label: "prompt 文本提示词", type: "textarea", required: true,
+          hint: "纯英文≤26000；纯非英文≤11000；混合输入按官网比例约束" },
+        { name: "settings_resolution", label: "settings.resolution 分辨率", type: "select", options: ["", "720p", "1080p"], default: "" },
+        { name: "settings_aspect_ratio", label: "settings.aspect_ratio 画面比例", type: "select", options: ["", "21:9", "16:9", "9:16", "1:1"], default: "" },
+        { name: "settings_duration", label: "settings.duration 时长(秒)", type: "select", options: K40_DURATIONS, default: "", valueType: "int", hint: "3~30；未传时由 Prompt 或默认 10 秒决定" },
+        ...K40_OPTION_FIELDS.map(f => ({ ...f, name: `options_${f.name}`, label: f.label.replace(/^options\./, "options.") })),
+      ],
+      poll: { action: "query_tasks", parameter: "task_ids" },
+    },
+    create_image_to_video: {
+      method: "POST", title: "K4.0 图生视频 · 创建任务",
+      path: "/v2/mm/k/image-to-video/k-4-0",
+      fields: [
+        { name: "contents", label: "contents 参考素材数组", type: "json", required: true,
+          hint: '[{"type":"prompt","text":"..."},{"type":"first_frame","url":"https://...","id":"frame_1"}]；支持 prompt/first_frame/middle_frame/last_frame，图片≤10张、单张≤30MB' },
+        { name: "settings_resolution", label: "settings.resolution 分辨率", type: "select", options: ["", "720p", "1080p"], default: "" },
+        { name: "settings_duration", label: "settings.duration 时长(秒)", type: "select", options: K40_DURATIONS, default: "", valueType: "int", hint: "3~30；未传时由 Prompt 或默认 10 秒决定" },
+        ...K40_OPTION_FIELDS.map(f => ({ ...f, name: `options_${f.name}`, label: f.label.replace(/^options\./, "options.") })),
+      ],
+      poll: { action: "query_tasks", parameter: "task_ids" },
+    },
+    create_omni_video: {
+      method: "POST", title: "K4.0 全能参考生视频 · 创建任务",
+      path: "/v2/mm/k/omni-video/k-4-0",
+      fields: [
+        { name: "contents", label: "contents 参考素材数组", type: "json", required: true,
+          hint: '[{"type":"prompt","text":"..."},{"type":"feature_video","url":"https://...","id":"video_1"},{"type":"refer_image","url":"https://...","id":"image_1"},{"type":"element","element_id":"...","id":"element_1"},{"type":"voice","voice_id":"...","id":"voice_1"}]；素材总数≤15' },
+        { name: "settings_audio", label: "settings.audio 声音处理", type: "select", options: ["", "native", "original"], default: "", hint: "默认 native；original 需引用 base_video/feature_video 且不能同时引用 voice" },
+        { name: "settings_resolution", label: "settings.resolution 分辨率", type: "select", options: ["", "720p", "1080p"], default: "" },
+        { name: "settings_aspect_ratio", label: "settings.aspect_ratio 画面比例", type: "select", options: ["", "21:9", "16:9", "9:16", "1:1", "adaptive"], default: "" },
+        { name: "settings_duration", label: "settings.duration 时长(秒)", type: "select", options: K40_DURATIONS, default: "", valueType: "int", hint: "3~30；未传时由 Prompt/base_video/default 决定" },
+        ...K40_OPTION_FIELDS.map(f => ({ ...f, name: `options_${f.name}`, label: f.label.replace(/^options\./, "options.") })),
+      ],
+      poll: { action: "query_tasks", parameter: "task_ids" },
+    },
+    query_tasks: {
+      method: "GET", title: "K4.0 查询任务（按任务 ID）", path: "/v2/mm/k/tasks",
+      fields: [
+        { name: "task_ids", label: "task_ids 系统任务 ID", type: "list", required: false, encoding: "csv", hint: "与 external_task_ids 必须且只能填一个；多个 ID 用逗号或换行分隔" },
+        { name: "external_task_ids", label: "external_task_ids 自定义任务 ID", type: "list", required: false, encoding: "csv", hint: "与 task_ids 必须且只能填一个；多个 ID 用逗号或换行分隔" },
+      ],
+      exclusive: [["task_ids", "external_task_ids"]],
+    },
+    list_tasks: {
+      method: "POST", title: "K4.0 查询任务（按游标）", path: "/v2/mm/k/tasks",
+      fields: [
+        { name: "start_time", label: "start_time 创建筛选开始时间", type: "text", hint: "Unix 毫秒时间戳字符串" },
+        { name: "end_time", label: "end_time 创建筛选结束时间", type: "text", hint: "Unix 毫秒时间戳字符串" },
+        { name: "cursor", label: "cursor 续页游标", type: "text" },
+        { name: "limit", label: "limit 查询数量", type: "number", step: 1, hint: "官方示例最大 500" },
+        { name: "filters", label: "filters 筛选条件数组", type: "json", hint: '[{"key":"status","values":["succeeded"]},{"key":"product_type","values":["video"]}]；product_type 枚举 video/image/try_on' },
+      ],
+    },
+    create_element: {
+      method: "POST", title: "K4.0 主体管理 · 创建自定义主体", path: "/v2/mm/k/general/advanced-custom-elements",
+      fields: [
+        { name: "element_name", label: "element_name 主体名称", type: "text", required: true, hint: "≤20 字符" },
+        { name: "element_description", label: "element_description 主体描述", type: "text", required: true, hint: "≤100 字符" },
+        { name: "reference_type", label: "reference_type 参考方式", type: "select", required: true, options: ["video_refer", "image_refer"], hint: "video_refer 使用 element_video_list；image_refer 使用 element_image_list" },
+        { name: "element_image_list", label: "element_image_list 主体参考图", type: "json", hint: '{"frontal_image":"url或Base64","refer_images":[{"image_url":"url或Base64"}]}；正面1张+其他1~3张' },
+        { name: "element_video_list", label: "element_video_list 主体参考视频", type: "json", hint: '{"refer_videos":[{"video_url":"https://..."}]}；仅1段 MP4/MOV，3~8s，≤200MB' },
+        { name: "element_voice_id", label: "element_voice_id 绑定音色 ID", type: "text" },
+        { name: "tag_list", label: "tag_list 标签数组", type: "json", hint: '[{"tag_id":"o_102"}]；o_101~o_108 对应官方标签' },
+        { name: "callback_url", label: "callback_url 回调地址", type: "text" },
+        { name: "external_task_id", label: "external_task_id 自定义任务 ID", type: "text", hint: "单用户下需唯一" },
+      ],
+    },
+    get_element: {
+      method: "GET", title: "K4.0 主体管理 · 查询自定义主体（单个）", path: "/v2/mm/k/general/advanced-custom-elements/{id}",
+      fields: [
+        { name: "task_id", label: "task_id 创建主体任务 ID", type: "text", hint: "与 external_task_id 必须且只能填一个，值进入路径 {id}" },
+        { name: "external_task_id", label: "external_task_id 自定义任务 ID", type: "text" },
+      ],
+      exclusive: [["task_id", "external_task_id"]],
+    },
+    list_elements: {
+      method: "GET", title: "K4.0 主体管理 · 查询自定义主体（列表）", path: "/v2/mm/k/general/advanced-custom-elements",
+      fields: [
+        { name: "page_num", label: "pageNum 页码", type: "number", step: 1, default: 1, target: ["pageNum"] },
+        { name: "page_size", label: "pageSize 每页数量", type: "number", step: 1, default: 30, target: ["pageSize"] },
+      ],
+    },
+    list_preset_elements: {
+      method: "GET", title: "K4.0 主体管理 · 查询官方主体（列表）", path: "/v2/mm/k/general/advanced-presets-elements",
+      fields: [
+        { name: "page_num", label: "pageNum 页码", type: "number", step: 1, default: 1, target: ["pageNum"] },
+        { name: "page_size", label: "pageSize 每页数量", type: "number", step: 1, default: 30, target: ["pageSize"] },
+      ],
+    },
+    delete_element: {
+      method: "POST", title: "K4.0 主体管理 · 删除自定义主体", path: "/v2/mm/k/general/delete-advanced-elements",
+      fields: [{ name: "element_id", label: "element_id 主体 ID", type: "text", required: true, hint: "仅支持删除自定义主体" }],
+    },
+    create_voice: {
+      method: "POST", title: "K4.0 音色管理 · 创建自定义音色", path: "/v2/mm/k/general/custom-voices",
+      fields: [
+        { name: "voice_name", label: "voice_name 音色名称", type: "text", required: true, hint: "≤20 字符" },
+        { name: "voice_url", label: "voice_url 音色文件 URL", type: "text", hint: "与 video_id 必须且只能填一个；mp3/wav/mp4/mov，5~30s" },
+        { name: "video_id", label: "video_id 历史作品 ID", type: "text", hint: "与 voice_url 必须且只能填一个" },
+        { name: "callback_url", label: "callback_url 回调地址", type: "text" },
+        { name: "external_task_id", label: "external_task_id 自定义任务 ID", type: "text", hint: "单用户下需唯一" },
+      ],
+      exclusive: [["voice_url", "video_id"]],
+    },
+    get_voice: {
+      method: "GET", title: "K4.0 音色管理 · 查询自定义音色（单个）", path: "/v2/mm/k/general/custom-voices/{id}",
+      fields: [
+        { name: "task_id", label: "task_id 创建音色任务 ID", type: "text", hint: "与 external_task_id 必须且只能填一个，值进入路径 {id}" },
+        { name: "external_task_id", label: "external_task_id 自定义任务 ID", type: "text" },
+      ],
+      exclusive: [["task_id", "external_task_id"]],
+    },
+    list_voices: {
+      method: "GET", title: "K4.0 音色管理 · 查询自定义音色（列表）", path: "/v2/mm/k/general/custom-voices",
+      fields: [
+        { name: "page_num", label: "pageNum 页码", type: "number", step: 1, default: 1, target: ["pageNum"] },
+        { name: "page_size", label: "pageSize 每页数量", type: "number", step: 1, default: 30, target: ["pageSize"] },
+      ],
+    },
+    list_preset_voices: {
+      method: "GET", title: "K4.0 音色管理 · 查询官方音色（列表）", path: "/v2/mm/k/general/presets-voices",
+      fields: [
+        { name: "page_num", label: "pageNum 页码", type: "number", step: 1, default: 1, target: ["pageNum"] },
+        { name: "page_size", label: "pageSize 每页数量", type: "number", step: 1, default: 30, target: ["pageSize"] },
+      ],
+    },
+    delete_voice: {
+      method: "POST", title: "K4.0 音色管理 · 删除自定义音色", path: "/v2/mm/k/general/delete-voices",
+      fields: [{ name: "voice_id", label: "voice_id 音色 ID", type: "text", required: true, hint: "仅支持删除自定义音色" }],
+    },
+  },
+};
+
 const SCHEMA = {
   qianfan: {
     label: "千帆 Fire / Fire2 系列",
@@ -560,6 +794,7 @@ const SCHEMA = {
 
   // ===== 千帆 Fire 新链路 V2（/v2/mm/fire/*，线上已通）=====
   qianfanv3: QIANFANV3,
+  qianfan_k40: QIANFAN_K40_SCHEMA,
 
   qianfan_k: {
     label: "千帆 K 系列",
@@ -1531,4 +1766,5 @@ Object.assign(SCHEMA, {
   qianfan_v4_old: QIANFAN_V4_OLD_SCHEMA,
   qianfan_v4_new: QIANFAN_V4_NEW_SCHEMA,
   minimax: MINIMAX_SCHEMA,
+  miaoxiang: MIAOXIANG_SCHEMA,
 });

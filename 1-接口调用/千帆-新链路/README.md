@@ -1,4 +1,12 @@
-# 千帆 Fire V3 调用台（独立）
+# 千帆 Fire / K4.0 V2 调用客户端
+
+本目录也包含千帆 K4.0 V2（Qianfan-Video-K-V3）客户端：
+`qianfan_k40_client.py`。K4.0 的五类能力（文生、图生、全能参考生视频、主体管理、音色管理）
+由主调用台按 `/v2/mm/k/.../k-4-0` 路径调用，复用 `QIANFAN_API_KEY`。
+
+---
+
+## 千帆 Fire V3 调用台（独立）
 
 **Fire V3** = 千帆 Fire 系列的新一代（模型 `S2.0 / S2.0-Fast / S2.0-Mini / S2.5`）。
 

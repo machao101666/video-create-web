@@ -1,0 +1,574 @@
+音色管理 | Kling AI API Documentation
+
+Kling AI API API Video 4 0 Voice Customization
+
+Kling 4.0 Flash 正式上线
+查看详情
+
+前往购买 控制台
+登录
+
+开发者指南 API 在线体验 价格 更新公告
+开始
+接口鉴权
+错误码
+并发说明
+回调协议
+Kling Skills
+使用指南
+Kling 4.0 视频使用手册
+Kling 4.0 视频提示词案例
+
+基础能力API
+视频
+Kling 4.0 NEW
+
+Kling 4.0 Flash NEW
+
+Kling 3.0 Turbo
+Kling 3.0 & 3.0 Omni HOT
+
+Kling O1
+Kling 2.6
+Kling 2.5 Turbo
+动作控制 HOT
+
+多模态视频编辑
+数字人
+音频生成
+查看更多模型
+
+图片
+Kling Image 3.0 & 3.0 Omni
+Kling Image O1
+通用
+Kling Image 2.1
+
+解决方案API
+特效
+模板中心 NEW
+
+视频特效
+
+一键换装
+商品成片
+字幕译制
+口播带货 NEW
+
+虚拟试穿 NEW
+
+资产管理API
+抵扣明细查询
+账号信息查询
+
+Kling 4.0
+
+文生视频 图生视频 全能参考生视频 主体管理 音色管理
+音色管理
+复制页面
+
+音色定制
+创建自定义音色
+POST /v1/general/custom-voices
+cURL
+cURL
+复制 折叠
+
+curl --request POST \
+--url https://api-beijing.klingai.com/v1/general/custom-voices \
+--header "Authorization: Bearer ${KLING_API_KEY} " \
+--header 'Content-Type: application/json' \
+--data ' {
+"voice_url" : "https://p2-kling.klingai.com/kcdn/cdn-kcdn112452/kling-qa-test/out.mp3" ,
+"voice_name" : "定制人声" ,
+"callback_url" : ""
+} '
+
+200
+复制 折叠
+
+{
+"code" : 0 , // 错误码；具体定义见错误码
+"message" : "string" , // 错误信息
+"request_id" : "string" , // 请求ID，系统生成，用于跟踪请求、排查问题
+"data" : {
+"task_id" : "string" , // 任务ID，系统生成
+"task_info" : { // 任务创建时的参数信息
+"external_task_id" : "string" // 客户自定义任务ID
+} ,
+"task_status" : "string" , // 任务状态，枚举值：submitted（已提交）、processing（处理中）、succeed（成功）、failed（失败）
+"created_at" : 1722769557708 , // 任务创建时间，Unix时间戳、单位ms
+"updated_at" : 1722769557708 // 任务更新时间，Unix时间戳、单位ms
+}
+}
+
+请求头
+Content-Type string 必填 默认值 application/json
+数据交换格式
+
+Authorization string 必填
+鉴权信息，参考接口鉴权
+
+请求体
+voice_name string 必填
+音色名称
+
+文本内容最大长度 20 个字符
+
+创建后不再使用的音色可通过 API 删除
+
+voice_url string 可选
+音色数据文件获取链接
+
+voice_url 与 video_id 必须且只能传入一个；同时传入或均不传入都会报错
+
+支持 .mp3 / .wav / .mp4 / .mov 格式的音视频文件
+
+音频中人声需干净无杂音，有且只能有一种人声，时长不短于 5 秒且不长于 30 秒
+
+video_id string 可选
+历史作品 ID，可通过引用历史作品提供音频素材
+
+video_id 与 voice_url 必须且只能传入一个；同时传入或均不传入都会报错
+
+仅满足以下条件的视频可以用于定制音色：
+
+使用 V2.6 版本模型生成且开启 sound 参数值为 on 的视频
+
+通过数字人 API 生成的视频
+
+通过对口型 API 生成的视频
+
+音频中人声需干净无杂音，有且只能有一种人声，时长不短于 5 秒且不长于 30 秒
+
+callback_url string 可选
+本次任务结果回调通知地址，如果配置，服务端会在任务状态发生变更时主动通知。
+
+具体通知的消息 schema 见 Callback 协议
+
+external_task_id string 可选
+自定义任务 ID
+
+传入不会覆盖系统生成的任务 ID，但支持通过该 ID 进行任务查询
+
+请注意，单用户下需要保证唯一性
+
+cURL
+cURL
+复制 折叠
+
+curl --request POST \
+--url https://api-beijing.klingai.com/v1/general/custom-voices \
+--header "Authorization: Bearer ${KLING_API_KEY} " \
+--header 'Content-Type: application/json' \
+--data ' {
+"voice_url" : "https://p2-kling.klingai.com/kcdn/cdn-kcdn112452/kling-qa-test/out.mp3" ,
+"voice_name" : "定制人声" ,
+"callback_url" : ""
+} '
+
+200
+复制 折叠
+
+{
+"code" : 0 , // 错误码；具体定义见错误码
+"message" : "string" , // 错误信息
+"request_id" : "string" , // 请求ID，系统生成，用于跟踪请求、排查问题
+"data" : {
+"task_id" : "string" , // 任务ID，系统生成
+"task_info" : { // 任务创建时的参数信息
+"external_task_id" : "string" // 客户自定义任务ID
+} ,
+"task_status" : "string" , // 任务状态，枚举值：submitted（已提交）、processing（处理中）、succeed（成功）、failed（失败）
+"created_at" : 1722769557708 , // 任务创建时间，Unix时间戳、单位ms
+"updated_at" : 1722769557708 // 任务更新时间，Unix时间戳、单位ms
+}
+}
+
+查询自定义音色（单个）
+GET /v1/general/custom-voices/{id}
+cURL
+cURL
+复制 折叠
+
+curl --request GET \
+--url 'https://api-beijing.klingai.com/v1/general/custom-voices/{id}' \
+--header "Authorization: Bearer ${KLING_API_KEY} "
+
+200
+复制 折叠
+
+{
+"code" : 0 , // 错误码；具体定义见错误码
+"message" : "string" , // 错误信息
+"request_id" : "string" , // 请求ID，系统生成，用于跟踪请求、排查问题
+"data" : {
+"task_id" : "string" , // 任务ID，系统生成
+"task_status" : "string" , // 任务状态，枚举值：submitted（已提交）、processing（处理中）、succeed（成功）、failed（失败）
+"task_status_msg" : "string" , // 任务状态信息，当任务失败时展示失败原因（如触发平台的内容风控等）
+"task_info" : { // 任务创建时的参数信息
+"external_task_id" : "string" // 客户自定义任务ID
+} ,
+"task_result" : {
+"voices" : [
+{
+"voice_id" : "string" , // 定制的音色的ID；全局唯一
+"voice_name" : "string" , // 定制的音色的名称
+"trial_url" : "string" , // 定制的音色的试听音频下载URL
+"owned_by" : "kling" // 音色来源，kling为官方音色库，数字为创作者ID
+}
+]
+} ,
+"final_unit_deduction" : "string" , // 任务最终扣减积分数值
+"final_balance_deduction" : { // 额度扣减信息
+"quota" : "string" , // 额度扣减折扣价
+"list_price" : "string" // 额度扣减刊例价
+} ,
+"created_at" : 1722769557708 , // 任务创建时间，Unix时间戳、单位ms
+"updated_at" : 1722769557708 // 任务更新时间，Unix时间戳、单位ms
+}
+}
+
+请求头
+Content-Type string 必填 默认值 application/json
+数据交换格式
+
+Authorization string 必填
+鉴权信息，参考接口鉴权
+
+路径参数
+task_id string 可选
+创建自定义音色任务时返回的任务 ID。task_id 与 external_task_id 必须且只能选择一个，并将所选值填写到路径参数 {id} 中
+
+external_task_id string 可选
+音色定制任务的用户自定义任务 ID
+
+external_task_id 与 task_id 必须且只能选择一个，并将所选值填写到路径参数 {id} 中
+
+external_task_id 在单用户下必须保证唯一性
+
+cURL
+cURL
+复制 折叠
+
+curl --request GET \
+--url 'https://api-beijing.klingai.com/v1/general/custom-voices/{id}' \
+--header "Authorization: Bearer ${KLING_API_KEY} "
+
+200
+复制 折叠
+
+{
+"code" : 0 , // 错误码；具体定义见错误码
+"message" : "string" , // 错误信息
+"request_id" : "string" , // 请求ID，系统生成，用于跟踪请求、排查问题
+"data" : {
+"task_id" : "string" , // 任务ID，系统生成
+"task_status" : "string" , // 任务状态，枚举值：submitted（已提交）、processing（处理中）、succeed（成功）、failed（失败）
+"task_status_msg" : "string" , // 任务状态信息，当任务失败时展示失败原因（如触发平台的内容风控等）
+"task_info" : { // 任务创建时的参数信息
+"external_task_id" : "string" // 客户自定义任务ID
+} ,
+"task_result" : {
+"voices" : [
+{
+"voice_id" : "string" , // 定制的音色的ID；全局唯一
+"voice_name" : "string" , // 定制的音色的名称
+"trial_url" : "string" , // 定制的音色的试听音频下载URL
+"owned_by" : "kling" // 音色来源，kling为官方音色库，数字为创作者ID
+}
+]
+} ,
+"final_unit_deduction" : "string" , // 任务最终扣减积分数值
+"final_balance_deduction" : { // 额度扣减信息
+"quota" : "string" , // 额度扣减折扣价
+"list_price" : "string" // 额度扣减刊例价
+} ,
+"created_at" : 1722769557708 , // 任务创建时间，Unix时间戳、单位ms
+"updated_at" : 1722769557708 // 任务更新时间，Unix时间戳、单位ms
+}
+}
+
+查询自定义音色（列表）
+GET /v1/general/custom-voices
+cURL
+cURL
+复制 折叠
+
+curl --request GET \
+--url 'https://api-beijing.klingai.com/v1/general/custom-voices?pageNum=1&pageSize=30' \
+--header "Authorization: Bearer ${KLING_API_KEY} "
+
+200
+复制 折叠
+
+{
+"code" : 0 , // 错误码；具体定义见错误码
+"message" : "string" , // 错误信息
+"request_id" : "string" , // 请求ID，系统生成，用于跟踪请求、排查问题
+"data" : [
+{
+"task_id" : "string" , // 任务ID，系统生成
+"task_status" : "string" , // 任务状态，枚举值：submitted（已提交）、processing（处理中）、succeed（成功）、failed（失败）
+"task_status_msg" : "string" , // 任务状态信息，当任务失败时展示失败原因（如触发平台的内容风控等）
+"task_info" : { // 任务创建时的参数信息
+"external_task_id" : "string" // 客户自定义任务ID
+} ,
+"task_result" : {
+"voices" : [
+{
+"voice_id" : "string" , // 定制的声音的ID；全局唯一
+"voice_name" : "string" , // 定制的音色的名称
+"trial_url" : "string" , // 定制的音色的试听音频下载URL
+"owned_by" : "kling" // 音色来源，kling为官方音色库，数字为创作者ID
+}
+]
+} ,
+"final_unit_deduction" : "string" , // 任务最终扣减积分数值
+"final_balance_deduction" : { // 额度扣减信息
+"quota" : "string" , // 额度扣减折扣价
+"list_price" : "string" // 额度扣减刊例价
+} ,
+"created_at" : 1722769557708 , // 任务创建时间，Unix时间戳、单位ms
+"updated_at" : 1722769557708 // 任务更新时间，Unix时间戳、单位ms
+}
+]
+}
+
+请求头
+Content-Type string 必填 默认值 application/json
+数据交换格式
+
+Authorization string 必填
+鉴权信息，参考接口鉴权
+
+查询参数
+pageNum int 可选 默认值 1
+页码
+取值范围：[1, 1000]
+
+pageSize int 可选 默认值 30
+每页数据量
+取值范围：[1,1000]
+
+cURL
+cURL
+复制 折叠
+
+curl --request GET \
+--url 'https://api-beijing.klingai.com/v1/general/custom-voices?pageNum=1&pageSize=30' \
+--header "Authorization: Bearer ${KLING_API_KEY} "
+
+200
+复制 折叠
+
+{
+"code" : 0 , // 错误码；具体定义见错误码
+"message" : "string" , // 错误信息
+"request_id" : "string" , // 请求ID，系统生成，用于跟踪请求、排查问题
+"data" : [
+{
+"task_id" : "string" , // 任务ID，系统生成
+"task_status" : "string" , // 任务状态，枚举值：submitted（已提交）、processing（处理中）、succeed（成功）、failed（失败）
+"task_status_msg" : "string" , // 任务状态信息，当任务失败时展示失败原因（如触发平台的内容风控等）
+"task_info" : { // 任务创建时的参数信息
+"external_task_id" : "string" // 客户自定义任务ID
+} ,
+"task_result" : {
+"voices" : [
+{
+"voice_id" : "string" , // 定制的声音的ID；全局唯一
+"voice_name" : "string" , // 定制的音色的名称
+"trial_url" : "string" , // 定制的音色的试听音频下载URL
+"owned_by" : "kling" // 音色来源，kling为官方音色库，数字为创作者ID
+}
+]
+} ,
+"final_unit_deduction" : "string" , // 任务最终扣减积分数值
+"final_balance_deduction" : { // 额度扣减信息
+"quota" : "string" , // 额度扣减折扣价
+"list_price" : "string" // 额度扣减刊例价
+} ,
+"created_at" : 1722769557708 , // 任务创建时间，Unix时间戳、单位ms
+"updated_at" : 1722769557708 // 任务更新时间，Unix时间戳、单位ms
+}
+]
+}
+
+查询官方音色（列表）
+GET /v1/general/presets-voices
+cURL
+cURL
+复制 折叠
+
+curl --request GET \
+--url 'https://api-beijing.klingai.com/v1/general/presets-voices?pageNum=1&pageSize=30' \
+--header "Authorization: Bearer ${KLING_API_KEY} "
+
+200
+复制 折叠
+
+{
+"code" : 0 , // 错误码；具体定义见错误码
+"message" : "string" , // 错误信息
+"request_id" : "string" , // 请求ID，系统生成，用于跟踪请求、排查问题
+"data" : [
+{
+"task_id" : "string" , // 任务ID，系统生成
+"task_status" : "string" , // 任务状态，枚举值：submitted（已提交）、processing（处理中）、succeed（成功）、failed（失败）
+"task_status_msg" : "string" , // 任务状态信息，当任务失败时展示失败原因（如触发平台的内容风控等）
+"task_result" : {
+"voices" : [
+{
+"voice_id" : "string" , // 系统预置的音色的ID；全局唯一
+"voice_name" : "string" , // 系统预置的音色的名称
+"trial_url" : "string" , // 系统预置的音色的试听音频下载URL
+"owned_by" : "kling" // 音色来源，kling为官方音色库，数字为创作者ID
+}
+]
+} ,
+"created_at" : 1722769557708 , // 任务创建时间，Unix时间戳、单位ms
+"updated_at" : 1722769557708 // 任务更新时间，Unix时间戳、单位ms
+}
+]
+}
+
+请求头
+Content-Type string 必填 默认值 application/json
+数据交换格式
+
+Authorization string 必填
+鉴权信息，参考接口鉴权
+
+查询参数
+pageNum int 可选 默认值 1
+页码
+取值范围：[1, 1000]
+
+pageSize int 可选 默认值 30
+每页数据量
+取值范围：[1,1000]
+
+cURL
+cURL
+复制 折叠
+
+curl --request GET \
+--url 'https://api-beijing.klingai.com/v1/general/presets-voices?pageNum=1&pageSize=30' \
+--header "Authorization: Bearer ${KLING_API_KEY} "
+
+200
+复制 折叠
+
+{
+"code" : 0 , // 错误码；具体定义见错误码
+"message" : "string" , // 错误信息
+"request_id" : "string" , // 请求ID，系统生成，用于跟踪请求、排查问题
+"data" : [
+{
+"task_id" : "string" , // 任务ID，系统生成
+"task_status" : "string" , // 任务状态，枚举值：submitted（已提交）、processing（处理中）、succeed（成功）、failed（失败）
+"task_status_msg" : "string" , // 任务状态信息，当任务失败时展示失败原因（如触发平台的内容风控等）
+"task_result" : {
+"voices" : [
+{
+"voice_id" : "string" , // 系统预置的音色的ID；全局唯一
+"voice_name" : "string" , // 系统预置的音色的名称
+"trial_url" : "string" , // 系统预置的音色的试听音频下载URL
+"owned_by" : "kling" // 音色来源，kling为官方音色库，数字为创作者ID
+}
+]
+} ,
+"created_at" : 1722769557708 , // 任务创建时间，Unix时间戳、单位ms
+"updated_at" : 1722769557708 // 任务更新时间，Unix时间戳、单位ms
+}
+]
+}
+
+删除自定义音色
+POST /v1/general/delete-voices
+cURL
+cURL
+复制 折叠
+
+curl --request POST \
+--url https://api-beijing.klingai.com/v1/general/delete-voices \
+--header "Authorization: Bearer ${KLING_API_KEY} " \
+--header 'Content-Type: application/json' \
+--data ' {
+"voice_id" : "850087542757535834"
+} '
+
+200
+复制 折叠
+
+{
+"code" : 0 , // 错误码；具体定义见错误码
+"message" : "string" , // 错误信息
+"request_id" : "string" , // 请求ID，系统生成，用于跟踪请求、排查问题
+"data" : {
+"task_id" : "string" , // 任务ID，系统生成
+"task_status" : "string" // 任务状态，枚举值：submitted（已提交）、processing（处理中）、succeed（成功）、failed（失败）
+}
+}
+
+请求头
+Content-Type string 必填 默认值 application/json
+数据交换格式
+
+Authorization string 必填
+鉴权信息，参考接口鉴权
+
+请求体
+voice_id string 必填
+待删除的音色的 ID，仅支持删除自定义音色
+
+cURL
+cURL
+复制 折叠
+
+curl --request POST \
+--url https://api-beijing.klingai.com/v1/general/delete-voices \
+--header "Authorization: Bearer ${KLING_API_KEY} " \
+--header 'Content-Type: application/json' \
+--data ' {
+"voice_id" : "850087542757535834"
+} '
+
+200
+复制 折叠
+
+{
+"code" : 0 , // 错误码；具体定义见错误码
+"message" : "string" , // 错误信息
+"request_id" : "string" , // 请求ID，系统生成，用于跟踪请求、排查问题
+"data" : {
+"task_id" : "string" , // 任务ID，系统生成
+"task_status" : "string" // 任务状态，枚举值：submitted（已提交）、processing（处理中）、succeed（成功）、failed（失败）
+}
+}
+
+Kling 4.0 - 主体管理
+Kling 4.0 Flash - 文生视频
+
+创建自定义音色
+查询自定义音色（单个）
+查询自定义音色（列表）
+查询官方音色（列表）
+删除自定义音色
+
+联 系 我 们
+
+Kling 4.0 Flash 正式上线
+高效创作，轻盈表达，极致性价比。Kling 4.0 Flash 现已上线，适合高频创意探索、快速内容验证和多版本素材生产，让灵感更快成片。
+
+核心亮点：
+快速生成，适合创意试错与内容迭代
+轻量创作，降低高频生成使用成本
+灵活适配营销、社媒、创意预览等多类场景
+
+点击下方按钮，了解 Kling 4.0 Flash 并立即体验。
+
+不再提示
+
+立即体验

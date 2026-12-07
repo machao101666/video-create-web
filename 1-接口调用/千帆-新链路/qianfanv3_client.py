@@ -25,8 +25,7 @@
   · 视频生成系列 → 错误在顶层 `error{code,message,param,type}`
 
 日志：log/<日期>/qianfanv3_<action>/<时间>.json
-参考文档（ku 知识本《Qianfan-Video-Fire-V3官网文档》）：
-  https://ku.baidu-int.com/knowledge/HFVrC7hq1Q/pKzJfZczuc/tBO_6R3p-S/k-Nu64KpeVFuW2
+参考文档：《Qianfan-Video-Fire-V3官网文档》（内部知识库，链接已脱敏）
 """
 from __future__ import annotations
 

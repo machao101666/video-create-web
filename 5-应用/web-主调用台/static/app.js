@@ -394,12 +394,16 @@ const CREATE_MAP = {
     taskId: b => b.task_id || (b.data && b.data.task_id) || b.data && b.data.id },
   seedance: { create: "create_task", query: "query_task",
     taskId: b => b.id },
+  qianfan_k40: { create: ["create_text_to_video", "create_image_to_video", "create_omni_video"], query: "query_tasks",
+    taskId: b => b.task_id || b.id || b.data?.task_id || b.data?.id || b.data?.[0]?.id },
   qianfan_v4_old: { create: "create_task", query: "query_task",
     taskId: b => (b.data && b.data.task_id) || b.task_id || b.id },
   qianfan_v4_new: { create: "create_task", query: "query_task",
     taskId: b => b.task_id || (b.data && b.data.task_id) || b.id },
   minimax: { create: "create_task", query: "query_task",
     taskId: b => b.task_id || (b.task && b.task.id) || b.id },
+  miaoxiang: { create: "create_video_task", query: "query_video_task",
+    taskId: b => b.data?.task_id || b.task_id || b.id },
   transfer: { create: "create_video_task", query: "query_video_task",
     taskId: b => b.id },
 };
@@ -503,7 +507,7 @@ function maybeStartPolling(provider, action, data, auth, navigation, generation,
 }
 
 // provider -> config.json 中取默认凭证的段名（不同 provider 可共用同一套 key）
-const CONFIG_ALIAS = { qianfanv3: "qianfan", qianfan_k: "qianfan", qianfan_v: "qianfan",
+const CONFIG_ALIAS = { qianfanv3: "qianfan", qianfan_k40: "qianfan", qianfan_k: "qianfan", qianfan_v: "qianfan",
   qianfan_v4_old: "qianfan", qianfan_v4_new: "qianfan" };
 
 // ---- 渲染 provider 面板 ----

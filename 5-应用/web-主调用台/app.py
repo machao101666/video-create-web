@@ -38,6 +38,7 @@ for sub in (
     os.path.join("1-接口调用", "原厂直连", "可灵-kling"),
     os.path.join("1-接口调用", "原厂直连", "vidu"),
     os.path.join("1-接口调用", "原厂直连", "minimax"),
+    os.path.join("1-接口调用", "原厂直连", "miaoxiang"),
     os.path.join("1-接口调用", "供应商中转", "达信数科"),
 ):
     p = os.path.join(ROOT, sub)
@@ -46,6 +47,7 @@ for sub in (
 
 import qianfan_client
 import qianfanv3_client
+import qianfan_k40_client
 import qianfan_k_client
 import qianfan_v_client
 import seedance_client
@@ -54,6 +56,7 @@ import kling_client
 import vidu_client
 import qianfanv4max_client
 import minimax_client
+import miaoxiang_client
 import daxin_client
 import verified_api
 
@@ -85,6 +88,8 @@ def load_config():
         "kling": {"api_key": "KLING_API_KEY", "base_url": "KLING_BASE_URL"},
         "vidu": {"api_key": "VIDU_API_KEY", "base_url": "VIDU_BASE_URL"},
         "minimax": {"api_key": "MINIMAX_API_KEY", "base_url": "MINIMAX_BASE_URL"},
+        "miaoxiang": {"ak": "MIAOXIANG_AK", "sk": "MIAOXIANG_SK",
+                      "base_url": "MIAOXIANG_BASE_URL"},
         "daxin": {"api_key": "DAXIN_API_KEY", "base_url": "DAXIN_BASE_URL"},
         "transfer": {"ak": "TRANSFER_AK", "sk": "TRANSFER_SK",
                       "token": "TRANSFER_TOKEN", "sign_host": "TRANSFER_SIGN_HOST",
@@ -232,6 +237,24 @@ QIANFANV3_ACTIONS = {
     "create_visual_validate_session": "create_visual_validate_session",
     "get_visual_validate_result": "get_visual_validate_result",
 }
+# 千帆 K4.0 V2（Qianfan-Video-K-V3）：视频 3 + 任务查询 2 + 主体 5 + 音色 5
+QIANFAN_K40_ACTIONS = {
+    "create_text_to_video": "create_text_to_video",
+    "create_image_to_video": "create_image_to_video",
+    "create_omni_video": "create_omni_video",
+    "query_tasks": "query_tasks",
+    "list_tasks": "list_tasks",
+    "create_element": "create_element",
+    "get_element": "get_element",
+    "list_elements": "list_elements",
+    "list_preset_elements": "list_preset_elements",
+    "delete_element": "delete_element",
+    "create_voice": "create_voice",
+    "get_voice": "get_voice",
+    "list_voices": "list_voices",
+    "list_preset_voices": "list_preset_voices",
+    "delete_voice": "delete_voice",
+}
 # 千帆 K 系列
 QIANFAN_K_ACTIONS = {
     "create_text2video": "create_text2video",
@@ -333,6 +356,13 @@ MINIMAX_ACTIONS = {
     "create_h3_context_ir": "create_h3_context_ir",
     "create_regeneration": "create_regeneration",
 }
+# 百度蒸汽机（妙想 Miaoxiang）原厂接口
+MIAOXIANG_ACTIONS = {
+    "create_video_task": "create_video_task",
+    "query_video_task": "query_video_task",
+    "create_text_to_image": "create_text_to_image",
+    "create_image_to_image": "create_image_to_image",
+}
 # 达信数科供应商（独立）
 DAXIN_ACTIONS = {
     "create_video_task": "create_video_task",
@@ -410,6 +440,21 @@ def api_qianfanv3(action):
     try:
         result = getattr(client, QIANFANV3_ACTIONS[action])(**_clean(data))
     except TypeError as exc:
+        return jsonify({"ok": False, "error": "参数错误: " + str(exc)}), 400
+    return jsonify(result)
+
+
+@app.route("/api/qianfan_k40/<action>", methods=["POST"])
+def api_qianfan_k40(action):
+    if action not in QIANFAN_K40_ACTIONS:
+        return jsonify({"ok": False, "error": "unknown action: " + action}), 400
+    data = request.get_json(force=True) or {}
+    auth = _merge_auth("qianfan", data.pop("_auth", {}))
+    client = qianfan_k40_client.QianfanK40Client(
+        api_key=auth.get("api_key"), base_url=auth.get("base_url") or None)
+    try:
+        result = getattr(client, QIANFAN_K40_ACTIONS[action])(**_clean(data))
+    except (TypeError, ValueError) as exc:
         return jsonify({"ok": False, "error": "参数错误: " + str(exc)}), 400
     return jsonify(result)
 
@@ -510,6 +555,22 @@ def api_minimax(action):
     try:
         result = getattr(client, MINIMAX_ACTIONS[action])(**_clean(data))
     except TypeError as exc:
+        return jsonify({"ok": False, "error": "参数错误: " + str(exc)}), 400
+    return jsonify(result)
+
+
+@app.route("/api/miaoxiang/<action>", methods=["POST"])
+def api_miaoxiang(action):
+    if action not in MIAOXIANG_ACTIONS:
+        return jsonify({"ok": False, "error": "unknown action: " + action}), 400
+    data = request.get_json(force=True) or {}
+    auth = _merge_auth("miaoxiang", data.pop("_auth", {}))
+    client = miaoxiang_client.MiaoxiangClient(
+        ak=auth.get("ak"), sk=auth.get("sk"),
+        base_url=auth.get("base_url") or None)
+    try:
+        result = getattr(client, MIAOXIANG_ACTIONS[action])(**_clean(data))
+    except (TypeError, ValueError) as exc:
         return jsonify({"ok": False, "error": "参数错误: " + str(exc)}), 400
     return jsonify(result)
 
